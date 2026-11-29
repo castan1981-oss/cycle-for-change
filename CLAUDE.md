@@ -1229,6 +1229,32 @@ in at first is him and John; it links his TrainingPeaks plan, his rides off his 
 - **Not built:** other riders' accounts, a rider's numbers on a ride page ("Add your ride" on the Nov 23 canvas),
   sending a workout to a bike computer, anything public. Each waits for Robert's word.
 
+### The dashboard (`/dashboard/`, Nov 29, 2026)
+Robert, Nov 29, 2026: "I would just like to go to cycle for change, open up a dashboard through the website, and that
+has everything that you've made … it gets mixed in with all my personal photos"; "one login for access to all of the
+dashboards … organized on one page in blocks … I wouldn't wanna go more than like 6 to 8 blocks".
+- **A private tool, not a page of the site**: `node scripts/build-dashboard.js` → `cfc-site/dashboard/index.html` (its
+  own `dash.css` / `dash.js`, no site chrome; `V` in the build script; build-calendar.js runs it at its end). noindex by
+  meta and header, never in a sitemap, the nav or llms.txt.
+- **One login: it is `/training/`'s.** Same password, same cookie (`lib/training.js`). Robert only; the coach's sign-in
+  opens `/training/` and nothing here. Don't add a second sign-in for a new private page: put it behind this one.
+- **Blocks, eight at most** (his number). The blocks and the links inside them are in the store (`doc/blocks`), never
+  in the repo or the page's files: both are public and some links are his private tools (one is the Regroup read, §
+  above: never named on the site). Change them with `tools/made-put.py --blocks blocks.json`, no deploy needed.
+- **Made** is the first block: every post, reel and graphic Claude makes goes there with `tools/made-put.py` (title,
+  kind, caption, files; `--ask` when it needs his OK). He opens it, shares it from the page (the phone's share sheet)
+  or saves it to Files; nothing has to pass through Photos. His answer on an `--ask` piece comes back in
+  `tools/made-put.py --list` (`ok`, `said`). Stand-ins and tests never go to the live store.
+- **Content approval** shows the `--ask` pieces he hasn't answered and the repo's open pull requests (read in his
+  browser from GitHub's public API). Rider reviews still come by email (§ reviews).
+- **Master list**: the claude.ai project doc "master-list" is the master; `tools/made-put.py --master` puts a copy here.
+- `netlify/functions/dash.js` (behind `/api/dash`) and `netlify/functions/lib/dash.js`. The uploader's key is only its
+  SHA-256 in the lib; the key is in the claude.ai project doc "dashboard", never in the repo, a PR, an issue or a log.
+  Files are stored in parts of 3 MB (a function call carries 6 MB). Storage: Netlify Blobs, store `dash` (previews:
+  `dash-preview`); the keys are listed at the top of the lib. Tests: `tools/test/dash.test.js`.
+- **Not built:** adding a file from the page itself, live numbers inside the Social and SEO blocks (they link to the
+  trackers), merging a pull request from the page.
+
 ## 9. Kit
 
 **Locked Oct 19, 2026 (Colorway A):** `kit-handoff/KIT-LOCK.md` is the kit spec and wins on kit. The kit follows Lane Paint (After Hours palette, Overpass, the stencil family).
@@ -1552,3 +1578,4 @@ two exits; the shapes are on the plan canvas.
   `research/rides/audit/2026-11-23-shared-sites.md`. The 36 rides whose date had come down were re-checked
   (`research/rides/upkeep/2026-11-23-undated.json`): 26 on a seasonal break, 6 still unconfirmed.
 - 2026-11-24 — Ranking tune-up, the first one that could push (four weeks of blocked runs): event pages with a date ahead answer first (`answerFirst()` in build-events.js: name, year, date and town, then the first line of the sign-up note, then the distances, whole sentences, 155 at most; so the first sentence of `registration_note` is the one that carries the deadline); sign-up facts re-read at the organizers' pages for Unbound, Leadville, Seattle to Portland and Triple Bypass (now dated Jul 10, 2027); El Tour de Tucson's page says the 2027 date isn't posted; the gravel calendar page's title leads with "Gravel races 2027"; two shops added to Tucson's bike shops, each from its own page; two rides re-checked.
+- 2026-11-29 — `/dashboard/`: Robert's one page behind `/training/`'s sign-in. Eight blocks at most, set from the store; Made holds everything Claude makes (sent with `tools/made-put.py`, shared from the page); Content approval, the master list; `/api/dash`.
