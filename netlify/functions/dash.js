@@ -1,0 +1,172 @@
+// /api/dash → /.netlify/functions/dash (netlify.toml). The door for /dashboard/ (Nov 29, 2026); the rules and what is
+// stored are in lib/dash.js. Two ways in:
+//   Robert, signed in (the /training/ cookie; lib/training.js). POSTs carry JSON { op, … } from the page itself.
+//   Claude, sending what it made: the header x-cfc-key (tools/made-put.py). It can add, list, remove and write the
+//   master list. Nothing else.
+//
+//   home                               his name and the counts for the blocks
+//   made-list                          everything made, newest first                              (him or the key)
+//   made-new    { title, kind, … }     starts a made thing; answers its id                        (the key)
+//   made-part   { id, f, n, data }     one part of one file, base64                               (the key)
+//   made-thumb  { id, data }           its small picture, base64 JPEG                             (the key)
+//   made-done   { id }                 every part is in: show it                                  (the key)
+//   made-posted { id, posted }         he posted it (or didn't)                                   (him)
+//   made-ok     { id, ok, said }       his answer on one that waits for his OK                    (him)
+//   made-remove { id }                 gone, files and all                                        (him or the key)
+//   doc-put     { text }  /  doc-get   the master list                                            (the key / him)
+//   blocks-put  { blocks }             the blocks on the page and their links (eight at most)     (the key)
+//   GET ?op=part&id=&f=&n=   one part of a file;   GET ?op=thumb&id=   the small picture          (him)
+
+const L = require("./lib/dash");
+const T = require("./lib/training");
+const blobs = require("./lib/blobs");
+
+const HEAD = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Content-Type": "application/json; charset=utf-8" };
+const json = (status, body) => ({ statusCode: status, headers: HEAD, body: JSON.stringify(body) });
+const bin = (buf, type) => ({ statusCode: 200, isBase64Encoded: true, body: Buffer.from(buf).toString("base64"),
+  headers: { "Content-Type": type, "Cache-Control": "private, max-age=86400", "X-Robots-Tag": "noindex, nofollow", "X-Content-Type-Options": "nosniff", "Content-Disposition": "attachment" } });
+const lower = (h) => { const out = {}; for (const k of Object.keys(h || {})) out[k.toLowerCase()] = h[k]; return out; };
+const ab = (buf) => buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+
+const readIndex = async (store) => { const v = await store.get("index/made", { type: "json" }); return Array.isArray(v) ? v : []; };
+const writeIndex = (store, list) => store.setJSON("index/made", list);
+async function wipe(store, item) {
+  for (let f = 0; f < item.files.length; f++) for (let n = 0; n < item.files[f].parts; n++) await store.delete(`bin/${item.id}/${f}/${n}`);
+  await store.delete(`thumb/${item.id}`);
+}
+
+exports.handler = async (event) => {
+  blobs.connect(event);
+  const h = lower(event.headers);
+  const now = Date.now();
+  let store, sessions;
+  try { store = blobs.store(L.storeName(h)); sessions = blobs.store(T.storeName(h)); } catch (e) { return json(500, { ok: false, error: "store" }); }
+
+  try {
+    const byKey = L.keyOk(h["x-cfc-key"]);
+    let me = null;
+    if (!byKey) {
+      const who = await T.whoIs(sessions, h, now);
+      if (who && who.id === L.OWNER) me = who;
+      else return json(who ? 403 : 401, { ok: false, error: who ? "not-yours" : "signin" });
+    }
+
+    // ---- reading a file: a plain GET from the signed-in page ----
+    if (event.httpMethod === "GET") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const q = event.queryStringParameters || {};
+      if (!L.idOk(q.id)) return json(400, { ok: false, error: "id" });
+      if (q.op === "thumb") {
+        const t = await store.get(`thumb/${q.id}`, { type: "arrayBuffer" });
+        return t ? bin(t, "image/jpeg") : json(404, { ok: false, error: "none" });
+      }
+      if (q.op === "part") {
+        const item = (await readIndex(store)).find((it) => it.id === q.id && it.ready);
+        const p = L.partOf(item, q.f, q.n);
+        if (!p) return json(404, { ok: false, error: "none" });
+        const data = await store.get(p.key, { type: "arrayBuffer" });
+        return data ? bin(data, "application/octet-stream") : json(404, { ok: false, error: "none" });
+      }
+      return json(400, { ok: false, error: "op" });
+    }
+
+    if (event.httpMethod !== "POST") return json(405, { ok: false, error: "method" });
+    if (me && !T.originOk(h)) return json(403, { ok: false, error: "origin" });
+    let input = {};
+    try { input = JSON.parse((event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString("utf8") : event.body) || "{}"); } catch (_) { /* empty */ }
+    const op = String(input.op || "");
+
+    if (op === "home") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const doc = await store.get("doc/master", { type: "json" });
+      const blocks = await store.get("doc/blocks", { type: "json" });
+      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null,
+        blocks: Array.isArray(blocks) && blocks.length ? blocks : L.DEFAULT_BLOCKS });
+    }
+    if (op === "made-list") {
+      const list = await readIndex(store);
+      return json(200, { ok: true, items: list.filter((it) => it.ready).map(L.brief), made: L.counts(list) });
+    }
+    if (op === "doc-get") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const doc = await store.get("doc/master", { type: "json" });
+      return json(200, { ok: true, doc: doc || null });
+    }
+    if (op === "made-remove") {
+      if (!L.idOk(input.id)) return json(400, { ok: false, error: "id" });
+      const list = await readIndex(store);
+      const item = list.find((it) => it.id === input.id);
+      if (!item) return json(404, { ok: false, error: "none" });
+      await writeIndex(store, list.filter((it) => it.id !== input.id));
+      await wipe(store, item);
+      return json(200, { ok: true });
+    }
+
+    // ---- his own answers ----
+    if (op === "made-posted" || op === "made-ok") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      if (!L.idOk(input.id)) return json(400, { ok: false, error: "id" });
+      const list = await readIndex(store);
+      const item = list.find((it) => it.id === input.id && it.ready);
+      if (!item) return json(404, { ok: false, error: "none" });
+      if (op === "made-posted") item.posted = input.posted !== false;
+      else { item.ok = input.ok === true ? true : input.ok === false ? false : null; item.said = L.text(input.said, 600); item.saidAt = new Date(now).toISOString(); }
+      await writeIndex(store, list);
+      return json(200, { ok: true, item: L.brief(item), made: L.counts(list) });
+    }
+
+    // ---- what only the key does ----
+    if (!byKey) return json(403, { ok: false, error: "key" });
+    if (op === "doc-put") {
+      const body = L.text(input.text, 60000);
+      if (!body) return json(400, { ok: false, error: "text" });
+      await store.setJSON("doc/master", { text: body, t: new Date(now).toISOString() });
+      return json(200, { ok: true });
+    }
+    if (op === "blocks-put") {
+      const c = L.cleanBlocks(input.blocks);
+      if (!c.ok) return json(400, { ok: false, error: c.error, block: c.block });
+      await store.setJSON("doc/blocks", c.blocks);
+      return json(200, { ok: true, blocks: c.blocks.length });
+    }
+    if (op === "made-new") {
+      const c = L.cleanNew(input, now);
+      if (!c.ok) return json(400, { ok: false, error: c.error });
+      const list = await readIndex(store);
+      if (list.length >= L.MAX_ITEMS) return json(400, { ok: false, error: "full" });
+      await writeIndex(store, [c.item, ...list]);
+      return json(200, { ok: true, id: c.item.id, part: L.PART, files: c.item.files });
+    }
+    if (!L.idOk(input.id)) return json(400, { ok: false, error: "id" });
+    const list = await readIndex(store);
+    const item = list.find((it) => it.id === input.id);
+    if (!item) return json(404, { ok: false, error: "none" });
+    if (op === "made-part") {
+      const p = L.partOf(item, input.f, input.n);
+      if (!p || item.ready) return json(400, { ok: false, error: "part" });
+      const buf = Buffer.from(String(input.data || ""), "base64");
+      if (buf.length !== p.want) return json(400, { ok: false, error: "length", want: p.want, got: buf.length });
+      await store.set(p.key, ab(buf));
+      return json(200, { ok: true });
+    }
+    if (op === "made-thumb") {
+      const buf = Buffer.from(String(input.data || ""), "base64");
+      if (buf.length < 100 || buf.length > L.MAX_THUMB || buf[0] !== 0xff || buf[1] !== 0xd8) return json(400, { ok: false, error: "thumb" });
+      await store.set(`thumb/${item.id}`, ab(buf));
+      item.thumb = true;
+      await writeIndex(store, list);
+      return json(200, { ok: true });
+    }
+    if (op === "made-done") {
+      for (let f = 0; f < item.files.length; f++) for (let n = 0; n < item.files[f].parts; n++) {
+        if (!(await store.getMetadata(`bin/${item.id}/${f}/${n}`))) return json(400, { ok: false, error: "missing", f, n });
+      }
+      item.ready = true;
+      await writeIndex(store, list);
+      return json(200, { ok: true, item: L.brief(item) });
+    }
+    return json(400, { ok: false, error: "op" });
+  } catch (e) {
+    return json(500, { ok: false, error: "store" });
+  }
+};

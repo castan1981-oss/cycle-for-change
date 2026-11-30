@@ -1169,7 +1169,7 @@ for the pace. Every ride page now answers that, or says where the answer lives.
 - **AI search is welcome** (Oct 18, 2026): `robots.txt` names the AI crawlers (GPTBot, OAI-SearchBot, ClaudeBot,
   PerplexityBot, Google-Extended, Applebot-Extended…) with an explicit Allow — the competitors block them, and the
   directory is meant to be the cited answer. `/llms.txt` and `/feed.xml` come from `scripts/build-signals.js`; every
-  page's `<head>` links the feed. A free ride's Event carries an `Offer` at 0 (`offersLd()` in build-rides.js); the
+  page's `<head>` links the feed. A free ride's Event carries an `Offer` at 0 (`offersLd()` in build-rides.js); an event page's Event carries Offers only from `offers` in its data (the organizer's published price, currency and on-sale status for that edition, `offersLd()` in build-events.js; Nov 24, 2026, after Search Console flagged bare Offers for missing price, priceCurrency and availability) and none when the price isn't known; the
   hubs (`/towns/`, `/field-notes/`, `/tonight/`) carry CollectionPage / WebPage markup. `/tonight/` gets a crawlable
   "Evening rides, by city and day" block (the directory's six cities, rides from 5 pm) written by build-rides.js between
   the `evenings` markers in `cfc-site/tonight/index.html`.
@@ -1242,9 +1242,36 @@ in at first is him and John; it links his TrainingPeaks plan, his rides off his 
   `privacy-security`, `app-architect`, `training-critic`, `training-lab`; roster in `.claude/agents/README.md`). The bar,
   the core tasks, the ten-line score and the build order are `research/training/TRAINING.md`; `/training` runs a pass.
   The product carries a coach's plan; it never makes one, never gives health advice (§4), never borrows another
-  product's named score. The team has no name yet; that's Robert's to give.
+  product's named score. The team is **The Rollers** (Robert, Nov 23, 2026: "I trust the team to choose"; the lead's pick).
 - **Not built:** other riders' accounts, a rider's numbers on a ride page ("Add your ride" on the Nov 23 canvas),
   sending a workout to a bike computer, anything public. Each waits for Robert's word.
+
+### The dashboard (`/dashboard/`, Nov 29, 2026)
+Robert, Nov 29, 2026: "I would just like to go to cycle for change, open up a dashboard through the website, and that
+has everything that you've made … it gets mixed in with all my personal photos"; "one login for access to all of the
+dashboards … organized on one page in blocks … I wouldn't wanna go more than like 6 to 8 blocks".
+- **A private tool, not a page of the site**: `node scripts/build-dashboard.js` → `cfc-site/dashboard/index.html` (its
+  own `dash.css` / `dash.js`, no site chrome; `V` in the build script; build-calendar.js runs it at its end). noindex by
+  meta and header, never in a sitemap, the nav or llms.txt.
+- **One login: it is `/training/`'s.** Same password, same cookie (`lib/training.js`). Robert only; the coach's sign-in
+  opens `/training/` and nothing here. Don't add a second sign-in for a new private page: put it behind this one.
+- **Blocks, eight at most** (his number). The blocks and the links inside them are in the store (`doc/blocks`), never
+  in the repo or the page's files: both are public and some links are his private tools (one is the Regroup read, §
+  above: never named on the site). Change them with `tools/made-put.py --blocks blocks.json`, no deploy needed.
+- **Made** is the first block: every post, reel and graphic Claude makes goes there with `tools/made-put.py` (title,
+  kind, caption, files; `--ask` when it needs his OK). He opens it, shares it from the page (the phone's share sheet)
+  or saves it to Files; nothing has to pass through Photos. His answer on an `--ask` piece comes back in
+  `tools/made-put.py --list` (`ok`, `said`). Stand-ins and tests never go to the live store.
+- **Content approval** shows the `--ask` pieces he hasn't answered and the repo's open pull requests (read in his
+  browser from GitHub's public API). Rider reviews still come by email (§ reviews).
+- **Master list**: the claude.ai project doc "master-list" is the master; `tools/made-put.py --master` puts a copy here.
+- `netlify/functions/dash.js` (behind `/api/dash`) and `netlify/functions/lib/dash.js`. The uploader's key is only its
+  SHA-256 in the lib; the key is a file on Robert's Mac (`.git/cfc-dash-key` in his copy of the repo, untracked), so
+  `made-put.py` runs there. Never in the repo, a PR, an issue, a log or a chat; never print it.
+  Files are stored in parts of 3 MB (a function call carries 6 MB). Storage: Netlify Blobs, store `dash` (previews:
+  `dash-preview`); the keys are listed at the top of the lib. Tests: `tools/test/dash.test.js`.
+- **Not built:** adding a file from the page itself, live numbers inside the Social and SEO blocks (they link to the
+  trackers), merging a pull request from the page.
 
 ## 9. Kit
 
@@ -1544,6 +1571,7 @@ two exits; the shapes are on the plan canvas.
 - 2026-11-19 — `/contact/` gets a form (Netlify form `contact`: topic, name, email, message; entries stay in Netlify
   and reach Robert, never the public queue); `/privacy/` says six forms and what this one keeps. No sheet of the
   site's changed (`/contact/contact.css` is new), so `CSS_V` stays.
+- 2026-11-19 — The homepage orgs lede says the minimums are paid (Robert, on his two-rides reel: "I've already paid for all the minimums. So every dollar you donate goes straight to those organizations."): "I already paid the minimums for both rides, so every dollar you give goes to them." One sentence in `ORGS_S` (build-home.js); no sheet changed.
 - 2026-11-19 — Community calendars (msp.bike wrote in): the 17 Twin Cities rides link their own event page on msp.bike
   by name with a credit line, get no `.ics` or Google Calendar copy from us ("Add to calendar on msp.bike"), and were
   re-checked at the source that day: 4 still running, 13 on a seasonal break (four of them had been
@@ -1560,6 +1588,7 @@ two exits; the shapes are on the plan canvas.
 - 2026-11-19 — Instagram is @cyclefor_ (Robert renamed the account; it was @cycl_eforchange): every link and mention on the site, the JSON-LD `sameAs`, llms.txt, the function's default, the kit and Fruit Loop tools, the Fruit Loop's spring poster (`spring-2`, the handle repainted on the same ground); the `/cyclefor/` release is `cyclefor-v2` (the DM handle is in its wording). Posts already on Instagram keep the old handle in their pixels. The Netlify env var `INSTAGRAM_HANDLE` is Robert's to change.
 - 2026-11-23 — Ride pages get doors (The route, Who rode it, You run this ride?) and the host's section: fix something, send the route, or take it down ("Take it off the site", kind `remove`, filed like a host update).
 - 2026-11-23 — `/training/`: a private page with its own sign-in for Robert and his coach (two invite links, no sign-up): the day's workout and the week from his TrainingPeaks calendar link, rides dropped from the Garmin file, the coach's note, the next ride on the calendar; `/api/training`, `/privacy/#training`.
+- 2026-11-23 — The training team is The Rollers (Robert left the name to the team).
 - 2026-11-23 — The training team: eleven specialist agents, the bar (`research/training/TRAINING.md`) and the `/training` command, for the product at `/training/`.
 - 2026-11-23 — The shared sites were opened (Robert: "go"). Eleven more community calendars, 52 rides, each site and
   event page opened that day: nolasocialride.org, bikedurham.org, bikethewoodlands.org, milwaukeebikerides.com,
@@ -1568,4 +1597,6 @@ two exits; the shapes are on the plan canvas.
   roundup on a club's, shop's, city's or paper's site does not. Every call is in
   `research/rides/audit/2026-11-23-shared-sites.md`. The 36 rides whose date had come down were re-checked
   (`research/rides/upkeep/2026-11-23-undated.json`): 26 on a seasonal break, 6 still unconfirmed.
+- 2026-11-24 — Ranking tune-up, the first one that could push (four weeks of blocked runs): event pages with a date ahead answer first (`answerFirst()` in build-events.js: name, year, date and town, then the first line of the sign-up note, then the distances, whole sentences, 155 at most; so the first sentence of `registration_note` is the one that carries the deadline); sign-up facts re-read at the organizers' pages for Unbound, Leadville, Seattle to Portland and Triple Bypass (now dated Jul 10, 2027); El Tour de Tucson's page says the 2027 date isn't posted; the gravel calendar page's title leads with "Gravel races 2027"; two shops added to Tucson's bike shops, each from its own page; two rides re-checked.
+- 2026-11-29 — `/dashboard/`: Robert's one page behind `/training/`'s sign-in. Eight blocks at most, set from the store; Made holds everything Claude makes (sent with `tools/made-put.py`, shared from the page); Content approval, the master list; `/api/dash`.
 - 2026-11-24 — `/toolkit/`, the charity ride fundraising toolkit (Robert: "Go for it"): make your ask (cycle for + who you ride for, your ride, your giving link, your photo) and show the miles (every ride file drawn, the miles added up), as a post and a Story, drawn in the browser with no account and nothing uploaded; linked from Guides stage 03; staged as a draft PR.

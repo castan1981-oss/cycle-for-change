@@ -90,6 +90,13 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Nov 29, 2026: /dashboard/, Robert's one page behind /training/'s sign-in (netlify/functions/dash.js).
+[[headers]]
+  for = "/dashboard/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+
 [[headers]]
   for = "/fruitloop/tally/*"
   [headers.values]
@@ -247,6 +254,12 @@
 [[redirects]]
   from = "/api/training"
   to = "/.netlify/functions/training"
+  status = 200
+
+# Nov 29, 2026: /dashboard/ (netlify/functions/dash.js). What Claude makes, the blocks, the master list.
+[[redirects]]
+  from = "/api/dash"
+  to = "/.netlify/functions/dash"
   status = 200
 
 # —— Live since 2026-09-18 ——
