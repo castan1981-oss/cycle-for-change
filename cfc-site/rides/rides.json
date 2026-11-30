@@ -7656,6 +7656,81 @@
   }
  },
  {
+  "slug": "scottsdale-az-sunday-congregation",
+  "name": "Sunday Congregation",
+  "name_en": null,
+  "kind": "group-ride",
+  "status": "active",
+  "status_note": null,
+  "status_since": null,
+  "city": "Scottsdale",
+  "neighborhood": null,
+  "region": "Arizona",
+  "state": "AZ",
+  "country": "US",
+  "lat": 33.4947953,
+  "lng": -111.9390236,
+  "geo_precision": "start",
+  "tz": "America/Phoenix",
+  "discipline": [
+   "road"
+  ],
+  "schedule": "Every Sunday. The ride's Instagram says it meets at the petting zoo on 66th Street, just north of Lafayette Boulevard, and that the start is currently 8:00 am. The time moves with the season, so read their profile before you go.",
+  "days": [
+   "sun"
+  ],
+  "time_local": "8:00 am",
+  "start_hhmm": "08:00",
+  "frequency": "weekly",
+  "monthly_rule": null,
+  "season": "year-round",
+  "season_months": null,
+  "start_location": {
+   "name": "The petting zoo on 66th Street",
+   "address": "N 66th St, just north of E Lafayette Blvd, Scottsdale, AZ 85251"
+  },
+  "distance_km": null,
+  "distance_miles": null,
+  "duration": null,
+  "duration_min": null,
+  "pace": null,
+  "drop_policy": "unknown",
+  "host": {
+   "name": "Sunday Congregation",
+   "type": "informal"
+  },
+  "founded_year": null,
+  "founded_note": null,
+  "cost": null,
+  "language": [
+   "en"
+  ],
+  "visitor_notes": "The ride lives on Instagram. Its profile gives the meeting spot and the current start time, and the time changes through the year. Route, distance and pace aren't posted there.",
+  "description": "Sunday Congregation is a Sunday road ride that meets on 66th Street just north of Lafayette Boulevard in Scottsdale, at the spot its riders call the petting zoo. Its Instagram profile gives the current start time, 8:00 am as of late November 2026. Route, distance and pace aren't published.",
+  "links": {
+   "website": null,
+   "instagram": "https://www.instagram.com/sundaycongregation/",
+   "facebook": null,
+   "strava": null,
+   "meetup": null,
+   "other": []
+  },
+  "inclusive_focus": [],
+  "sources": [
+   "https://www.instagram.com/sundaycongregation/"
+  ],
+  "verified_on": "2026-11-29",
+  "last_seen": "2026-11-29",
+  "evidence": "The ride's Instagram bio, read Nov 29, 2026 (Robert's screenshot of @sundaycongregation): 'Congregating every Sunday at the petting zoo on 66th St just north of Lafayette. Currently: 8:00AM start'. Its grid shows a 'Congregation Vintage Ride' post dated November 22.",
+  "confidence": "medium",
+  "refresh": {
+   "method": "instagram",
+   "watch_url": "https://www.instagram.com/sundaycongregation/",
+   "feed_url": null,
+   "notes": "Instagram-only host; the profile is a login wall for the watcher. Re-check by reading the bio by hand (Robert follows the account): the bio carries the current start time, which changes with the season. The pin is the 66th St and Lafayette Blvd intersection; the start is just north of it."
+  }
+ },
+ {
   "slug": "scottsdale-az-the-bike-lane-greenbelt-and-canal-rides",
   "name": "The Bike Lane AZ Bike-Path Rides",
   "name_en": null,
