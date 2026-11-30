@@ -8,7 +8,8 @@
   python3 tools/made-put.py --master master-list.md        # the master list block
   python3 tools/made-put.py --blocks blocks.json           # the blocks and their links (eight at most)
 
-The key comes from CFC_DASH_KEY or --key-file. It is in the claude.ai project doc "dashboard" and never in the repo.
+The key comes from --key-file or CFC_DASH_KEY; with neither, .git/cfc-dash-key of this repo is read (the file on
+Robert's Mac that git never tracks). Run it there. The key is never printed, and never in the repo.
 Standard library only. A small picture for the list is made when Pillow (images) or ffmpeg (video) is around; without
 them the thing still goes up, with no picture in the list. Rules: netlify/functions/lib/dash.js.
 """
@@ -68,8 +69,10 @@ def main():
     ap.add_argument("--list", action="store_true"); ap.add_argument("--remove"); ap.add_argument("--master"); ap.add_argument("--blocks")
     ap.add_argument("--site", default="https://cycleforchange.org"); ap.add_argument("--key-file")
     a = ap.parse_args()
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".git", "cfc-dash-key")
     key = (open(a.key_file).read() if a.key_file else os.environ.get("CFC_DASH_KEY", "")).strip()
-    if not key: sys.exit("No key. Set CFC_DASH_KEY or pass --key-file.")
+    if not key and os.path.exists(here): key = open(here).read().strip()
+    if not key: sys.exit("No key. Pass --key-file, set CFC_DASH_KEY, or run it from the copy of the repo that has .git/cfc-dash-key.")
     say = lambda r: (print(json.dumps(r, indent=1)), sys.exit(0 if r.get("ok") else 1))
 
     if a.list: say(call(a.site, key, {"op": "made-list"}))

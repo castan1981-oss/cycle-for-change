@@ -7,8 +7,8 @@
 // His coach's sign-in opens /training/ and nothing here.
 //
 // How things get in: Claude sends what it makes with tools/made-put.py and a key. The repo is public, so only the
-// key's SHA-256 is below; the key itself is in the claude.ai project doc "dashboard" and never in the repo, a PR, an
-// issue or a log. The key can add, list and remove made things and write the master list. It also sets the blocks. It can't
+// key's SHA-256 is below; the key itself is a file on Robert's Mac (.git/cfc-dash-key in his copy of this repo, which
+// git never tracks) and is never in the repo, a PR, an issue, a log or a chat. The key can add, list and remove made things and write the master list. It also sets the blocks. It can't
 // sign in or read anything of /training/.
 //
 // What's stored (Netlify Blobs, store "dash"; deploy previews write to "dash-preview"):
@@ -24,7 +24,7 @@
 "use strict";
 const crypto = require("crypto");
 
-const UPLOAD_KEY_SHA = "87e9b0dc36756204a37a91411f41f8cf5edd1ba636574f506819dc55092375ea";
+const UPLOAD_KEY_SHA = "46b21aa735b6df3930a03e5d2a49874c73185e4757f62bec456b53028b21be8d";
 const OWNER = "robert";
 const PART = 3 * 1024 * 1024;         // bytes in one part
 const MAX_PARTS = 200;                // 600 MB a file

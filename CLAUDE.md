@@ -1249,7 +1249,8 @@ dashboards … organized on one page in blocks … I wouldn't wanna go more than
   browser from GitHub's public API). Rider reviews still come by email (§ reviews).
 - **Master list**: the claude.ai project doc "master-list" is the master; `tools/made-put.py --master` puts a copy here.
 - `netlify/functions/dash.js` (behind `/api/dash`) and `netlify/functions/lib/dash.js`. The uploader's key is only its
-  SHA-256 in the lib; the key is in the claude.ai project doc "dashboard", never in the repo, a PR, an issue or a log.
+  SHA-256 in the lib; the key is a file on Robert's Mac (`.git/cfc-dash-key` in his copy of the repo, untracked), so
+  `made-put.py` runs there. Never in the repo, a PR, an issue, a log or a chat; never print it.
   Files are stored in parts of 3 MB (a function call carries 6 MB). Storage: Netlify Blobs, store `dash` (previews:
   `dash-preview`); the keys are listed at the top of the lib. Tests: `tools/test/dash.test.js`.
 - **Not built:** adding a file from the page itself, live numbers inside the Social and SEO blocks (they link to the
