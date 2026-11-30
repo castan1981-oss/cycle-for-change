@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "milwaukee-wi-mke-rec-thursday-night-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Wisconsin Bike Fed 2026 event page (the watch_url) answers 404 as of Nov 30; last OK Nov 23. The ride is already on seasonal-break (Apr–Oct). Bike Fed removes per-season pages after the season ends; no 2027 MKE REC listing has been posted yet. Check https://wisconsinbikefed.org/events/ in spring for the 2027 MKE REC Thursday Night Rides listing (ride typically runs mid-April through end of October). Milwaukee Recreation can also be reached at the myvscloud.com registration link listed on milwaukeebikerides.com."
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-tuesday-good-morning-hank",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Wisconsin Bike Fed 2026 event page (the watch_url) answers 404 as of Nov 30; last OK Nov 23. The ride is already on seasonal-break (Apr–Oct). No 2027 MKE REC Tuesday ride listing posted yet. Check https://wisconsinbikefed.org/events/ in spring for the 2027 Good Morning Hank listing. The 2025 version ran Tuesdays from June from Juneau Playfield; the 2026 version started Apr 14. Milwaukee Recreation typically announces the spring calendar in early April."
+  },
+  {
+    "slug": "detroit-mi-lane-bangerz-westside-wednesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-01",
+    "evidence": "Detroit Greenways community ICS feed has 45 events with 0 Westside Wednesday Ride matches and no upcoming entry; last ICS Westside Wednesday entry was Jul 1, 2026. The community calendar's schedule text says the ride runs through Oct 28, 2026 (confirmed Oct 1, 2026). Calendar page (fetched Nov 30, 2026) lists no Westside Wednesday events.",
+    "sources": [
+      "https://detroitgreenways.org/events-calendar/",
+      "https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"
+    ],
+    "status_note": "Schedule ran through Oct 28, 2026 per the Detroit Greenways community calendar; no 2027 dates posted. Check https://detroitgreenways.org/events-calendar/ in spring for new dates."
+  },
+  {
+    "slug": "long-beach-ca-sundazies-ftwnb-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Strava event page (3533220096756100986) still shows the Sept 27, 2026 date; Strava club page https://www.strava.com/clubs/1090056 requires login — no public evidence of upcoming rides found. Web search returned no results for SunDazies or FTWNB Cycling Collective schedule. Check the club's Strava page (login required) or look for an Instagram account for SunDazies / FTWNB Cycling Collective Long Beach."
+  },
+  {
+    "slug": "oakland-ca-waffles-n-wheels-hills-n-sips",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Strava event page (3540447259659379556) shows Oct 1, 2026 'Hills n Sips Countdown to Dark' — the event name suggests this was the last warm-season Hills n Sips ride before shorter daylight. Strava club page https://www.strava.com/clubs/1000022 requires login; no public evidence of upcoming rides found. Check the Waffles n Wheels Strava club (login required) for new Hills n Sips events, likely resuming in spring when evenings lengthen."
+  },
+  {
+    "slug": "sacramento-ca-sac-wheelmen-tuesday-west-breakfast-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-24",
+    "evidence": "Sacramento Wheelmen event page (sacwheelmen.wildapricot.org/event-6843338) shows 8 sessions Oct 6–Nov 24, 2026; October sessions at 9:00 am PDT, November sessions (#5–8) at 10:00 am PST. December 2026 ride calendar shows only 'Tuesday Coffee Ride - Old Fair Oaks' and no Tuesday West Breakfast Ride (fetched Nov 30, 2026).",
+    "sources": [
+      "https://sacwheelmen.wildapricot.org/event-6843338",
+      "https://sacwheelmen.wildapricot.org/Ride-Calendar/"
+    ],
+    "status_note": "Eight-session block ended Nov 24, 2026; November sessions ran at 10:00 am PST (clocks fell back Nov 3). December 2026 calendar shows no West Breakfast Ride. Check https://sacwheelmen.wildapricot.org/Ride-Calendar/ in fall for the next Oct–Nov block."
+  },
+  {
+    "slug": "york-pa-york-bicycling-tuesday-coffee-house-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-10",
+    "evidence": "York Bicycling Meetup (meetup.com/york-bicycling/events/) shows 0 upcoming Tuesday Coffee House Ride events; last Meetup event in the series was 'Last Chance Tuesday Coffee House Ride' on Tue Nov 10, 2026. Meetup ICS feed has only one event (Thursday Night Gravel, Dec 3). No Tuesday events listed for December or beyond (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.meetup.com/york-bicycling/events/",
+      "https://www.meetup.com/york-bicycling/events/ical/"
+    ],
+    "status_note": "No Tuesday Coffee House rides listed after Nov 10, 2026 ('Last Chance Tuesday Coffee House Ride'); York winters are cold and the club posts no winter Tuesday rides. Check https://www.meetup.com/york-bicycling/events/ in spring."
+  },
+  {
+    "slug": "brooklyn-ny-times-up-prospect-park-moon-and-magic-hour-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Times Up calendar (times-up.org/calendar/) shows no upcoming Prospect Park Moon & Magic Hour rides through December 2026 and into January 2027. ICS feed (times-up.org/calendar/ical/) has 50 events, none of which are the Moon ride. The ride's specific event page (times-up.org/calendar/prospect-park-moon-magic-hour-ride-8/) still shows Oct 31, 2026 as the last date with no future dates. The ride description URL (event-descriptions/prospect-park-moon-magic-hour-ride/) is a 404. Check times-up.org/calendar/ in spring — similar Times Up events (Wednesday Night Skate) explicitly run April through October."
+  }
+]

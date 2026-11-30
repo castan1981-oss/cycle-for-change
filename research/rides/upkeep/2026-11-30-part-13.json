@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "london-gb-richmond-scenic-cycling-tuesday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-24",
+    "evidence": "Richmond Scenic Cycling's Meetup page shows past rides on Nov 24 and Nov 17, 2026 at 10:00 AM GMT, confirming the winter schedule; the one upcoming event is a special RSC Christmas Lunch on Dec 1 at 10:30 AM GMT, not the regular ride (fetched Nov 30, 2026).",
+    "sources": ["https://www.meetup.com/richmond-scenic-cycling/"]
+  },
+  {
+    "slug": "longmont-co-svcg-spin-into-the-setting-sun",
+    "outcome": "changed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-09-15",
+    "evidence": "St Vrain Chain Gang's Meetup group description states 'In the spring-summer season (March through September) we offer 2 rides per week' — the season starts in March, not April as listed; a Dec 1 post-season ride from Bearded Brewer confirms the club is still active; the Spin Into the Setting Sun from Collision Brewing ran through Sep 15, 2026 and resumes in March (fetched Nov 30, 2026).",
+    "sources": ["https://www.meetup.com/st-vrain-chain-gang/"],
+    "changes": {
+      "season": "Mar–Sep",
+      "season_months": { "start": 3, "end": 9 },
+      "schedule": "Every Tuesday, 5:30 pm (B3 group 5:00 pm), March through September"
+    }
+  },
+  {
+    "slug": "los-altos-ca-alto-velo-coffee-and-cake-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-08",
+    "evidence": "Alto Velo's Coffee & Cake Ride page shows a post dated Nov 3, 2026 for the Nov 8 2026 ride at Alice's; the schedule (one Sunday per month, gather 9:00 am, roll 9:10 am at Los Altos Chamber of Commerce) is unchanged (fetched Nov 30, 2026).",
+    "sources": ["https://www.altovelo.org/coffee-cake-ride"]
+  },
+  {
+    "slug": "los-angeles-ca-ciclavia-heart-of-la",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-15",
+    "evidence": "CicLAvia's events page shows the organization is active (CicLAvia—Pasadena ran Nov 15, 2026); the page now mentions 2027 updates, confirming ongoing operations; Heart of LA last ran Oct 11, 2026, with no next date posted yet, consistent with the irregular schedule (fetched Nov 30, 2026).",
+    "sources": ["https://ciclavia.org/events/"]
+  },
+  {
+    "slug": "los-angeles-ca-la-wheelmen-triple-dipper-thursday",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "LA Wheelmen's Upcoming Rides page still lists 'Triple Dipper South Bay Ride · Every Thursday, 8:30 a.m. (unless otherwise specified). Start Location: Ballona Creek Bridge.' alongside current Sunday rides dated Nov 29 and Dec 6, 2026 (fetched Nov 30, 2026).",
+    "sources": ["https://www.lawheelmen.org/upcoming-rides/"]
+  },
+  {
+    "slug": "los-angeles-ca-los-angeles-critical-mass",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-27",
+    "evidence": "LA Critical Mass homepage shows posts from Nov 16–24, 2026 and an article about the Nov 27 2026 ride to North Hollywood, with the footer 'Ride every last Friday of Every Month · Corner of Western & Wilshire at the Metro D-Line Station'; the directions page confirms gather 6:30 PM, roll 7:29 PM (fetched Nov 30, 2026).",
+    "sources": ["https://la-criticalmass.org/"]
+  },
+  {
+    "slug": "manchester-nh-qc-bike-sunday-morning-over-easy",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-25",
+    "evidence": "QC Bike's group-rides page shows '2026 Group Ride Schedule' with the last Sunday Morning Over Easy on Oct 25, 2026; no dates are listed after Oct 30, consistent with the May–October season (fetched Nov 30, 2026).",
+    "sources": ["https://qcbike.org/group-rides/"],
+    "status_note": "The 2026 schedule ended Oct 25; the ride runs May through October and should resume in May 2027."
+  },
+  {
+    "slug": "marshfield-ma-southeast-ma-nemba-manic-monday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Southeast MA NEMBA's chapter page lists the Manic Monday Ride for Mon Nov 30, 2026 at 5:30-7:30 pm, Eames Way School, Marshfield, MA (fetched Nov 30, 2026).",
+    "sources": ["https://www.nemba.org/chapters/southeast-ma-nemba"]
+  }
+]
