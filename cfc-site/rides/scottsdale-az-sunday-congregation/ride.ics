@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:scottsdale-az-sunday-congregation@cycleforchange.org
+DTSTAMP:20261129T000000Z
+DTSTART;TZID=America/Phoenix:20261206T080000
+DTEND;TZID=America/Phoenix:20261206T100000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270428T235959Z
+SUMMARY:Sunday Congregation — Scottsdale\, AZ
+LOCATION:The petting zoo on 66th Street\, N 66th St\, just north of E Laf
+ ayette Blvd\, Scottsdale\, AZ 85251
+DESCRIPTION:Schedule: Every Sunday. The ride's Instagram says it meets at
+  the petting zoo on 66th Street\, just north of Lafayette Boulevard\, an
+ d that the start is currently 8:00 am. The time moves with the season\, 
+ so read their profile before you go.\nConfirm with the host before you g
+ o.\nhttps://cycleforchange.org/rides/scottsdale-az-sunday-congregation/
+URL:https://cycleforchange.org/rides/scottsdale-az-sunday-congregation/
+END:VEVENT
+END:VCALENDAR
