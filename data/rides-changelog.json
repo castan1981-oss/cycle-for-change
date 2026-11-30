@@ -15033,5 +15033,18 @@
   "outcome": "unreachable",
   "summary": "couldn't confirm: capitalbikeclub.org returned a security block (IP-blocked) on Nov 23, 2026. The watcher raised a schedule-text-changed flag today (the page loaded for the watcher at status 200 but its content differs from the Oct–Nov base text). The ride is on seasonal break (May–September season) and no spring 2027 start date has been announced in search results. A person can visit capitalbike…",
   "fields": []
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "albuquerque-nm-nmts-start-the-week-rite-ride",
+  "outcome": "changed",
+  "summary": "distance_miles; description — NMTS's weekly rides page (opened Nov 30, 2026) lists the Monday Start the Week Rite Ride at 10:00 AM from O'Bean's, 13 mph (plus or minus 1), led by Tom Sullivan, with an average distance of 12 miles. We had 20.",
+  "fields": [
+   "verified_on",
+   "last_seen",
+   "evidence",
+   "distance_miles",
+   "description"
+  ]
  }
 ]
