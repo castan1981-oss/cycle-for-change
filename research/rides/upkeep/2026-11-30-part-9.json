@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "boulder-co-bma-knobby-wednesday",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": null,
+    "evidence": "BMA's group rides page says 'Rides start in April, continue through September' and lists Knobby Wednesday as 'Every Wednesday at 6:00 p.m.' with no upcoming events showing, confirming the seasonal break (fetched Nov 30, 2026).",
+    "sources": ["https://www.bouldermountainbike.org/group-rides/"]
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "CORP Trails' events page shows no Camrock Thursday rides in upcoming events since September 24, 2026; Dec 5 Fat Bike Day and New Glarus Woods rides are listed but no Cambridge/CamRock Thursday rides. The ride description says 'if the trails are open we are riding' and no winter CamRock events are posted."
+  },
+  {
+    "slug": "cardiff-gb-breeze-cardiff-friday-breeze-in-the-park",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-20",
+    "evidence": "Let's Ride page for Breeze Cardiff lists 'Breeze in the park from Pedal Power' at 10:30 am from CF11 9LB on Fridays 4th and 11th December 2026 as upcoming rides, with past rides on Nov 6, 13, and 20 at the same time and location (fetched Nov 30, 2026).",
+    "sources": ["https://www.letsride.co.uk/groups/breeze-cardiff-and-vale-of-glamorgan"]
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "BFF Bikes' events page shows no outdoor Beginner/Intermediate rides in November or December; all upcoming events are indoor training, clinics, and running club. The shop's calendar lists no outdoor group rides through year end."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "BFF Bikes' events page shows no Thursday WTF Social Rides in November or December; all upcoming events are indoor. The last Thursday ride listed on the calendar was September 24, 2026."
+  },
+  {
+    "slug": "chicago-il-windy-city-cycling-club-casual-saturday",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "WCCC Meetup page shows only past events with no upcoming rides listed; Meetup ICS feed is empty. The WCCC website (windycitycyclingclub.com) returns an SSL certificate mismatch and could not be loaded. Last past event was Casual Saturday on Oct 31 at 10:00 AM CDT — a possible time shift from 9:00 AM not yet confirmed."
+  },
+  {
+    "slug": "chicago-il-windy-city-cycling-club-sunday-morning",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "WCCC Meetup page shows only past events with no upcoming rides listed; Meetup ICS feed is empty. The WCCC website (windycitycyclingclub.com) returns an SSL certificate mismatch and could not be loaded. Last past event was WCCC Sunday Morning on Oct 18 at 8:00 AM CDT."
+  },
+  {
+    "slug": "columbia-sc-cycle-center-sunday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Cycle Center's rides page lists 'Every Sunday morning 10:00AM. Every Sunday from Cycle Center bike store. Multiple loops into Cayce and West Columbia. 22 to 40 miles' at 1001 Harden St, Columbia, SC (fetched Nov 30, 2026).",
+    "sources": ["https://www.cyclecenter.com/events/rides-events-pg19.htm"]
+  }
+]

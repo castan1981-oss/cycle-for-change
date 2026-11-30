@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "madison-wi-motorless-motion-taco-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Wisconsin Bike Fed event page (the watch URL) answers 404 as of Nov 30, 2026 (last OK Nov 23, 2026). The page described a May–October seasonal ride meeting every Wednesday at 6:00 pm; the page going 404 at season's end is consistent with the Bike Fed removing seasonal listings after they close. The shop's own site (motorlessmotionbicycles.com) has no events or rides page. No other host-owned source found for the 2026 or 2027 season. Instagram @madisonmomobikes or calling the shop at (608) 443-0640 would be the fastest way to confirm the ride returns in May 2027."
+  },
+  {
+    "slug": "mexico-city-mx-ciclopolis-saturday-rodada",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Ciclópolis events page (November–December 2026) shows the Saturday rodada series continuing through December: the Nov 28 'Rodada a C.U.' was cancelled for weather ('RODADA CANCELADA POR CONDICIONES CLIMÁTICAS'), a one-off notice; next Saturday rides listed are Dec 5, Dec 12, Dec 19 and Dec 26, all meeting at 7:00 am and rolling at 7:10 am from Ciclópolis Coyoacán (fetched Nov 30, 2026).",
+    "sources": ["https://www.ciclopolis.mx/pages/eventos"]
+  },
+  {
+    "slug": "mexico-city-mx-ciclopolis-tuesday-ajusco-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Ciclópolis events page (November–December 2026) lists 'Rodada al Ajusco a la Y' for Tue Dec 1, Dec 8, Dec 15, Dec 22 and Dec 29, all at 6:00 am meeting and 6:10 am departure from Ciclópolis Coyoacán; the posted distance for the standard Tuesday runs is now 45 km with 750 m climbing (fetched Nov 30, 2026).",
+    "sources": ["https://www.ciclopolis.mx/pages/eventos"]
+  },
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "atlptn.com has not resolved (DNS failure, no output from curl) on four consecutive Mondays since Nov 9, 2026. Atlanta Cycling's Beyond Six Flags cue-sheet page at atlantacycling.com is also 404. No ATLPTN presence found online, and no Instagram activity surfaced in a web search. Sadlebred.com (sadlebred.com/rides/) still lists the ride as 'Beyond Six Flags, 9:00 am year round (8:30 June–Aug.), 50 miles, fast pace 18–20+ mph,' but that is a third-party directory, not the host's own page. Instagram @theatlantapeloton is the best place for a person to check for current activity or a new host site; a visit to the Atlanta Cycling Vinings shop may also confirm whether the ride is still running."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Strava club event (strava.com/clubs/470025/group_events/3480957573192654492) was deleted and now redirects to the club page. Freewheel Bike's website (freewheelbike.com/events/group-rides-pg1040.htm) says rides are on Strava but does not list the specific Woodbury Monday Night Ride. The Strava club (strava.com/clubs/470025) shows 'Upcoming Club Event' but requires login for details. No search results confirmed the Woodbury Monday Night Ride is still running in 2026. Best hand check: visit the Woodbury store at 6415 Lake Road Terr or join the Freewheel Strava club to see if a Monday night event is posted."
+  },
+  {
+    "slug": "danville-ca-valley-spokesmen-mt-diablo-wednesday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Valley Spokesmen ride calendar shows 'Mt. Diablo Social Ride' listed for Dec 3 and Dec 10, 2026; the Nov 19 instance was cancelled for weather then resumed; the 'cancelled' in the Nov 30 end-words flag is for a separate 'Monday Ride — cancelled Shannon, Las Trampas, Lakeside coffee,' not the Wednesday Mt. Diablo ride (fetched Nov 30, 2026).",
+    "sources": ["https://valleyspokesmen.org/ridecalendar"]
+  },
+  {
+    "slug": "kenmore-wa-cascade-mumps-monday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Cascade's ride-series page (cascade.org/rides-events/welcome-free-group-rides/ride-series) states MUMPS 'rides out of Log Boom Park in Kenmore on Monday mornings, year round'; the Nov 30 cancellation of the Clockwise Lake Washington Loop (Brisk) is consistent with the Oct 12 and Oct 26 one-off cancellations that both resolved the following week (fetched Nov 30, 2026).",
+    "sources": ["https://cascade.org/rides-events/welcome-free-group-rides/ride-series", "https://cascade.org/rides-events/ride-event-search"]
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-saturday-community-bike-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Wisconsin Bike Fed event page (the watch URL) answers 404 as of Nov 30, 2026 (last OK Nov 23, 2026); the page showed a 2026 season of Apr 18–Oct 24 and may have been removed when the season ended. The ride is in its annual off-season. The Milwaukee Bike Rides community calendar (milwaukeebikerides.com) still lists 'Milwaukee Recreation Community Rides' as an ongoing program with no end noted, and Milwaukee Recreation's registration system (wimilwaukeeweb.myvscloud.com) is the place to look for 2027 season opening dates."
+  }
+]

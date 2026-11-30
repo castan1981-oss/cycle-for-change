@@ -896,7 +896,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://www.kylesbikes.com/articles/weekly-rides-pg1281.htm changed",
      "was": "Weekly Rides - Kyle's Bikes | Ankeny & Waukee, IA · Skip to main content · Toggle navigation · Find Us · Stores · My Account · My Account · Cart · Cart · Cart · Mobile Cart Link · Subtotal : $ 0.00 · Che … acNaughton, our newest team member at the Waukee store. · Wednesday Nights · Ankeny · Road + Trail · SW Oralabor Location · 1840 SW White Birch Circle, A…",
-     "now": "Weekly Rides · – Kyle's Bikes · Skip to content · Test ride any eBike. Rentals apply toward purchase. · Test ride any eBike. Rentals apply toward purchase. · Find a Store · | · Test Ride · Trade- … for our newest trail group — led by Peter MacNaughton, our newes … Mon–Fri 10–6 · Sat 10–5 · Sun closed · Waukee · 100 SE Laurel St · Waukee, IA 50263 · 515-380-…"
+     "now": "Weekly Rides · – Kyle's Bikes · Skip to content · Test ride any eBike. Rentals apply toward purchase. · Test ride any eBike. Rentals apply toward purchase. · Find a Store · | · Test Ride · Trade- … for our newest trail group — led by Peter MacNaughton, our newes … Mon–Fri 10–6 · Sat 10–5 · Sun closed · Waukee · 100 SE Laurel St · Waukee, IA 50263 · 515-380-…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -2644,7 +2647,10 @@
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…"
+     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -2679,7 +2685,10 @@
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…"
+     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -2714,7 +2723,10 @@
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…"
+     "detail": "\"cancelled\" near the ride's name: rkout Trail Ride · 19 · 20 · 21 · Saturday Donut Ride · 22 · 23 · 24 · 25 · Wednesday Workout Trail Ride -- CANCELED · 26 · 27 · Black Friday Ride · 28 · Saturday Donut Ride · 29 · 30 · 1 · 2 · Wednesday Workout Trail R…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "schedule-text-changed",
@@ -2722,7 +2734,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://www.mtbakerbikeclub.org/content.aspx?page_id=4001&club_id=608345 changed",
      "was": "Event Calendar - … Washington · Title · Description · Only show events with available capacity · Dates · From · To · Search · Reset · chevron_left · November 2026 · chevron_right · Sunday · Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · 1 · 2 · 3 · 4 · Wednesday Workout Trail Ride · 5 · 6 · 7 · Saturday Donut Ride · 8 · 9 · 10 · 11 · Wednesda…",
-     "now": "Event … Washington · Title · Description · Only show events with available capacity · Dates · From · To · Search · Reset · chevron_left · November 2026 · chevron_right · Sunday · Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · 1 · 2 · 3 · 4 · Wednesday Workout Trail Ride · 5 · 6 · 7 · Saturday Donut Ride · 8 · 9 · 10 · 11 · Wednesday Workout T…"
+     "now": "Event … Washington · Title · Description · Only show events with available capacity · Dates · From · To · Search · Reset · chevron_left · November 2026 · chevron_right · Sunday · Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · 1 · 2 · 3 · 4 · Wednesday Workout Trail Ride · 5 · 6 · 7 · Saturday Donut Ride · 8 · 9 · 10 · 11 · Wednesday Workout T…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -3086,7 +3101,10 @@
      "code": "time-missing",
      "severity": "amber",
      "since": "2026-11-30",
-     "detail": "8:00 pm no longer appears on https://criticalmass.in/berlin"
+     "detail": "8:00 pm no longer appears on https://criticalmass.in/berlin",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -3929,7 +3947,10 @@
      "since": "2026-11-09",
      "detail": "the schedule text on https://www.meetup.com/boulder-mountain-bikers/ changed",
      "was": "have trouble with. Steep climbs, big drops, rolling over boulders, and jumps! Considerable risk of OTB (over the bars) and injury. · Tuesday - GurlzRide (🟢/🔵) · Wednesday - Knobby Wednesday (🟢) · Thursday - Trails & Ale (🔵/⚫) · Looking to improve your riding? We also offer MTB Skills Clinics for all levels. Find out more about skills clinics . · Want … …",
-     "now": "e with. Steep climbs, big drops, r … 4 attendees · 🟢 Nite Ride 🟢 · Tue, Nov 10 · 5:30 PM MST · Fourmile Creek/Lee Hill Trail Head Lot, 418 Lee Hill Dr, Boulder, CO, US · 12 attendees · 🔵 Trails & Ale and Knobby 🟢 · Sat, Nov 7 · 2:00 PM MST · Sandstone Park, Lyons, CO, US · 14 attendees · Group links · Organizers · Boulder Mountainbike Alliance and 38 ot…"
+     "now": "e with. Steep climbs, big drops, r … 4 attendees · 🟢 Nite Ride 🟢 · Tue, Nov 10 · 5:30 PM MST · Fourmile Creek/Lee Hill Trail Head Lot, 418 Lee Hill Dr, Boulder, CO, US · 12 attendees · 🔵 Trails & Ale and Knobby 🟢 · Sat, Nov 7 · 2:00 PM MST · Sandstone Park, Lyons, CO, US · 14 attendees · Group links · Organizers · Boulder Mountainbike Alliance and 38 ot…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -5251,7 +5272,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://www.letsride.co.uk/groups/breeze-cardiff-and-vale-of-glamorgan changed",
      "was": "d in to book onto ride · Autumnal colours in the Sirhow... · Friday 27th November 2026 9:30am · CF23 6PA · 0 stars · Full details · You must be logged in to book onto ride · Breeze in the park from Pedal... · Friday 27th November 2026 10:30am · CF11 9LB · 0 stars · Full details · You must be logged in to book onto ride · Vale Breezers Santa ride throu... · …",
-     "now": "Let's Ride - Breeze network Cardiff, Vale and Valleys · Menu · Log in Join · Rides · Guided Rides · Community Groups · Breeze · Pedal Party · Routes · Get Involved · Know-how · Bikes · Places · Healthy living · Blog · Email · Password · MFA Code · Forgot password? · Forgot password · Email · Back to login · Find a · Ride · Ride · Route · Buddy · Group · loc…"
+     "now": "Let's Ride - Breeze network Cardiff, Vale and Valleys · Menu · Log in Join · Rides · Guided Rides · Community Groups · Breeze · Pedal Party · Routes · Get Involved · Know-how · Bikes · Places · Healthy living · Blog · Email · Password · MFA Code · Forgot password? · Forgot password · Email · Back to login · Find a · Ride · Ride · Route · Buddy · Group · loc…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -9921,13 +9945,19 @@
      "since": "2026-11-16",
      "detail": "the schedule text on https://valleyspokesmen.org/ridecalendar changed",
      "was": "… to Power Station via Patterson Pass · Mellow Monday · VSBC Monthly Exec Board Meeting · Wandering Wednesday · Therapeutic Thursday #2 · Friendly Friday Ride · Heather Farm W.C. · Heather Farm W.C. · Mt. Diablo Social Ride · 15 · 16 · 17 · 18 · 19 · 20 · 21 · Sisyphean Sunday - Del Puerto Canyon Loop · Mellow Monday · Mt. Diablo Social Ride · Easy Riders ·…",
-     "now": "… to Power Station via Patterson Pass · Mellow Monday · Wandering Wednesday · Therapeutic Thursday #2 · Cancelled/Rainy Friendly Friday Ride · Saturday Social · Heather Farm W.C. · Heather Farm W.C. · Mt. Diablo Social Ride · VSBC Monthly Exec Board Meeting · 15 · 16 · 17 · 18 · 19 · 20 · 21 · Cancelled Due to Rain Forecast-Sisyphean Sunday - Del Puerto Can…"
+     "now": "… to Power Station via Patterson Pass · Mellow Monday · Wandering Wednesday · Therapeutic Thursday #2 · Cancelled/Rainy Friendly Friday Ride · Saturday Social · Heather Farm W.C. · Heather Farm W.C. · Mt. Diablo Social Ride · VSBC Monthly Exec Board Meeting · 15 · 16 · 17 · 18 · 19 · 20 · 21 · Cancelled Due to Rain Forecast-Sisyphean Sunday - Del Puerto Can…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelled\" near the ride's name: 30 · Dec 1 · 2 · 3 · 4 · 5 · Brisk Bunch: Livermore-Collier-Old Altamont-Carrol-Cross Rd · Monday Ride- cancelled Shannon, Las Trampas, Lakeside coffee · Mt. Diablo Social Ride · Therapeutic Thursday #3 · Frie"
+     "detail": "\"cancelled\" near the ride's name: 30 · Dec 1 · 2 · 3 · 4 · 5 · Brisk Bunch: Livermore-Collier-Old Altamont-Carrol-Cross Rd · Monday Ride- cancelled Shannon, Las Trampas, Lakeside coffee · Mt. Diablo Social Ride · Therapeutic Thursday #3 · Frie",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -13955,7 +13985,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on http://www.veloteers.org/ changed",
      "was": "… club leads morning and evening rides during the week and … n Bank & Trust https://maps.app.goo.gl/zp6piqp1oLgdR1Fp9 · Monday Morning ~Positivity~ · Monday, November 30, 2026 9:00 AM · • · Gladeville Community Ctr. · About Us · The Veloteers Bicycle Club's mission is to promote interest, educate and encourage fun and safe bicycling in all forms. The funds …",
-     "now": "… club leads morning and evening rides during the week and morning rides on the weekend. · Membership: $30 Individual, $45 Family · Join Us · Upcoming Rides/Events · WilCo Christmas for All Bike Build · Thursday, December 03, 2026 4:00 PM · • · 1301 W, Baddour Pkwy (Old Hartmann Luggage Bldg) · About Us · The Veloteers Bicycle Club's mission is to promote i…"
+     "now": "… club leads morning and evening rides during the week and morning rides on the weekend. · Membership: $30 Individual, $45 Family · Join Us · Upcoming Rides/Events · WilCo Christmas for All Bike Build · Thursday, December 03, 2026 4:00 PM · • · 1301 W, Baddour Pkwy (Old Hartmann Luggage Bldg) · About Us · The Veloteers Bicycle Club's mission is to promote i…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -14788,13 +14821,19 @@
      "since": "2026-10-26",
      "detail": "the schedule text on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0 changed",
      "was": "nke Fish Ladder · Pace: 15-17 MPH · Sprints: 2 (Optional with Regroup) · ** LIGHTS REQUIRED FOR THIS RIDE ** · This ride is a NO DROP ride! Helmets are REQUIRED on all TCBA rides. After ride hangout at Ozone’s Brew House. · RWGPS: https://ridewithgps.com/trips/337953419 · add_circle_outline Add To Device · visibility View · Saturday · 31 · Saturday 9:30 a.m…",
-     "now": "DALMAC 2027 · Sun, Sep 5, 2027 at 7:00 AM · More Info · Less Info · DALMAC - Dick Allen Lansing to Mackinaw · add_circle_outline Add To Device · visibility View · Tuesday · 14 · TCBA Board Meeting · Zoom meeting · Tue, Sep 14, 2027 at 6:30 PM · More Info · Less Info · Meeting via Zoom · add_circle_outline Add To Device · visibility View · October, 2027 · Tu…"
+     "now": "DALMAC 2027 · Sun, Sep 5, 2027 at 7:00 AM · More Info · Less Info · DALMAC - Dick Allen Lansing to Mackinaw · add_circle_outline Add To Device · visibility View · Tuesday · 14 · TCBA Board Meeting · Zoom meeting · Tue, Sep 14, 2027 at 6:30 PM · More Info · Less Info · Meeting via Zoom · add_circle_outline Add To Device · visibility View · October, 2027 · Tu…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "time-missing",
      "severity": "amber",
      "since": "2026-11-16",
-     "detail": "9:30 am no longer appears on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0"
+     "detail": "9:30 am no longer appears on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -15128,7 +15167,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://www.greenvillebikeandtri.com/articles/events-rides-pg1190.htm changed",
      "was": "… cancellations posted on our social media. @GreenvilleBikeandTri on Facebook … ver, NC · When: · Saturday Oct. 31st · Event Info · Big Ring Challenge at Jackrabbit Trails · Where: · Hayesville, NC · When: · Saturday Oct. 31st · Event Info · Greenville B",
-     "now": "… cancellations posted on our social media. @GreenvilleBikeandTri on Facebook … ured workout on a track and feild! Contact Mike Burchett GTCworkouts@greenvilletrackclub.com for more details. · GVL Track Club Info · December Events · Running"
+     "now": "… cancellations posted on our social media. @GreenvilleBikeandTri on Facebook … ured workout on a track and feild! Contact Mike Burchett GTCworkouts@greenvilletrackclub.com for more details. · GVL Track Club Info · December Events · Running",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -15416,7 +15458,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://criticalmass.in/hamburg changed",
      "was": "… Freitag im Monat durch die Stadt gerollt sein. Der Treffpunk",
-     "now": "… Freitag im Monat durch die Stadt gerollt sein. Der Treffpunk"
+     "now": "… Freitag im Monat durch die Stadt gerollt sein. Der Treffpunk",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -16725,7 +16770,10 @@
      "code": "unreachable",
      "severity": "amber",
      "since": "2026-10-19",
-     "detail": "no page for this ride has loaded for 9 runs (403)"
+     "detail": "no page for this ride has loaded for 9 runs (403)",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -18403,13 +18451,19 @@
      "since": "2026-11-09",
      "detail": "the schedule text on https://cascade.org/rides-events/ride-event-search changed",
      "was": "· (4) · Mercer Island · (2) · Kirkland · (5) · Kenmore · (8) · Bothell · (4) · Image · Free Group Ride · Ride Series · Registrations are closed · Monday, Nov. 2 2026 • 10:00 am · - 2:00 pm · MUMPS- Clockwise Medina, Mercer Island, N. Seattle Loop **STANDARD TIME** (Brisk) · 2,900 ft. · • 48.00 mi. · • Kenmore · Image · Free Group Ride · Ride Series · Regist…",
-     "now": "3) · North Seattle · (1) · Kirkland · (4) · Kenmore · (1) · Federal Way · (1) · Enumclaw · (2) · Bothell · (1) · Bellevue · (4) · Image · Free Group Ride · Ride Series · Event has been cancelled. · Monday, Nov. 30 2026 • 10:00 am · - 2:00 pm · MUMPS: Clockwise Lake Washington Loop (Brisk) · 1,700 ft. · • 48.00 mi. · • Kenmore · Image · Free Group Ride · Rid…"
+     "now": "3) · North Seattle · (1) · Kirkland · (4) · Kenmore · (1) · Federal Way · (1) · Enumclaw · (2) · Bothell · (1) · Bellevue · (4) · Image · Free Group Ride · Ride Series · Event has been cancelled. · Monday, Nov. 30 2026 • 10:00 am · - 2:00 pm · MUMPS: Clockwise Lake Washington Loop (Brisk) · 1,700 ft. · • 48.00 mi. · • Kenmore · Image · Free Group Ride · Rid…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelled\" near the ride's name: 1) · Enumclaw · (2) · Bothell · (1) · Bellevue · (4) · Image · Free Group Ride · Ride Series · Event has been cancelled. · Monday, Nov. 30 2026 • 10:00 am · - 2:00 pm · MUMPS: Clockwise Lake Washington Loop (Brisk) ·"
+     "detail": "\"cancelled\" near the ride's name: 1) · Enumclaw · (2) · Bothell · (1) · Bellevue · (4) · Image · Free Group Ride · Ride Series · Event has been cancelled. · Monday, Nov. 30 2026 • 10:00 am · - 2:00 pm · MUMPS: Clockwise Lake Washington Loop (Brisk) ·",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -23018,7 +23072,10 @@
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelado\" near the ride's name: BRE · RUTA · Rodada a C.U. · Principiante · Rodada en el circuito de Ciudad Universitaria. · RODADA CANCELADA POR CONDICIONES CLIMÁTICAS · Por seguridad de nuestros participantes, la actividad del sába"
+     "detail": "\"cancelado\" near the ride's name: BRE · RUTA · Rodada a C.U. · Principiante · Rodada en el circuito de Ciudad Universitaria. · RODADA CANCELADA POR CONDICIONES CLIMÁTICAS · Por seguridad de nuestros participantes, la actividad del sába",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -23065,7 +23122,10 @@
      "code": "end-words",
      "severity": "red",
      "since": "2026-11-30",
-     "detail": "\"cancelado\" near the ride's name: BRE · RUTA · Rodada a C.U. · Principiante · Rodada en el circuito de Ciudad Universitaria. · RODADA CANCELADA POR CONDICIONES CLIMÁTICAS · Por seguridad de nuestros participantes, la actividad del sába"
+     "detail": "\"cancelado\" near the ride's name: BRE · RUTA · Rodada a C.U. · Principiante · Rodada en el circuito de Ciudad Universitaria. · RODADA CANCELADA POR CONDICIONES CLIMÁTICAS · Por seguridad de nuestros participantes, la actividad del sába",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -27085,7 +27145,10 @@
      "since": "2026-11-23",
      "detail": "The host's calendar shows Sun Dec 6, 2026 8:00 am (\"LVVBC Sunday - 8:00 AM - TBD\"); we list Monday 6:00 pm",
      "was": "Monday 6:00 pm",
-     "now": "Sun Dec 6, 2026 8:00 am (\"LVVBC Sunday - 8:00 AM - TBD\")"
+     "now": "Sun Dec 6, 2026 8:00 am (\"LVVBC Sunday - 8:00 AM - TBD\")",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -27440,13 +27503,19 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://bikeeastbay.org/event/slowkland-6/ changed",
      "was": "… be accompanied by an adult. · This ride will hig",
-     "now": "… be accompanied by an adult. · This ride will hig"
+     "now": "… be accompanied by an adult. · This ride will hig",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "event-date-past",
      "severity": "amber",
      "since": "2026-11-30",
-     "detail": "the host's page dates this ride Tue Sep 29, 2026, which has passed; it may not be running now"
+     "detail": "the host's page dates this ride Tue Sep 29, 2026, which has passed; it may not be running now",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -30011,7 +30080,10 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://dtphx.org/do/phoenix-down-tempo-ride changed",
      "was": "… · Careers · Banner Program · Community Resource Hub · 66° Cloudy · Events Calendar · News & Media · Search · Phoenix Down Tempo Ride · Dates and Times · Monday, Nov 23, 2026 8pm · Monday, Nov 30, 2026 8pm · Monday, Dec 7, …",
-     "now": "… · Careers · Banner Program · Community Resource Hub · 75° Cloudy · Events Calendar · News & Media · Search · Phoenix Down Tempo Ride · Dates and Times · Monday, Nov 30, 2026 8pm · Monday, Dec 7, …"
+     "now": "… · Careers · Banner Program · Community Resource Hub · 75° Cloudy · Events Calendar · News & Media · Search · Phoenix Down Tempo Ride · Dates and Times · Monday, Nov 30, 2026 8pm · Monday, Dec 7, …",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -34137,7 +34209,10 @@
      "since": "2026-10-05",
      "detail": "the schedule text on https://sacwheelmen.wildapricot.org/Ride-Calendar/ changed",
      "was": "0 · 31 · Sep 1 · 2 · 3 · 4 · 5 · Late Summer Europe Tour · El Dorado Hills to Rescue · Sarah's Tuesday Coffee Ride · Thursday Coffee Ride · Saturday Morning Granite Bay Ride · Tuesday West Breakfast Ride · Thursday Breakfast Ride South · 6 · 7 · 8 · 9 · 10 · 11 · 12 · Late Summer Europe Tour · Mt. Hamilton Climb · Labor Day ride · Wende's Tuesday Coffee Rid…",
-     "now": "or In Search of the Great Pumpkin · Tuesday Coffee Ride OFO - canceled today -- rain likely · Old Fair Oaks to Roseville · Saturday Morning Granite Bay Ride · Tuesday West Breakfast Ride · Thursday Breakfast Ride South · 8 · 9 · 10 · 11 · 12 · 13 · 14 · Bowman / Grass Valley Rides · Tuesday Coffee Ride · Folsom to Roanie's · Annual Sacramento Food Bank's 19…"
+     "now": "or In Search of the Great Pumpkin · Tuesday Coffee Ride OFO - canceled today -- rain likely · Old Fair Oaks to Roseville · Saturday Morning Granite Bay Ride · Tuesday West Breakfast Ride · Thursday Breakfast Ride South · 8 · 9 · 10 · 11 · 12 · 13 · 14 · Bowman / Grass Valley Rides · Tuesday Coffee Ride · Folsom to Roanie's · Annual Sacramento Food Bank's 19…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -37338,7 +37413,10 @@
      "code": "time-missing",
      "severity": "amber",
      "since": "2026-11-16",
-     "detail": "9:00 am no longer appears on https://calendar.google.com/calendar/htmlembed?src=Y185ZTk3ZTc0MjVmNDkwZWZiMWYwMmY0NjUzOTI1MjcxYmJiMDQ1ODY4ZjkyYWJiNjFlZGNlNmM1ZGFmMjMxMTZhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&ctz=America%2FChicago&mode=AGENDA"
+     "detail": "9:00 am no longer appears on https://calendar.google.com/calendar/htmlembed?src=Y185ZTk3ZTc0MjVmNDkwZWZiMWYwMmY0NjUzOTI1MjcxYmJiMDQ1ODY4ZjkyYWJiNjFlZGNlNmM1ZGFmMjMxMTZhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&ctz=America%2FChicago&mode=AGENDA",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "schedule-text-changed",
@@ -37346,7 +37424,10 @@
      "since": "2026-11-16",
      "detail": "the schedule text on https://calendar.google.com/calendar/htmlembed?src=Y185ZTk3ZTc0MjVmNDkwZWZiMWYwMmY0NjUzOTI1MjcxYmJiMDQ1ODY4ZjkyYWJiNjFlZGNlNmM1ZGFmMjMxMTZhQGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20&ctz=America%2FChicago&mode=AGENDA changed",
      "was": "… · Falls Area Bicylists Rides & Events · Mon Nov 9 – Tue Dec 8, 2026 · Today · Month · Agenda · Tue Nov 10, 2026 · 6:30pm · FAB Board Meeting - Downtown Library · Sat Nov 14, 2026 · 9am · FAB Saturday Coffee Shop Ride - Last Call · Timezone: · Central Time - Chicago · Subscribe with …",
-     "now": "… · Falls Area Bicylists Rides & Events · Mon Nov 30 – Tue Dec 29, 2026 · Today · Month · Agenda · Sat Dec 5, 2026 · 10am · Sioux Falls Global Fatbike Day · Tue Dec 8, 2026 · 6:30pm · FAB Board Meeting - Downtown Library · Timezone: · Central Time - Chicago · Subscribe with …"
+     "now": "… · Falls Area Bicylists Rides & Events · Mon Nov 30 – Tue Dec 29, 2026 · Today · Month · Agenda · Sat Dec 5, 2026 · 10am · Sioux Falls Global Fatbike Day · Tue Dec 8, 2026 · 6:30pm · FAB Board Meeting - Downtown Library · Timezone: · Central Time - Chicago · Subscribe with …",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -38717,7 +38798,10 @@
      "code": "unreachable",
      "severity": "amber",
      "since": "2026-10-19",
-     "detail": "no page for this ride has loaded for 9 runs (403)"
+     "detail": "no page for this ride has loaded for 9 runs (403)",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
