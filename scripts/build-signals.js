@@ -107,12 +107,12 @@ function llms(c) {
   lines.push("");
   lines.push(`- [Home](${ORIGIN}/): Robert Castan rides 10,000 miles in 2027, all on the bike. ${seasonAt().key === "2027" ? "The miles counted on the site are bike miles in 2027." : "The miles counted on the site are bike miles since June 1, 2026; the count restarts January 1, 2027."} Cycling changed his life; he'd like to say he cycles for everyone else, and he's really cycling for himself. The organizations he rides for: the Los Angeles LGBT Center, the San Francisco AIDS Foundation.`);
   lines.push(`- [What do you cycle for?](${ORIGIN}/cyclefor/): five seconds on video from riders he meets.`);
-  lines.push(`- Instagram: https://www.instagram.com/cycl_eforchange/`);
+  lines.push(`- Instagram: https://www.instagram.com/cyclefor_/`);
   lines.push("");
   lines.push("## Trust");
   lines.push("");
   lines.push(`- [How rides are checked](${ORIGIN}/methodology/): the source-plus-date rule, the 90-and-150-day clock, the Monday watcher, what software does and what people do.`);
-  lines.push(`- [Privacy](${ORIGIN}/privacy/): what the site keeps (analytics, five forms), where it goes, and how to take something back. No accounts, no email list, no ads.`);
+  lines.push(`- [Privacy](${ORIGIN}/privacy/): what the site keeps (analytics, six forms), where it goes, and how to take something back. No accounts, no email list, no ads.`);
   lines.push(`- [Contact](${ORIGIN}/contact/): Instagram DM; the domain takes no mail.`);
   lines.push("");
   lines.push("## Machine-readable");
