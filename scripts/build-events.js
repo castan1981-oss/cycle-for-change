@@ -1340,10 +1340,34 @@ ${BLOCKS.REPORT({ thing: "event", compact: true })}
   return head({ title, description, url, ld: [ld] }) + body + foot();
 }
 
+// Tune-up, Dec 1, 2026: /events/state/texas/ sat at position 35 for "bike rides in texas" and "cycling events texas" with
+// one event on it, while the 2027 calendar listed 20 more Texas rides. A state page now lists the calendar's rows for
+// that state too (data/calendar-2027.json), date order, each a link to its row on the calendar's month page. An event
+// that has its own page is in the tiles above and is left out here (same name rule as the calendar's deepMatch).
+const CAL_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function stateCalendar(s) {
+  const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const full = s.events.map((e) => norm(e.name)).filter(Boolean), short = s.events.map((e) => norm(e.short_name)).filter(Boolean);
+  return CALENDAR.filter((e) => String(e.state || "").toUpperCase() === s.code && !full.some((n) => norm(e.name).includes(n)) && !short.includes(norm(e.name)))
+    .sort((a, b) => (a.start || "9999").localeCompare(b.start || "9999") || a.name.localeCompare(b.name));
+}
+function calRow(e) {
+  const short = (iso, month) => fmtDate(iso, { weekday: undefined, year: undefined, month: month ? "short" : undefined });
+  const end = e.end || e.start;
+  const when = !e.start ? "Date TBA" : end === e.start ? short(e.start, true) : e.start.slice(0, 7) === end.slice(0, 7) ? `${short(e.start, true)}–${short(end, false)}` : `${short(e.start, true)} – ${short(end, true)}`;
+  const href = `/events/2027/${e.start ? CAL_MONTHS[Number(e.start.slice(5, 7)) - 1] : "date-tba"}/#${e.slug}`;
+  const meta = [e.city, e.category, e.date_status === "projected" ? "date projected" : ""].filter(Boolean).join(" · ");
+  return `<li><span class="row-date">${e.start ? `<time datetime="${e.start}">${esc(when)}</time>` : esc(when)}</span><a href="${attr(href)}">${esc(e.name)}</a><span class="row-meta">${esc(meta)}</span></li>`;
+}
 function statePage(s) {
   const url = `/events/state/${s.slug}/`;
   const title = `Cycling events in ${s.name}: rides, races, dates`;
-  const description = truncate(`${s.events.length} cycling events in ${s.name}: ${s.events.map((e) => e.name).join(", ")}. Dates, distances, sign-up links, weather and town guides.`, 155);
+  const cal = stateCalendar(s);
+  const nEv = (n) => `${n} cycling event${n === 1 ? "" : "s"}`;
+  const names = s.events.map((e) => e.name).join(", ");
+  const description = cal.length
+    ? truncate(`${nEv(s.events.length + cal.length)} in ${s.name}: ${cal.length} on the 2027 calendar by date, plus a full page for ${names}. Distances, sign-up links and town guides.`, 155)
+    : truncate(`${nEv(s.events.length)} in ${s.name}: ${names}. Dates, distances, sign-up links, weather and town guides.`, 155);
   const crumbs = breadcrumb([{ name: "Events", url: "/events/" }, { name: s.name, url }]);
   const ld = { "@context": "https://schema.org", "@type": "ItemList", name: `Cycling events in ${s.name}`, url: SITE + url, numberOfItems: s.events.length, itemListElement: s.events.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + e.url, name: e.name })) };
   const body = `
@@ -1351,8 +1375,9 @@ function statePage(s) {
   <article class="index">
     <p class="eyebrow">${s.events.length} event${s.events.length === 1 ? "" : "s"} &middot; ${s.towns.length} town${s.towns.length === 1 ? "" : "s"}</p>
     <h1>Cycling events in ${esc(s.name)}</h1>
-    <p class="lede">${esc(s.events.length)} bike events in ${esc(s.name)} with a page each: ${esc(s.events.map((e) => e.name).join(", "))}. Every page has the date, the routes, the sign-up link, live weather and a guide to the host town.</p>
+    <p class="lede">${s.events.length === 1 ? `1 bike event in ${esc(s.name)} with a page of its own: ${esc(names)}. The page has` : `${esc(s.events.length)} bike events in ${esc(s.name)} with a page each: ${esc(names)}. Every page has`} the date, the routes, the sign-up link, live weather and a guide to the host town.${cal.length ? ` ${cal.length} more ${cal.length === 1 ? "is" : "are"} on the 2027 calendar, listed below by date.` : ""}</p>
     <section><h2>Bike events in ${esc(s.name)}</h2><ul class="tiles-p tiles-p--events">${s.events.map((e) => eventCard(e)).join("")}</ul></section>
+    ${cal.length ? `<section id="calendar"><h2>More ${esc(s.name)} rides and races on the 2027 calendar</h2><ul class="rows">${cal.map(calRow).join("")}</ul><p>A date marked projected is placed from the 2026 edition. Check the organizer before you plan around it. <a href="/events/2027/">The whole 2027 calendar</a></p></section>` : ""}
     <section><h2>Towns in ${esc(s.name)} that host rides</h2><ul class="rows">${s.towns.map((t) => `<li><a href="${t.url}">${esc(t.name)}</a><span class="row-meta">${t.events.length} event${t.events.length === 1 ? "" : "s"}</span></li>`).join("")}</ul></section>
   </article>
   <p class="back"><a href="/events/">All events</a></p>
