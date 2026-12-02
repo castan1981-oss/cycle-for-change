@@ -1304,6 +1304,24 @@ dashboards … organized on one page in blocks … I wouldn't wanna go more than
 - **Not built:** adding a file from the page itself, live numbers inside the Social and SEO blocks (they link to the
   trackers), merging a pull request from the page.
 
+### The whole map (`/map/`, Dec 1, 2026)
+Robert, Dec 1, 2026: "Can we turn this into a page on the website and it has a password to get in then I could just
+give Steve but this is all he can see."
+- **One page, one password of its own.** It shows what was built from June 1 to Dec 1, 2026 (the counts, the ride dot
+  map, the eight parts, the teams, the schedule, the timeline, his dated 2027 rides). The password opens this page and
+  nothing else: it is not a sign-in, it has no cookie, and it is no part of `/training/` or `/dashboard/`. This is the
+  one exception to "don't add a second sign-in": it is for someone outside, who must not get his login.
+- **The file is ciphertext.** The repo and the site's files are public, so `cfc-site/map/index.html` is the lock screen
+  plus the page encrypted (AES-256-GCM, key from the password by PBKDF2-SHA256, 600,000 rounds). The browser decrypts
+  it; the tab remembers the password until it closes (`sessionStorage`). `tools/map-lock.js` + `tools/map-lock.html`
+  make it: `MAP_PASSWORD='…' node tools/map-lock.js <plain.html>`. **The plain page and the password never go in git,
+  a doc or a log.** The plain page's source is the claude.ai artifact "Cycle for Change, the whole map"
+  (https://claude.ai/artifact/BPR8mAFkg5TSrmf61UDgTK); for the site it loads Overpass from `/fonts/`, not Google.
+- noindex by meta and header, never in a sitemap, the nav, the footer or llms.txt. No generator touches it. To change
+  the password or the page, run the tool again and commit the new file; the old password stops working on deploy.
+- Its counts are a snapshot read from this repo on Dec 1, 2026 (the page says so). It leaves out the mile count (§10),
+  canceled rides and anything private.
+
 ## 9. Kit
 
 **Locked Oct 19, 2026 (Colorway A):** `kit-handoff/KIT-LOCK.md` is the kit spec and wins on kit. The kit follows Lane Paint (After Hours palette, Overpass, the stencil family).
@@ -1633,3 +1651,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-11-29 — `/dashboard/`: Robert's one page behind `/training/`'s sign-in. Eight blocks at most, set from the store; Made holds everything Claude makes (sent with `tools/made-put.py`, shared from the page); Content approval, the master list; `/api/dash`.
 - 2026-11-18 — The opinion series: `data/opinion/<slug>.md` → `scripts/build-opinion.js` → `/field-notes/<slug>/`, the series page `/field-notes/opinion/`, cards, sitemap; runs first on every deploy so a ready piece goes live on its `publish` date. First piece in draft: "Your bike shop is your home".
 - 2026-11-24 — `/toolkit/`, the charity ride fundraising toolkit (Robert: "Go for it"): make your ask (cycle for + who you ride for, your ride, your giving link, your photo) and show the miles (every ride file drawn, the miles added up), as a post and a Story, drawn in the browser with no account and nothing uploaded; linked from Guides stage 03; staged as a draft PR.
+- 2026-12-01 — `/map/`, the whole map: one page of everything built since June 1, locked with a password of its own (ciphertext in the repo, decrypted in the browser; `tools/map-lock.js`). noindex, linked from nowhere.
