@@ -16,6 +16,7 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/overpass-latin-ext.woff2) format("woff2");
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Overpass Mono";font-style:normal;font-weight:300 700;font-display:swap;src:url(/fonts/overpass-mono-latin.woff2) format("woff2")}
 @layer base{
 
 :root{
@@ -720,3 +721,16 @@ html:not(:has(.ridebar.is-on)):not(:has(.help-bar)){scroll-padding-bottom:0}
    call Trevor (the lab, at 360, 375 and 390). A tel link is an inline-block 44px tall: any line that carries a number is
    44px and the pads can't reach each other */
 .menu-foot a[href^="tel"],.foot-crisis a[href^="tel"]{display:inline-block;line-height:44px}
+
+/* —— The 2027 look, pass 1: type and color (Dec 3, 2026; a preview until Robert says) ——
+   Robert, Dec 3, 2026, asked whether to start with "the colors and type across the whole site as a preview": "That
+   would be great." Labels, dates and small facts are set in Overpass Mono (the same family, self-hosted); the short
+   kickers run in capitals; in the dark rooms the kickers take the mint spark. Buttons, links, form controls and map
+   lettering stay Overpass so nothing changes size under a thumb. --wine is here for the pink fields the page passes
+   bring. Unlayered and last, so no section sheet undoes it. */
+:root{--mono:"Overpass Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--ui:"Overpass",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;--spark:#9CF09A;--wine:#5E1A3A}
+.btn,.gr-btn,.tbtn,.link,.act,.acts,.select,.clear,.skip,.seg button,.metros button,.search label,.gr-toast,.help-bar,
+.gr-map,.gr-map figcaption,.gr-map-labels text,.gr-map-shield text,.gr-map-zoom text,.gr-map-reg-n,.gr-map-reg-name,.gr-us-code,
+.menu-list a span,summary,.gr-note-more>summary::after,details.gr-fold>summary::after,details.gr-country-notes>summary::after{font-family:var(--ui)}
+.eyebrow,.lab,.label,.card-eyebrow,.facts dt,.gr-fact dt,.gr-first dt,.gr-next-label,.gr-pick-k,.gr-filter-label,.cal-picks-h,.res-k,.fn-stage-n,.fn-spoke-kicker{font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.foot .eyebrow,.foot-crisis .eyebrow,.pledge .eyebrow,.theme-dark .eyebrow,.theme-dark .lab,.theme-dark .label,.theme-dark .facts dt,.ridebar .eyebrow{color:var(--spark)}
