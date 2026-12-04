@@ -70,7 +70,7 @@
   <url><loc>https://cycleforchange.org/rides/mn/beginner/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mn/gravel/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mo/no-drop/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/mo/beginner/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/mo/beginner/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mo/women-trans-femme/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ms/beginner/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/nc/lgbtq/</loc><lastmod>2026-11-30</lastmod></url>
@@ -308,12 +308,6 @@
   <url><loc>https://cycleforchange.org/rides/tx/austin/friday/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/austin/saturday/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/austin/sunday/</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/road/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/social/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/beginner/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/no-drop/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/thursday/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/saturday/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ma/boston/road/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ma/boston/mountain-bike/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ma/boston/no-drop/</loc><lastmod>2026-11-20</lastmod></url>
@@ -363,6 +357,12 @@
   <url><loc>https://cycleforchange.org/rides/wa/seattle/wednesday/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/wa/seattle/friday/</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/wa/seattle/saturday/</loc><lastmod>2026-10-03</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/road/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/social/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/beginner/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/no-drop/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/thursday/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/saturday/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/co/boulder/road/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/co/boulder/mountain-bike/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/co/boulder/social/</loc><lastmod>2026-10-01</lastmod></url>
@@ -484,13 +484,13 @@
   <url><loc>https://cycleforchange.org/rides/co/denver/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ca/palo-alto/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/austin/</loc><lastmod>2026-10-26</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ga/atlanta/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ma/boston/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/az/tucson/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mn/minneapolis/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/or/portland/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/houston/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/wa/seattle/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ga/atlanta/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/co/boulder/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ny/white-plains/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ca/santa-clarita/</loc><lastmod>2026-10-02</lastmod></url>
@@ -550,7 +550,6 @@
   <url><loc>https://cycleforchange.org/rides/ar/little-rock/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sd/sioux-falls/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ia/iowa-city/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/hi/kailua-kona/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ky/lexington/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ca/palm-desert/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/oh/cleveland/</loc><lastmod>2026-11-30</lastmod></url>
@@ -569,7 +568,7 @@
   <url><loc>https://cycleforchange.org/rides/la/baton-rouge/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ca/chico/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/oh/columbus/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/mo/kansas-city/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/mo/kansas-city/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ky/louisville/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ny/rochester/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/san-antonio/</loc><lastmod>2026-11-30</lastmod></url>
@@ -577,6 +576,7 @@
   <url><loc>https://cycleforchange.org/rides/al/tuscaloosa/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/nc/boone/</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tx/college-station/</loc><lastmod>2026-10-01</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/hi/kailua-kona/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mi/kalamazoo/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/wy/laramie/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/me/orono/</loc><lastmod>2026-11-30</lastmod></url>
@@ -620,7 +620,7 @@
   <url><loc>https://cycleforchange.org/rides/ny/buffalo/</loc><lastmod>2026-10-02</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/il/champaign/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sc/columbia/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/ca/fresno/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/ca/fresno/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/nj/hopewell/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/ma/hyannis/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/or/keizer/</loc><lastmod>2026-11-20</lastmod></url>
@@ -672,7 +672,7 @@
   <url><loc>https://cycleforchange.org/rides/mexico/guadalajara/</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/united-kingdom/manchester/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/mexico/merida/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/united-kingdom/bristol/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/united-kingdom/bristol/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/united-kingdom/leeds/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/united-kingdom/newcastle-upon-tyne/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/lgbtq/</loc><lastmod>2026-11-30</lastmod></url>
@@ -728,7 +728,7 @@
   <url><loc>https://cycleforchange.org/rides/little-rock-ar-heels-on-wheels-monday-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/little-rock-ar-mtcc-little-rock-evening-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/cave-creek-az-dfmba-saturday-group-rides/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/chandler-az-global-bikes-best-saturday-training/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/chandler-az-global-bikes-best-saturday-training/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/chandler-az-global-bikes-chandler-north-saturday-ride/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/chandler-az-pmbc-mikes-sunday-ride/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/chandler-az-southeast-chandler-cycling-sunday-social-ride/</loc><lastmod>2026-11-30</lastmod></url>
@@ -753,7 +753,7 @@
   <url><loc>https://cycleforchange.org/rides/peoria-az-southwest-bicycles-cycling-club-sunday-c-ride/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/peoria-az-west-valley-casual-true-beginner-ride/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/peoria-az-west-valley-casual-thursday-any-bike-ride/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/phoenix-az-global-bikes-ahwatukee-wednesday-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/phoenix-az-global-bikes-ahwatukee-wednesday-ride/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/phoenix-az-bullshifters-saturday-club-ride/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/phoenix-az-foos-gone-fixed-wednesday-night-ride/</loc><lastmod>2026-10-25</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/phoenix-az-pmbc-granada-sunday-breakfast-ride/</loc><lastmod>2026-11-20</lastmod></url>
@@ -805,7 +805,7 @@
   <url><loc>https://cycleforchange.org/rides/tucson-az-cyclovia-tucson/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucson-az-cactus-cycling-friday-saguaro-east-ride/</loc><lastmod>2026-10-26</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucson-az-fuga-southside-ride/</loc><lastmod>2026-09-15</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/tucson-az-gaba-el-tour-training-rides/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/tucson-az-gaba-el-tour-training-rides/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucson-az-gaba-nw-social-rides/</loc><lastmod>2026-10-03</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucson-az-gaba-tuesday-social-ride/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucson-az-jhavelina-hash-pedal-files-bike-hash/</loc><lastmod>2026-11-30</lastmod></url>
@@ -830,7 +830,7 @@
   <url><loc>https://cycleforchange.org/rides/chico-ca-fast-fit-fun-50-wednesday-evening-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/chico-ca-north-rim-friday-morning-no-drop-road-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/chico-ca-saturday-fast-road-ride-october-to-february/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/clovis-ca-fresno-cycling-club-taco-tuesday-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/clovis-ca-fresno-cycling-club-taco-tuesday-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/corte-madera-ca-marin-cyclists-china-camp-loop/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/costa-mesa-ca-lillordag-wednesday-night-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/costa-mesa-ca-unlikely-cyclist-saturday-womens-ride/</loc><lastmod>2026-11-09</lastmod></url>
@@ -848,7 +848,7 @@
   <url><loc>https://cycleforchange.org/rides/fairfax-ca-marin-cyclists-fairfax-to-point-reyes-station/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/foster-city-ca-western-wheelers-java-jive/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/fresno-ca-fresno-cycling-club-birthday-rides/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/fresno-ca-fresno-cycling-club-lost-lake-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/fresno-ca-fresno-cycling-club-lost-lake-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/gold-river-ca-bike-hikers-tuesday-evening-ride/</loc><lastmod>2026-10-21</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/gold-river-ca-bike-hikers-tuesday-morning-ez-rider/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/granite-bay-ca-sac-wheelmen-saturday-granite-bay-ride/</loc><lastmod>2026-10-01</lastmod></url>
@@ -1033,10 +1033,10 @@
   <url><loc>https://cycleforchange.org/rides/golden-co-golden-bike-cruise/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/golden-co-rmcc-saturday-fall-road-ride/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/golden-co-rmcc-thursday-night-climbing/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/grand-junction-co-cyclepaths-group-rides/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/grand-junction-co-cyclepaths-group-rides/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/greenwood-village-co-denver-outdoor-adventures-crappy-road-bikes-ride/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/highlands-ranch-co-hrcc-masters-thursday-coffee-ride/</loc><lastmod>2026-11-09</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/littleton-co-denver-outdoor-adventures-after-work-road-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/highlands-ranch-co-hrcc-masters-thursday-coffee-ride/</loc><lastmod>2026-10-02</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/littleton-co-denver-outdoor-adventures-after-work-road-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/littleton-co-hrcc-masters-tuesday-ride/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/littleton-co-dcc-phils-circuit-ride/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/longmont-co-long-mont-velo-saturday-ride/</loc><lastmod>2026-10-02</lastmod></url>
@@ -1137,7 +1137,6 @@
   <url><loc>https://cycleforchange.org/rides/savannah-ga-perry-rubber-wednesday-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/senoia-ga-senoia-bicycle-thursday-night-gravel-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/tucker-ga-atlptn-tucker/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/vinings-ga-atlptn-beyond-six-flags/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/aiea-hi-red-hot-diabetes-riders-pearl-harbor-path/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/hilo-hi-east-hawaii-riders/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/hilo-hi-first-saturday-mauna-loa-access-road-ride/</loc><lastmod>2026-11-16</lastmod></url>
@@ -1152,7 +1151,6 @@
   <url><loc>https://cycleforchange.org/rides/honolulu-hi-wolfpack-tuesday-night-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kailua-hi-windward-cycling-team-thursday-night-worlds/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kailua-kona-hi-kona-recreational-ride-north-patricios/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/kailua-kona-hi-saturday-recreational-north-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kailua-kona-hi-kona-thursday-recreational-ride-south/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kailua-kona-hi-kona-tuesday-a-b-ride-keauhou/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kapolei-hi-sunday-morning-coffee-jam/</loc><lastmod>2026-10-01</lastmod></url>
@@ -1252,7 +1250,7 @@
   <url><loc>https://cycleforchange.org/rides/valparaiso-in-valpo-parks-pathways-group-bike-rides/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/emporia-ks-babes-on-bikes-wednesday-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/lawrence-ks-the-sunday-chug/</loc><lastmod>2026-11-30</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/lawrence-ks-velas-thursday-womens-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/lawrence-ks-velas-thursday-womens-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/leawood-ks-brbc-monday-social-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/manhattan-ks-final-fridays-critical-mass/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/topeka-ks-kvbc-dover-dogs-thursday-ride/</loc><lastmod>2026-10-01</lastmod></url>
@@ -1357,11 +1355,11 @@
   <url><loc>https://cycleforchange.org/rides/detroit-mi-pedalup-riderz-friday-night-groove/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/detroit-mi-metropolis-cycles-monday-night-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/detroit-mi-palmer-park-thursday-ride/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/detroit-mi-saturday-night-roll-outs-on-the-joe/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/detroit-mi-saturday-night-roll-outs-on-the-joe/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/detroit-mi-slow-roll-thursday-night-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/detroit-mi-soul-roll-detroit-monday-saturday/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/detroit-mi-lane-bangerz-westside-wednesday-ride/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/detroit-mi-where-we-at-wednesdays/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/detroit-mi-where-we-at-wednesdays/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/grand-ledge-mi-tcba-saturday-z-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/grand-rapids-mi-village-bike-tuesday-night-road-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/grand-rapids-mi-wednesday-evening-rides/</loc><lastmod>2026-09-15</lastmod></url>
@@ -1400,7 +1398,7 @@
   <url><loc>https://cycleforchange.org/rides/chesterfield-mo-big-shark-west-saturday-gravel-growl/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kansas-city-mo-girl-bike-gang-monday-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kansas-city-mo-kc-critical-mass/</loc><lastmod>2026-09-15</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/kansas-city-mo-kc-family-bike-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/kansas-city-mo-kc-family-bike-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/kansas-city-mo-women-led-cycling-wednesday-ride/</loc><lastmod>2026-09-15</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/richmond-heights-mo-big-shark-saturday-long-route-shop-ride/</loc><lastmod>2026-11-20</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/richmond-heights-mo-big-shark-saturday-mellow-ride/</loc><lastmod>2026-10-01</lastmod></url>
@@ -1688,7 +1686,7 @@
   <url><loc>https://cycleforchange.org/rides/trexlertown-pa-lvcc-friday-morning-ride/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/trexlertown-pa-lvcc-wednesday-morning-ride/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/wexford-pa-premier-bicycle-club-north-park-loops/</loc><lastmod>2026-11-20</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/york-pa-york-bicycling-gung-ho-tuesday-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/york-pa-york-bicycling-gung-ho-tuesday-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/york-pa-york-bicycling-tuesday-coffee-house-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/exeter-ri-rhode-island-nemba-arcadia-tuesday-night-ride/</loc><lastmod>2026-11-09</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/newport-ri-bike-newport-full-moon-ride/</loc><lastmod>2026-10-01</lastmod></url>
@@ -1718,7 +1716,7 @@
   <url><loc>https://cycleforchange.org/rides/rapid-city-sd-bhbh-ladies-rides/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/rapid-city-sd-bhbh-chilly-nights-chill-rides/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-fab-moon-and-stars-ride/</loc><lastmod>2026-11-16</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-fab-saturday-coffee-shop-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-fab-saturday-coffee-shop-ride/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-sfbc-first-friday-mtb-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-spoke-n-sport-donut-ride/</loc><lastmod>2026-09-18</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/sioux-falls-sd-sfbc-wednesday-joy-ride/</loc><lastmod>2026-10-01</lastmod></url>
@@ -2073,7 +2071,7 @@
   <url><loc>https://cycleforchange.org/rides/abu-dhabi-ae-yas-marina-circuit-trainyas/</loc><lastmod>2026-10-19</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/abu-dhabi-ae-yas-marina-circuit-trainyas-ladies/</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/birmingham-gb-beacon-rcc-community-social-ride/</loc><lastmod>2026-10-01</lastmod></url>
-  <url><loc>https://cycleforchange.org/rides/bristol-gb-sociable-cycling-group-saturday-ride/</loc><lastmod>2026-11-09</lastmod></url>
+  <url><loc>https://cycleforchange.org/rides/bristol-gb-sociable-cycling-group-saturday-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/cardiff-gb-breeze-cardiff-friday-breeze-in-the-park/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/cardiff-gb-cardiff-social-cycling-monthly-saturday-ride/</loc><lastmod>2026-10-01</lastmod></url>
   <url><loc>https://cycleforchange.org/rides/croydon-gb-croydon-social-cycling-group-sunday-ride/</loc><lastmod>2026-10-01</lastmod></url>
