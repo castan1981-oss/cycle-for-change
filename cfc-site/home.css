@@ -659,3 +659,18 @@ a.strip-cell:focus-visible{outline-offset:6px}
 .year .date{border-color:var(--wine);color:var(--wine)}
 .year a:focus-visible{outline-color:var(--wine)}
 .yr--soft .yr-n b,.yr--soft .date{color:var(--wine)}
+
+/* —— Dec 4, 2026: the hero as a loop of Robert's own cut (tools/hero-loop.py, .hero--loop). His cut carries its own type
+   ("cycle for", "10,000 miles. One year. All on the bike."), so on a phone nothing is laid over it: the film is its own
+   block under the header, cropped from the foot (never the sides) so the two Give tiles still show on the first screen,
+   and the buttons sit under it on tar. No scrim, no second mark. A wide screen keeps the hero as it was: the film is the
+   tall panel at the right, the mark and the buttons in the tar at the left. —— */
+@media (max-width:759px),(max-aspect-ratio:1/1){
+  .hero--loop{display:block;min-height:0;--loop-h:max(380px,min(100vw * 1180 / 608,100svh - 196px))}
+  .hero--loop .hero-media{position:relative;inset:auto;z-index:0;height:var(--loop-h)}
+  .hero--loop .hero-scrim,.hero--loop .hero-in::before{display:none}
+  .hero--loop .hero-in{padding-top:12px}
+  .hero--loop .hero-acts{margin-top:0}
+  .hero--loop .hero-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .hero--loop .hero-pause{bottom:auto;top:calc(var(--loop-h) - 56px)}
+}
