@@ -106,6 +106,13 @@
     if (rx && rx.test(here)) a.setAttribute("aria-current", "page");
   });
 
+  /* —— 4b. a town guide's row of pages starts at the page you're on (Dec 3, 2026), so on a phone the
+     underlined one is in view, not slid off to the right —— */
+  document.querySelectorAll(".tg-strip").forEach(function (strip) {
+    var cur = strip.querySelector('[aria-current="page"]');
+    if (cur && cur.offsetLeft + cur.offsetWidth > strip.clientWidth) strip.scrollLeft = cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2;
+  });
+
   /* —— 5. press —— */
   document.addEventListener("touchstart", function () {}, { passive: true });
 })();

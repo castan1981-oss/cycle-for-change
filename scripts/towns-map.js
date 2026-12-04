@@ -118,7 +118,10 @@ function regionsOf(towns) {
   }).map((g, i, all) => {
     // two regions in one state can't both be called by the state (Dec 3, 2026: the map said "California" twice):
     // each takes its first town's name instead (full guides sort first), and its own key
-    if (g.n > 1 && g.oneState && all.some((o) => o !== g && o.n > 1 && o.oneState && o.name === g.name)) return { ...g, name: `${g.towns[0].name} area`, key: slugify(`${g.towns[0].name} area`) };
+    // Dec 3, 2026 (the navigation pass): named for its busiest town (the most rides around it), so the
+    // bay is "San Francisco area", not "Guerneville area"; ties keep the old order
+    const big = [...g.towns].sort((a, b) => (b.busy || 0) - (a.busy || 0))[0];
+    if (g.n > 1 && g.oneState && all.some((o) => o !== g && o.n > 1 && o.oneState && o.name === g.name)) return { ...g, name: `${big.name} area`, key: slugify(`${big.name} area`) };
     return g;
   }).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
 }
@@ -133,7 +136,7 @@ function townsMap(townsIn) {
     const [x, y] = albersUsa(t.lon, t.lat);
     const st = GEO.us.states[t.state_code];
     if (st && !inside(st.d, x, y)) throw new Error(`towns-map: ${t.id} (${t.lat}, ${t.lon}) does not land inside ${t.state_code} on the map — check its lat/lon`);
-    return { id: t.id, name: t.name, state: t.state, code: t.state_code, slug: t.state_slug, url: t.url, lat: t.lat, lng: t.lon, x, y, full: t.kind === "destination" };
+    return { id: t.id, name: t.name, state: t.state, code: t.state_code, slug: t.state_slug, url: t.url, lat: t.lat, lng: t.lon, x, y, full: t.kind === "destination", busy: t.busy || 0 };
   });
   const byState = {};
   for (const t of towns) (byState[t.code] ||= []).push(t);
