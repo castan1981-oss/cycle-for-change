@@ -661,16 +661,29 @@ a.strip-cell:focus-visible{outline-offset:6px}
 .yr--soft .yr-n b,.yr--soft .date{color:var(--wine)}
 
 /* —— Dec 4, 2026: the hero as a loop of Robert's own cut (tools/hero-loop.py, .hero--loop). His cut carries its own type
-   ("cycle for", "10,000 miles. One year. All on the bike."), so on a phone nothing is laid over it: the film is its own
-   block under the header, cropped from the foot (never the sides) so the two Give tiles still show on the first screen,
-   and the buttons sit under it on tar. No scrim, no second mark. A wide screen keeps the hero as it was: the film is the
-   tall panel at the right, the mark and the buttons in the tar at the left. —— */
+   ("cycle for", "10,000 miles. One year. All on the bike."), so the page's mark and caption are not drawn over it (they
+   stay for screen readers) and there is no scrim. The film is the whole first screen, edge to edge (Robert, on the first
+   try, a film block over a tar block: "Can we not block the hero out like that?"). Phone: his frame whole, never cropped
+   at the sides; the two Give tiles sit on its foot, clear of his type, above the Ride with me bar (which carries Ride
+   with me there; the two quiet links are in #find and #road). Wide: his frame three times across, a third of the loop
+   apart; the tiles and Ride with me sit on the foot of the left one, nothing behind them. —— */
+.hero--loop .hero-scrim,.hero--loop .hero-in::before{display:none}
+.hero--loop .hero-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (max-width:759px),(max-aspect-ratio:1/1){
-  .hero--loop{display:block;min-height:0;--loop-h:max(380px,min(100vw * 1180 / 608,100svh - 196px))}
-  .hero--loop .hero-media{position:relative;inset:auto;z-index:0;height:var(--loop-h)}
-  .hero--loop .hero-scrim,.hero--loop .hero-in::before{display:none}
-  .hero--loop .hero-in{padding-top:12px}
+  .hero--loop{min-height:0;height:max(480px,min(100svh,100vw * 1180 / 608))}
+  .hero--loop .hero-in{padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
   .hero--loop .hero-acts{margin-top:0}
-  .hero--loop .hero-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .hero--loop .hero-pause{bottom:auto;top:calc(var(--loop-h) - 56px)}
+  .hero--loop .hero-ride,.hero--loop .hero-links{display:none}
+  .hero--loop .hero-pause{bottom:auto;top:calc(var(--nav-h) + 12px)}
 }
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  .hero--loop .hero-links{display:none}
+  .hero--loop .hero-acts--give .hero-ride{background:var(--tar);border-color:var(--tar)}
+  .hero--loop .hero-poster img,.hero--loop .hero-film{object-position:50% 0}
+}
+/* from 1200 the tiles and Ride with me run in one row along the foot, under his type in every frame */
+@media (min-width:1200px) and (min-aspect-ratio:1/1){.hero--loop .hero-acts{flex-direction:row;align-items:flex-end}.hero--loop .hero-give{flex:0 0 auto;width:auto}.hero--loop .hero-acts--give .hero-ride{width:auto;min-width:340px}}
+/* a 16:10 laptop is a little narrower than the three frames: fit them to the width (5% at most) instead of cutting the outer two */
+@media (min-width:760px) and (min-aspect-ratio:3/2) and (max-aspect-ratio:27/16){.hero--loop .hero-poster img,.hero--loop .hero-film{object-fit:fill}}
+/* a 4:3 screen can't hold three frames: keep the left two whole and let the third run off the edge */
+@media (min-width:760px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.hero--loop .hero-poster img,.hero--loop .hero-film{object-position:0 0}}
