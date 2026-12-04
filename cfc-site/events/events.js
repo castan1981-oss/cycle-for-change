@@ -3,8 +3,8 @@
    2. Countdown: [data-countdown="YYYY-MM-DD"] → "in 42 days".
    3. Weather: [data-weather] with data-lat/lon/tz and optional
       data-event-date. Fetches Open-Meteo (no key, free for non-commercial use)
-      and paints a current reading plus a 7-day forecast, or up to 16 days when
-      the event falls inside that window so the event day is highlighted. */
+      and paints now + the sun, the next ride window hour by hour, and the week
+      as rows (up to 16 days when the event falls inside, its days marked). */
 (function () {
   "use strict";
 
@@ -44,8 +44,26 @@
     } catch (e) { return new Date().toISOString().slice(0, 10); }
   }
 
+  /* Dec 3, 2026 (Robert: "we can do better with the weather"): a rider's questions, in order. What's it like out
+     now (with the sun times), what the next ride window looks like hour by hour (this morning before 9, else
+     tomorrow from sunrise), then the week as rows: high and low, rain, wind and where it comes from. The month
+     we're in is marked on the year chart the build drew. */
+  var DIRS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+  function dir(deg) { return deg == null ? "" : DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
+  function clock(iso) {
+    var h = Number(iso.slice(11, 13)), m = iso.slice(14, 16);
+    return (h % 12 || 12) + (m === "00" ? "" : ":" + m) + (h < 12 ? " am" : " pm");
+  }
+  function hourLabel(h) { return (h % 12 || 12) + (h < 12 ? " am" : " pm"); }
+  function wxMark(code, hi, cls) {
+    var id = code >= 51 ? "rain" : code >= 2 ? "cloud" : (hi != null && hi >= 95 ? "heat" : "sun");
+    return '<svg class="mk ' + (cls || "mk--wx") + '" aria-hidden="true" focusable="false"><use href="/rides/marks.svg#m-' + id + '"/></svg>';
+  }
+  function wind(mph, deg) { return mph == null ? "" : Math.round(mph) + " mph" + (deg != null ? " " + dir(deg) : ""); }
+
   document.querySelectorAll("[data-weather]").forEach(function (box) {
     var lat = box.getAttribute("data-lat"), lon = box.getAttribute("data-lon"), tz = box.getAttribute("data-tz") || "auto";
+    var place = box.getAttribute("data-place") || "";
     var eventDate = box.getAttribute("data-event-date");
     var eventEnd = box.getAttribute("data-event-end") || eventDate;
     var today = localIso(tz);
@@ -53,47 +71,71 @@
     var days = 7;
     if (ahead != null && ahead >= 0 && ahead <= 15) days = Math.min(16, Math.max(7, daysBetween(today, eventEnd) + 1));
 
+    // the month we're in, on the year chart
+    var room = box.closest(".weather");
+    var mNow = Number(today.slice(5, 7));
+    if (room) room.querySelectorAll('.wx-yr-c[data-m="' + mNow + '"]').forEach(function (c) { c.classList.add("is-now"); });
+
     var url = "https://api.open-meteo.com/v1/forecast?latitude=" + encodeURIComponent(lat) + "&longitude=" + encodeURIComponent(lon) +
-      "&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code,relative_humidity_2m" +
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset" +
-      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=" + encodeURIComponent(tz) + "&forecast_days=" + days;
+      "&current=temperature_2m,apparent_temperature,wind_speed_10m,wind_direction_10m,weather_code" +
+      "&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_direction_10m,weather_code" +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset" +
+      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=" + encodeURIComponent(tz) + "&forecast_days=" + Math.max(days, 2);
 
     fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      var c = d.current || {}, dy = d.daily || {};
+      var c = d.current || {}, dy = d.daily || {}, hr = d.hourly || {};
       var html = "";
-      /* Pass 8: each day carries a weather mark (cfc-site/rides/marks.svg) picked from the WMO code */
-      var wxMark = function (code, hi) {
-        var id = code >= 95 ? "rain" : code >= 51 ? "rain" : code >= 45 ? "cloud" : code >= 2 ? "cloud" : (hi != null && hi >= 95 ? "heat" : "sun");
-        return '<svg class="mk mk--wx" aria-hidden="true" focusable="false"><use href="/rides/marks.svg#m-' + id + '"/></svg>';
-      };
+
+      // —— now, and the sun
       if (c.temperature_2m != null) {
-        html += '<p class="wx-now">' + wxMark(c.weather_code, c.temperature_2m).replace("mk--wx", "mk--wx-now") + '<b>' + Math.round(c.temperature_2m) + '°F</b><span>' + esc(WMO[c.weather_code] || "") +
-          (c.apparent_temperature != null ? " · feels like " + Math.round(c.apparent_temperature) + "°" : "") +
-          (c.wind_speed_10m != null ? " · wind " + Math.round(c.wind_speed_10m) + " mph" : "") +
-          (c.relative_humidity_2m != null ? " · " + Math.round(c.relative_humidity_2m) + "% humidity" : "") + " · right now</span></p>";
+        html += '<div class="wx-top"><p class="wx-now">' + wxMark(c.weather_code, c.temperature_2m, "mk--wx-now") +
+          '<b class="num">' + Math.round(c.temperature_2m) + '°</b><span><strong>' + esc(WMO[c.weather_code] || "Now") + "</strong>" +
+          (c.apparent_temperature != null ? "Feels like " + Math.round(c.apparent_temperature) + "°" : "") +
+          (c.wind_speed_10m != null ? "<br>Wind " + esc(wind(c.wind_speed_10m, c.wind_direction_10m)) : "") + "</span></p>" +
+          (dy.sunrise && dy.sunrise[0] ? '<p class="wx-sun"><span>Sunrise <b class="num">' + clock(dy.sunrise[0]) + '</b></span><span>Sunset <b class="num">' + clock(dy.sunset[0]) + "</b></span></p>" : "") +
+          "</div>";
       }
+
+      // —— the next ride window: six hours from first light
+      if (hr.time && hr.time.length && dy.sunrise) {
+        var nowH = c.time ? Number(c.time.slice(11, 13)) : 12;
+        var day = nowH < 9 ? 0 : 1;
+        var rise = Number((dy.sunrise[day] || "T06").slice(11, 13));
+        var from = day === 0 ? Math.max(nowH, rise) : rise;
+        var cells = "";
+        for (var h = from; h < from + 6 && h < 24; h++) {
+          var i = day * 24 + h;
+          if (hr.temperature_2m[i] == null) continue;
+          var t = Math.round(hr.temperature_2m[i]), ws = hr.wind_speed_10m[i] == null ? null : Math.round(hr.wind_speed_10m[i]), wd = dir(hr.wind_direction_10m[i]), pr = hr.precipitation_probability[i];
+          cells += '<li aria-label="' + esc(hourLabel(h) + ": " + t + "°" + (ws != null ? ", wind " + ws + " mph from " + wd : "") + (pr != null ? ", " + pr + "% chance of rain" : "")) + '"><span class="wx-h">' + hourLabel(h) + "</span>" + wxMark(hr.weather_code[i], hr.temperature_2m[i]) +
+            '<b class="num">' + t + "°</b>" +
+            '<span class="wx-hx">' + (ws != null ? esc(wd + " " + ws) : "") + "</span>" +
+            '<span class="wx-hx">' + (pr != null ? pr + "%" : "") + "</span></li>";
+        }
+        if (cells) html += '<div class="wx-ride"><h3>' + (day === 0 ? "This morning" : "Tomorrow morning") + '</h3><ol class="wx-hours">' + cells + '</ol><p class="wx-hkey" aria-hidden="true">Each hour: temperature, wind (where it comes from, mph), chance of rain.</p></div>';
+      }
+
+      // —— the week, one row a day
       if (dy.time && dy.time.length) {
-        html += '<ul class="wx-days">';
+        html += '<div class="wx-week"><h3>The next ' + dy.time.length + ' days</h3><table class="wx-tbl"><thead><tr><th scope="col">Day</th><th scope="col">High / low</th><th scope="col">Rain</th><th scope="col">Wind<span class="visually-hidden">, mph</span></th></tr></thead><tbody>';
         dy.time.forEach(function (iso, i) {
           var isEvent = eventDate && iso >= eventDate && iso <= eventEnd;
-          html += '<li class="wx-day' + (isEvent ? " is-event" : "") + '">' +
-            '<span class="d">' + esc(isEvent ? "Event · " + dayLabel(iso, today) : dayLabel(iso, today)) + "</span>" +
-            wxMark(dy.weather_code[i], dy.temperature_2m_max[i]) +
-            '<span class="hi">' + Math.round(dy.temperature_2m_max[i]) + "°</span> <span class=\"lo\">/ " + Math.round(dy.temperature_2m_min[i]) + "°</span>" +
-            '<span class="x">' + esc(WMO[dy.weather_code[i]] || "") + "</span>" +
-            '<span class="x">' + (dy.precipitation_probability_max[i] != null ? dy.precipitation_probability_max[i] + "% rain" : "") +
-            (dy.wind_speed_10m_max[i] != null ? " · " + Math.round(dy.wind_speed_10m_max[i]) + " mph" : "") + "</span>" +
-            "</li>";
+          var dd = new Date(iso + "T12:00:00");
+          var name = iso === today ? "Today" : dd.toLocaleDateString("en-US", { weekday: "short" });
+          html += '<tr' + (isEvent ? ' class="is-event"' : "") + '><th scope="row">' + wxMark(dy.weather_code[i], dy.temperature_2m_max[i]) +
+            '<span><span class="wx-day1">' + esc(name) + ' <span class="wx-date num">' + esc(dd.toLocaleDateString("en-US", { month: "short", day: "numeric" })) + "</span></span>" + (isEvent ? ' <em class="wx-ev">Ride day</em>' : "") + "<small>" + esc(WMO[dy.weather_code[i]] || "") + "</small></span></th>" +
+            '<td><b class="num">' + Math.round(dy.temperature_2m_max[i]) + '°</b><span class="num"> / ' + Math.round(dy.temperature_2m_min[i]) + "°</span></td>" +
+            '<td class="num">' + (dy.precipitation_probability_max[i] != null ? dy.precipitation_probability_max[i] + "%" : "–") + "</td>" +
+            '<td class="num">' + (dy.wind_speed_10m_max[i] != null ? esc(dir(dy.wind_direction_10m_dominant[i]) + " " + Math.round(dy.wind_speed_10m_max[i])) : "–") +
+            (dy.wind_gusts_10m_max[i] != null && dy.wind_gusts_10m_max[i] >= (dy.wind_speed_10m_max[i] || 0) + 8 ? "<small>gusts " + Math.round(dy.wind_gusts_10m_max[i]) + "</small>" : "") + "</td></tr>";
         });
-        html += "</ul>";
+        html += '</tbody></table><p class="wx-hkey" aria-hidden="true">Wind: where it comes from, and its top speed in mph.</p></div>';
       }
-      if (eventDate) {
-        if (ahead > 15) html += '<p class="wx-event-note">The event is ' + ahead + " days out. A day-by-day forecast for it opens about two weeks before. Until then the typical conditions above are the best guide.</p>";
-        else if (ahead < 0 && daysBetween(today, eventEnd) < 0) html += '<p class="wx-event-note">This edition has passed. The forecast above is for today; the next date will be posted when the organizer announces it.</p>';
-      }
-      box.innerHTML = html || '<p class="wx-status">No forecast data returned.</p>';
+      if (eventDate && ahead > 15) html += '<p class="wx-event-note">The ride is ' + ahead + " days out. Its own forecast opens about two weeks before; until then, the usual weather for its dates is above.</p>";
+      else if (eventDate && ahead < 0 && daysBetween(today, eventEnd) < 0) html += '<p class="wx-event-note">This edition has passed. The forecast is for ' + esc(place || "the town") + " this week.</p>";
+      box.innerHTML = html || '<p class="wx-status">No forecast came back.</p>';
     }).catch(function () {
-      box.innerHTML = '<p class="wx-status">Forecast unavailable right now. Try <a href="https://forecast.weather.gov/MapClick.php?lat=' + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + '" rel="noopener">weather.gov</a>.</p>';
+      box.innerHTML = '<p class="wx-status">The forecast didn’t load. Try <a href="https://forecast.weather.gov/MapClick.php?lat=' + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lon) + '" rel="noopener">weather.gov</a>.</p>';
     });
   });
 

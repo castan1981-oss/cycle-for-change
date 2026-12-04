@@ -369,7 +369,7 @@ function foot(pledgeHtml) {
 ${pledgeHtml || CHROME.PLEDGE}
 </main>
 ${CHROME.FOOTER}
-<script src="/events/events.js?v=35" defer></script>
+<script src="/events/events.js?v=40" defer></script>
 ${BLOCKS.REPORT_JS}
 </body>
 </html>
@@ -387,16 +387,76 @@ function breadcrumb(items) {
   return { html, ld };
 }
 
+// Dec 3, 2026 (Robert: "we can do better with the weather"): what it's usually like comes from NOAA's 1991–2020
+// normals at the nearest station (tools/climate-normals.js → data/climate/<town-id>.json, read at build, never fetched
+// on deploy); the live forecast stays Open-Meteo in the browser (/events/events.js). An event page leads with its own
+// dates; every page shows the year, so a rider can pick a month.
+const CLIMATE = {};
+try { for (const f of fs.readdirSync(path.join(DATA, "climate"))) if (f.endsWith(".json")) { const c = readJson(path.join(DATA, "climate", f)); if (c) CLIMATE[c.town] = c; } } catch (e) { /* no climate files yet */ }
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MON_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function climateFor(place) {
+  if (CLIMATE[place.id]) return CLIMATE[place.id];
+  const tg = TOWNS.find({ city: place.name, state: place.state_code });
+  return tg && CLIMATE[tg.id] ? CLIMATE[tg.id] : null;
+}
+// the event's days, as MM-DD, inclusive (a date with no end is one day)
+function eventDays(start, end) {
+  const out = [];
+  for (let d = new Date(start + "T12:00:00Z"), e = new Date((end || start) + "T12:00:00Z"); d <= e && out.length < 31; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(5, 10));
+  return out;
+}
+function usuallyBlock(c, place, start, end) {
+  if (!c || !start) return "";
+  const days = eventDays(start, end).map((md) => c.daily.find((r) => r[0] === md)).filter(Boolean);
+  if (!days.length) return "";
+  const avg = (i) => days.reduce((n, r) => n + r[i], 0) / days.length;
+  const hi = Math.round(avg(1)), lo = Math.round(avg(2)), wet = Math.round(avg(3));
+  const label = fmtRange(start, end).replace(/,\s*\d{4}/g, "").replace(/^[A-Z][a-z]{2},\s*/, "");
+  return `
+    <div class="wx-usual">
+      <h3>Usually on ${esc(label)}</h3>
+      <dl class="wx-usual-n">
+        <div><dt>High</dt><dd class="num">${hi}°</dd></div>
+        <div><dt>Low</dt><dd class="num">${lo}°</dd></div>
+        <div><dt>Rain, any one day</dt><dd class="num">${wet}%</dd></div>
+      </dl>
+    </div>`;
+}
+function yearBlock(c, place, start, end) {
+  if (!c) return "";
+  const evM = new Set(start ? eventDays(start, end).map((md) => Number(md.slice(0, 2))) : []);
+  const top = Math.ceil(Math.max(...c.monthly.map((r) => r.hi)) / 10) * 10 + 4;
+  const bot = Math.floor(Math.min(...c.monthly.map((r) => r.lo)) / 10) * 10 - 4;
+  const pct = (v) => ((top - v) / (top - bot) * 100).toFixed(1);
+  const wet = (r) => (r.wet == null ? "–" : r.wet < 0.5 ? "0" : String(Math.round(r.wet)));
+  const cols = c.monthly.map((r) => `<li class="wx-yr-c${evM.has(r.m) ? " is-ev" : ""}" data-m="${r.m}" style="--t:${pct(r.hi)}%;--b:${pct(r.lo)}%"><span class="wx-yr-plot"><b class="wx-yr-hi num">${Math.round(r.hi)}</b><i class="wx-yr-bar"></i><span class="wx-yr-lo num">${Math.round(r.lo)}</span></span><span class="wx-yr-m">${MON[r.m - 1].slice(0, 1)}<span class="visually-hidden">${MON[r.m - 1].slice(1)}</span></span><span class="wx-yr-wet num">${wet(r)}</span></li>`).join("");
+  const st = c.station;
+  return `
+    <figure class="wx-year">
+      <h3>Through the year</h3>
+      <p class="wx-key"><span class="wx-key-bar" aria-hidden="true"></span>Average high and low, °F<span class="wx-key-wet">Under each month: days with rain</span></p>
+      <ol class="wx-yr" aria-hidden="true">${cols}</ol>
+      <table class="visually-hidden"><caption>${esc(place.name)}: average high, low and days with rain by month</caption><thead><tr><th scope="col">Month</th><th scope="col">High °F</th><th scope="col">Low °F</th><th scope="col">Days with rain</th></tr></thead><tbody>${c.monthly.map((r) => `<tr><th scope="row">${MON_FULL[r.m - 1]}</th><td>${Math.round(r.hi)}</td><td>${Math.round(r.lo)}</td><td>${wet(r)}</td></tr>`).join("")}</tbody></table>
+      <figcaption>${evM.size ? `The ride${evM.size > 1 ? "’s months are" : "’s month is"} lit. ` : ""}Thirty-year averages, 1991–2020, from NOAA’s station at ${esc(st.label)}${st.miles >= 1 ? `, ${Math.round(st.miles)} mi away` : ""}. A day with rain is 0.10 in or more.</figcaption>
+    </figure>`;
+}
+
 function weatherBlock(place, opts) {
   const o = opts || {};
+  const c = climateFor(place);
+  const ahead = o.date ? Math.round((new Date(o.date + "T12:00:00Z") - new Date(TODAY + "T12:00:00Z")) / 86400000) : null;
+  const usual = usuallyBlock(c, place, o.date, o.endDate);
   return `
-  <section class="weather" id="weather" aria-labelledby="weather-h">
+  <section class="weather wx-room" id="weather" aria-labelledby="weather-h">
     <h2 id="weather-h">${mark("weather", "mk mk--h2")}${esc(o.heading || `Weather in ${place.name}`)}</h2>
     ${o.note ? `<p class="weather-note">${esc(o.note)}</p>` : ""}
-    <div class="wx" data-weather data-lat="${place.lat}" data-lon="${place.lon}" data-tz="${attr(place.timezone)}"${o.date ? ` data-event-date="${o.date}"` : ""}${o.endDate ? ` data-event-end="${o.endDate}"` : ""} aria-live="polite">
+    ${usual}
+    <div class="wx" data-weather data-place="${attr(place.name)}" data-lat="${place.lat}" data-lon="${place.lon}" data-tz="${attr(place.timezone)}"${o.date ? ` data-event-date="${o.date}"` : ""}${o.endDate ? ` data-event-end="${o.endDate}"` : ""} aria-live="polite">
       <p class="wx-status">Loading the forecast for ${esc(place.name)}&hellip;</p>
     </div>
-    <p class="wx-credit">Live forecast from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. Times are local to ${esc(place.name)}.</p>
+    ${yearBlock(c, place, o.date, o.endDate)}
+    <p class="wx-credit">Forecast: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, live, local time.${c ? ` Averages: <a href="${attr(c.source_url)}" rel="noopener">NOAA U.S. Climate Normals</a>, read ${esc(fmtDate(c.read, { weekday: undefined }))}.` : ""}</p>
   </section>`;
 }
 
