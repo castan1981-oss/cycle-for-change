@@ -819,7 +819,7 @@ function townPage(t) {
     ${askBlock(t)}
 
     <nav class="res-grid" aria-label="${dest ? "The guide" : "Travel resources"}">
-      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
+      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); const n = count(t, r); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}${n ? `<span class="res-n num" aria-hidden="true">${n}</span>` : ""}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
     </nav>
 
     <p class="lede">${rich(t.summary, W + ".summary")}</p>
@@ -1096,6 +1096,7 @@ function resourcePage(t, r) {
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; ${esc(r.verb)}</p>
     <h1>${esc(r.h(t))}</h1>
     <p class="lede">${esc(r.intro(t))}</p>
+    ${items.length ? `<p class="list-n" aria-hidden="true"><b class="num">${items.length}</b></p>` : ""}
     ${t.events.length || t.through.length ? `<p class="for-events">For: ${[...t.events, ...t.through].map((e) => `<a href="${e.url}">${esc(e.name)}</a>`).join(", ")}.</p>` : ""}
     <h2 class="visually-hidden">${esc(r.h(t))}, listed</h2>
     ${r.key === "hotels" && items.length ? `<p class="for-events">${esc(TOWNS.hotelLine(t))}.</p>` : ""}
