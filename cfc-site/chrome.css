@@ -734,3 +734,43 @@ html:not(:has(.ridebar.is-on)):not(:has(.help-bar)){scroll-padding-bottom:0}
 .menu-list a span,summary,.gr-note-more>summary::after,details.gr-fold>summary::after,details.gr-country-notes>summary::after{font-family:var(--ui)}
 .eyebrow,.lab,.label,.card-eyebrow,.facts dt,.gr-fact dt,.gr-first dt,.gr-next-label,.gr-pick-k,.gr-filter-label,.cal-picks-h,.res-k,.fn-stage-n,.fn-spoke-kicker{font-weight:500;letter-spacing:.07em;text-transform:uppercase}
 .foot .eyebrow,.foot-crisis .eyebrow,.pledge .eyebrow,.theme-dark .eyebrow,.theme-dark .lab,.theme-dark .label,.theme-dark .facts dt,.ridebar .eyebrow{color:var(--spark)}
+
+/* —— The 2027 look, pass 3: the town guides (Dec 3, 2026; a preview until Robert says) ——
+   Robert, with six screenshots of /towns/ and the Phoenix guide: the map "looks … incomplete, unpolished", and the
+   rest "need to have easier ways to be organized so that they're visual". A count you can see from across the room
+   on every tile and list; the place cards as ruled rows on the lifted pink in wine; quieter lettering on the map. */
+.res-card{position:relative}
+.res-n{position:absolute;top:10px;right:12px;font-family:var(--mono);font-weight:300;font-size:clamp(2rem,1.2rem + 3vw,3rem);line-height:1;letter-spacing:-.07em;color:var(--asphalt)}
+.town .res-card span.res-n{font-size:clamp(2rem,1.2rem + 3vw,3rem);color:var(--asphalt)}
+.list-n{margin:var(--s3) 0 0;line-height:1}
+.list-n b{font-family:var(--mono);font-weight:300;font-size:clamp(5rem,3rem + 12vw,9rem);line-height:.82;letter-spacing:-.08em;color:var(--creosote-ink)}
+.places--cards{gap:0;margin-top:var(--s3);margin-inline:calc(var(--pad) * -1);padding:var(--s1) var(--pad) var(--s3);background:var(--creosote-lift);color:var(--wine);counter-reset:pl}
+.places--cards .place--card{background:transparent;border:0;border-top:2px solid var(--wine);padding:18px 0 14px;position:relative;counter-increment:pl}
+.places--cards .place--card:last-child{border-bottom:2px solid var(--wine)}
+.places--cards .place--card::before{content:counter(pl,decimal-leading-zero);position:absolute;top:18px;right:0;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em}
+.places--cards .place-head{padding-right:34px}
+.places--cards .place-mk,.places--cards .place-facts svg,.places--cards .ride-line svg,.places--cards .place-by{color:var(--wine)}
+.places--cards a{color:var(--wine)}
+.places--cards .pbtn{border-color:var(--wine);color:var(--wine);background:transparent}
+.places--cards .place-btns .pbtn:first-child{background:var(--wine);color:var(--paper)}
+.places--cards .place-more,.places--cards .place-more summary{border-color:var(--wine);color:var(--wine)}
+.places--cards .place-chips li,.places--cards .place-tags span{border-color:var(--wine);color:var(--wine);background:transparent}
+.places--cards a:focus-visible,.places--cards summary:focus-visible{outline-color:var(--wine)}
+.towns-az .row-meta{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.gr-map--towns .gr-map-reg-name{font-weight:600;letter-spacing:0;stroke-width:8px}
+/* —— The 2027 look, the navigation pass (Dec 3, 2026; a preview until Robert says) ——
+   A guide's pages open on the whole guide in one row (.tg-strip): the town, then each page with its count,
+   the page you're on underlined. One line that slides sideways on a phone, nothing hidden on a wide screen. */
+.tg-strip{position:relative;display:flex;gap:0;margin:var(--s2) 0 var(--s4);padding:0;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line-s);-webkit-overflow-scrolling:touch}
+.tg-strip::-webkit-scrollbar{display:none}
+.tg-strip a{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--asphalt);font-family:var(--ui);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
+.tg-strip a:first-child{padding-left:0}
+.tg-strip a b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--mute)}
+.tg-strip a[aria-current="page"]{border-bottom-color:var(--asphalt)}
+.tg-strip a[aria-current="page"] b{color:var(--asphalt)}
+@media (hover:hover){.tg-strip a:not([aria-current]):hover{border-bottom-color:var(--line-s)}}
+@media (min-width:900px){.tg-strip{flex-wrap:wrap;overflow:visible}}
+/* the towns index's jump row: four even links, two by two on a phone, no orphan on its own line */
+.towns-jump{display:grid;grid-template-columns:repeat(2,1fr)}
+@media (min-width:600px){.towns-jump{grid-template-columns:repeat(4,1fr)}}
+.towns-jump a{font-family:var(--ui);font-size:15px;font-weight:700}

@@ -816,11 +816,11 @@ function townPage(t) {
     <h1>${dest ? `Cycling in ${esc(t.name)}` : `${esc(t.name)}, ${esc(t.state)}`}</h1>
     ${t.tagline ? `<p class="tagline">${esc(t.tagline)}</p>` : ""}
 
-    ${askBlock(t)}
-
     <nav class="res-grid" aria-label="${dest ? "The guide" : "Travel resources"}">
-      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
+      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); const n = count(t, r); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}${n ? `<span class="res-n num" aria-hidden="true">${n}</span>` : ""}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
     </nav>
+
+    ${askBlock(t)}
 
     <p class="lede">${rich(t.summary, W + ".summary")}</p>
 
@@ -1093,9 +1093,11 @@ function resourcePage(t, r) {
   const body = `
   ${crumbs.html}
   <article class="resource">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; ${esc(r.verb)}</p>
     <h1>${esc(r.h(t))}</h1>
     <p class="lede">${esc(r.intro(t))}</p>
+    ${items.length ? `<p class="list-n" aria-hidden="true"><b class="num">${items.length}</b></p>` : ""}
     ${t.events.length || t.through.length ? `<p class="for-events">For: ${[...t.events, ...t.through].map((e) => `<a href="${e.url}">${esc(e.name)}</a>`).join(", ")}.</p>` : ""}
     <h2 class="visually-hidden">${esc(r.h(t))}, listed</h2>
     ${r.key === "hotels" && items.length ? `<p class="for-events">${esc(TOWNS.hotelLine(t))}.</p>` : ""}
@@ -1109,6 +1111,13 @@ ${BLOCKS.REPORT({ thing: "place", name: `${r.h(t)}`, kind: "changed", compact: t
   <p class="back"><a href="${t.url}">Back to ${esc(t.name)}</a></p>
 `;
   return head({ title, description, url, ld: [ld, crumbs.ld] }) + body + foot();
+}
+
+// Dec 3, 2026 (the navigation pass): every page of a guide opens on the whole guide, one row, so a
+// visitor hops from food to hotels without scrolling to the foot of the page. The page they're on is marked.
+function guideStrip(t, r) {
+  const cur = (seg) => (r && r.seg === seg ? ' aria-current="page"' : "");
+  return `<nav class="tg-strip" aria-label="${attr(`The ${t.name} guide`)}"><a href="${t.url}"${r ? "" : ' aria-current="page"'}>${esc(t.name)}</a>${guidePages(t).map((x) => { const n = count(t, x); return `<a href="${t.url}${x.seg}/"${cur(x.seg)}>${esc(NAV_LABEL[x.seg] || x.h(t))}${n ? ` <b class="num">${n}</b>` : ""}</a>`; }).join("")}</nav>`;
 }
 
 // Pass 35: the other pages of the guide as icon tiles, not a row of mono text links
@@ -1186,6 +1195,7 @@ function routesPage(t) {
   const body = `
   ${crumbs.html}
   <article class="resource routes">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; ride</p>
     <h1>${esc(r.h(t))}</h1>
     <p class="lede">${esc(r.intro(t))}</p>
@@ -1249,6 +1259,7 @@ function bringYourBikePage(t) {
   const body = `
   ${crumbs.html}
   <article class="resource byb">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; bring the bike</p>
     <h1>${esc(r.h(t))}</h1>
     ${leadFold(b.summary, W + ".summary", "The short answer, in full")}
@@ -1408,30 +1419,33 @@ function townsIndex() {
   const destinations = towns.filter((t) => t.kind === "destination").length;
   // Pass 22: a traveller finds a town fast — the full guides first, then by state, then a plain A–Z list
   const guides = sorted.filter((t) => t.kind === "destination");
+  // Dec 3, 2026 (the navigation pass): the full guides first, the map second, then only the towns that
+  // aren't a full guide, so no town is a tile twice on one page
+  const others = sorted.filter((t) => t.kind !== "destination");
   const az = [...towns].sort((a, b) => a.name.localeCompare(b.name));
   // Oct 3, 2026 — Robert: "a better USA map showing a way to click on them." The map is the first pick:
   // every town on it is a link (scripts/towns-map.js); on a phone it zooms by region (/rides/map.js).
-  const map = townsMap(towns);
+  const map = townsMap(towns.map((t) => ({ ...t, busy: RIDES.filter((r) => haversineMi(t, { lat: r.lat, lon: r.lng }) <= 15).length })));
   const body = `
   <article class="index">
     <p class="eyebrow">${towns.length} towns &middot; ${stateList.length} states${destinations ? ` &middot; ${destinations} full guide${destinations === 1 ? "" : "s"}` : ""}</p>
     <h1>Town guides for cyclists</h1>
     <p class="lede">Where to ride, sleep, eat and get the bike fixed in every town we list.</p>
-    <nav class="towns-jump" aria-label="Find a town">${map ? `<a href="#map">On the map</a>` : ""}${guides.length ? `<a href="#guides">Full guides</a>` : ""}<a href="#by-state">By state</a><a href="#az">A to Z</a></nav>
-    ${map ? `<section class="tw-map" aria-labelledby="map"><h2 id="map">Where are you going? Tap a town</h2>${map}
-    </section>` : ""}
+    <nav class="towns-jump" aria-label="Find a town">${guides.length ? `<a href="#guides">Full guides</a>` : ""}${map ? `<a href="#map">On the map</a>` : ""}${others.length ? `<a href="#by-state">Event towns</a>` : ""}<a href="#az">A to Z</a></nav>
     ${guides.length ? `<section aria-labelledby="guides"><h2 id="guides">The full guides</h2>
       <p class="mute">Routes, the ride-out coffee, who fixes or rents a bike, where to sleep with it, how to get it there.</p>
       <div class="tiles-p tiles-p--towns">
         ${guides.map(townTile).join("\n        ")}
       </div>
     </section>` : ""}
-    ${PH.figure("stanley-dock")}
-    <section class="by-state" aria-labelledby="by-state"><h2 id="by-state">Every town, by state</h2>
+    ${map ? `<section class="tw-map" aria-labelledby="map"><h2 id="map">Where are you going? Tap a town</h2>${map}
+    </section>` : ""}
+    ${others.length ? `<section class="by-state" aria-labelledby="by-state"><h2 id="by-state">Event towns</h2>
       <div class="tiles-p tiles-p--towns">
-        ${sorted.map(townTile).join("\n        ")}
+        ${others.map(townTile).join("\n        ")}
       </div>
-    </section>
+    </section>` : ""}
+    ${PH.figure("stanley-dock")}
     <section aria-labelledby="az"><h2 id="az">Every town, A to Z</h2>
       <ul class="towns-az">
         ${az.map((t) => `<li><a href="${t.url}"><span>${esc(t.name)}, ${esc(t.state_code)}</span><span class="row-meta">${t.kind === "destination" ? "full guide" : esc(t.events.map((e) => e.short_name || e.name).join(", ")) || "town"}</span></a></li>`).join("\n        ")}

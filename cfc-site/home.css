@@ -632,3 +632,30 @@ a.strip-cell:focus-visible{outline-offset:6px}
 .sign-plate[data-empty="true"]{width:calc(var(--h) * .58);height:calc(var(--h) * .46);padding:0;font-size:calc(var(--h) * .34)}
 /* the field's rule under the sign: the same pink */
 .sign-input{border-bottom-color:var(--plate)}
+
+/* —— The 2027 look, pass 2: the homepage (Dec 3, 2026; a preview until Robert says) ——
+   Robert, after pass 1 went live: "There is no change when i open homepage". The homepage's own sheet had nothing set in
+   --mono, so pass 1 never reached it. This is the look from the canvas on the page's own sections, markup untouched:
+   the numbers in thin Overpass Mono, the strip under the film as a dark room with the count in the mint, the 10,000 in
+   the mint, the 2027 rides as ruled rows on the lifted pink in wine, section labels in mono capitals. Unlayered, last. */
+.strip{background:var(--asphalt);color:var(--paper)}
+.strip-n,.miles-big,.miles-rides b{font-family:var(--mono);font-weight:300;letter-spacing:-.08em}
+.strip-n{color:var(--spark);font-size:clamp(2.75rem,1.7rem + 4vw,5.25rem);line-height:.9}
+.strip-l{color:var(--bone-2)}
+.strip-l b,.strip-l a{color:var(--paper)}
+.strip .finder-tile:hover .strip-l,.strip .finder-tile:focus-visible .strip-l{color:var(--paper)}
+.miles-big,.miles-rides b{color:var(--spark)}
+.rule{font-family:var(--mono);font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.miles-rides-l,.miles-k{font-family:var(--mono);font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--spark)}
+.year{background:var(--creosote-lift);color:var(--wine)}
+.year .rule{color:var(--wine)}
+.year .rule::after{background:var(--wine)}
+.year-list{border-top-color:var(--wine)}
+.yr a{border-bottom:2px solid var(--wine)}
+.yr-i,.yr-l,.year-lede,.year .note-sm,.yr-key{color:var(--wine)}
+.yr-i{font-family:var(--mono);font-weight:500}
+.yr a:hover,.yr a:active{background:rgba(94,26,58,.08)}
+.year .link{color:var(--wine)}
+.year .date{border-color:var(--wine);color:var(--wine)}
+.year a:focus-visible{outline-color:var(--wine)}
+.yr--soft .yr-n b,.yr--soft .date{color:var(--wine)}

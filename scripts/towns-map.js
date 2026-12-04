@@ -79,7 +79,7 @@ const miles = (a, b) => {
 function placeNames(items, W, H, FS, { fallback = false, small = null } = {}) {
   const boxes = items.map((it) => ({ x0: it.x - it.rr - 2, x1: it.x + it.rr + 2, y0: it.y - it.rr - 2, y1: it.y + it.rr + 2, it }));
   return [...items].sort((a, b) => (b.n || 0) - (a.n || 0)).map((it) => {
-    const { x, y, rr } = it, text = String(it.text).toUpperCase(), cnt = it.n != null ? ` ${it.n}` : "", g = rr + 5;
+    const { x, y, rr } = it, text = String(it.text), cnt = it.n != null ? ` ${it.n}` : "", g = rr + 5;
     const order = x > W * 0.62 ? ["l", "r", "tl", "bl", "t", "b", "tr", "br"] : ["r", "l", "tr", "br", "t", "b", "tl", "bl"];
     const clear = (b) => b.x0 >= 0 && b.x1 <= W && b.y0 >= 0 && b.y1 <= H && !boxes.some((o) => o.it !== it && b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0);
     // no clear spot: with `fallback`, the spot (and size) that covers the least of what's already placed —
@@ -114,7 +114,15 @@ function regionsOf(towns) {
   return Object.values(groups).map((ts) => {
     ts.sort((a, b) => (b.full ? 1 : 0) - (a.full ? 1 : 0) || a.name.localeCompare(b.name));
     const oneState = ts.every((t) => t.state === ts[0].state);
-    return { towns: ts, n: ts.length, name: ts.length === 1 ? ts[0].name : oneState ? ts[0].state : `${ts[0].name} area`, key: slugify(ts.length > 1 && oneState ? ts[0].state : ts[0].name) };
+    return { towns: ts, n: ts.length, oneState, name: ts.length === 1 ? ts[0].name : oneState ? ts[0].state : `${ts[0].name} area`, key: slugify(ts.length > 1 && oneState ? ts[0].state : ts[0].name) };
+  }).map((g, i, all) => {
+    // two regions in one state can't both be called by the state (Dec 3, 2026: the map said "California" twice):
+    // each takes its first town's name instead (full guides sort first), and its own key
+    // Dec 3, 2026 (the navigation pass): named for its busiest town (the most rides around it), so the
+    // bay is "San Francisco area", not "Guerneville area"; ties keep the old order
+    const big = [...g.towns].sort((a, b) => (b.busy || 0) - (a.busy || 0))[0];
+    if (g.n > 1 && g.oneState && all.some((o) => o !== g && o.n > 1 && o.oneState && o.name === g.name)) return { ...g, name: `${big.name} area`, key: slugify(`${big.name} area`) };
+    return g;
   }).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
 }
 
@@ -128,7 +136,7 @@ function townsMap(townsIn) {
     const [x, y] = albersUsa(t.lon, t.lat);
     const st = GEO.us.states[t.state_code];
     if (st && !inside(st.d, x, y)) throw new Error(`towns-map: ${t.id} (${t.lat}, ${t.lon}) does not land inside ${t.state_code} on the map — check its lat/lon`);
-    return { id: t.id, name: t.name, state: t.state, code: t.state_code, slug: t.state_slug, url: t.url, lat: t.lat, lng: t.lon, x, y, full: t.kind === "destination" };
+    return { id: t.id, name: t.name, state: t.state, code: t.state_code, slug: t.state_slug, url: t.url, lat: t.lat, lng: t.lon, x, y, full: t.kind === "destination", busy: t.busy || 0 };
   });
   const byState = {};
   for (const t of towns) (byState[t.code] ||= []).push(t);
