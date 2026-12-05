@@ -183,7 +183,7 @@
       function read() {
         if (!v.videoWidth) return;
         try {
-          var k = v.videoWidth / 608; g.drawImage(v, 8 * k, 56 * k, 8 * k, 8 * k, 0, 0, 1, 1);
+          var k = v.videoWidth / 608; g.drawImage(v, 2 * k, 30 * k, 8 * k, 60 * k, 0, 0, 1, 1);   /* a strip down the left edge, above his pictures */
           var d = g.getImageData(0, 0, 1, 1).data, col = "rgb(" + d[0] + "," + d[1] + "," + d[2] + ")";
           if (col !== last) { last = col; hero.style.setProperty("--loop-ground", col); }
         } catch (e) {}

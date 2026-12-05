@@ -676,11 +676,20 @@ a.strip-cell:focus-visible{outline-offset:6px}
 .hero--loop .hero-links .link::after{content:none}
 .hero--loop .hero-pause{background:var(--tar)}
 @media (hover:hover){.hero--loop .hero-links .link:hover{background:var(--paper);color:var(--asphalt)}}
-/* phone: header, the frame as big as the room allows, then the buttons: two Give tiles, and one row of three */
+/* phone: the color runs from the very top of the screen to the foot. The header is see-through over this hero with the
+   menu on a tar square, and the Ride with me bar waits until the hero has scrolled away (the hero has its own Ride with
+   me), so the frame gets that room: about 70% of the width on a short phone, all of it on a tall one. Then the buttons:
+   two Give tiles, and one row of three. Without script the header is solid, so the hero starts under it. */
+@media (max-width:899px){
+  .js .home:has(.hero--loop) .nav[data-solid="false"]{background:transparent;border-bottom-color:transparent}
+  .js .home:has(.hero--loop) .nav[data-solid="false"] .menu-btn{background:var(--tar);margin-right:0}
+  .home:has(.hero--loop):has(.nav[data-solid="false"]) .ridebar{display:none}
+}
 @media (max-width:759px),(max-aspect-ratio:1/1){
   .hero--loop{justify-content:flex-start;min-height:0;height:max(540px,100svh);padding-top:var(--nav-h)}
+  .js .hero--loop{padding-top:10px}
   .hero--loop .hero-media{position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:0}
-  .hero--loop .hero-in{flex:0 0 auto;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
+  .hero--loop .hero-in{flex:0 0 auto;padding-top:12px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px)}
   .hero--loop .hero-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
   .hero--loop .hero-give{grid-column:1 / -1}
   .hero--loop .hero-give-a{padding-top:8px}
@@ -693,13 +702,22 @@ a.strip-cell:focus-visible{outline-offset:6px}
   .hero--loop .hero-ride .ridebar-d,.hero--loop .hero-ride .finder-s,.hero--loop .hero-ride .ridebar-go{display:none}
   .hero--loop .hero-ride-t{flex:0 1 auto}
   .hero--loop .hero-ride .finder-t{font:700 .8125rem/1.2 var(--display);letter-spacing:0;text-transform:none}
-  .hero--loop .hero-pause{bottom:auto;top:calc(var(--nav-h) + 8px)}
+  .hero--loop .hero-pause{bottom:auto;top:calc(var(--nav-h) + 4px);width:44px;height:44px}
 }
-/* wide: the frame whole at the right, as tall as the screen under the header; the buttons at the foot of the left */
+/* wide: the frame whole in the middle, as tall as the screen under the header; giving at its left foot, riding and
+   reading at its right foot, so the screen balances and no corner sits empty against a full one */
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  .hero--loop .hero-media{inset:var(--nav-h) max(var(--gut),calc((100vw - var(--maxw)) / 2 + var(--gut))) 0 auto;aspect-ratio:9 / 16;z-index:0}
+  .hero--loop{--fw:calc((100svh - var(--nav-h)) * 9 / 16)}
+  .hero--loop .hero-media{inset:var(--nav-h) auto 0 calc(50% - var(--fw) / 2);width:var(--fw);z-index:0}
   .hero--loop .hero-in{pointer-events:none}
-  .hero--loop .hero-acts{pointer-events:auto;width:auto;max-width:calc(100% - (100svh - var(--nav-h)) * 9 / 16 - 32px)}
-  .hero--loop .hero-links{gap:8px;padding-block:0}
-  .hero--loop .hero-pause{right:calc(max(var(--gut),calc((100vw - var(--maxw)) / 2 + var(--gut))) + (100svh - var(--nav-h)) * 9 / 16 + 16px)}
+  .hero--loop .hero-acts{pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr) var(--fw) minmax(0,1fr);grid-template-rows:1fr auto;gap:8px 24px;align-items:end;width:100%;max-width:none}
+  .hero--loop .hero-give{grid-column:1;grid-row:1 / 3;justify-self:end;width:min(100%,440px);grid-template-columns:1fr}
+  .hero--loop .hero-acts--give .hero-ride{grid-column:3;grid-row:1;justify-self:start;width:min(100%,440px);min-width:0}
+  .hero--loop .hero-links{grid-column:3;grid-row:2;gap:8px;padding-block:0;width:min(100%,440px)}
+  .hero--loop .hero-links .link{flex:1 1 0}
 }
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  .hero--loop .hero-give,.hero--loop .hero-acts--give .hero-ride,.hero--loop .hero-links{width:min(100%,320px)}
+  .hero--loop .hero-pause{right:auto;bottom:auto;left:calc(50% + var(--fw) / 2 + 16px);top:calc(var(--nav-h) + 16px)}
+}
+@media (min-width:760px) and (max-width:1279px) and (min-aspect-ratio:1/1){.hero--loop .hero-ride .finder-s{display:none}}
