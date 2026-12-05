@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Cycle for Change: the homepage hero as a loop of Robert's own edit (Dec 4, 2026; phone 10).
+"""Cycle for Change: the homepage hero as a loop of Robert's own cut (Dec 4, 2026; hero-phone-12).
 
-Robert, Dec 4, 2026, sending his own 14.6 s vertical cut (1080x1920, 60 fps, made in his editor from the cinematic
-clips of that day): "Can design this to run in a loop for the home page hero and show me before we go live".
+Robert, Dec 4, 2026, sending his own vertical cut (1080x1920, 60 fps, made in his editor from the cinematic clips of
+that day): "Can design this to run in a loop for the home page hero and show me before we go live". The first file he
+sent (14.6 s, hero-phone-10) was not the one he meant; that evening he sent this one: "This is video i want show sorry"
+(15.35 s: the same shots, opening and closing on a ring like an eclipse). A recut from his raw clips
+(tools/hero-recut.py, hero-phone-11) was shown in between and is not on the page.
 
 What this does to his file, and nothing else:
-  - the loop: his cut ends on 0.6 s of black (from 14.0 s). The black is dropped and the 14.0 s that are left run as a
-    circle, started at 5.7 s, the finished pink card ("10,000 miles. One year. All on the bike."). So the poster (frame
-    0, what a phone on Save-Data or reduced motion keeps) says the whole thing, and the film comes back round to it by
-    its own build-up of that card. The one hard cut the loop adds is his last frame to his first.
-  - the editor's watermark (top right, 2.15-3.75 s and 9.6-11.25 s) is filled from the ground around it.
+  - the loop: nothing is cut. His cut closes on the ring shrinking to a dot on black and opens on it growing, so the
+    15.3 s run as a circle. It is started at 6.5 s, the finished pink card ("10,000 miles. One year. All on the
+    bike."), so the poster (frame 0, what a phone on Save-Data or reduced motion keeps) says the whole thing.
+  - the editor's watermark (top right, 2.6-4.4 s and 10.1-11.9 s) is filled from the ground around it.
   - 60 fps to 30, full range to video range, no audio, no grade, no speed change.
 
   One film for every screen: hero-phone-<n>, 608x1080, his frame whole, nothing added. The page shows all of it,
@@ -19,7 +21,7 @@ What this does to his file, and nothing else:
   hero out like that?"; then, on tiles laid over the film: "figure out a way to make that work so that you can see
   all of the graphic buttons".
 
-  python3 tools/hero-loop.py --src ~/path/his-cut.mov [--out cfc-site/film] [--n 10]
+  python3 tools/hero-loop.py --src ~/path/his-cut.mov [--out cfc-site/film] [--n 12]
 
 writes hero-phone-<n>.* (mp4 H.264 High, webm VP9, poster jpg/webp/avif from frame 0).
 His file stays out of git. Looked at shot by shot: no car, truck or van; the riders in the group shot are from behind;
@@ -30,9 +32,9 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TAR = "0x141218"
-END = 14.0        # his cut's last picture; black after it
-START = 5.7       # the finished pink card
-WM = "delogo=x=826:y=18:w=250:h=72:enable='between(t,2.15,3.75)+between(t,9.6,11.25)'"
+END = 15.33       # the whole cut: it closes on a ring shrinking to a dot and opens on that ring growing, so it loops as it is
+START = 6.5       # the finished pink card
+WM = "delogo=x=826:y=18:w=250:h=72:enable='between(t,2.6,4.4)+between(t,10.1,11.9)'"
 
 def run(a): subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
 
@@ -59,7 +61,7 @@ def encode(m, vf, out_dir, base, crf_h, crf_v):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--out", default=os.path.join(ROOT, "cfc-site", "film"))
-    ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--n", type=int, default=12)
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         m = os.path.join(tmp, "master.mp4"); master(a.src, m)
