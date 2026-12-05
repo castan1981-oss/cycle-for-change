@@ -115,8 +115,8 @@ const DEFS = `<svg aria-hidden="true" focusable="false" style="position:absolute
 // —— 1. the hero: the film, the mark, who and what, one primary ——
 // the two films carry their own numbers (tools/hero-film.py --n / --wide-n); bump the one that was recut
 const FILM = {
-  phone: { mp4: "/film/hero-phone-9.mp4", webm: "/film/hero-phone-9.webm", poster: "/film/hero-phone-9", w: 608, h: 1180 },
-  wide: { mp4: "/film/hero-wide-11.mp4", webm: "/film/hero-wide-11.webm", poster: "/film/hero-wide-11", w: 1620, h: 960 },
+  phone: { mp4: "/film/hero-phone-10.mp4", webm: "/film/hero-phone-10.webm", poster: "/film/hero-phone-10", w: 608, h: 1080 },
+  wide: { mp4: "/film/hero-phone-10.mp4", webm: "/film/hero-phone-10.webm", poster: "/film/hero-phone-10", w: 608, h: 1080 },
 };
 // the two-panel film on a landscape screen at 760 and up; the one-frame film on phones and portrait tablets
 const WIDE_Q = "(min-width: 760px) and (min-aspect-ratio: 1/1)";
@@ -510,7 +510,7 @@ const page = `<!doctype html>
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.phone.poster}.avif" media="${PHONE_Q}" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.wide.poster}.avif" media="${WIDE_Q}" fetchpriority="high">
   <link rel="stylesheet" href="/chrome.css?v=${V}">
-  <link rel="stylesheet" href="/home.css?v=${V}-loop6">
+  <link rel="stylesheet" href="/home.css?v=${V}-loop7">
 
   <script type="application/ld+json">
   {
@@ -544,7 +544,7 @@ ${SIGN}
 
 ${CHROME.FOOTER.replace(CHROME.CHROME_JS, "")}
 
-<script src="/home.js?v=${V}" defer></script>
+<script src="/home.js?v=${V}-loop7" defer></script>
 </body>
 </html>
 `;

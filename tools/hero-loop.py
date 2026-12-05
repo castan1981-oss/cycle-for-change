@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cycle for Change: the homepage hero as a loop of Robert's own edit (Dec 4, 2026; phone 9, wide 11).
+"""Cycle for Change: the homepage hero as a loop of Robert's own edit (Dec 4, 2026; phone 10).
 
 Robert, Dec 4, 2026, sending his own 14.6 s vertical cut (1080x1920, 60 fps, made in his editor from the cinematic
 clips of that day): "Can design this to run in a loop for the home page hero and show me before we go live".
@@ -12,17 +12,16 @@ What this does to his file, and nothing else:
   - the editor's watermark (top right, 2.15-3.75 s and 9.6-11.25 s) is filled from the ground around it.
   - 60 fps to 30, full range to video range, no audio, no grade, no speed change.
 
-  phone  608x1180  a tar band the height of the header (100 px), then his frame whole (608x1080). The header sits on
-                   the band, so none of his type is under it. The film fills the first screen edge to edge; the two
-                   Give tiles sit on its foot (.hero--loop in /home.css). Robert, Dec 4, on the first try, where the
-                   film was a block with the buttons in a tar block under it: "Can we not block the hero out like that?"
-  wide   1620x960  his frame three times across, edge to edge, each a third of the loop later than the one before
-                   (0, 4.67 and 9.33 s), so the whole width is the film and the three never show the same shot. Each
-                   panel is his frame at 540 wide, set 68 px down for the header's bar (its foot, all ground, is cut).
+  One film for every screen: hero-phone-<n>, 608x1080, his frame whole, nothing added. The page shows all of it,
+  never cropped and with nothing laid over it, and paints the rest of the first screen in the frame's own ground
+  color as it changes (/home.js reads one corner of each frame; .hero--loop in /home.css), so the film is the whole
+  screen and every button sits clear of it. Robert, Dec 4, on a film block over a tar block: "Can we not block the
+  hero out like that?"; then, on tiles laid over the film: "figure out a way to make that work so that you can see
+  all of the graphic buttons".
 
-  python3 tools/hero-loop.py --src ~/path/his-cut.mov [--out cfc-site/film] [--n 9] [--wide-n 11]
+  python3 tools/hero-loop.py --src ~/path/his-cut.mov [--out cfc-site/film] [--n 10]
 
-writes hero-phone-<n>.* and hero-wide-<wide-n>.* (mp4 H.264 High, webm VP9, poster jpg/webp/avif from frame 0).
+writes hero-phone-<n>.* (mp4 H.264 High, webm VP9, poster jpg/webp/avif from frame 0).
 His file stays out of git. Looked at shot by shot: no car, truck or van; the riders in the group shot are from behind;
 only Robert is recognisable. Run python3 tools/hero-contrast.py after a recut.
 """
@@ -60,15 +59,8 @@ def encode(m, vf, out_dir, base, crf_h, crf_v):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True); ap.add_argument("--out", default=os.path.join(ROOT, "cfc-site", "film"))
-    ap.add_argument("--n", type=int, default=9); ap.add_argument("--wide-n", type=int, default=11)
+    ap.add_argument("--n", type=int, default=10)
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
         m = os.path.join(tmp, "master.mp4"); master(a.src, m)
-        encode(m, f"scale=608:1080:flags=lanczos,pad=608:1180:0:100:color={TAR}", a.out, f"hero-phone-{a.n}", 29, 38)
-        tri = os.path.join(tmp, "tri.mp4"); T = END / 3
-        f = "[0:v]scale=540:960:flags=lanczos,split=5[a][b1][b2][c1][c2];"
-        f += f"[b1]trim={T}:{END},setpts=PTS-STARTPTS[x1];[b2]trim=0:{T},setpts=PTS-STARTPTS[x2];[x1][x2]concat=n=2:v=1[b];"
-        f += f"[c1]trim={2*T}:{END},setpts=PTS-STARTPTS[y1];[c2]trim=0:{2*T},setpts=PTS-STARTPTS[y2];[y1][y2]concat=n=2:v=1[c];"
-        f += f"[a][b][c]hstack=inputs=3,crop=1620:892:0:0,pad=1620:960:0:68:color={TAR}[v]"
-        run(["-i", m, "-filter_complex", f, "-map", "[v]", "-an", "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", tri])
-        encode(tri, "null", a.out, f"hero-wide-{a.wide_n}", 29, 38)
+        encode(m, "scale=608:1080:flags=lanczos", a.out, f"hero-phone-{a.n}", 29, 38)

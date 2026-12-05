@@ -662,28 +662,44 @@ a.strip-cell:focus-visible{outline-offset:6px}
 
 /* —— Dec 4, 2026: the hero as a loop of Robert's own cut (tools/hero-loop.py, .hero--loop). His cut carries its own type
    ("cycle for", "10,000 miles. One year. All on the bike."), so the page's mark and caption are not drawn over it (they
-   stay for screen readers) and there is no scrim. The film is the whole first screen, edge to edge (Robert, on the first
-   try, a film block over a tar block: "Can we not block the hero out like that?"). Phone: his frame whole, never cropped
-   at the sides; the two Give tiles sit on its foot, clear of his type, above the Ride with me bar (which carries Ride
-   with me there; the two quiet links are in #find and #road). Wide: his frame three times across, a third of the loop
-   apart; the tiles and Ride with me sit on the foot of the left one, nothing behind them. —— */
+   stay for screen readers) and there is no scrim. The frame is shown whole, never cropped, nothing laid over it; the rest
+   of the first screen is the frame's own ground color, read from the film frame by frame (/home.js sets --loop-ground;
+   the still's pink until then), so the film is the whole screen and every button sits clear of it on that color
+   (Robert: "Can we not block the hero out like that?", then "so that you can see all of the graphic buttons").
+   Every button is solid, so it reads on pink, pale or ink alike. —— */
+.hero--loop{background:var(--loop-ground,#C18494)}
 .hero--loop .hero-scrim,.hero--loop .hero-in::before{display:none}
 .hero--loop .hero-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hero--loop .hero-poster img,.hero--loop .hero-film{object-fit:contain;object-position:50% 50%}
+.hero--loop .hero-acts--give .hero-ride,.hero--loop .hero-links .link{background:var(--tar);color:var(--paper);border:1px solid rgba(239,237,234,.6)}
+.hero--loop .hero-links .link{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;text-align:center;text-decoration:none;font-size:.8125rem;line-height:1.2}
+.hero--loop .hero-links .link::after{content:none}
+.hero--loop .hero-pause{background:var(--tar)}
+@media (hover:hover){.hero--loop .hero-links .link:hover{background:var(--paper);color:var(--asphalt)}}
+/* phone: header, the frame as big as the room allows, then the buttons: two Give tiles, and one row of three */
 @media (max-width:759px),(max-aspect-ratio:1/1){
-  .hero--loop{min-height:0;height:max(480px,min(100svh,100vw * 1180 / 608))}
-  .hero--loop .hero-in{padding-top:0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
-  .hero--loop .hero-acts{margin-top:0}
-  .hero--loop .hero-ride,.hero--loop .hero-links{display:none}
-  .hero--loop .hero-pause{bottom:auto;top:calc(var(--nav-h) + 12px)}
+  .hero--loop{justify-content:flex-start;min-height:0;height:max(540px,100svh);padding-top:var(--nav-h)}
+  .hero--loop .hero-media{position:relative;inset:auto;z-index:0;flex:1 1 0;min-height:0}
+  .hero--loop .hero-in{flex:0 0 auto;padding-top:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 68px)}
+  .hero--loop .hero-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+  .hero--loop .hero-give{grid-column:1 / -1}
+  .hero--loop .hero-give-a{padding-top:8px}
+  .hero--loop .hero-give-p{font-size:1.0625rem}
+  .hero--loop .hero-give-n{margin-top:4px;font-size:.9375rem}
+  .hero--loop .hero-give-d{display:none}
+  .hero--loop .hero-give-go{margin-top:6px;min-height:32px}
+  .hero--loop .hero-links{display:contents}
+  .hero--loop .hero-acts--give .hero-ride{min-height:44px;padding:6px 8px;justify-content:center;text-align:center}
+  .hero--loop .hero-ride .ridebar-d,.hero--loop .hero-ride .finder-s,.hero--loop .hero-ride .ridebar-go{display:none}
+  .hero--loop .hero-ride-t{flex:0 1 auto}
+  .hero--loop .hero-ride .finder-t{font:700 .8125rem/1.2 var(--display);letter-spacing:0;text-transform:none}
+  .hero--loop .hero-pause{bottom:auto;top:calc(var(--nav-h) + 8px)}
 }
+/* wide: the frame whole at the right, as tall as the screen under the header; the buttons at the foot of the left */
 @media (min-width:760px) and (min-aspect-ratio:1/1){
-  .hero--loop .hero-links{display:none}
-  .hero--loop .hero-acts--give .hero-ride{background:var(--tar);border-color:var(--tar)}
-  .hero--loop .hero-poster img,.hero--loop .hero-film{object-position:50% 0}
+  .hero--loop .hero-media{inset:var(--nav-h) max(var(--gut),calc((100vw - var(--maxw)) / 2 + var(--gut))) 0 auto;aspect-ratio:9 / 16;z-index:0}
+  .hero--loop .hero-in{pointer-events:none}
+  .hero--loop .hero-acts{pointer-events:auto;width:auto;max-width:calc(100% - (100svh - var(--nav-h)) * 9 / 16 - 32px)}
+  .hero--loop .hero-links{gap:8px;padding-block:0}
+  .hero--loop .hero-pause{right:calc(max(var(--gut),calc((100vw - var(--maxw)) / 2 + var(--gut))) + (100svh - var(--nav-h)) * 9 / 16 + 16px)}
 }
-/* from 1200 the tiles and Ride with me run in one row along the foot, under his type in every frame */
-@media (min-width:1200px) and (min-aspect-ratio:1/1){.hero--loop .hero-acts{flex-direction:row;align-items:flex-end}.hero--loop .hero-give{flex:0 0 auto;width:auto}.hero--loop .hero-acts--give .hero-ride{width:auto;min-width:340px}}
-/* a 16:10 laptop is a little narrower than the three frames: fit them to the width (5% at most) instead of cutting the outer two */
-@media (min-width:760px) and (min-aspect-ratio:3/2) and (max-aspect-ratio:27/16){.hero--loop .hero-poster img,.hero--loop .hero-film{object-fit:fill}}
-/* a 4:3 screen can't hold three frames: keep the left two whole and let the third run off the edge */
-@media (min-width:760px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.hero--loop .hero-poster img,.hero--loop .hero-film{object-position:0 0}}

@@ -172,6 +172,25 @@
       shape = s.shape; v.src = s.src; v.preload = "auto"; v.load(); return true;
     }
     v.addEventListener("playing", function () { hero.setAttribute("data-film", "on"); paint(); });
+    /* Dec 4, 2026, .hero--loop: Robert's own cut is shown whole and the rest of the first screen takes the frame's own
+       ground color, frame by frame, so the film is the whole screen with nothing laid over it. One corner of the frame
+       (ground in every shot) is read into a 1px canvas. If that can't happen, the still's pink stays. */
+    if (/\bhero--loop\b/.test(hero.className)) (function () {
+      var c = document.createElement("canvas"), g; c.width = c.height = 1;
+      try { g = c.getContext("2d", { willReadFrequently: true }); } catch (e) {}
+      if (!g) return;
+      var rvfc = "requestVideoFrameCallback" in v, last = "";
+      function read() {
+        if (!v.videoWidth) return;
+        try {
+          var k = v.videoWidth / 608; g.drawImage(v, 8 * k, 56 * k, 8 * k, 8 * k, 0, 0, 1, 1);
+          var d = g.getImageData(0, 0, 1, 1).data, col = "rgb(" + d[0] + "," + d[1] + "," + d[2] + ")";
+          if (col !== last) { last = col; hero.style.setProperty("--loop-ground", col); }
+        } catch (e) {}
+      }
+      function tick() { read(); if (v.paused || v.ended) return; if (rvfc) v.requestVideoFrameCallback(tick); else requestAnimationFrame(tick); }
+      v.addEventListener("playing", tick); v.addEventListener("seeked", read); v.addEventListener("loadeddata", read);
+    })();
     v.addEventListener("pause", paint);
     v.addEventListener("error", function () { hero.setAttribute("data-film", "off"); btn.hidden = true; }, true);
     btn.addEventListener("click", function () {
