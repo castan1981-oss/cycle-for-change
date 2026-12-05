@@ -510,7 +510,7 @@ const page = `<!doctype html>
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.phone.poster}.avif" media="${PHONE_Q}" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.wide.poster}.avif" media="${WIDE_Q}" fetchpriority="high">
   <link rel="stylesheet" href="/chrome.css?v=${V}">
-  <link rel="stylesheet" href="/home.css?v=${V}-loop10">
+  <link rel="stylesheet" href="/home.css?v=${V}-loop11">
 
   <script type="application/ld+json">
   {
@@ -544,7 +544,7 @@ ${SIGN}
 
 ${CHROME.FOOTER.replace(CHROME.CHROME_JS, "")}
 
-<script src="/home.js?v=${V}-loop10" defer></script>
+<script src="/home.js?v=${V}-loop11" defer></script>
 </body>
 </html>
 `;

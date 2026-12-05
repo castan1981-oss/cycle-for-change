@@ -721,3 +721,17 @@ a.strip-cell:focus-visible{outline-offset:6px}
   .hero--loop .hero-pause{right:auto;bottom:auto;left:calc(50% + var(--fw) / 2 + 16px);top:calc(var(--nav-h) + 16px)}
 }
 @media (min-width:760px) and (max-width:1279px) and (min-aspect-ratio:1/1){.hero--loop .hero-ride .finder-s{display:none}}
+/* —— Dec 4, 2026 (Robert, with two phone screenshots of #ride and #today: "these parts need fixed and more integrated").
+   #ride: the plate in the headline is the site's plate (the pink, 2.5° off square), the same one the hero's tiles and
+   #today carry; it was a flat, darker block. On a phone the photo shows him whole (the square cut ran chest to knee),
+   and the three facts sit two up with the last across the full width, so no cell is left empty.
+   #today on a phone: his line starts level with the film and the link ends level with its foot, so the words and the
+   film read as one block with no hole under the link. —— */
+.ridewith-big .plate--big{background:var(--plate);border-radius:.07em;transform:rotate(-2.5deg);transform-origin:0 100%;margin-left:.06em}
+@media (max-width:759px){
+  .ridewith-ph img{aspect-ratio:4/5}
+  .ridewith .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ridewith .facts>div:last-child:nth-child(odd){grid-column:1 / -1}
+  .today-say{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+  .today-line{margin-bottom:var(--s3)}
+}
