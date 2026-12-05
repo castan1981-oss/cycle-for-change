@@ -115,8 +115,8 @@ const DEFS = `<svg aria-hidden="true" focusable="false" style="position:absolute
 // —— 1. the hero: the film, the mark, who and what, one primary ——
 // the two films carry their own numbers (tools/hero-film.py --n / --wide-n); bump the one that was recut
 const FILM = {
-  phone: { mp4: "/film/hero-phone-10.mp4", webm: "/film/hero-phone-10.webm", poster: "/film/hero-phone-10", w: 608, h: 1080 },
-  wide: { mp4: "/film/hero-phone-10.mp4", webm: "/film/hero-phone-10.webm", poster: "/film/hero-phone-10", w: 608, h: 1080 },
+  phone: { mp4: "/film/hero-phone-11.mp4", webm: "/film/hero-phone-11.webm", poster: "/film/hero-phone-11", w: 608, h: 1080 },
+  wide: { mp4: "/film/hero-phone-11.mp4", webm: "/film/hero-phone-11.webm", poster: "/film/hero-phone-11", w: 608, h: 1080 },
 };
 // the two-panel film on a landscape screen at 760 and up; the one-frame film on phones and portrait tablets
 const WIDE_Q = "(min-width: 760px) and (min-aspect-ratio: 1/1)";
@@ -152,7 +152,7 @@ const HERO = `<!-- —— 1. the film. Robert's own footage, cut car-free (tools
       <source media="${WIDE_Q}" srcset="${FILM.wide.poster}.jpg">
       <source type="image/avif" srcset="${FILM.phone.poster}.avif">
       <source type="image/webp" srcset="${FILM.phone.poster}.webp">
-      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="A pink card that reads: cycle for 2027. 10,000 miles. One year. All on the bike." fetchpriority="high">
+      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="A pink card with the cycle for mark that reads: 10,000 miles. One year. All on the bike." fetchpriority="high">
     </picture>
     <video class="hero-film" id="heroFilm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
       data-phone-mp4="${FILM.phone.mp4}" data-phone-webm="${FILM.phone.webm}" data-wide-mp4="${FILM.wide.mp4}" data-wide-webm="${FILM.wide.webm}" data-wide-q="${WIDE_Q}"></video>
@@ -510,7 +510,7 @@ const page = `<!doctype html>
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.phone.poster}.avif" media="${PHONE_Q}" fetchpriority="high">
   <link rel="preload" as="image" type="image/avif" imagesrcset="${FILM.wide.poster}.avif" media="${WIDE_Q}" fetchpriority="high">
   <link rel="stylesheet" href="/chrome.css?v=${V}">
-  <link rel="stylesheet" href="/home.css?v=${V}-loop11">
+  <link rel="stylesheet" href="/home.css?v=${V}-loop12">
 
   <script type="application/ld+json">
   {
@@ -544,7 +544,7 @@ ${SIGN}
 
 ${CHROME.FOOTER.replace(CHROME.CHROME_JS, "")}
 
-<script src="/home.js?v=${V}-loop11" defer></script>
+<script src="/home.js?v=${V}-loop12" defer></script>
 </body>
 </html>
 `;
