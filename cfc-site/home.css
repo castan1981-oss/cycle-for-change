@@ -667,7 +667,7 @@ a.strip-cell:focus-visible{outline-offset:6px}
    the still's pink until then), so the film is the whole screen and every button sits clear of it on that color
    (Robert: "Can we not block the hero out like that?", then "so that you can see all of the graphic buttons").
    Every button is solid, so it reads on pink, pale or ink alike. —— */
-.hero--loop{background:var(--loop-ground,#C18494)}
+.hero--loop{background:var(--loop-ground,#C18495)}
 .hero--loop .hero-scrim,.hero--loop .hero-in::before{display:none}
 .hero--loop .hero-h{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hero--loop .hero-poster img,.hero--loop .hero-film{object-fit:contain;object-position:50% 50%}
