@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "pittsburgh-pa-pittsburgh-critical-mass-second-friday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Ike's Basement Bike Shop event page (ike.bike/event/pgh-critical-mass-2/) still shows only the Jan 9 through May 8, 2026 dates; no dates for June through December 2026 or 2027 are listed on the page. No other web source confirmed the ride is currently running. Manual check: search Instagram for Pittsburgh Critical Mass or visit ike.bike's main calendar for updated fall/winter dates."
+  },
+  {
+    "slug": "san-francisco-ca-hummingbird-fuels-all-watts-welcome-intervals",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Strava event page (watch_url) still shows Oct 6, 2026 — no newer All Watts Welcome event is visible. The Hummingbird Fuels Strava club posted other rides through Nov 13, 2026 (a Sunday 'Bird Ride' and a rainy-day series) but nothing confirms the Tuesday morning interval series at the Golden Gate Bridge is still running. Manual check: join the Hummingbird Fuels Strava club (club 1384021) to view upcoming events, or check @hummingbirdfuels on Instagram for the Tuesday series."
+  },
+  {
+    "slug": "sydney-au-rapha-sydney-wednesday-open-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Both Rapha events pages (events.rapha.cc/rapha-sydney and events.rapha.cc/products/rapha-sydney-wednesday-open-ride) returned 403 on every request for 10+ consecutive weeks. A web search confirms the standing format (every Wednesday, 6:00 am from Taylor Square) but cannot substitute for a confirmed upcoming date. Manual check: visit events.rapha.cc in a browser to book and confirm December dates, or check Rapha Sydney's Instagram or the Rapha clubhouse (content.rapha.cc/gb/en/clubhouses/sydney) for holiday schedule changes."
+  },
+  {
+    "slug": "sioux-falls-sd-fab-saturday-coffee-shop-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-14",
+    "evidence": "FAB's Google Calendar ICS feed (fetched Dec 7, 2026) shows no coffee shop rides in December; December's view lists only a Board Meeting on Dec 8. The November 14, 2026 edition was the final ride of the season, labeled 'Last Call'.",
+    "sources": ["https://calendar.google.com/calendar/ical/c_9e97e7425f490efb1f02f4653925271bbb045868f92abb61edce6c5daf23116a@group.calendar.google.com/public/basic.ics"],
+    "status_note": "The 2026 season wrapped up with the November 14 'Last Call' edition. The ride runs March to October (sometimes November if weather allows) and is expected to resume in March 2027."
+  },
+  {
+    "slug": "anchorage-ak-trek-store-womens-hot-chocolate-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Trek Bicycle Store Alaska's ride page shows the holiday 'Women's Chocolate Milk Ride December Ride' for Monday, December 14, 2026, at 6:30 pm at Abbott Loop Community Park, with the same 1.5-hour format, fat bike fleet, and hot chocolate after (fetched Dec 7, 2026).",
+    "sources": ["https://www.trekstorealaska.com/articles/womens-hot-chocolate-ride-pg1231.htm"]
+  },
+  {
+    "slug": "north-las-vegas-nv-lvvbc-monday-night-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-16",
+    "evidence": "Las Vegas Valley Bicycle Club's Meetup ICS feed (fetched Dec 7, 2026) shows no Monday Night Rides; all upcoming events through January 2027 are Wednesday Morning Rides (8:00 am, ~30 miles) and Sunday rides, consistent with the fall series having ended Nov 23.",
+    "sources": ["https://www.meetup.com/las-vegas-valley-bicycle-club/events/ical/"],
+    "status_note": "The fall 2026 Monday Night Ride series ended Nov 23, 2026. The club's Meetup now shows Wednesday morning and Sunday rides for winter; no spring 2027 Monday Night Ride dates have been posted yet."
+  },
+  {
+    "slug": "queen-creek-az-santan-shredders-shift-into-the-weekend",
+    "outcome": "changed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Santan Shredders' Meetup ICS feed lists 'Shift into the Weekend MTB ride' for Sat Dec 19, 2026 at 8:00 am at San Tan Mountain Regional Park, matching the published seasonal schedule (fetched Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/santan-shredders/events/ical/"],
+    "changes": {
+      "time_local": "8:00 am",
+      "start_hhmm": "08:00",
+      "start_times": [
+        {"from": "2026-09-19", "start_hhmm": "06:00"},
+        {"from": "2026-10-17", "start_hhmm": "07:00"},
+        {"from": "2026-12-19", "start_hhmm": "08:00"}
+      ]
+    }
+  },
+  {
+    "slug": "sydney-au-balmain-bike-bus-wednesday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "No Balmain Bike Bus events appear in the Bike Leichhardt Meetup ICS feed for December 2026 (fetched Dec 7: 9 events, 0 matched). The last in-feed date was Nov 18, 2026 at 7:25 am; the watcher had flagged a time change from our listed 8:00 am to 7:25 am (flag auto-resolved Nov 23). Manual check: visit meetup.com/bike-leichhardt for January 2027 events and confirm whether the ride is still running and at what time."
+  }
+]

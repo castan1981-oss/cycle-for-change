@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "detroit-mi-where-we-at-wednesdays",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-10-28",
+    "evidence": "The Detroit Greenways Coalition's ICS feed (community Google Calendar) shows Where We At Wednesdays weekly Wednesdays from May 6 through Oct 28, 2026 (RRULE UNTIL=20261104T045959Z), and a 2027 series already posted for May 5 to Oct 28, 2027 (feed read Dec 7, 2026).",
+    "sources": ["https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"],
+    "status_note": "The 2026 season ran weekly Wednesdays from May 6 through Oct 28, 2026. The 2027 series is already posted in the same calendar: Wednesdays from May 5 to Oct 28, 2027."
+  },
+  {
+    "slug": "fresno-ca-fresno-cycling-club-lost-lake-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Fresno Cycling Club's Google Calendar feed shows the 2026 Lost Lake series ran biweekly Thursdays with RRULE UNTIL=20261112T075959Z — Nov 12, 2026 was the last date. No 2027 dates are posted. The ride calendar page (fresnocycling.com/Ride-Calendar) loads but the Google Calendar embed did not render future dates. Check the feed or the calendar page in spring 2027 for new Lost Lake dates."
+  },
+  {
+    "slug": "littleton-co-denver-outdoor-adventures-after-work-road-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Denver Outdoor Adventures' Meetup events page (meetup.com/denver-outdoor-fun/events/) shows zero upcoming events as of Dec 7, 2026. The ICS feed has 10 non-cycling events (social gatherings, ski days) through January 2027 and no bike rides since Oct 6, 2026. The specific event page (316589067) shows only the Oct 6 date. Check the Meetup group in spring 2027 — the group may resume cycling events when Colorado weather allows."
+  },
+  {
+    "slug": "long-beach-ca-sundazies-ftwnb-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "SunDazies' Strava club page (strava.com/clubs/1090056) shows an upcoming club event but the details require a Strava login. The only public event page (3533220096756100986) shows Sep 27, 2026. No other public source found with upcoming dates. Log in to strava.com/clubs/1090056 or check the club's Instagram for the next ride date and time."
+  },
+  {
+    "slug": "oakland-ca-waffles-n-wheels-hills-n-sips",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Waffles n Wheels' Strava club page (strava.com/clubs/1000022) shows an upcoming club event but the details require a Strava login. The only public event page (3540447259659379556) shows the Oct 1, 2026 'Hills n Sips Countdown to Dark' event. The ride name suggests it is seasonal — an evening ride that ends when fall darkness makes the 5:30 pm start impractical. Check @wafflesnwheels on Instagram or log in to strava.com/clubs/1000022 to find the next event."
+  },
+  {
+    "slug": "sacramento-ca-sac-wheelmen-tuesday-west-breakfast-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-01",
+    "evidence": "The Sacramento Wheelmen event page (event-6843338) lists the Tuesday West Breakfast Ride for 9 sessions from Dec 1, 2026 to Jan 26, 2027, all at 10:00 AM (PST) from the Westin Hotel parking lot, 4800 Riverside Blvd (fetched Dec 7, 2026).",
+    "sources": [
+      "https://sacwheelmen.wildapricot.org/event-6843338",
+      "https://sacwheelmen.wildapricot.org/Ride-Calendar/"
+    ],
+    "changes": {
+      "schedule": "Every Tuesday; 9:00 am in fall, 10:00 am in winter. The club posts rides in 8–9 week blocks on sacwheelmen.wildapricot.org/Ride-Calendar/ — check there for the current time and route.",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "start_times": [
+        { "from": "2026-12-01", "start_hhmm": "10:00" }
+      ]
+    }
+  },
+  {
+    "slug": "brooklyn-ny-times-up-prospect-park-moon-and-magic-hour-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Times Up! calendar (times-up.org/calendar/) and ICS feed show no Prospect Park Moon & Magic Hour Ride after Oct 31, 2026; the December 2026 through March 2027 calendar shows only Fix Your Own Bike Workshop, Wednesday Night Skate, Thursday Social Bikeride, and yoga. The specific event page (moon-magic-hour-ride-8) shows only the Oct 31 date. The ride runs a few times per year (May, June, Oct confirmed in 2026). Check times-up.org/calendar/ in January or February for the next posting."
+  },
+  {
+    "slug": "oakland-ca-air-cc-wxmns-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "AIR cc's website (aircc.org/group-rides) describes the WXMNS ride in general terms (6:30–8:00 AM, alternating climbing and flat routes, Rockridge BART) but gives no upcoming dates and says 'MORE DETAILS CAN BE FOUND ON OUR STRAVA PAGE.' The Strava club (strava.com/clubs/1008989) shows an upcoming event that requires login. The most recent public Strava event was Apr 9, 2026. Log in to strava.com/clubs/1008989 or check @a.i.r_cc on Instagram for the next WXMNS date."
+  }
+]

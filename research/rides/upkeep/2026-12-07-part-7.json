@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "missoula-mt-thursday-night-mountain-bike-group",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "thursdaynightmtbr.org has had a TLS certificate error (cert issued for *.user.fm, not the domain) since Sept 30, 2026. Rides in May and June 2026 appear on Missoula Underground (missoulaunderground.com/mugevents/category/cycling/bicycle-club-rides/), confirming the group was active in 2026. No December 2026 rides are listed there, consistent with the group's stated pattern of switching to winter hiking/skiing in December and returning to bikes in March. Try the Missoula Underground bicycle club rides calendar in March 2027; the SSL cert on thursdaynightmtbr.org also needs fixing."
+  },
+  {
+    "slug": "philadelphia-pa-bcp-sunny-sunday-d-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "phillybikeclub.org returns a Cloudflare challenge for 11 consecutive Monday runs; WebFetch also returns 403. The BCP hosted a National Ride a Bike Day event at the same Azalea Garden start in May 2026, confirming the club is active, but the specific weekly Sunny Sunday D Ride calendar cannot be reached by any automated method. Try opening phillybikeclub.org/bcpdo/ride/calendarweekly in a browser, or contact the club at info@phillybikeclub.org."
+  },
+  {
+    "slug": "phoenix-az-downtempo-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "DTPHX.org page for the Phoenix Down Tempo Ride lists upcoming dates Monday Dec 7, Dec 14, Dec 21, Dec 28, 2026 at 8 pm, same location (Civic Space Park, 424 N Central Ave) and same description (fetched Dec 7, 2026).",
+    "sources": ["https://dtphx.org/do/phoenix-down-tempo-ride"]
+  },
+  {
+    "slug": "portland-me-gear-hub-thursday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "portlandgearhub.org/events says 'No Upcoming events'; the site now prominently features XC ski and snowshoe rentals (Bike Rentals replaced by XC Ski Rental in the nav since Oct 5, 2026). No Thursday group ride listing or seasonal break announcement found. The ride likely resumes in spring; check the events page around April."
+  },
+  {
+    "slug": "san-diego-ca-shewolves-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The watch URL (sandiegomagazine.com) has returned 403 since Nov 16, 2026. The host has no website; all current scheduling goes through Instagram. Check @sd_shewolves on Instagram directly for the next ride date."
+  },
+  {
+    "slug": "wilmington-de-wcbc-north-wilmington-flat-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "WCBC is active (news posts dated Dec 3, 2026 on the homepage) but the December 2026 ride calendar (huntcal.com/cal/view/WCBC/WCBC) shows no Tuesday rides — only Wednesday Castle Trail Night Rides (6 pm), one Thursday morning ride, and Saturday events. The SignUpGenius club-led rides page lists only the Castle Trail Night Ride 2026 and Canal North - Gravel Roads 2026. The Tuesday evening flat ride appears to be a seasonal warm-weather ride. Check the HuntCal calendar in spring, or the club homepage at whiteclaybicycleclub.org."
+  },
+  {
+    "slug": "columbia-sc-cola-wtfnb-cyclists-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Cola Town Bike Collective website (colatownbikes.com) has no mention of this ride. The City of Columbia listing (columbiasc.gov/event/cola-women-trans-femme-non-binary-rides/) shows only a May 6 event flagged as part of National Bike Month (passed). That page says to follow @Cola_WTFNB_Cyclist on Instagram for updates. Check that Instagram account for the current schedule."
+  },
+  {
+    "slug": "costa-mesa-ca-lillordag-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "cmabs.org/events shows the last Lillördag event as May 21, 2025 — no Lillördag events listed for June–December 2025 or any month in 2026. No dedicated Lillördag website or Instagram found in web search. Check @cmbetterstreets on Instagram for whether Wednesday night rides have resumed, or search for a Lillördag Costa Mesa social account."
+  }
+]

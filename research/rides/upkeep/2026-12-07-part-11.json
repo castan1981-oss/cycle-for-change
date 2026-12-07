@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "fort-wayne-in-3rvs-monday-morning-meandering",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": null,
+    "evidence": "Three Rivers Velo Sport's weeknight rides page still lists Monday Morning Meandering and Musings at 10:00 AM, E pace 8–12 mph, start location varies; the watcher's time-missing flag was a false positive — all three ride listings remain in the page body (fetched Dec 7, 2026).",
+    "sources": ["https://www.3rvs.com/ride-schedules/weeknight-rides"]
+  },
+  {
+    "slug": "fort-wayne-in-3rvs-wednesday-d-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": null,
+    "evidence": "Three Rivers Velo Sport's weeknight rides page still lists the Wednesday D Ride at 6:15 PM from Huntertown or Arcola Elementary, D pace 14–15 mph; the time-missing flag was a false positive (fetched Dec 7, 2026).",
+    "sources": ["https://www.3rvs.com/ride-schedules/weeknight-rides"]
+  },
+  {
+    "slug": "fort-wayne-in-3rvs-wednesday-short-and-sweet-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": null,
+    "evidence": "Three Rivers Velo Sport's weeknight rides page still lists the Short & Sweet Ride at 6:00 PM from Veterans War Memorial (2122 O'Day Rd, Fort Wayne), B/C pace; the time-missing flag was a false positive (fetched Dec 7, 2026).",
+    "sources": ["https://www.3rvs.com/ride-schedules/weeknight-rides"]
+  },
+  {
+    "slug": "glen-allen-va-raba-ashland-breakfast-club-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "RABA's weekly rides page for December 2026 lists the Ashland Breakfast Club (ABC) Ride at RF&P Park, Saturdays at 9 am, 20–40+ miles, with nine named December leaders; the schedule-text-changed flag reflects the page's monthly leader update, not any change to the ride (fetched Dec 7, 2026).",
+    "sources": ["https://www.raba.org/weekly-rides/"]
+  },
+  {
+    "slug": "grand-ledge-mi-tcba-saturday-z-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The TCBA future-events calendar shows no Z Rides after October 31, 2026 — only a December board meeting, a holiday party, and 2027 tours (NorthWest Tour June, SummerTour July). The ride is likely on a Michigan winter break, but the record says year-round and no return date is posted. Check biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future in spring 2027 for new Grand Ledge Z Ride dates."
+  },
+  {
+    "slug": "greenville-sc-bike-and-tri-saturday-shop-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Greenville Bike & Tri's events page lists the GVL Bike & Tri Shop Ride as \"Saturdays at 8AM, 2 hour 30 mile ride, A & B groups\" in the recurring rides section alongside December 2026 events; the schedule-text-changed flag reflects the dated events rolling from October to December, not any change to the shop ride (fetched Dec 7, 2026).",
+    "sources": ["https://www.greenvillebikeandtri.com/articles/events-rides-pg1190.htm"]
+  },
+  {
+    "slug": "hamburg-de-critical-mass-hamburg-last-friday",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-27",
+    "evidence": "The criticalmass.in API records the November 27, 2026 Critical Mass Hamburg with 265 estimated participants at Telemichel/Fernsehturm; the December 25, 2026 ride (\"Critical X-Mass Hamburg\") is listed at Fischmarkt on the same schedule (fetched Dec 7, 2026).",
+    "sources": [
+      "https://criticalmass.in/hamburg",
+      "https://criticalmass.in/api/ride?citySlug=hamburg&year=2026&month=11",
+      "https://criticalmass.in/api/ride?citySlug=hamburg&year=2026&month=12"
+    ]
+  },
+  {
+    "slug": "harrisburg-pa-hbc-owens-sunday-sociable",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Owen's Sunday Sociable does not appear on the HBC ClubExpress calendar for November or December 2026, and no future instances are visible in an extended forward search. The time-missing flag has been active since November 2. The club runs other December rides but not this one. Check harrisburgbicycleclub.org/content.aspx?page_id=4001&club_id=750678 in spring 2027 to see whether the ride resumes; the club's rides page (page_id=4007) requires a member login."
+  }
+]
