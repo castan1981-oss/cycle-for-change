@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "fresno-ca-fresno-cycling-club-lost-lake-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Fresno Cycling Club's Google Calendar ICS (1,817 events total) has no Lost Lake dates listed after October 29, 2026; five other club rides appear in November but Lost Lake has no future instances posted (fetched Nov 30, 2026)."
+  },
+  {
+    "slug": "grand-junction-co-cyclepaths-group-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The GJ CyclePaths Meetup ICS lists only social events through January 2027 (pickleball, cribbage, book club, Palisade Christmas Parade, Hartman's Rocks winter weekend) — no group bike rides; the time-missing flag for 9:00 am remains unresolved."
+  },
+  {
+    "slug": "highlands-ranch-co-hrcc-masters-thursday-coffee-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The HRCC Masters Meetup shows 0 upcoming events; the ICS has one event (Dec 1, Tuesday at Sterling Ranch/Trailmark, 9:30 am) that is not the Thursday Coffee Ride from Mike's Bikes."
+  },
+  {
+    "slug": "littleton-co-denver-outdoor-adventures-after-work-road-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Denver Outdoor Adventures Meetup ICS lists only winter activities through January 2027 (Keystone ski days, Friday night socials) — no Tuesday bike rides; the group appears to be in its winter season."
+  },
+  {
+    "slug": "phoenix-az-global-bikes-ahwatukee-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The Global Bikes Meetup ICS (10 events) lists weekend rides at Chandler and Gilbert and two evening clinics but no Wednesday Ahwatukee Climbing Circuit rides after November 11, 2026."
+  },
+  {
+    "slug": "sioux-falls-sd-fab-saturday-coffee-shop-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-14",
+    "evidence": "FAB's Google Calendar ICS lists 'FAB Saturday Coffee Shop Ride - Last Call' on November 14, 2026, and shows no Coffee Shop Rides in December or later; the next event on the calendar is Sioux Falls Global Fatbike Day (Dec 5) (fetched Nov 30, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/c_9e97e7425f490efb1f02f4653925271bbb045868f92abb61edce6c5daf23116a@group.calendar.google.com/public/basic.ics"
+    ],
+    "status_note": "The last Coffee Shop Ride of 2026 was November 14, billed as 'Last Call.' The stated season is March through October; the ride is expected back in spring 2027."
+  },
+  {
+    "slug": "tucson-az-gaba-el-tour-training-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-15",
+    "evidence": "GABA's Meetup ICS lists a December club meeting, Toy Ride and Boxing Day Metric but no El Tour training rides; El Tour de Tucson 2026 was held November 21, ending the 11-week training series (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.meetup.com/bikegaba/events/ical/"
+    ],
+    "status_note": "The 11-week El Tour de Tucson training series ended with El Tour on November 21, 2026. The ride is expected to return in late August 2027, about 11 weeks before El Tour 2027."
+  },
+  {
+    "slug": "york-pa-york-bicycling-gung-ho-tuesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The York Bicycling Meetup shows 0 upcoming events for logged-out users; the ICS has only a Thursday gravel ride (Dec 3 at Dallastown Intermediate, 6 pm), not the Tuesday Gung Ho B+/A- ride from Cousler Park."
+  }
+]

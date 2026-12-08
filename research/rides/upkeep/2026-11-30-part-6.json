@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "north-las-vegas-nv-lvvbc-monday-night-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-16",
+    "evidence": "LVVBC's Meetup ICS feed shows only Wednesday and Sunday rides for December 2026 and January 2027; no Monday Night Ride events appear after the Nov 23 series end date (feed fetched Nov 30, 2026).",
+    "sources": ["https://www.meetup.com/las-vegas-valley-bicycle-club/events/ical/"],
+    "status_note": "The November 2026 Monday Night Ride Meetup series ran through Nov 23 as scheduled; no winter series has been posted. The club continues other rides (Sundays, Wednesdays). The spring series will appear at meetup.com/las-vegas-valley-bicycle-club/events/."
+  },
+  {
+    "slug": "oakland-ca-bike-east-bay-slowkland",
+    "outcome": "changed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-24",
+    "evidence": "Bike East Bay's ICS calendar feed listed Slowkland for Tue Nov 24, 2026 at 5:30 pm from Lake Merritt BART; the event description confirms 'monthly after-work slow-paced bike ride the last Tuesday of the month' (seen in feed Nov 23, 2026).",
+    "sources": ["https://bikeeastbay.org/events/?ical=1"],
+    "promote_feed": true,
+    "changes": {
+      "refresh": {
+        "watch_url": "https://bikeeastbay.org/events/",
+        "feed_url": "https://bikeeastbay.org/events/?ical=1"
+      }
+    }
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "thebendmag.com article is from August 2022 and returns 403 for automated checks; Instagram @getccled is their primary current channel but isn't machine-readable. No dated 2026 source found."
+  },
+  {
+    "slug": "madison-wi-madison-queer-bike-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "ourliveswisconsin.com article is from May 2024; no dated 2026 signal found. Instagram @madisonqueerbikeride is their primary channel but isn't machine-readable."
+  },
+  {
+    "slug": "missoula-mt-thursday-night-mountain-bike-group",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "thursdaynightmtbr.org has an SSL certificate mismatch (cert is for user.fm, not this domain). The alternative source mtalphacycling.org/local-group-rides.html returns 404. Last confirmed rides were May 2026 from missoulaunderground.com search results. The ride is seasonal (spring through fall); check thursdaynightmtbr.org and facebook.com/group.php?gid=150671295989 in spring."
+  },
+  {
+    "slug": "philadelphia-pa-bcp-sunny-sunday-d-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "phillybikeclub.org/bcpdo/ride/calendarweekly returns 403 on every automated and manual request; no dated 2026 schedule found in search results. Call the club or visit phillybikeclub.org directly."
+  },
+  {
+    "slug": "phoenix-az-downtempo-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "dtphx.org lists the Phoenix Downtempo Ride for Mondays at 8pm from Civic Space Park, 424 N Central Ave, with dates through Dec 28, 2026 (fetched Nov 30, 2026).",
+    "sources": ["https://dtphx.org/do/phoenix-down-tempo-ride"]
+  },
+  {
+    "slug": "portland-me-gear-hub-thursday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "portlandgearhub.org/events shows 'No Upcoming Events' (fetched Nov 30, 2026); no Thursday group ride found on any source for 2026. Call the shop at (207) 761-7632 or email pghinfo@ketchaoutdoors.org to confirm whether Thursday rides are still running."
+  }
+]

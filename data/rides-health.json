@@ -15205,13 +15205,19 @@
      "since": "2026-10-26",
      "detail": "the schedule text on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0 changed",
      "was": "nke Fish Ladder · Pace: 15-17 MPH · Sprints: 2 (Optional with Regroup) · ** LIGHTS REQUIRED FOR THIS RIDE ** · This ride is a NO DROP ride! Helmets are REQUIRED on all TCBA rides. After ride hangout at Ozone’s Brew House. · RWGPS: https://ridewithgps.com/trips/337953419 · add_circle_outline Add To Device · visibility View · Saturday · 31 · Saturday 9:30 a.m…",
-     "now": "· St.Joseph · Washtenaw · Wayne · Wexford · Title · Description · Only show events with available capacity · Dates · From · To · Search · Reset · Future Events · December, 2026 · Tuesday · 8 · TCBA Board Meeting · Zoom meeting · Tue, Dec 8, 2026 at 6:30 PM · More Info · Less Info · Meeting via Zoom · add_circle_outline Add To Device · visibility View · Sund…"
+     "now": "· St.Joseph · Washtenaw · Wayne · Wexford · Title · Description · Only show events with available capacity · Dates · From · To · Search · Reset · Future Events · December, 2026 · Tuesday · 8 · TCBA Board Meeting · Zoom meeting · Tue, Dec 8, 2026 at 6:30 PM · More Info · Less Info · Meeting via Zoom · add_circle_outline Add To Device · visibility View · Sund…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "time-missing",
      "severity": "amber",
      "since": "2026-11-16",
-     "detail": "9:30 am no longer appears on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0"
+     "detail": "9:30 am no longer appears on http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -17270,7 +17276,10 @@
      "code": "unreachable",
      "severity": "amber",
      "since": "2026-10-19",
-     "detail": "no page for this ride has loaded for 10 runs (403)"
+     "detail": "no page for this ride has loaded for 10 runs (403)",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -19119,7 +19128,10 @@
      "since": "2026-11-09",
      "detail": "the schedule text on https://cascade.org/rides-events/ride-event-search changed",
      "was": "· (4) · Mercer Island · (2) · Kirkland · (5) · Kenmore · (8) · Bothell · (4) · Image · Free Group Ride · Ride Series · Registrations are closed · Monday, Nov. 2 2026 • 10:00 am · - 2:00 pm · MUMPS- Clockwise Medina, Mercer Island, N. Seattle Loop **STANDARD TIME** (Brisk) · 2,900 ft. · • 48.00 mi. · • Kenmore · Image · Free Group Ride · Ride Series · Regist…",
-     "now": "attle · (1) · Kirkland · (3) · Kenmore · (2) · Bothell · (3) · Bellevue · (2) · Image · Free Group Ride · Ride Series · Registrations are closed · Monday, Dec. 7 2026 • 10:00 am · - 2:30 pm · MUMPS- Clockwise Medina, Mercer Island, N. Seattle Loop (Moderate) · 3,000 ft. · • 49.00 mi. · • Kenmore · Image · Free Group Ride · Ride Series · Registration Now Ope…"
+     "now": "attle · (1) · Kirkland · (3) · Kenmore · (2) · Bothell · (3) · Bellevue · (2) · Image · Free Group Ride · Ride Series · Registrations are closed · Monday, Dec. 7 2026 • 10:00 am · - 2:30 pm · MUMPS- Clockwise Medina, Mercer Island, N. Seattle Loop (Moderate) · 3,000 ft. · • 49.00 mi. · • Kenmore · Image · Free Group Ride · Ride Series · Registration Now Ope…",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "end-words",
@@ -28493,13 +28505,19 @@
      "since": "2026-11-30",
      "detail": "the schedule text on https://bikeeastbay.org/event/slowkland-6/ changed",
      "was": "… be accompanied by an adult. · This ride will hig",
-     "now": "… be accompanied by an adult. · This ride will hig"
+     "now": "… be accompanied by an adult. · This ride will hig",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     },
     {
      "code": "event-date-past",
      "severity": "amber",
      "since": "2026-11-30",
-     "detail": "the host's page dates this ride Tue Sep 29, 2026, which has passed; it may not be running now"
+     "detail": "the host's page dates this ride Tue Sep 29, 2026, which has passed; it may not be running now",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [
@@ -40127,7 +40145,10 @@
      "code": "unreachable",
      "severity": "amber",
      "since": "2026-10-19",
-     "detail": "no page for this ride has loaded for 10 runs (403)"
+     "detail": "no page for this ride has loaded for 10 runs (403)",
+     "resolved": true,
+     "resolved_at": "2026-11-30",
+     "resolved_by": "re-check"
     }
    ],
    "urls": [

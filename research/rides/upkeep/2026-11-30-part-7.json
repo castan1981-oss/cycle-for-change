@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "san-diego-ca-shewolves-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (sandiegomagazine.com) is behind a Cloudflare bot wall and returns a JavaScript challenge; a second SD Magazine article (July 2024) confirms Thursday nights at 7:15 pm from the Bea Evenson Fountain, but that is 16 months old. No accessible 2026 signal found. Instagram @sd_shewolves is the host's live channel; a person can check it directly, or view the SD Magazine article in a browser."
+  },
+  {
+    "slug": "birmingham-al-le-tour-de-ham",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Le Tour de Ham's Strava club (strava.com/clubs/332778) states 'Every Tuesday evening at 6:00 - Roll at 6:15 (Check Facebook Group for current starting location)' and lists 459 members with an Upcoming Club Event (fetched Nov 30, 2026).",
+    "sources": ["https://www.strava.com/clubs/332778"]
+  },
+  {
+    "slug": "brooklyn-ny-dawn-patrol-prospect-park",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (legday.substack.com) has been a 403 bot wall for 9 runs. The article (Jun 11, 2025) is accessible via curl and confirms every Thursday at 6:45 am from Grand Army Plaza, but it is 17 months old and a secondary source; no signal from the last 3 months. Instagram @dawnpatrol.pp is the host's live channel; a person can check it directly."
+  },
+  {
+    "slug": "brooklyn-ny-nightcap-monday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (queeronthestreet.substack.com) has been a 403 bot wall for 9 runs; the article (Apr 13, 2026 newsletter) is readable via curl and lists the NightCAP ride at 6:45 pm every Monday, but that is a third-party newsletter from 7.5 months ago and outside the 3-month window. The ride record notes season spring–fall; it may be on a winter pause. Instagram @nightcap_brooklyn is the host's live channel for start-location updates."
+  },
+  {
+    "slug": "columbia-sc-cola-wtfnb-cyclists-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Cola Town Bike Collective's homepage (colatownbikes.com) no longer shows the WTFNB ride or any ride schedule. The Columbia city government ICS calendar confirms the ride ran on May 6, 2026 at 6:30 pm at 711 Elmwood Ave (fetched Nov 30, 2026), but that is 7 months old and listed under National Bike Month; no November date found. Instagram @cola_wtfnb_cyclists is the host's live channel; a person can call the collective at 803-216-5106 or check their Instagram."
+  },
+  {
+    "slug": "emporia-ks-babes-on-bikes-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (visitemporia.com) has been a 403 bot wall for 9 runs; WebFetch also returns 403. The group appears active in 2026 (served food at Hot Laps in August 2026), but no accessible Wednesday ride schedule found. Facebook @BabesOnBikesEmporia is the host's main channel. A person could also call a local shop: High Gear Cyclery, Gravel City Adventure & Supply Company, or Eclectic Bikes."
+  },
+  {
+    "slug": "nashville-tn-music-city-dope-pedalers-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (nashvillescene.com) has been a 429 rate-limited bot wall for 4 runs. Walk Bike Nashville page also returns 403. A 2022 article (urbaanite.com) gives the meeting spot as The Local Distro, which may differ from our record's Frankie Pierce Park. No confirmed 2026 Friday ride schedule found. Instagram @musiccitydopepedalers is the host's live channel; a person can check it directly."
+  },
+  {
+    "slug": "nashville-tn-shelby-ave-bicycle-tuesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Watch URL (ma.to/venue/shelbybicycle) now shows 'No dates announced right now' with the last past event on Tue May 19, 2026 (6+ months ago). The shop's own website (greenfleetbikes.com) does not mention the Tuesday ride. The Strava club (strava.com/clubs/464369) lists an 'Upcoming Club Event' but requires login to see details. Instagram @shelbybicycle or calling the shop at (615) 924-3274 would be the most direct way to confirm the ride is still running."
+  }
+]

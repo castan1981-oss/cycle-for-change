@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The old rides page (pg439.htm) has been 404 since Sep 30, 2026; the shop migrated to a Shopify site (thebikeline.com) with no group rides listed — only a RideWithGPS route library under /pages/local-rides. No Tuesday/Thursday 7 pm ride schedule found anywhere on the new site. Check @bikelineindiana on Instagram or call the shop at (317) 253-2611."
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "hawaiicyclingclub.com/weekly-rides.html has been 404 since Nov 16, 2026. The HCC homepage and events page list only club racing events (time trials, gran fondos), not weekly group rides. No other source for the recreational rides found on the site. Check the Hawaii Cycling Club Facebook group or contact HCC through hawaiicyclingclub.com."
+  },
+  {
+    "slug": "san-diego-ca-moment-bicycles-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The rides page at momentbikes.com/events/moment-san-diego-bike-rides-pg369.htm now redirects to 404 as of Nov 30, 2026 (was confirmed Nov 23). The site's Local Cycling section has no group ride schedule. No new URL found. Check @momentbicycles on Instagram or text/call the shop at (858) 434-8449."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "touchgrassdc.com has had DNS failures for 6+ weeks (since Oct 26). dcbikeparty.com resolves but its SSL certificate expired Sep 2025 and the page can't load. The ride has no website reachable today; only Facebook and Instagram are listed. Check @dcbikeparty on Instagram or the DC Bike Party Facebook page for current ride dates."
+  },
+  {
+    "slug": "albuquerque-nm-nmts-saturday-easy-group-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "status_note": "Back March 6, 2027; the NMTS weekly rides page says so.",
+    "evidence": "NMTS's weekly rides page lists the Saturday Easy Group Ride as 'RESUMES March 6, 2027' at 9:00 am from the Alameda Open Space Parking Lot (fetched Nov 30, 2026)."
+  },
+  {
+    "slug": "bellingham-wa-mount-baker-bicycle-club-saturday-donut-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Mount Baker Bicycle Club's calendar lists the Saturday Donut Ride on Nov 7, 14, 21, 28 and Dec 5, 2026, 7:30 am from Trek Bellingham; the 'CANCELED' in the watcher's flag refers to the Wednesday Workout Trail Ride on Nov 25 (Thanksgiving), not the Saturday ride (fetched Nov 30, 2026).",
+    "sources": ["https://www.mtbakerbikeclub.org/content.aspx?page_id=4001&club_id=608345"]
+  },
+  {
+    "slug": "bellingham-wa-mount-baker-bicycle-club-saturday-gravel-ride-series",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-24",
+    "status_note": "No dates listed after Oct 24, 2026; the club event page says the series runs first and third Saturdays beginning June 6.",
+    "evidence": "Mount Baker Bicycle Club's calendar shows no Saturday Gravel Ride Series dates in November or December 2026; the event page says the series runs first and third Saturdays beginning June 6, and registration is closed for all posted dates (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=4001&club_id=608345",
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=4091&club_id=608345&item_id=2996481&event_date_id=490868"
+    ]
+  },
+  {
+    "slug": "bellingham-wa-mount-baker-bicycle-club-wednesday-trail-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Mount Baker Bicycle Club's weekly rides page says the Wednesday Winter Trail Ride is 'Running now · fall and winter,' meeting 5:45 pm, rolling 6:00 pm from the Depot Market parking lot; the calendar shows Dec 2, 2026; the Nov 25 CANCELED entry was a one-time Thanksgiving cancellation (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=4001&club_id=608345",
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=22&club_id=608345&module_id=249583"
+    ]
+  }
+]

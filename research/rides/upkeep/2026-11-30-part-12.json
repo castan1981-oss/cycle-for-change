@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "issaquah-wa-cascade-issaquah-social",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Cascade's free group rides calendar (cascade.org/rides-events/ride-event-search, fetched Nov 30, 2026) shows no upcoming Issaquah Social dates across both pages of results; Issaquah does not appear in the location filter. The Oct 1 and Oct 8, 2026 events are past. Cascade posts individual ride events weekly; check the search page for new Thursday Issaquah dates."
+  },
+  {
+    "slug": "knoxville-tn-two-bikes-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Two Bikes' community page (twobikes.org/community, fetched Nov 30, 2026) shows no upcoming Bike Party dates. The last actual Bike Party was Sep 25, 2026; Oct 30 was explicitly 'in lieu of a Bike Party.' No November Bike Party (last Friday, Nov 27) or December dates are posted. Check twobikes.org/community for new dates."
+  },
+  {
+    "slug": "knoxville-tn-two-bikes-coffee-outside",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-08",
+    "evidence": "Two Bikes' community page (twobikes.org/community, fetched Nov 30, 2026) lists Coffee Outside for Sunday Nov 8, 2026 at 9:00 am from Two Bikes, 118 S. Central St., wheels down at 9:15 am, ride to Gay St. bridge \u2014 same schedule.",
+    "sources": [
+      "https://twobikes.org/community"
+    ]
+  },
+  {
+    "slug": "lansing-mi-tcba-monday-night-b-ride-old-town-dewitt",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-26",
+    "evidence": "TCBA's ClubExpress calendar (biketcba.org, fetched Nov 30, 2026) shows only a Dec 8 board meeting, Dec 13 holiday party, and board meetings in Jan and Feb 2027 \u2014 no Monday Night B Rides in upcoming events.",
+    "status_note": "Club calendar shows no Monday Night B Rides after Oct 26, 2026. The 2026 season ended in late October. No 2027 season dates are posted yet. Check biketcba.org in spring for the new season schedule.",
+    "sources": [
+      "http://www.biketcba.org/content.aspx?page_id=4001&club_id=604795&action=cira&vm=Future&sif=0"
+    ]
+  },
+  {
+    "slug": "lisle-il-elmhurst-bicycle-club-lisle-early-bird",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-28",
+    "evidence": "EBC's ClubExpress calendar (elmhurstbc.clubexpress.com, fetched Nov 30, 2026) shows no Lisle Early Bird rides in upcoming events; page content is unchanged from the Nov 23 check, with no 5:30 am Lisle rides listed for November or December 2026.",
+    "status_note": "The EBC calendar shows no Lisle Early Bird rides after Oct 28, 2026. The ride was listed only through that date. No 2027 season dates posted yet. Check elmhurstbc.clubexpress.com in spring.",
+    "sources": [
+      "https://elmhurstbc.clubexpress.com/content.aspx?page_id=4001&club_id=695056&action=cira&vm=Future&sif=0"
+    ]
+  },
+  {
+    "slug": "london-gb-ealing-cycling-campaign-womens-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-29",
+    "evidence": "Ealing Cycling Campaign's events page (ealingcycling.org.uk/p/events.html, fetched Nov 30, 2026) states Women of ECC rides on Sundays Nov 22, Nov 29, and Dec 13, 2026, from Ealing Town Hall, with booking through the LCC website.",
+    "sources": [
+      "https://www.ealingcycling.org.uk/p/events.html"
+    ]
+  },
+  {
+    "slug": "london-gb-richmond-park-velo-saturday-new-members-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Richmond Park Velo's Meetup group (meetup.com/richmond-park-velo-cycling-club/, fetched Nov 30, 2026) lists 'New Members - Wisley/Ripley' as an upcoming event for Saturday Dec 5, 2026 at 9:20 AM GMT \u2014 same route and time as the schedule.",
+    "sources": [
+      "https://www.meetup.com/richmond-park-velo-cycling-club/"
+    ]
+  },
+  {
+    "slug": "london-gb-richmond-park-velo-wednesday-evening-laps",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Richmond Park Velo's weekly-rides page (richmondparkvelo.com/weekly-rides/, fetched Nov 30, 2026) lists 'Wednesdays 6:20pm \u2013 Meet the Members Laps \u2013 hosted by Nic and Marelise' with no seasonal caveat.",
+    "sources": [
+      "https://richmondparkvelo.com/weekly-rides/"
+    ]
+  }
+]
