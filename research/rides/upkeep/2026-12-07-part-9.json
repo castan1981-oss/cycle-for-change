@@ -1,0 +1,63 @@
+[
+  {
+    "slug": "albany-ny-mhcc-sunday-morning-wake-up-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "MHCC's public ride schedule (fetched Dec 7, 2026) shows only one upcoming ride: Wednesday Dec 9 (Wednesday Morning Casual). No Sunday rides are listed in the current 2-week window. The page shows ~2 weeks ahead and may not post Sunday rides in the winter off-season. Original evidence noted '8:00am start time for the rest of the riding season' (Oct 2026). Check the MHCC public ride schedule at mohawkhudsoncyclingclub.org/rides/public in spring (around April 2027) when the season typically resumes."
+  },
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "MHCC's public ride schedule (fetched Dec 7, 2026) shows only one upcoming ride: Wednesday Dec 9 (Wednesday Morning Casual). No Women on Wheels rides are listed in the current 2-week window. This irregular ride is posted one at a time; the absence of WOW listings in December may indicate a winter break. Check the MHCC public ride schedule at mohawkhudsoncyclingclub.org/rides/public in spring for the next Women on Wheels posting."
+  },
+  {
+    "slug": "ankeny-ia-kyles-bikes-wednesday-night-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Kyle's Bikes' weekly rides page (now at kylesbikes.com/pages/weekly-rides, the old URL redirects there) says Wednesday night rides run 'Every Wednesday Night · Spring through Fall'; no Wednesday rides are listed for winter (fetched Dec 7, 2026).",
+    "sources": ["https://kylesbikes.com/pages/weekly-rides"],
+    "status_note": "Rides run spring through fall. Back when Kyle's Wednesday nights resume, typically around March or April. The ride page has moved to kylesbikes.com/pages/weekly-rides."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Trek Bicycle Auburn's December 2026 events calendar lists multiple CAMP events (Tuesday Night Ride, Thursday Night Dirtbags, CAMP Ladies Ride) but no Super Sunday Ride; the ride last appeared on the Oct 11 calendar entry. The December listing includes no Super Sunday for Dec 7, 14, 21 or 28 (fetched Dec 7, 2026). Check camp-sorba.org (behind Cloudflare — try WebFetch) or CAMP's Facebook page for whether the Super Sunday Ride runs in December and January."
+  },
+  {
+    "slug": "austin-tx-atx-bikes-crank-n-drank",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "ATX Bikes' Rides & Events page lists Crank 'N Drank as a 'South Austin Trail Network Tuesday evening tradition. Wheels down at 6pm' with four pace groups; the only page change since October was store hours (fetched Dec 7, 2026).",
+    "sources": ["https://www.atxbikes.com/articles/rides-events-pg207.htm"]
+  },
+  {
+    "slug": "bellingham-wa-mount-baker-bicycle-club-wednesday-trail-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Mount Baker Bicycle Club's weekly rides page lists the Wednesday Winter Trail Ride as 'Running now · fall and winter,' meeting 5:45 pm and rolling at 6:00 pm from the Depot Market parking lot; the December 2026 calendar shows Wednesday rides on Dec 2, 9, 16 (Holiday Lights Edition), 23 and 30 (fetched Dec 7, 2026).",
+    "sources": [
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=22&club_id=608345&module_id=249583",
+      "https://www.mtbakerbikeclub.org/content.aspx?page_id=4001&club_id=608345"
+    ]
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "peelcompton.org returns 403 on all page attempts (10 consecutive failed fetches since October 2026; bot wall). WebFetch also returns 403. Could not confirm whether the Dec 8 ride (the last date in the original listing) is happening. Check the Peel Compton Foundation's Instagram or Facebook (@peelcomptonfoundation) for a Dec 8 event announcement, or call Coler Mountain Bike Preserve directly."
+  },
+  {
+    "slug": "boulder-co-bma-knobby-wednesday",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "BMA's group rides page says 'Rides start in April, continue through September' and shows no upcoming events; Knobby Wednesday is described as 'Every Wednesday at 6:00 p.m.' for the season (fetched Dec 7, 2026).",
+    "sources": ["https://www.bouldermountainbike.org/group-rides/"],
+    "status_note": "BMA's group rides page says rides run April through September. Back in April 2027. Note: the BMA website lists Knobby Wednesday at 6:00 pm; the record currently says 5:30 pm — this should be corrected to 6:00 pm at the spring re-check."
+  }
+]

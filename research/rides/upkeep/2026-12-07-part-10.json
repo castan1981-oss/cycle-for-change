@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "bristol-gb-sociable-cycling-group-saturday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-14",
+    "evidence": "The Sociable Cycling Group (Bristol) Meetup page shows two Saturday past events in October 2026 (Chepstow Riverside Pub Lunch Oct 31 at 10:00 AM GMT, and a 25-mile ride Oct 10 at 11:00 AM BST); the group's Meetup feed confirmed a Saturday ride on Nov 14, 2026 at 10:00 AM GMT (feed_seen Nov 9, 2026; fetched Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/bristolcyclists/"]
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The CORP Trails events page (fetched Dec 7, 2026) shows no upcoming CamRock Thursday rides; the last CamRock group ride was Sep 24, 2026. Thursday group rides since October have been at New Glarus Woods State Park, a different trail system. Check corptrails.org/events for upcoming CamRock Thursday group rides."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "BFF Bikes' events calendar (fetched Dec 7, 2026) lists only indoor events for December (interval training, running club, indoor endurance rides) and no outdoor group rides. No Beginner/Intermediate ride is scheduled. Check bffbikes.com/events for a spring outdoor ride calendar or call the shop at 773-666-5153."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "BFF Bikes' events calendar (fetched Dec 7, 2026) lists only indoor events for December and no outdoor Thursday rides; the last Thursday WTF Social Ride listed was Sep 10, 2026. Check bffbikes.com/events for a spring outdoor ride calendar or @bffbikes on Instagram."
+  },
+  {
+    "slug": "chicago-il-windy-city-cycling-club-casual-saturday",
+    "outcome": "changed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-10-31",
+    "evidence": "The most recent Casual Saturday (Recreational Ride) event on the Windy City Cycling Club Meetup page (Oct 31, 2026) is listed at 10:00 AM CDT at Kwa-Ma-Rolas — one hour later than the recorded 9:00 AM — and 9:00 am has not appeared in the ride's page description since Oct 26, 2026 (fetched Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/windy-city-cycling-club/"],
+    "changes": {
+      "schedule": "Every Saturday, 10:00 am",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00"
+    }
+  },
+  {
+    "slug": "chicago-il-windy-city-cycling-club-sunday-morning",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-10-18",
+    "evidence": "The Windy City Cycling Club's most recent WCCC Sunday Morning (Training Ride) event on Meetup (Oct 18, 2026) was at 8:00 AM CDT from West Foster Drive and Lakefront Trail, matching the record; the watcher's time-missing flag for 8:00 am was resolved on Nov 2, 2026 (fetched Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/windy-city-cycling-club/"]
+  },
+  {
+    "slug": "conroe-tx-race-ready-repair-thursday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Thursday Night Ride description has been removed from racereadyrepair.com/shop-rides; the page now only lists the Saturday Morning Ride (fetched Dec 7, 2026). Check the shop's Facebook page (facebook.com/RaceReadyRepair) or call the shop at 936-499-7941."
+  },
+  {
+    "slug": "eugene-or-gears-wtnb-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The GEARs December 2026 weekly ride schedule (fetched Dec 7, 2026) includes Monday, Tuesday and Thursday rides but no WTNB Wednesday ride. GEARs now posts monthly schedules and requires Gatherist registration per ride. Check the December schedule PDF at eugenegears.org or the GEARs Google Group (groups.google.com/g/Greater-Eugene-Area-Riders) for the WTNB Wednesday ride."
+  }
+]

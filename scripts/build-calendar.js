@@ -317,7 +317,7 @@ const updatedLong = new Date(data.updated + "T12:00:00Z").toLocaleDateString("en
 // ——— chrome (mirrors build-events.js) —————————————————————————————————————
 
 const title = "2027 cycling events calendar: US bike rides and races";
-const description = `${events.length} US bike rides and races in 2027: charity rides, fondos, gravel, tours and races. ${nConf} with the organizer's date. Updated ${updatedLong}.`;
+const description = `${events.length} US bike rides and races in 2027: century and charity rides, fondos, gravel, tours and races. ${nConf} with the organizer's date. Updated ${updatedLong}.`;
 // Search pass (Oct 5, 2026): a description names as many events as fit in 158 characters, whole names only
 const fitNames = (head, names, tail = " and more.") => { for (let k = Math.min(3, names.length); k > 0; k--) { const s = `${head}${names.slice(0, k).join(", ")}${tail}`; if (s.length <= 158) return s; } return head.replace(/[:,]\s*$/, ".") };
 
@@ -556,7 +556,10 @@ for (let m = 0; m <= 12; m++) {
 const otherRaces = ["Gravel", "MTB", "Hill climb", "Ultra / bikepacking"].filter((c) => byCat.get(c));
 const CAT_LEAD = {
   Race: otherRaces.length ? `<p class="cal-lead">Racing off the road? ${otherRaces.map((c) => `<a href="${URL}${CAT_SLUG[c]}/">${esc(CAT_DOOR[c])}</a>`).join(" &middot; ")}</p>` : "",
-  "Charity ride": `<p class="cal-lead">Ride one for a cause. The money goes through the ride&rsquo;s own sign-up.</p>`,
+  // Tune-up, Dec 1, 2026: the two fundraising guides had 8 and 4 pages linking to them (60 impressions each, at 14.1 and
+  // 7.8, no clicks). The charity-rides page is where the minimum comes up, so it links both, by their own names.
+  "Charity ride": `<p class="cal-lead">Ride one for a cause. The money goes through the ride&rsquo;s own sign-up.</p>
+    <p class="cal-lead">Raising a minimum? <a href="/guides/charity-ride-fundraising-tips/">How to hit your charity ride fundraising minimum</a> &middot; <a href="/guides/pledge-per-mile-fundraising/">Pledge-per-mile fundraising, explained</a></p>`,
 };
 // one page per type, by month
 for (const c of CATS) {
@@ -573,9 +576,14 @@ for (const c of CATS) {
     narrow: narrowLine({ type }, "Narrow by month, region, cause, distance"),
     // Tune-up, Nov 24, 2026: the gravel page sat at position 7.9 with 115 impressions and 1 click. Its title and description
     // lead with the words people type ("gravel races 2027") and the count; the h1 and every other type stay as they were.
-    h1: `2027 ${CAT_H1[c]} in the US`, title: c === "Gravel" ? `Gravel races 2027: ${list.length} US gravel rides and races` : `2027 ${CAT_H1[c]} in the US`,
+    // Tune-up, Dec 1, 2026: the multi-day page sat at position 4.3 with 30 impressions and no clicks (4 the month before).
+    // Same move: the title and description lead with the noun, then the year, the way the calendar's queries run
+    // ("century rides 2027", "bike events 2027", "goba 2027"), and the count.
+    h1: `2027 ${CAT_H1[c]} in the US`, title: c === "Gravel" ? `Gravel races 2027: ${list.length} US gravel rides and races` : c === "Multi-day tour" ? `Multi-day bike tours 2027: ${list.length} US tours by month` : `2027 ${CAT_H1[c]} in the US`,
     description: c === "Gravel"
       ? fitNames(`Gravel races in 2027: ${list.length} US gravel rides and races by month, ${nConfOf(list)} with the organizer's date. `, list.map((e) => e.name))
+      : c === "Multi-day tour"
+      ? fitNames(`Multi-day bike tours in 2027: ${list.length} US tours by month, ${nConfOf(list)} with the organizer's date. `, list.map((e) => e.name))
       : fitNames(`${list.length} ${CAT_H1[c]} in the US in 2027, ${nConfOf(list)} with the organizer's date, by month: `, list.map((e) => e.name)) });
 }
 // Oct 15, 2026: the fall ride that used to sit on top of this page (Cycling 4 one·n·ten, Nov 7) was canceled

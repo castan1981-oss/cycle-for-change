@@ -1,7 +1,7 @@
 {
  "updated": "2026-11-15",
  "source": "Compiled Sept 15–16, 2026 from organizer sites, BikeReg, USA Cycling, Life Time, the National MS Society, the ADA and GranFondoGuide; per-event URLs in sources.",
- "generated": "2026-11-30",
+ "generated": "2026-12-08",
  "url": "https://cycleforchange.org/events/2027/",
  "events": [
   {
@@ -332,30 +332,31 @@
    "subtype": "winter gravel rally",
    "start": "2027-02-07",
    "end": "2027-02-07",
-   "date_status": "projected",
-   "date_note": "",
+   "date_status": "confirmed",
+   "date_note": "The ride's RunSignup page lists Sunday, February 7, 2027, at Bohn Park in Lyons. The 2025 ride was February 2.",
    "city": "Lyons",
    "state": "CO",
    "region": "Mountain",
    "start_city": "",
    "end_city": "",
    "days": 1,
-   "distances": "~50 and 100K mixed routes plus run",
+   "distances": "23, 40 and 75 mile bike routes; 5K and 10K runs; run and bike combos and relays",
    "elevation": "",
    "cause": "",
    "beneficiary": "",
    "fundraising_min": "",
    "organizer": "Old Man Winter Rally",
-   "url": "https://strambecco.com/event/old-man-winter/",
-   "reg_status": "",
+   "url": "https://runsignup.com/Race/Info/CO/Lyons/OldManWinterBikeRallyRun",
+   "reg_status": "Open on RunSignup. Bike entries go up in price after January 11, 2027. Read December 8, 2026.",
    "lottery": "No lottery.",
    "series": "",
-   "cost": "",
+   "cost": "Bike: $120 (23 mi), $140 (40 mi), $160 (75 mi) through January 11, 2027",
    "qualification": "",
    "notes": "",
    "sources": [
     "https://strambecco.com/explore/page/3/?activity=gravel-mixed-surface",
-    "https://www.gravelcalendar.com/gravel-races/colorado"
+    "https://www.gravelcalendar.com/gravel-races/colorado",
+    "https://runsignup.com/Race/Info/CO/Lyons/OldManWinterBikeRallyRun"
    ],
    "slug": "old-man-winter-bike-rally-run",
    "riding": false
@@ -368,7 +369,7 @@
    "start": "2027-02-12",
    "end": "2027-02-14",
    "date_status": "confirmed",
-   "date_note": "",
+   "date_note": "Epic Rides' site lists February 12-14, 2027.",
    "city": "Willow Springs Ranch, north of Tucson",
    "state": "AZ",
    "region": "Southwest",
@@ -382,7 +383,7 @@
    "fundraising_min": "",
    "organizer": "Epic Rides",
    "url": "https://epicrides.com/",
-   "reg_status": "Open now on Epic Rides' site; sells out within hours of opening (about 65 minutes in a past year).",
+   "reg_status": "Wait list only: Epic Rides' site shows Join Waitlist for 2027. Read December 8, 2026. It sells out within hours of opening (about 65 minutes in a past year).",
    "lottery": "No lottery.",
    "series": "Epic Rides",
    "cost": "",
@@ -391,7 +392,8 @@
    "sources": [
     "https://strambecco.com/event/24-hours-in-the-old-pueblo/",
     "https://epicrides.com/",
-    "https://epicrides.com/events/24-hours-in-the-old-pueblo/event-guide/"
+    "https://epicrides.com/events/24-hours-in-the-old-pueblo/event-guide/",
+    "https://epicrides.com/events/24-hours-in-the-old-pueblo/event-guide/registration-details/"
    ],
    "slug": "24-hours-in-the-old-pueblo",
    "riding": false
@@ -418,7 +420,7 @@
    "fundraising_min": "",
    "organizer": "Valley of the Sun Stage Race (John Earley Memorial)",
    "url": "https://vosstagerace.com/",
-   "reg_status": "Registration opens soon on BikeReg (bikereg.com/vos).",
+   "reg_status": "Open on BikeReg (bikereg.com/vos2027); the organizer's site says 2027 registration is open. Read December 8, 2026.",
    "lottery": "",
    "series": "",
    "cost": "",
@@ -426,7 +428,8 @@
    "notes": "",
    "sources": [
     "https://vosstagerace.com/",
-    "https://socalcycling.com/road-racing-2/"
+    "https://socalcycling.com/road-racing-2/",
+    "https://vosstagerace.com/?p=5280"
    ],
    "slug": "valley-of-the-sun-stage-race",
    "riding": false
@@ -987,7 +990,7 @@
     "https://www.movemint.cc/events/the_mid_south_2027"
    ],
    "slug": "the-mid-south",
-   "riding": true
+   "riding": false
   },
   {
    "id": 26,
@@ -1171,8 +1174,8 @@
    "subtype": "NUE season-opener MTB epic",
    "start": "2027-03-18",
    "end": "2027-03-20",
-   "date_status": "projected",
-   "date_note": "2026 was Mar 19–21.",
+   "date_status": "confirmed",
+   "date_note": "The organizer's announcement lists March 18-20, 2027, in Santa Clara, Utah. Zia Rides of Albuquerque runs it from 2027. The 2026 race was March 19-21.",
    "city": "Santa Clara / St. George",
    "state": "UT",
    "region": "Mountain",
@@ -1184,9 +1187,9 @@
    "cause": "",
    "beneficiary": "",
    "fundraising_min": "",
-   "organizer": "GRO Races (Cimarron Chacon)",
+   "organizer": "Zia Rides (Seth Bush); GRO Races through 2026",
    "url": "https://gropromotions.com/true-grit-epic/",
-   "reg_status": "Cap 850; $5,000 purse.",
+   "reg_status": "Opened September 7, 2026 on BikeReg, per the organizer's announcement, which says it is expected to fill quickly. Cap 850; $5,000 purse.",
    "lottery": "No lottery.",
    "series": "NUE Series (opener)",
    "cost": "",
@@ -1194,7 +1197,8 @@
    "notes": "",
    "sources": [
     "https://strambecco.com/event/true-grit-epic-mtb/",
-    "https://gravelgodcycling.com/race/lauf-true-grit/"
+    "https://gravelgodcycling.com/race/lauf-true-grit/",
+    "https://bicycleretailer.com/announcements/2026/09/04/true-grit-epic-announces-new-ownership-2027"
    ],
    "slug": "true-grit-epic",
    "riding": false
@@ -3185,7 +3189,7 @@
    "fundraising_min": "",
    "organizer": "Epic Rides (Todd Sadow)",
    "url": "https://epicrides.com/events/whiskey-off-road/",
-   "reg_status": "Registration opens Friday, Nov 27, 2026 (Black Friday) at 6 a.m. Arizona time; a pre-registration alert list is open. About 2,000 riders.",
+   "reg_status": "Open now: Epic Rides' event guide says Registration Now Open. Read December 8, 2026. About 2,000 riders.",
    "lottery": "No lottery.",
    "series": "Epic Rides",
    "cost": "",

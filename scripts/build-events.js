@@ -369,7 +369,7 @@ function foot(pledgeHtml) {
 ${pledgeHtml || CHROME.PLEDGE}
 </main>
 ${CHROME.FOOTER}
-<script src="/events/events.js?v=35" defer></script>
+<script src="/events/events.js?v=40" defer></script>
 ${BLOCKS.REPORT_JS}
 </body>
 </html>
@@ -387,16 +387,76 @@ function breadcrumb(items) {
   return { html, ld };
 }
 
+// Dec 3, 2026 (Robert: "we can do better with the weather"): what it's usually like comes from NOAA's 1991–2020
+// normals at the nearest station (tools/climate-normals.js → data/climate/<town-id>.json, read at build, never fetched
+// on deploy); the live forecast stays Open-Meteo in the browser (/events/events.js). An event page leads with its own
+// dates; every page shows the year, so a rider can pick a month.
+const CLIMATE = {};
+try { for (const f of fs.readdirSync(path.join(DATA, "climate"))) if (f.endsWith(".json")) { const c = readJson(path.join(DATA, "climate", f)); if (c) CLIMATE[c.town] = c; } } catch (e) { /* no climate files yet */ }
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MON_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function climateFor(place) {
+  if (CLIMATE[place.id]) return CLIMATE[place.id];
+  const tg = TOWNS.find({ city: place.name, state: place.state_code });
+  return tg && CLIMATE[tg.id] ? CLIMATE[tg.id] : null;
+}
+// the event's days, as MM-DD, inclusive (a date with no end is one day)
+function eventDays(start, end) {
+  const out = [];
+  for (let d = new Date(start + "T12:00:00Z"), e = new Date((end || start) + "T12:00:00Z"); d <= e && out.length < 31; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(5, 10));
+  return out;
+}
+function usuallyBlock(c, place, start, end) {
+  if (!c || !start) return "";
+  const days = eventDays(start, end).map((md) => c.daily.find((r) => r[0] === md)).filter(Boolean);
+  if (!days.length) return "";
+  const avg = (i) => days.reduce((n, r) => n + r[i], 0) / days.length;
+  const hi = Math.round(avg(1)), lo = Math.round(avg(2)), wet = Math.round(avg(3));
+  const label = fmtRange(start, end).replace(/,\s*\d{4}/g, "").replace(/^[A-Z][a-z]{2},\s*/, "");
+  return `
+    <div class="wx-usual">
+      <h3>Usually on ${esc(label)}</h3>
+      <dl class="wx-usual-n">
+        <div><dt>High</dt><dd class="num">${hi}°</dd></div>
+        <div><dt>Low</dt><dd class="num">${lo}°</dd></div>
+        <div><dt>Rain, any one day</dt><dd class="num">${wet}%</dd></div>
+      </dl>
+    </div>`;
+}
+function yearBlock(c, place, start, end) {
+  if (!c) return "";
+  const evM = new Set(start ? eventDays(start, end).map((md) => Number(md.slice(0, 2))) : []);
+  const top = Math.ceil(Math.max(...c.monthly.map((r) => r.hi)) / 10) * 10 + 4;
+  const bot = Math.floor(Math.min(...c.monthly.map((r) => r.lo)) / 10) * 10 - 4;
+  const pct = (v) => ((top - v) / (top - bot) * 100).toFixed(1);
+  const wet = (r) => (r.wet == null ? "–" : r.wet < 0.5 ? "0" : String(Math.round(r.wet)));
+  const cols = c.monthly.map((r) => `<li class="wx-yr-c${evM.has(r.m) ? " is-ev" : ""}" data-m="${r.m}" style="--t:${pct(r.hi)}%;--b:${pct(r.lo)}%"><span class="wx-yr-plot"><b class="wx-yr-hi num">${Math.round(r.hi)}</b><i class="wx-yr-bar"></i><span class="wx-yr-lo num">${Math.round(r.lo)}</span></span><span class="wx-yr-m">${MON[r.m - 1].slice(0, 1)}<span class="visually-hidden">${MON[r.m - 1].slice(1)}</span></span><span class="wx-yr-wet num">${wet(r)}</span></li>`).join("");
+  const st = c.station;
+  return `
+    <figure class="wx-year">
+      <h3>Through the year</h3>
+      <p class="wx-key"><span class="wx-key-bar" aria-hidden="true"></span>Average high and low, °F<span class="wx-key-wet">Under each month: days with rain</span></p>
+      <ol class="wx-yr" aria-hidden="true">${cols}</ol>
+      <table class="visually-hidden"><caption>${esc(place.name)}: average high, low and days with rain by month</caption><thead><tr><th scope="col">Month</th><th scope="col">High °F</th><th scope="col">Low °F</th><th scope="col">Days with rain</th></tr></thead><tbody>${c.monthly.map((r) => `<tr><th scope="row">${MON_FULL[r.m - 1]}</th><td>${Math.round(r.hi)}</td><td>${Math.round(r.lo)}</td><td>${wet(r)}</td></tr>`).join("")}</tbody></table>
+      <figcaption>${evM.size ? `The ride${evM.size > 1 ? "’s months are" : "’s month is"} lit. ` : ""}Thirty-year averages, 1991–2020, from NOAA’s station at ${esc(st.label)}${st.miles >= 1 ? `, ${Math.round(st.miles)} mi away` : ""}. A day with rain is 0.10 in or more.</figcaption>
+    </figure>`;
+}
+
 function weatherBlock(place, opts) {
   const o = opts || {};
+  const c = climateFor(place);
+  const ahead = o.date ? Math.round((new Date(o.date + "T12:00:00Z") - new Date(TODAY + "T12:00:00Z")) / 86400000) : null;
+  const usual = usuallyBlock(c, place, o.date, o.endDate);
   return `
-  <section class="weather" id="weather" aria-labelledby="weather-h">
+  <section class="weather wx-room" id="weather" aria-labelledby="weather-h">
     <h2 id="weather-h">${mark("weather", "mk mk--h2")}${esc(o.heading || `Weather in ${place.name}`)}</h2>
     ${o.note ? `<p class="weather-note">${esc(o.note)}</p>` : ""}
-    <div class="wx" data-weather data-lat="${place.lat}" data-lon="${place.lon}" data-tz="${attr(place.timezone)}"${o.date ? ` data-event-date="${o.date}"` : ""}${o.endDate ? ` data-event-end="${o.endDate}"` : ""} aria-live="polite">
+    ${usual}
+    <div class="wx" data-weather data-place="${attr(place.name)}" data-lat="${place.lat}" data-lon="${place.lon}" data-tz="${attr(place.timezone)}"${o.date ? ` data-event-date="${o.date}"` : ""}${o.endDate ? ` data-event-end="${o.endDate}"` : ""} aria-live="polite">
       <p class="wx-status">Loading the forecast for ${esc(place.name)}&hellip;</p>
     </div>
-    <p class="wx-credit">Live forecast from <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. Times are local to ${esc(place.name)}.</p>
+    ${yearBlock(c, place, o.date, o.endDate)}
+    <p class="wx-credit">Forecast: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>, live, local time.${c ? ` Averages: <a href="${attr(c.source_url)}" rel="noopener">NOAA U.S. Climate Normals</a>, read ${esc(fmtDate(c.read, { weekday: undefined }))}.` : ""}</p>
   </section>`;
 }
 
@@ -816,11 +876,11 @@ function townPage(t) {
     <h1>${dest ? `Cycling in ${esc(t.name)}` : `${esc(t.name)}, ${esc(t.state)}`}</h1>
     ${t.tagline ? `<p class="tagline">${esc(t.tagline)}</p>` : ""}
 
-    ${askBlock(t)}
-
     <nav class="res-grid" aria-label="${dest ? "The guide" : "Travel resources"}">
-      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
+      ${pages.map((r) => { const [k, b, s] = CARD[r.seg](count(t, r)); const n = count(t, r); return `<a class="res-card" href="${t.url}${r.seg}/">${mark(MARK_SEG[r.seg], "mk mk--res")}${n ? `<span class="res-n num" aria-hidden="true">${n}</span>` : ""}<span class="res-k">${esc(k)}</span><b>${esc(b)}</b><span>${esc(s)}</span></a>`; }).join("\n      ")}
     </nav>
+
+    ${askBlock(t)}
 
     <p class="lede">${rich(t.summary, W + ".summary")}</p>
 
@@ -1045,6 +1105,11 @@ function coffeeDesc(t, items) {
   const named = items.filter((x) => !QUIET.test(x.name));
   return named.length ? `Coffee in ${t.name} for cyclists: ${listNames(named, 3)}. ${items.length} listed, with hours.` : null;
 }
+// Restaurants name the first three, like coffee (Dec 8, 2026: San Francisco's page was seen 35 times at position 7 with no clicks).
+function eatDesc(t, items) {
+  const named = items.filter((x) => !QUIET.test(x.name));
+  return named.length ? `Where to eat in ${t.name} before and after a ride: ${listNames(named, 3)}. ${items.length} listed.` : null;
+}
 function shopDesc(t, items) {
   const r = rentCount(items), fix = items.filter((x) => (x.services || []).includes("repair")).length;
   return items.length ? `Bike shops ${shopPrep(t)} ${t.name}: ${fix} do repairs${r ? `, ${r} rent bikes` : ""}. Hours, phone and what each one does. Call ahead on event weekends.` : null;
@@ -1058,7 +1123,7 @@ function cultureTail(items) {
 
 const RESOURCE = {
   hotels: { key: "hotels", seg: "hotels", always: true, h: (t) => `Hotels in ${t.name} for cyclists`, desc: hotelDesc, title: (t) => `Hotels in ${t.name}, ${t.state_code} for cyclists`, type: "LodgingBusiness", verb: "stay", intro: (t) => `Where to sleep in ${t.name} when you're here to ride. Book early for event weekends.` },
-  restaurants: { key: "restaurants", seg: "restaurants", always: true, h: (t) => `Restaurants in ${t.name} for cyclists`, title: (t) => `Restaurants in ${t.name}, ${t.state_code} for cyclists`, type: "Restaurant", verb: "eat", intro: (t) => `Where to eat in ${t.name} the night before and the afternoon after. Real food, open when you need it.` },
+  restaurants: { key: "restaurants", seg: "restaurants", always: true, h: (t) => `Restaurants in ${t.name} for cyclists`, desc: eatDesc, title: (t) => `Restaurants in ${t.name}, ${t.state_code} for cyclists`, type: "Restaurant", verb: "eat", intro: (t) => `Where to eat in ${t.name} the night before and the afternoon after. Real food, open when you need it.` },
   "bike-shops": { key: "bike_shops", seg: "bike-shops", always: true, h: (t) => `Bike shops ${shopPrep(t)} ${t.name}: repairs, parts, rentals`, title: (t) => rentCount(t.bike_shops || []) ? `Bike rental and bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}` : `Bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}: repair, rentals`, desc: shopDesc, type: "BikeStore", verb: "fix", intro: (t) => `Repairs, rentals and fits ${shopPrep(t)} ${t.name}. Call ahead on event weekends.` },
   coffee: { key: "coffee", seg: "coffee", h: (t) => `Coffee in ${t.name} for cyclists`, desc: coffeeDesc, title: (t) => `Coffee in ${t.name}, ${t.state_code} for cyclists`, type: "CafeOrCoffeeShop", verb: "coffee", intro: (t) => `Where riders in ${t.name} start the day and finish the ride.` },
   culture: { key: "culture", seg: "culture", h: (t) => `${t.name} off the bike${cultureTail(t.culture || [])}`, title: (t) => `${t.name}, ${t.state_code} off the bike`, type: "LocalBusiness", verb: "off the bike", intro: (t) => `What to do in ${t.name} with the afternoon after the ride.` },
@@ -1093,9 +1158,11 @@ function resourcePage(t, r) {
   const body = `
   ${crumbs.html}
   <article class="resource">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; ${esc(r.verb)}</p>
     <h1>${esc(r.h(t))}</h1>
     <p class="lede">${esc(r.intro(t))}</p>
+    ${items.length ? `<p class="list-n" aria-hidden="true"><b class="num">${items.length}</b></p>` : ""}
     ${t.events.length || t.through.length ? `<p class="for-events">For: ${[...t.events, ...t.through].map((e) => `<a href="${e.url}">${esc(e.name)}</a>`).join(", ")}.</p>` : ""}
     <h2 class="visually-hidden">${esc(r.h(t))}, listed</h2>
     ${r.key === "hotels" && items.length ? `<p class="for-events">${esc(TOWNS.hotelLine(t))}.</p>` : ""}
@@ -1109,6 +1176,13 @@ ${BLOCKS.REPORT({ thing: "place", name: `${r.h(t)}`, kind: "changed", compact: t
   <p class="back"><a href="${t.url}">Back to ${esc(t.name)}</a></p>
 `;
   return head({ title, description, url, ld: [ld, crumbs.ld] }) + body + foot();
+}
+
+// Dec 3, 2026 (the navigation pass): every page of a guide opens on the whole guide, one row, so a
+// visitor hops from food to hotels without scrolling to the foot of the page. The page they're on is marked.
+function guideStrip(t, r) {
+  const cur = (seg) => (r && r.seg === seg ? ' aria-current="page"' : "");
+  return `<nav class="tg-strip" aria-label="${attr(`The ${t.name} guide`)}"><a href="${t.url}"${r ? "" : ' aria-current="page"'}>${esc(t.name)}</a>${guidePages(t).map((x) => { const n = count(t, x); return `<a href="${t.url}${x.seg}/"${cur(x.seg)}>${esc(NAV_LABEL[x.seg] || x.h(t))}${n ? ` <b class="num">${n}</b>` : ""}</a>`; }).join("")}</nav>`;
 }
 
 // Pass 35: the other pages of the guide as icon tiles, not a row of mono text links
@@ -1186,6 +1260,7 @@ function routesPage(t) {
   const body = `
   ${crumbs.html}
   <article class="resource routes">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; ride</p>
     <h1>${esc(r.h(t))}</h1>
     <p class="lede">${esc(r.intro(t))}</p>
@@ -1249,6 +1324,7 @@ function bringYourBikePage(t) {
   const body = `
   ${crumbs.html}
   <article class="resource byb">
+    ${guideStrip(t, r)}
     <p class="eyebrow"><a href="${t.url}">${esc(t.name)}, ${esc(t.state)}</a> &middot; bring the bike</p>
     <h1>${esc(r.h(t))}</h1>
     ${leadFold(b.summary, W + ".summary", "The short answer, in full")}
@@ -1340,10 +1416,34 @@ ${BLOCKS.REPORT({ thing: "event", compact: true })}
   return head({ title, description, url, ld: [ld] }) + body + foot();
 }
 
+// Tune-up, Dec 1, 2026: /events/state/texas/ sat at position 35 for "bike rides in texas" and "cycling events texas" with
+// one event on it, while the 2027 calendar listed 20 more Texas rides. A state page now lists the calendar's rows for
+// that state too (data/calendar-2027.json), date order, each a link to its row on the calendar's month page. An event
+// that has its own page is in the tiles above and is left out here (same name rule as the calendar's deepMatch).
+const CAL_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+function stateCalendar(s) {
+  const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const full = s.events.map((e) => norm(e.name)).filter(Boolean), short = s.events.map((e) => norm(e.short_name)).filter(Boolean);
+  return CALENDAR.filter((e) => String(e.state || "").toUpperCase() === s.code && !full.some((n) => norm(e.name).includes(n)) && !short.includes(norm(e.name)))
+    .sort((a, b) => (a.start || "9999").localeCompare(b.start || "9999") || a.name.localeCompare(b.name));
+}
+function calRow(e) {
+  const short = (iso, month) => fmtDate(iso, { weekday: undefined, year: undefined, month: month ? "short" : undefined });
+  const end = e.end || e.start;
+  const when = !e.start ? "Date TBA" : end === e.start ? short(e.start, true) : e.start.slice(0, 7) === end.slice(0, 7) ? `${short(e.start, true)}–${short(end, false)}` : `${short(e.start, true)} – ${short(end, true)}`;
+  const href = `/events/2027/${e.start ? CAL_MONTHS[Number(e.start.slice(5, 7)) - 1] : "date-tba"}/#${e.slug}`;
+  const meta = [e.city, e.category, e.date_status === "projected" ? "date projected" : ""].filter(Boolean).join(" · ");
+  return `<li><span class="row-date">${e.start ? `<time datetime="${e.start}">${esc(when)}</time>` : esc(when)}</span><a href="${attr(href)}">${esc(e.name)}</a><span class="row-meta">${esc(meta)}</span></li>`;
+}
 function statePage(s) {
   const url = `/events/state/${s.slug}/`;
   const title = `Cycling events in ${s.name}: rides, races, dates`;
-  const description = truncate(`${s.events.length} cycling events in ${s.name}: ${s.events.map((e) => e.name).join(", ")}. Dates, distances, sign-up links, weather and town guides.`, 155);
+  const cal = stateCalendar(s);
+  const nEv = (n) => `${n} cycling event${n === 1 ? "" : "s"}`;
+  const names = s.events.map((e) => e.name).join(", ");
+  const description = cal.length
+    ? truncate(`${nEv(s.events.length + cal.length)} in ${s.name}: ${cal.length} on the 2027 calendar by date, plus a full page for ${names}. Distances, sign-up links and town guides.`, 155)
+    : truncate(`${nEv(s.events.length)} in ${s.name}: ${names}. Dates, distances, sign-up links, weather and town guides.`, 155);
   const crumbs = breadcrumb([{ name: "Events", url: "/events/" }, { name: s.name, url }]);
   const ld = { "@context": "https://schema.org", "@type": "ItemList", name: `Cycling events in ${s.name}`, url: SITE + url, numberOfItems: s.events.length, itemListElement: s.events.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + e.url, name: e.name })) };
   const body = `
@@ -1351,8 +1451,9 @@ function statePage(s) {
   <article class="index">
     <p class="eyebrow">${s.events.length} event${s.events.length === 1 ? "" : "s"} &middot; ${s.towns.length} town${s.towns.length === 1 ? "" : "s"}</p>
     <h1>Cycling events in ${esc(s.name)}</h1>
-    <p class="lede">${esc(s.events.length)} bike events in ${esc(s.name)} with a page each: ${esc(s.events.map((e) => e.name).join(", "))}. Every page has the date, the routes, the sign-up link, live weather and a guide to the host town.</p>
+    <p class="lede">${s.events.length === 1 ? `1 bike event in ${esc(s.name)} with a page of its own: ${esc(names)}. The page has` : `${esc(s.events.length)} bike events in ${esc(s.name)} with a page each: ${esc(names)}. Every page has`} the date, the routes, the sign-up link, live weather and a guide to the host town.${cal.length ? ` ${cal.length} more ${cal.length === 1 ? "is" : "are"} on the 2027 calendar, listed below by date.` : ""}</p>
     <section><h2>Bike events in ${esc(s.name)}</h2><ul class="tiles-p tiles-p--events">${s.events.map((e) => eventCard(e)).join("")}</ul></section>
+    ${cal.length ? `<section id="calendar"><h2>More ${esc(s.name)} rides and races on the 2027 calendar</h2><ul class="rows">${cal.map(calRow).join("")}</ul><p>A date marked projected is placed from the 2026 edition. Check the organizer before you plan around it. <a href="/events/2027/">The whole 2027 calendar</a></p></section>` : ""}
     <section><h2>Towns in ${esc(s.name)} that host rides</h2><ul class="rows">${s.towns.map((t) => `<li><a href="${t.url}">${esc(t.name)}</a><span class="row-meta">${t.events.length} event${t.events.length === 1 ? "" : "s"}</span></li>`).join("")}</ul></section>
   </article>
   <p class="back"><a href="/events/">All events</a></p>
@@ -1383,30 +1484,33 @@ function townsIndex() {
   const destinations = towns.filter((t) => t.kind === "destination").length;
   // Pass 22: a traveller finds a town fast — the full guides first, then by state, then a plain A–Z list
   const guides = sorted.filter((t) => t.kind === "destination");
+  // Dec 3, 2026 (the navigation pass): the full guides first, the map second, then only the towns that
+  // aren't a full guide, so no town is a tile twice on one page
+  const others = sorted.filter((t) => t.kind !== "destination");
   const az = [...towns].sort((a, b) => a.name.localeCompare(b.name));
   // Oct 3, 2026 — Robert: "a better USA map showing a way to click on them." The map is the first pick:
   // every town on it is a link (scripts/towns-map.js); on a phone it zooms by region (/rides/map.js).
-  const map = townsMap(towns);
+  const map = townsMap(towns.map((t) => ({ ...t, busy: RIDES.filter((r) => haversineMi(t, { lat: r.lat, lon: r.lng }) <= 15).length })));
   const body = `
   <article class="index">
     <p class="eyebrow">${towns.length} towns &middot; ${stateList.length} states${destinations ? ` &middot; ${destinations} full guide${destinations === 1 ? "" : "s"}` : ""}</p>
     <h1>Town guides for cyclists</h1>
     <p class="lede">Where to ride, sleep, eat and get the bike fixed in every town we list.</p>
-    <nav class="towns-jump" aria-label="Find a town">${map ? `<a href="#map">On the map</a>` : ""}${guides.length ? `<a href="#guides">Full guides</a>` : ""}<a href="#by-state">By state</a><a href="#az">A to Z</a></nav>
-    ${map ? `<section class="tw-map" aria-labelledby="map"><h2 id="map">Where are you going? Tap a town</h2>${map}
-    </section>` : ""}
+    <nav class="towns-jump" aria-label="Find a town">${guides.length ? `<a href="#guides">Full guides</a>` : ""}${map ? `<a href="#map">On the map</a>` : ""}${others.length ? `<a href="#by-state">Event towns</a>` : ""}<a href="#az">A to Z</a></nav>
     ${guides.length ? `<section aria-labelledby="guides"><h2 id="guides">The full guides</h2>
       <p class="mute">Routes, the ride-out coffee, who fixes or rents a bike, where to sleep with it, how to get it there.</p>
       <div class="tiles-p tiles-p--towns">
         ${guides.map(townTile).join("\n        ")}
       </div>
     </section>` : ""}
-    ${PH.figure("stanley-dock")}
-    <section class="by-state" aria-labelledby="by-state"><h2 id="by-state">Every town, by state</h2>
+    ${map ? `<section class="tw-map" aria-labelledby="map"><h2 id="map">Where are you going? Tap a town</h2>${map}
+    </section>` : ""}
+    ${others.length ? `<section class="by-state" aria-labelledby="by-state"><h2 id="by-state">Event towns</h2>
       <div class="tiles-p tiles-p--towns">
-        ${sorted.map(townTile).join("\n        ")}
+        ${others.map(townTile).join("\n        ")}
       </div>
-    </section>
+    </section>` : ""}
+    ${PH.figure("stanley-dock")}
     <section aria-labelledby="az"><h2 id="az">Every town, A to Z</h2>
       <ul class="towns-az">
         ${az.map((t) => `<li><a href="${t.url}"><span>${esc(t.name)}, ${esc(t.state_code)}</span><span class="row-meta">${t.kind === "destination" ? "full guide" : esc(t.events.map((e) => e.short_name || e.name).join(", ")) || "town"}</span></a></li>`).join("\n        ")}

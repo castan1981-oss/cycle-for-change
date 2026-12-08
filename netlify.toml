@@ -100,6 +100,20 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 1, 2026: /map/, "the whole map": one page locked with a password of its own (tools/map-lock.js). The file is
+# ciphertext; the browser decrypts it. Not for search engines.
+[[headers]]
+  for = "/map/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+
+# Dec 3, 2026: the 2027-look preview of the homepage (scripts/build-look-2027.js). A preview: noindex, linked from nowhere.
+[[headers]]
+  for = "/try/2027-look/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/fruitloop/tally/*"
   [headers.values]

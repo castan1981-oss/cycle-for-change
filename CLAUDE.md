@@ -57,8 +57,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   per ride, date order, the row is the link to its riding-page row; the plate carries the blank only on his orgs' rides
   (Center Ride Out → "the Center", Cycle to Zero → "SFAF"); a projected or TBA date is greyed and says so in the row's
   line; the count under Find a group ride ("13, so far") comes from the same list.
-  As of Oct 25, 2026 the list is 13: Tour de Palm Springs (Feb 6), Belgian Waffle Ride Arizona (Mar 5–6), The Mid South
-  (Mar 11–13), Sea Otter Classic (Apr 15–18), Center Ride Out (Apr 23–25), Cycle to Zero (May 21–23), Unbound Gravel
+  As of Dec 3, 2026 the list is 12 (Robert took The Mid South off on Dec 1): Tour de Palm Springs (Feb 6), Belgian Waffle Ride
+  Arizona (Mar 5–6), Sea Otter Classic (Apr 15–18), Center Ride Out (Apr 23–25), Cycle to Zero (May 21–23), Unbound Gravel
   (Jun 3–6), Seattle to Portland (Jul 10–11), Friends for Life Bike Rally (Toronto to Montréal, Aug 1–6), Cycle for the
   Cause (Sep 24–26), Chino Grinder (Oct 16, projected), El Tour de Tucson (Nov 20, projected), Recovery Ride (TBA).
   The homepage `#ride` section stays written for Center Ride Out (since Oct 15, 2026): it's about where the money goes
@@ -816,8 +816,17 @@ explained" keeps its name: it's about charity rides in general, not this site.
   ask.js changes.
 - **A small town sets its reach** (`radius`, miles; Ojai is 8): the 25-mile lookup would have put Ojai's guide on
   Ventura's ride pages. Guerneville sets one too (Santa Rosa's ride is 16 miles off).
+- **The weather** (Dec 3, 2026; Robert: "we can do better with the weather"): every town guide and event page ends its
+  weather section as a dark room (`weatherBlock()` in build-events.js, `.wx-room` in `/chrome.css`, the live part in
+  `/events/events.js`): now and the sun, the next ride window hour by hour (this morning before 9, else tomorrow from
+  sunrise), the week as ruled rows (high / low, rain, wind from and mph, gusts when they run 8+ over), and two parts the
+  build draws from NOAA's 1991–2020 normals at the nearest station: "Usually on <the ride's dates>" (event pages) and
+  "Through the year" (twelve high-to-low bars, days with rain under each month, the ride's months in mint, this month
+  marked). The normals are `data/climate/<town-id>.json`, fetched by hand with `NODE_USE_ENV_PROXY=1 node
+  tools/climate-normals.js` (a new town: run it, add the station's plain name to `LABELS`); the deploy never fetches them.
+  Open-Meteo stays the live forecast in the browser and rate-limits shared addresses, so a test here may need a stand-in.
 - **A list page says what its own listings say** (Nov 16, 2026, the Ojai search pass): the hotels description counts the
-  ones that state loaner bikes (`LENDS`), the coffee description names the first three, the shops title leads with
+  ones that state loaner bikes (`LENDS`), the coffee description names the first three (the restaurants description too, `eatDesc()`, Dec 8, 2026), the shops title leads with
   rental when a shop rents, the off-the-bike h1 lists the kinds the town has, the bring-your-bike title is its question,
   and the guide's FAQ heading is "Questions about cycling in <town>". Counts and names come from the data
   (`hotelDesc()`, `coffeeDesc()`, `shopDesc()`, `cultureTail()` in build-events.js), never typed.
@@ -1304,6 +1313,24 @@ dashboards … organized on one page in blocks … I wouldn't wanna go more than
 - **Not built:** adding a file from the page itself, live numbers inside the Social and SEO blocks (they link to the
   trackers), merging a pull request from the page.
 
+### The whole map (`/map/`, Dec 1, 2026)
+Robert, Dec 1, 2026: "Can we turn this into a page on the website and it has a password to get in then I could just
+give Steve but this is all he can see."
+- **One page, one password of its own.** It shows what was built from June 1 to Dec 1, 2026 (the counts, the ride dot
+  map, the eight parts, the teams, the schedule, the timeline, his dated 2027 rides). The password opens this page and
+  nothing else: it is not a sign-in, it has no cookie, and it is no part of `/training/` or `/dashboard/`. This is the
+  one exception to "don't add a second sign-in": it is for someone outside, who must not get his login.
+- **The file is ciphertext.** The repo and the site's files are public, so `cfc-site/map/index.html` is the lock screen
+  plus the page encrypted (AES-256-GCM, key from the password by PBKDF2-SHA256, 600,000 rounds). The browser decrypts
+  it; the tab remembers the password until it closes (`sessionStorage`). `tools/map-lock.js` + `tools/map-lock.html`
+  make it: `MAP_PASSWORD='…' node tools/map-lock.js <plain.html>`. **The plain page and the password never go in git,
+  a doc or a log.** The plain page's source is the claude.ai artifact "Cycle for Change, the whole map"
+  (https://claude.ai/artifact/BPR8mAFkg5TSrmf61UDgTK); for the site it loads Overpass from `/fonts/`, not Google.
+- noindex by meta and header, never in a sitemap, the nav, the footer or llms.txt. No generator touches it. To change
+  the password or the page, run the tool again and commit the new file; the old password stops working on deploy.
+- Its counts are a snapshot read from this repo on Dec 1, 2026 (the page says so). It leaves out the mile count (§10),
+  canceled rides and anything private.
+
 ## 9. Kit
 
 **Locked Oct 19, 2026 (Colorway A):** `kit-handoff/KIT-LOCK.md` is the kit spec and wins on kit. The kit follows Lane Paint (After Hours palette, Overpass, the stencil family).
@@ -1629,6 +1656,16 @@ two exits; the shapes are on the plan canvas.
   `research/rides/audit/2026-11-23-shared-sites.md`. The 36 rides whose date had come down were re-checked
   (`research/rides/upkeep/2026-11-23-undated.json`): 26 on a seasonal break, 6 still unconfirmed.
 - 2026-11-24 — Ranking tune-up, the first one that could push (four weeks of blocked runs): event pages with a date ahead answer first (`answerFirst()` in build-events.js: name, year, date and town, then the first line of the sign-up note, then the distances, whole sentences, 155 at most; so the first sentence of `registration_note` is the one that carries the deadline); sign-up facts re-read at the organizers' pages for Unbound, Leadville, Seattle to Portland and Triple Bypass (now dated Jul 10, 2027); El Tour de Tucson's page says the 2027 date isn't posted; the gravel calendar page's title leads with "Gravel races 2027"; two shops added to Tucson's bike shops, each from its own page; two rides re-checked.
+- 2026-12-01 — Ranking tune-up: a state events page lists the 2027 calendar's rows for that state under its own event pages (`stateCalendar()` in build-events.js; Texas goes from 1 event to 21) and says "1 cycling event", not "1 cycling events"; the multi-day tours calendar page's title leads with "Multi-day bike tours 2027" and the count, like gravel's; the charity-rides calendar page links the two fundraising guides by name.
 - 2026-11-29 — `/dashboard/`: Robert's one page behind `/training/`'s sign-in. Eight blocks at most, set from the store; Made holds everything Claude makes (sent with `tools/made-put.py`, shared from the page); Content approval, the master list; `/api/dash`.
 - 2026-11-18 — The opinion series: `data/opinion/<slug>.md` → `scripts/build-opinion.js` → `/field-notes/<slug>/`, the series page `/field-notes/opinion/`, cards, sitemap; runs first on every deploy so a ready piece goes live on its `publish` date. First piece in draft: "Your bike shop is your home".
 - 2026-11-24 — `/toolkit/`, the charity ride fundraising toolkit (Robert: "Go for it"): make your ask (cycle for + who you ride for, your ride, your giving link, your photo) and show the miles (every ride file drawn, the miles added up), as a post and a Story, drawn in the browser with no account and nothing uploaded; linked from Guides stage 03; staged as a draft PR.
+- 2026-12-03 — The 2027 look, a preview only (`/try/2027-look/`, `node scripts/build-look-2027.js`; noindex, in no sitemap, linked from nowhere; the live homepage is untouched). Robert, sending MAAP LaB posters: the site's logo going one way and that look the other, "when they hit, that's what I want you to make and that's gonna be our new design"; shown the homepage that way: "I would be down to adopting this hue and these color patterns"; asked whether to stage it: "I think we should do that". From the site: the mark and its plate, bruise, plaster, the lifted pink, Overpass, the homepage's words. New, on this page only until he says: Overpass Mono (self-hosted, `cfc-site/fonts/overpass-mono-latin.woff2`) for numerals, dates and labels in caps; a mint spark #9CF09A on the dark ground; wine #5E1A3A on a lifted-pink field with ruled rows; one black-and-white photo with a fine grain and words over it (`tools/look-2027-art.py`). §3's rules (no mono caps, no grain, nothing on a photo) still hold everywhere else. The design boards are the canvas https://claude.ai/artifact/F1wErZ85gGUPk7rf1WQyXp (republish that URL to update).
+- 2026-12-03 — The 2027 look, pass 1: type and color across the site, as a preview PR (Robert, asked whether to start with "the colors and type across the whole site as a preview": "That would be great"). One block at the end of `/chrome.css` (unlayered): `--mono` is Overpass Mono (self-hosted, labels, dates and small facts on every page that wears the chrome), the short kickers (`.eyebrow`, `.lab`, `.label`, fact terms) run in capitals at 500, and in the dark rooms (closing block, footer, `.theme-dark`) they take the mint `--spark` #9CF09A; `--wine` #5E1A3A is declared for the pink fields the page passes bring. Buttons, links, form controls, folds and map lettering stay Overpass (`--ui`). `CSS_V` 65. No sideways scroll gained on 20 page types at 360, 390 and 1440 against main. Pages with their own sheet and no chrome (`/ride/`, `/try/checkin/`, `/nov7/`, `/training/`, `/dashboard/`, the Fruit Loop RSVP) are untouched. Not live until he merges; §3's "Overpass only" and "sentence case" lines change with it when he does.
+- 2026-12-03 — The 2027 look, pass 2: the homepage, as a preview PR (Robert, after pass 1 merged: "There is no change when i open homepage"; its own sheet had nothing in `--mono`). One block at the end of `/home.css`, markup untouched: the strip under the film is a dark room with its three numbers in thin Overpass Mono in the mint; the 10,000 and the rides count in `#road` in the mint; `#year` is the lifted pink with wine ink and ruled rows; `.rule` and the `#road` labels in mono capitals. The hero, its film and scrim are untouched (`hero-contrast.py` not affected). `CSS_V` 66. Not live until he merges.
+- 2026-12-03 — The 2027 look, pass 3: the town guides, on the same preview PR as pass 2 (Robert, with six screenshots: the towns map "looks … incomplete, unpolished" and the rest "need to have easier ways to be organized so that they're visual"). The map: two regions in one state no longer share the state's name (`regionsOf()` in towns-map.js: "Los Angeles area", "Guerneville area"), names in sentence case at 600. A guide's tiles carry their count as a big thin numeral (`.res-n`, from `count()`); a list page opens on its count (`.list-n`); the place cards are ruled, numbered rows on the lifted pink in wine with the first button filled (`.places--cards`, one block at the end of `/chrome.css`); the A to Z rows' right-hand labels in mono capitals. `CSS_V` 67. Not live until he merges.
+- 2026-12-03 — The 2027 look, the navigation pass, on the same preview PR (Robert: "look at this from the perspective of someone trying to navigate the website"). Every page of a town guide opens on the whole guide in one row (`guideStrip()` in build-events.js, `.tg-strip`): the town, then each page with its count, the page you're on underlined and slid into view on a phone (`/chrome.js` 4b). A guide's tiles come before its Ask box. `/towns/` runs full guides, map, event towns (only the towns that aren't a full guide, so no tile shows twice), A to Z; its jump row is four even links. A map region shared by one state is named for its busiest town (the most rides within 15 miles): "San Francisco area", not "Guerneville area". `CSS_V` 70. Not live until he merges.
+- 2026-12-03 — The weather, as a preview PR (Robert: "we can do better with the weather"): town guides and event pages get a dark weather room: now and the sun, tomorrow morning hour by hour, the week as rows with wind direction and gusts, the usual weather for a ride's dates and the year as twelve bars, from NOAA's 1991–2020 normals at the nearest station (`tools/climate-normals.js` → `data/climate/`). Event pages months out lead with what it's usually like on the ride's dates instead of a forecast for today. `CSS_V` 75, `events.js` v40. Not live until he merges.
+- 2026-12-03 — The Mid South comes off Robert's 2027 list (he took it off Dec 1; the "2027 Ride Directory" already had it off): `riding: false`, the homepage map redrawn (`tools/home-map.js`, 12 rides), the homepage list, the riding page and the Ride with me bar on every page.
+- 2026-12-08 — Ranking tune-up: five 2027 calendar rows re-read at their sources (24 Hours in the Old Pueblo is wait list only, Whiskey Off-Road and Valley of the Sun registration open, Old Man Winter dated Feb 7 by its sign-up page with the price rise on Jan 11, True Grit Epic dated Mar 18–20 by its organizer's announcement); the calendar's description names century rides; town restaurant pages' descriptions name their first three places (`eatDesc()` in build-events.js). The ride pages wait on the open re-check PRs again.
+- 2026-12-01 — `/map/`, the whole map: one page of everything built since June 1, locked with a password of its own (ciphertext in the repo, decrypted in the browser; `tools/map-lock.js`). noindex, linked from nowhere.
