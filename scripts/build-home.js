@@ -115,8 +115,8 @@ const DEFS = `<svg aria-hidden="true" focusable="false" style="position:absolute
 // —— 1. the hero: the film, the mark, who and what, one primary ——
 // the two films carry their own numbers (tools/hero-film.py --n / --wide-n); bump the one that was recut
 const FILM = {
-  phone: { mp4: "/film/hero-phone-8.mp4", webm: "/film/hero-phone-8.webm", poster: "/film/hero-phone-8", w: 608, h: 1080 },
-  wide: { mp4: "/film/hero-wide-9.mp4", webm: "/film/hero-wide-9.webm", poster: "/film/hero-wide-9", w: 1620, h: 960 },
+  phone: { mp4: "/film/hero-phone-12.mp4", webm: "/film/hero-phone-12.webm", poster: "/film/hero-phone-12", w: 608, h: 1080 },
+  wide: { mp4: "/film/hero-phone-12.mp4", webm: "/film/hero-phone-12.webm", poster: "/film/hero-phone-12", w: 608, h: 1080 },
 };
 // the two-panel film on a landscape screen at 760 and up; the one-frame film on phones and portrait tablets
 const WIDE_Q = "(min-width: 760px) and (min-aspect-ratio: 1/1)";
@@ -144,7 +144,7 @@ const HERO = `<!-- —— 1. the film. Robert's own footage, cut car-free (tools
      starts the film after load, never under reduced motion or Save-Data, and the button always stops it. Over it only the
      stencil and one caption (Robert and Cadence, Oct 27, 2026: "10,000 miles. One year. All on the bike."); his sentence
      moved to the story, #why. —— -->
-<section class="hero" id="top" aria-labelledby="hero-h" data-film="off">
+<section class="hero hero--loop" id="top" aria-labelledby="hero-h" data-film="off">
   <div class="hero-media">
     <picture class="hero-poster">
       <source media="${WIDE_Q}" type="image/avif" srcset="${FILM.wide.poster}.avif">
@@ -152,7 +152,7 @@ const HERO = `<!-- —— 1. the film. Robert's own footage, cut car-free (tools
       <source media="${WIDE_Q}" srcset="${FILM.wide.poster}.jpg">
       <source type="image/avif" srcset="${FILM.phone.poster}.avif">
       <source type="image/webp" srcset="${FILM.phone.poster}.webp">
-      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="Robert riding at the camera in a yellow helmet and a pink print jersey, railroad tracks behind him." fetchpriority="high">
+      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="A pink card that reads: cycle for 2027. 10,000 miles. One year. All on the bike." fetchpriority="high">
     </picture>
     <video class="hero-film" id="heroFilm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
       data-phone-mp4="${FILM.phone.mp4}" data-phone-webm="${FILM.phone.webm}" data-wide-mp4="${FILM.wide.mp4}" data-wide-webm="${FILM.wide.webm}" data-wide-q="${WIDE_Q}"></video>
@@ -160,7 +160,7 @@ const HERO = `<!-- —— 1. the film. Robert's own footage, cut car-free (tools
   </div>
   <div class="wrap hero-in">
     <h1 class="hero-h" id="hero-h">${MARK_LINE("hero-mark hero-mark--line", false)}${MARK_STACK("hero-mark hero-mark--stack")}<span class="sr">Cycle for Change</span></h1>
-    <p class="hero-cap"><span class="nowrap">10,000 miles.</span> <span class="nowrap">One year.</span> <span class="nowrap">All on the bike.</span></p>
+    <p class="hero-cap sr">10,000 miles. One year. All on the bike.</p>
     <div class="hero-acts hero-acts--give">
       ${heroGive}
       ${heroRide}
