@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "abu-dhabi-ae-yas-marina-circuit-trainyas-ladies",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "The YAS Marina Circuit TrainYAS Ladies page exists and lists the program as active, but the schedule tabs show only Aug\u2013Nov 2025 dates; no 2026\u201327 season times or dates are posted, and the 6:00 pm time is gone. Check @ymcofficial on Instagram or call 800 YAS (927) for the current season schedule."
+  },
+  {
+    "slug": "cave-creek-az-dfmba-saturday-group-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "DFMBA's events JSON (dfmba.org/_data/events.json) lists 'Saturday Group Rides' as weekly on Saturdays, 6:30 AM (summer) \u00b7 8:00 AM (winter), at rotating trailheads, with the same description as before (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.dfmba.org/_data/events.json"
+    ]
+  },
+  {
+    "slug": "albany-ny-mhcc-sunday-morning-wake-up-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "MHCC's public ride schedule shows only Dec 2 (Wednesday) and Dec 3 (Thursday) rides in its two-week window; no Sunday Wake Up ride is posted. The club is active but hasn't scheduled this ride in the visible window. Check mohawkhudsoncyclingclub.org/rides/public in spring."
+  },
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "MHCC's public ride schedule shows only Dec 2 (Wednesday) and Dec 3 (Thursday) rides; no WOW rides are posted. These are irregular rides added one at a time. Check mohawkhudsoncyclingclub.org/rides/public for new postings."
+  },
+  {
+    "slug": "ankeny-ia-kyles-bikes-wednesday-night-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Kyle's Bikes' weekly rides page (now at kylesbikes.com/pages/weekly-rides) says the Wednesday night group rides run 'Every Wednesday Night \u00b7 Spring through Fall'; the page is headed '2026 Season' with no 2027 restart date posted (fetched Nov 30, 2026).",
+    "sources": [
+      "https://kylesbikes.com/pages/weekly-rides"
+    ],
+    "status_note": "Kyle's Bikes' own page says the Wednesday night rides are spring through fall. It is late November and the 2026 season page shows no restart date."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Trek Bicycle Auburn's November events list doesn't include the Super Sunday Ride at all; CAMP's own site (camp-sorba.org) is behind Cloudflare and wouldn't load. The ride may be year-round but couldn't be confirmed for the current period. Try camp-sorba.org when accessible, or check CAMP's Facebook page."
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "peelcompton.org event pages return 403 on every fetch (9+ runs); the Events Calendar REST API also blocked. The original listing ran through Dec 8, 2026. Check peelcompton.org/events/ directly or try the Tribe REST API (peelcompton.org/wp-json/tribe/events/v1/events) with a browser."
+  },
+  {
+    "slug": "berlin-de-critical-mass-berlin-last-friday",
+    "outcome": "confirmed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-27",
+    "evidence": "criticalmass.in API shows the Nov 27, 2026 last-Friday ride at Mariannenplatz with 30 km and 2.96 hours tracked, confirming it ran; the Dec 25, 2026 ride (last Friday of December) is listed as enabled at Mariannenplatz, 20:00 Uhr (fetched Nov 30, 2026).",
+    "sources": [
+      "https://criticalmass.in/berlin",
+      "https://criticalmass.in/api/ride?citySlug=berlin&year=2026&month=11",
+      "https://criticalmass.in/api/ride?citySlug=berlin&year=2026&month=12"
+    ]
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "matteson-il-mtc3-monday-night-malarkey",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-10-10",
+    "evidence": "MTC3's events page shows zero upcoming events and labels the Oct 10, 2026 event 'SEASON FINALE'; the ICS feed at majortaylorchicago.com/events/?ical=1 returned empty (fetched Nov 30, 2026).",
+    "sources": [
+      "https://majortaylorchicago.com/events/",
+      "https://majortaylorchicago.com/events/?ical=1"
+    ],
+    "status_note": "MTC3 ran the Season Finale on Oct 10, 2026; the events page lists no upcoming rides and the ICS feed is empty. No 2027 season start date has been posted."
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Bike Mart's group-rides page loads (200 OK) but the schedule is in a JavaScript-rendered Elfsight widget that is not accessible via curl or WebFetch. No specific McKinney Saturday A/B/C ride dates are visible on any public page. The schedule-text-changed flag reflects a promotional banner change, not a ride schedule change. To confirm: call the McKinney Stonebridge store or visit bikemart.com/pages/group-rides in a browser with JavaScript enabled and filter by venue."
+  },
+  {
+    "slug": "mechanicsburg-pa-hbc-ua-friendship-park-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-09-29",
+    "evidence": "HBC's calendar shows no UA Friendship Park rides in November or early December 2026; the last Friendship Park ride listed was Sept 29, 2026 ('earlier start final ride') (fetched Nov 30, 2026).",
+    "sources": [
+      "https://harrisburgbicycleclub.org/content.aspx?page_id=4001&club_id=750678"
+    ],
+    "status_note": "No Friendship Park rides appear on the HBC November or December 2026 calendar. The last ride was Sept 29, 2026. Return date has not been posted."
+  },
+  {
+    "slug": "mexico-city-mx-chirimixquics-bike-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "La Silla Rota topic page (the only watch URL) has returned 403 for seven watcher runs and no ride-specific content appeared via WebFetch. No October or November 2026 listings found for Chirimixquic's Bike in search results. The ride has no found social-media channels. To confirm: search the SSC daily agenda on lasillarota.com or check the collective's social media for recent Friday listings."
+  },
+  {
+    "slug": "mexico-city-mx-libertad-en-bici-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "La Silla Rota topic page (the only watch URL) has returned 403 for seven watcher runs and no ride-specific content appeared via WebFetch. No October or November 2026 listings found for Libertad en Bici in search results. The ride has no found social-media channels. To confirm: search the SSC daily agenda on lasillarota.com or check the collective's social media for recent Wednesday listings."
+  },
+  {
+    "slug": "mexico-city-mx-paseo-de-todos-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "La Silla Rota topic page (the only watch URL) has returned 403 for seven watcher runs. The ride's own X account (@paseodetodos) requires a login to read. No search results confirmed October or November 2026 ride dates. To confirm: check @paseodetodos on X (last Thursday of November is Nov 26, December is Dec 31)."
+  }
+]

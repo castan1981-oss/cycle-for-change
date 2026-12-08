@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The watch URL (thebikeline.com/about/group-rides-pg439.htm) has been 404 since Sep 30. The shop migrated to Shopify; its new 'Local Rides' page (thebikeline.com/pages/local-rides) only lists RideWithGPS routes and shows no group rides. No Tuesday or Thursday ride found on any host-owned page. Check @bikelineindiana on Instagram or call the Broad Ripple store."
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The watch URL (hawaiicyclingclub.com/weekly-rides.html) has been 404 since Nov 16. The page is not in the club's current sitemap (last updated Nov 18, 2026). The club homepage loads but links only to events (races, time trials). No weekly rides page found. Check the Hawaii Cycling Club Facebook group (facebook.com/groups/hawaiicyclingclub) or the club's contact page."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The host's watch URL (touchgrassdc.com/groups/DC%20Bike%20Party) has had DNS failures since Oct 26 (seven runs). The domain touchgrassdc.com does not resolve. dcbikeparty.com also fails to connect. No current source for the ride found. Check @dcbikeparty on Instagram or the DC Bike Party Facebook page (facebook.com/DCBikeParty/)."
+  },
+  {
+    "slug": "madison-wi-motorless-motion-taco-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The watch URL (wisconsinbikefed.org/events/motorless-motion-taco-ride/) has been 404 since Nov 30 — the event listing expired at season end. The ride runs May through October; it is currently in its off-season. The shop's own website (motorlessmotionbicycles.com) mentions community group rides but does not list the Taco Ride. The watch URL should be changed to the shop's website and the ride re-checked in spring. Check the shop's Instagram (@madisonmomobikes) or call the shop at (608) 443-0640."
+  },
+  {
+    "slug": "tualatin-or-pbc-saturday-tualatin-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Portland Bicycling Club's ride calendar lists Saturday Tualatin Ride on January 5, 12, 19 and 26, 2027 at 9:00 am from Tualatin Community Park; 'ABSOLUTELY LAST RIDE of the YEAR RIDE' is a separate New Year's Eve event on Dec 31 at 1:00 pm and not the Tualatin ride (fetched Dec 7, 2026).",
+    "sources": ["https://portlandbicyclingclub.com/scheduled_rides/"]
+  },
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The host's domain (atlptn.com) has had DNS failures since Nov 9 (five runs). The Atlanta Cycling page once associated with the ride (atlantacycling.com/about/beyond-six-flags-ride-pg382.htm) also returns 404. Sadlebred.com (a third-party Atlanta rides directory) lists 'Beyond Six Flags, 9:00 am year round (8:30 June-Aug.), 50 miles' as a Saturday ride but cannot serve as a host-owned source. Check @theatlantapeloton on Instagram or the Atlanta Cycling Vinings store for the current organizer."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Strava event (strava.com/clubs/470025/group_events/3480957573192654492) was deleted as of Oct 5 and now redirects to the club page. Freewheel's group rides page says 'Find our rides on Strava' but no Monday Night Ride event is visible without a Strava login. No current event page found for the Woodbury Monday ride. Check the Freewheel Bike Strava club (strava.com/clubs/470025) for a new Monday Night Ride event, or call the Woodbury store."
+  },
+  {
+    "slug": "longmont-co-long-mont-velo-saturday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-06",
+    "evidence": "Long Mont Velo Bikeshop's Meetup group lists 'Saturday Ride: Rabbits and Lyons and Blues, Oh My!' for Sat Dec 12, 2026, 9:00 am from Long Mont Velo; the 'One last ride' event (Fri Dec 11) is explicitly the final night gravel ride for the year, not the Saturday shop ride (fetched Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/long-mont-velo-bikeshop/"]
+  }
+]

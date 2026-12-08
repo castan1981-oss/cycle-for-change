@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "oakland-ca-air-cc-wxmns-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "AIR cc's group-rides page (aircc.org/group-rides) loads and describes the WXMNS program as ongoing with 6:30–8:00 am Thursday mornings, but posts no specific upcoming dates. The public Strava event from Apr 9, 2026 still shows that past date; the club page (strava.com/clubs/1008989) shows an upcoming event but requires login to see details. No dated 2026 signal for this ride from any accessible source. Check @a.i.r_cc on Instagram or join the AIR cc Strava club to find upcoming WXMNS dates."
+  },
+  {
+    "slug": "pittsburgh-pa-pittsburgh-critical-mass-second-friday",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "ike.bike's Critical Mass event page shows dates only through May 8, 2026 and hasn't been updated since; the event description says '2nd Friday of every month (rain or shine!)' but no post-May 2026 dates are listed on the page or found elsewhere. PGH Babes on Bikes events page requires JavaScript. No Nov or Dec 2026 dates confirmed from any source. Check Pittsburgh Critical Mass on Instagram or Facebook for current dates."
+  },
+  {
+    "slug": "san-francisco-ca-hummingbird-fuels-all-watts-welcome-intervals",
+    "outcome": "unreachable",
+    "checked_on": "2026-11-30",
+    "note": "Hummingbird Fuels' Strava event (club_events/3539467867329820304) still shows Oct 6, 2026, seven or more weeks past; a recurring Strava event that shows a past date means the series has not continued with new events. The Strava club page shows recent posts (Nov 1, 8, 13, 2026) about Sunday rides and a rainy-day series, but no mention of the Tuesday 7:00 am All Watts Welcome interval ride. Check hummingbirdfuels.com or the Strava club (strava.com/clubs/1384021) for the current Tuesday ride schedule."
+  },
+  {
+    "slug": "sydney-au-rapha-sydney-wednesday-open-ride",
+    "outcome": "changed",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-30",
+    "evidence": "Rapha Sydney's clubhouse page at content.rapha.cc lists 'WEDNESDAY OPEN RIDE — Open to all — Free' on Wed Dec 2 and Wed Dec 9, 2026, consistent with the stated Sep–Dec season and the same 6:00 am roll-out from Taylor Square confirmed by the Rapha events product page (fetched Nov 30, 2026).",
+    "sources": ["https://content.rapha.cc/gb/en/clubhouses/sydney"],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://content.rapha.cc/gb/en/clubhouses/sydney",
+        "notes": "events.rapha.cc returns 403 for automated reads; the Rapha Sydney clubhouse page at content.rapha.cc shows upcoming rides and works without authentication."
+      }
+    }
+  },
+  {
+    "slug": "chandler-az-global-bikes-best-saturday-training",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-21",
+    "status_note": "The 2026 B.E.S.T. five-week program ended Nov 21 as listed; Global Bikes' Meetup page shows 0 upcoming events and the ICS feed has no B.E.S.T. dates. No 2027 program dates are posted yet.",
+    "evidence": "Global Bikes Meetup events page (meetup.com/global-bikes-meetup/events/) shows 0 upcoming B.E.S.T. events; the ICS feed has 10 upcoming events (Sunday Funday rides and clinics) with no B.E.S.T. ride among them. The stated five-week program ran Oct 24–Nov 21, 2026 and its final ride has passed (fetched Nov 30, 2026).",
+    "sources": [
+      "https://www.meetup.com/global-bikes-meetup/events/",
+      "https://www.meetup.com/global-bikes-meetup/events/ical/"
+    ]
+  },
+  {
+    "slug": "clovis-ca-fresno-cycling-club-taco-tuesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-10",
+    "status_note": "The Fresno Cycling Club's Google Calendar lists Taco Tuesday through Nov 10, 2026 and no further dates; the club runs the ride roughly Feb through Nov each year.",
+    "evidence": "The Fresno Cycling Club's Google Calendar ICS (calendar.google.com/calendar/ical/iajuho1aghkd2de16t400k2cfg…/public/basic.ics) shows the Taco Tuesday series with the final entry UNTIL=20261110, and no Taco Tuesday events in December 2026 or beyond (feed read Nov 30, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/iajuho1aghkd2de16t400k2cfg%40group.calendar.google.com/public/basic.ics"
+    ]
+  },
+  {
+    "slug": "detroit-mi-saturday-night-roll-outs-on-the-joe",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-07",
+    "status_note": "The Detroit Greenways Coalition's calendar shows Saturday Night Roll Outs on the Joe ran weekly Apr 11–Nov 7, 2026; no winter or 2027 dates are posted.",
+    "evidence": "The Detroit Greenways Coalition's Google Calendar ICS shows the ride as a weekly Saturday series from Apr 11, 2026 with UNTIL=20261107; no 2027 entries for this ride appear in the feed (read Nov 30, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"
+    ]
+  },
+  {
+    "slug": "detroit-mi-where-we-at-wednesdays",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-11-30",
+    "last_seen": "2026-11-04",
+    "status_note": "Where We At Wednesdays ran May 6–Nov 4, 2026; the Detroit Greenways Coalition's calendar already lists the 2027 season from May 5 to Oct 28, 2027.",
+    "evidence": "The Detroit Greenways Coalition's Google Calendar ICS shows the 2026 season as a weekly Wednesday series from May 6, 2026 with UNTIL=20261104, and a separate 2027 entry starting May 5, 2027 with UNTIL=20271028 (feed read Nov 30, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"
+    ]
+  }
+]
