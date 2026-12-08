@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "washington-dc-fabulosity-bike-rides-third-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Meetup group at https://www.meetup.com/fabulosity-bike-rides/ returns 'Group not found' (HTTP 200 soft-404) and the ICS feed returns 404 'Group not found'; both gone as of Dec 7, 2026. The feed last confirmed the Dec 19, 2026 event on Nov 30. No other source (website, Instagram, Facebook) found for this ride."
+  },
+  {
+    "slug": "chandler-az-global-bikes-best-saturday-training",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-14",
+    "evidence": "Global Bikes Meetup feed listed the fourth B.E.S.T. session ('GRAD WEEK!') for Sat Nov 14, 2026 at 7:15 am (feed read Nov 9, 2026); the Meetup now shows 0 upcoming events and no new B.E.S.T. dates for 2027 (Meetup and ICS feed checked Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/global-bikes-meetup/events/ical/", "https://www.meetup.com/global-bikes-meetup/events/"],
+    "status_note": "The five-week 2026 program ended Nov 21, 2026; no 2027 session dates are posted yet. Next session typically posted in fall. Check the Global Bikes Meetup at meetup.com/global-bikes-meetup."
+  },
+  {
+    "slug": "phoenix-az-global-bikes-ahwatukee-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Global Bikes Meetup ICS feed has 10 upcoming events but none for the Ahwatukee Wednesday Ride; the last confirmed instance was Nov 11, 2026. The Meetup page lists no Wednesday rides (only Chandler Saturday Circuit, Gilbert Sunday Funday and Tuesday happy hour). The Global Bikes website points only to Meetup for upcoming events. To confirm: call Global Bikes Ahwatukee store (480-706-0858) or check @globalbikes on Instagram/Facebook."
+  },
+  {
+    "slug": "tucson-az-gaba-el-tour-training-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-15",
+    "evidence": "GABA Meetup feed last listed a training ride on Nov 15, 2026, the final week before El Tour de Tucson (Nov 21, 2026); the Meetup now shows 0 upcoming events (GABA Meetup and ICS feed checked Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/bikegaba/events/ical/", "https://www.meetup.com/bikegaba/events/"],
+    "status_note": "The 11-week pre-El-Tour training series ends each November after El Tour de Tucson. Next session expected late August 2027; check meetup.com/bikegaba for dates."
+  },
+  {
+    "slug": "bethlehem-pa-cat-womens-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "CAT Meetup shows 0 upcoming Women's Ride events; the feed has only one event (a Saturday trail ride on Dec 12, not the Women's Wednesday Ride). The feed last matched the Women's Ride on Oct 7, 2026. Prior-year pattern shows the Women's Ride runs spring through fall. The lvcat.org website returned no content. To confirm the spring schedule: check meetup.com/cat-bike-rides-in-the-lehigh-valley or lvcat.org/group-bike-rides."
+  },
+  {
+    "slug": "clovis-ca-fresno-cycling-club-taco-tuesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-10",
+    "evidence": "Fresno Cycling Club's public Google Calendar shows the Taco Tuesday Ride at Shaw Ave and N Academy Ave as a weekly recurring series with the most recent run ending Nov 10, 2026 (RRULE UNTIL=20261110T075959Z; calendar fetched Dec 7, 2026). No December 2026 or later dates are posted.",
+    "sources": ["https://calendar.google.com/calendar/ical/iajuho1aghkd2de16t400k2cfg%40group.calendar.google.com/public/basic.ics"],
+    "status_note": "Calendar entries show the ride runs from roughly late February through early November, then stops. No 2027 dates posted yet. Check the Fresno Cycling Club ride calendar at fresnocycling.com/Ride-Calendar in spring."
+  },
+  {
+    "slug": "detroit-mi-lane-bangerz-westside-wednesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-10-29",
+    "evidence": "Detroit Greenways Coalition community calendar shows the Westside Wednesday Ride ran weekly from Gordon Park on Wednesdays through Oct 29, 2026 (RRULE FREQ=WEEKLY;UNTIL=20261029T035959Z; ICS fetched Dec 7, 2026). No 2027 dates are posted.",
+    "sources": ["https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"],
+    "status_note": "The 2026 season ran July through October; the ride has followed this summer–fall pattern for multiple years. Check the Detroit Greenways events calendar at detroitgreenways.org for 2027 dates, expected in spring."
+  },
+  {
+    "slug": "detroit-mi-saturday-night-roll-outs-on-the-joe",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-11-07",
+    "evidence": "Detroit Greenways Coalition community calendar shows Saturday Night Roll Outs on the Joe ran weekly from April 11 to November 7, 2026 at 7:00 pm from 8034 W Warren Ave (RRULE FREQ=WEEKLY;UNTIL=20261107T045959Z; ICS fetched Dec 7, 2026). No 2027 dates are posted.",
+    "sources": ["https://calendar.google.com/calendar/ical/c_s4s5tn1ra5f364pl3vvrvtack0%40group.calendar.google.com/public/basic.ics"],
+    "status_note": "The 2026 season ran April 11 through November 7, 2026; the ride follows an April–November pattern. Check the Detroit Greenways events calendar or @soulonicedetroit on Instagram for 2027 dates."
+  }
+]

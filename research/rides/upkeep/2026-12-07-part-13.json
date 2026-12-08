@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "louisville-ky-monnik-monday-recovery",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Ridenfaden's about page (crazyridenfadencyclists.com; © 2026) lists Monnik Monday Recovery at 6:15 sharp from Monnik Beer Company, 1036 E Burnett Ave, year-round, same as the record (fetched Dec 7, 2026).",
+    "sources": ["https://www.ridenfaden.com/about-and-mission/"]
+  },
+  {
+    "slug": "louisville-ky-outsiders-wednesday-social-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-09-02",
+    "evidence": "The Outsiders' homepage (© 2026) shows meet 6:00 P.M., roll 6:45 P.M. from Trellis Brewing, 10–12 mph, no-drop — same as the record (fetched Dec 7, 2026).",
+    "sources": ["https://outsiderscycling.com/"]
+  },
+  {
+    "slug": "louisville-ky-ridenfaden-wednesday",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Ridenfaden's about page (© 2026) lists Ridenfaden Wednesday at 6:00 (no-drop) and 6:30 pm (fast ride) from Seidenfaden's, 1134 Breckinridge St — same as the record (fetched Dec 7, 2026).",
+    "sources": ["https://www.ridenfaden.com/about-and-mission/"]
+  },
+  {
+    "slug": "louisville-ky-ridenfaden-zanchi-rehab-monday",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "Ridenfaden's about page (© 2026) lists the Joe Zanchi Rehab Monday ride at 5:15 pm from the Big Four Bridge, 1101 River Road — same as the record (fetched Dec 7, 2026).",
+    "sources": ["https://www.ridenfaden.com/about-and-mission/"]
+  },
+  {
+    "slug": "manchester-nh-qc-bike-friday-evening-spin",
+    "outcome": "changed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-10-30",
+    "evidence": "QC Bike's 2026 group-ride schedule page (fetched Dec 7, 2026) lists Friday Evening Spin at 5:30 PM from QC Bike, 803 Elm St. (the address in the record is wrong: 35 Elm St should be 803 Elm St). Last listed ride was Oct 30, 2026; the season runs May–Oct.",
+    "sources": ["https://qcbike.org/group-rides/"],
+    "changes": {
+      "start_location": {
+        "name": "QC Bike",
+        "address": "803 Elm St, Manchester, NH 03101"
+      }
+    }
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Bike Mart's group rides page (bikemart.com/pages/group-rides) shows only a navigation shell; the ride schedule is loaded from an Elfsight JavaScript widget that neither curl nor WebFetch can read. No search results confirmed the McKinney Saturday ride is currently running. The store can be called at the McKinney Stonebridge location."
+  },
+  {
+    "slug": "mexico-city-mx-chirimixquics-bike-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Watch URL (lasillarota.com/temas/movilizaciones-cdmx-48751.html) has returned 403 for 8 consecutive runs since Oct 19. The Sept 25, 2026 article confirmed the ride; no November or December 2026 listing found in search. The host's own social-media channels were not found."
+  },
+  {
+    "slug": "mexico-city-mx-libertad-en-bici-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Watch URL (lasillarota.com/temas/movilizaciones-cdmx-48751.html) has returned 403 for 8 consecutive runs since Oct 19. An Aug 2, 2026 article (nmas.com.mx) confirmed a ride from the same start point but on a Sunday morning; no Wednesday evening listing found after Sept 30, 2026. The host's own social-media channels were not found."
+  }
+]

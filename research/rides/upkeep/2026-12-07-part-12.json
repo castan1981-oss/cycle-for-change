@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "houston-tx-pride-bike-ride-tuesgay-social-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "pridebikeride.com shows the ride unchanged: every Tuesday, meet 7:00 PM, roll 7:30 PM, returning 10:30 PM, from Varsity Bar HTX at 611 Hyde Park Blvd (fetched Dec 7, 2026).",
+    "sources": ["https://pridebikeride.com/"]
+  },
+  {
+    "slug": "huntington-beach-ca-hb-velo-sunday-shop-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "hbvelocyclery.net has returned 403 on every request since Oct 5, 2026 (10 runs); WebFetch also returns 403. The last cached page content still shows the Sunday 8:05 am shop ride, but cannot be confirmed current. Check the shop's Facebook page (facebook.com/HBVeloCyclery) or call (714) 587-9043."
+  },
+  {
+    "slug": "huntington-beach-ca-oc-velo-tuesday-thursday-training-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "ocvelo.com/ocvelo-rides.html lists the weekday rides as before: Tuesday and Thursday training rides at 8:00 am from Huntington Beach Pier; the page also shows Saturday Dec 12, 2026 as the next club ride, confirming the page is current (fetched Dec 7, 2026).",
+    "sources": ["https://www.ocvelo.com/ocvelo-rides.html"]
+  },
+  {
+    "slug": "hyannis-ma-sea-sports-wednesday-night-lights-mtb",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The Wednesday Night Lights MTB ride has been removed from Sea Sports' group rides page since at least Nov 23, 2026. The current page lists only the Saturday Coffee Cruise under Sea Sports' own rides. The ride was listed as starting Oct 28; it is unknown whether it ran. Check the Sea Sports Cycling Strava club (strava.com/clubs/sea-sports-cycling) or email seasportscyclery@gmail.com."
+  },
+  {
+    "slug": "issaquah-wa-cascade-issaquah-social",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "No Issaquah Social appears on Cascade's upcoming free group rides calendar through mid-December 2026 or into early 2027. The specific Oct 1 event page (cascade.org/rides-events/90654) says 'Event has already happened.' The ride may run only in fall months; previous time-missing flags in Oct and Nov resolved when dates were posted, but the Nov 30 flag has not resolved. Check cascade.org/rides-events after January 2027, or browse the full calendar filtered for Issaquah."
+  },
+  {
+    "slug": "katy-tx-motherland-cycling-katy-morning-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "motherlandcycling.org shows the Tuesday ride on Dec 8, 2026 at 6:30 am and the Thursday ride on Dec 10, 2026 at 6:30 am, both from Handlebar Cyclery; the schedule-text-changed flag was from a site navigation redesign, not a schedule change (fetched Dec 7, 2026).",
+    "sources": [
+      "https://motherlandcycling.org/events/mcc-katy-tuesday-morning-ride/",
+      "https://motherlandcycling.org/events/mcc-katy-thursday-morning-ride/"
+    ]
+  },
+  {
+    "slug": "la-crosse-wi-smiths-womens-road-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-09-14",
+    "evidence": "smithsbikes.com/group-bike-rides/ still lists 'Smith's Women's Road | Monday 5:30pm' as a summer ride usually starting in May, with Zwift at 6:30 pm in winter; the shop's Google Calendar confirms the outdoor ride ran through Sept 14, 2026 (fetched Dec 7, 2026).",
+    "sources": [
+      "https://smithsbikes.com/group-bike-rides/",
+      "https://calendar.google.com/calendar/ical/invoices.smithsbikes%40gmail.com/public/basic.ics"
+    ]
+  },
+  {
+    "slug": "las-cruces-nm-ziavelo-saturday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "ziavelocycling.com/ziavelo-group-rides/ still states the Saturday schedule (8:00 am meet, roll 8:15 in late September / winter; 7:00 am after Memorial Day) but the page is undated and has no upcoming event listings. No dated signal from the last three months found anywhere. Check ZiaVelo's Google Group (mentioned on the page) or their social channels."
+  }
+]

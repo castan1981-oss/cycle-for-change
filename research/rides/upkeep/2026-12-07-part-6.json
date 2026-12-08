@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "washington-dc-district-cycling-collective-anacostia-park-paceline",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "DCC's Meetup ICS feed, last matched on Nov 16 with the Nov 18 APP, now shows zero APP events; all five upcoming Meetup events are Monday Moves (Mon 10:00 am from Conte's Navy Yard Bike Shop). The schedule-text-changed flag reflects this shift. No Wednesday 7:00 am Anacostia Park Paceline is listed going forward. The last APP ran Nov 18, 2026 — not six months dead, so not marked ended. Check meetup.com/district-cycling-collective/ or @districtcyclingcollective on Instagram to see if Wednesday rides resume."
+  },
+  {
+    "slug": "oakland-ca-bike-east-bay-slowkland",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The watch URL (bikeeastbay.org/event/slowkland-6/) shows the Sep 29, 2026 event as past, and Bike East Bay has not posted an October, November, or December Slowkland event page. The ICS candidate feed (bikeeastbay.org/events/?ical=1) has 23 events with 0 Slowkland matches. No new event page found. Check bikeeastbay.org/events/ for a future Slowkland page, or Bike East Bay's Instagram and Facebook."
+  },
+  {
+    "slug": "singapore-sg-sunday-cycling-woodleigh-east-coast-park",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-07",
+    "last_seen": "2026-12-07",
+    "evidence": "The Meetup ICS feed for the Sunday Cycling group matched 6 upcoming Sunday events at 7:00 am, with the next on Dec 13, 2026, confirming the weekly schedule (feed read Dec 7, 2026).",
+    "sources": ["https://www.meetup.com/sunday-cycling-woodleigh-eunos-ecp-loop/events/ical/"]
+  },
+  {
+    "slug": "cincinnati-oh-biowheels-monday-night-tour-de-indian-hill",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "BioWheels' rides page still lists the Monday Night Tour de Indian Hill (6:00 pm, same location, same details), but the page is static with no dated events. The schedule-text-changed flag was triggered by a store-hours update: the shop is now closed on Mondays and Sundays (was open Mondays), while the ride description still says the shop is open until 6:00 for bathroom and water. No dated signal from the last three months; Strava club 2892 requires login. Check @biowheels_workshop on Instagram or the Strava club for dated evidence."
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Watch URL (thebendmag.com article) returns 403 on every watcher run (11 consecutive failures). WebFetch confirms the article is from August 2022 with no 2026 signal. No 2026 evidence found in a web search. Source is Instagram-only going forward. Check @getccled on Instagram for current schedule."
+  },
+  {
+    "slug": "houston-tx-critical-mass-houston",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The criticalmasshouston.com page loads with the same schedule (last Friday, gather 6:45–7:15 pm, roll 7:15 pm, Guadalupe Plaza Park) — the time-missing flag appears to be a watcher rendering glitch, since the time is clearly in the page content. However the site's blog last posted in June 2023 and no specific upcoming date is listed, so there is no dated signal from the last three months. Check @criticalmasshtx on Instagram or the Facebook group (facebook.com/groups/MassHouston) for recent ride posts."
+  },
+  {
+    "slug": "little-rock-ar-heels-on-wheels-monday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "The City of Little Rock weekly-activities page still lists Heels on Wheels at Monday 5:30 pm from Clinton Library with the same details — the time-missing and schedule-text-changed flags appear to be a watcher rendering glitch, as the time and ride details are present in the page. The page is a static city-maintained listing (copyright 2026) with no dated events, so there is no dated signal from the last three months. Check the city page or @ArkansasHeelsOnWheels on Facebook for recent activity."
+  },
+  {
+    "slug": "madison-wi-madison-queer-bike-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-07",
+    "note": "Watch URL (ourliveswisconsin.com article) returns 403 for 10 consecutive watcher runs. The article is from May 2024. No 2026 schedule found in a web search. A community GitHub source (allyrilling/madison-group-rides) lists the ride as active but provides no dated evidence and is a secondary source. Check @madisonqueerbikeride on Instagram for the current second-Wednesday schedule."
+  }
+]
