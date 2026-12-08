@@ -317,7 +317,7 @@ const updatedLong = new Date(data.updated + "T12:00:00Z").toLocaleDateString("en
 // ——— chrome (mirrors build-events.js) —————————————————————————————————————
 
 const title = "2027 cycling events calendar: US bike rides and races";
-const description = `${events.length} US bike rides and races in 2027: charity rides, fondos, gravel, tours and races. ${nConf} with the organizer's date. Updated ${updatedLong}.`;
+const description = `${events.length} US bike rides and races in 2027: century and charity rides, fondos, gravel, tours and races. ${nConf} with the organizer's date. Updated ${updatedLong}.`;
 // Search pass (Oct 5, 2026): a description names as many events as fit in 158 characters, whole names only
 const fitNames = (head, names, tail = " and more.") => { for (let k = Math.min(3, names.length); k > 0; k--) { const s = `${head}${names.slice(0, k).join(", ")}${tail}`; if (s.length <= 158) return s; } return head.replace(/[:,]\s*$/, ".") };
 
