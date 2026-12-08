@@ -1105,6 +1105,11 @@ function coffeeDesc(t, items) {
   const named = items.filter((x) => !QUIET.test(x.name));
   return named.length ? `Coffee in ${t.name} for cyclists: ${listNames(named, 3)}. ${items.length} listed, with hours.` : null;
 }
+// Restaurants name the first three, like coffee (Dec 8, 2026: San Francisco's page was seen 35 times at position 7 with no clicks).
+function eatDesc(t, items) {
+  const named = items.filter((x) => !QUIET.test(x.name));
+  return named.length ? `Where to eat in ${t.name} before and after a ride: ${listNames(named, 3)}. ${items.length} listed.` : null;
+}
 function shopDesc(t, items) {
   const r = rentCount(items), fix = items.filter((x) => (x.services || []).includes("repair")).length;
   return items.length ? `Bike shops ${shopPrep(t)} ${t.name}: ${fix} do repairs${r ? `, ${r} rent bikes` : ""}. Hours, phone and what each one does. Call ahead on event weekends.` : null;
@@ -1118,7 +1123,7 @@ function cultureTail(items) {
 
 const RESOURCE = {
   hotels: { key: "hotels", seg: "hotels", always: true, h: (t) => `Hotels in ${t.name} for cyclists`, desc: hotelDesc, title: (t) => `Hotels in ${t.name}, ${t.state_code} for cyclists`, type: "LodgingBusiness", verb: "stay", intro: (t) => `Where to sleep in ${t.name} when you're here to ride. Book early for event weekends.` },
-  restaurants: { key: "restaurants", seg: "restaurants", always: true, h: (t) => `Restaurants in ${t.name} for cyclists`, title: (t) => `Restaurants in ${t.name}, ${t.state_code} for cyclists`, type: "Restaurant", verb: "eat", intro: (t) => `Where to eat in ${t.name} the night before and the afternoon after. Real food, open when you need it.` },
+  restaurants: { key: "restaurants", seg: "restaurants", always: true, h: (t) => `Restaurants in ${t.name} for cyclists`, desc: eatDesc, title: (t) => `Restaurants in ${t.name}, ${t.state_code} for cyclists`, type: "Restaurant", verb: "eat", intro: (t) => `Where to eat in ${t.name} the night before and the afternoon after. Real food, open when you need it.` },
   "bike-shops": { key: "bike_shops", seg: "bike-shops", always: true, h: (t) => `Bike shops ${shopPrep(t)} ${t.name}: repairs, parts, rentals`, title: (t) => rentCount(t.bike_shops || []) ? `Bike rental and bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}` : `Bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}: repair, rentals`, desc: shopDesc, type: "BikeStore", verb: "fix", intro: (t) => `Repairs, rentals and fits ${shopPrep(t)} ${t.name}. Call ahead on event weekends.` },
   coffee: { key: "coffee", seg: "coffee", h: (t) => `Coffee in ${t.name} for cyclists`, desc: coffeeDesc, title: (t) => `Coffee in ${t.name}, ${t.state_code} for cyclists`, type: "CafeOrCoffeeShop", verb: "coffee", intro: (t) => `Where riders in ${t.name} start the day and finish the ride.` },
   culture: { key: "culture", seg: "culture", h: (t) => `${t.name} off the bike${cultureTail(t.culture || [])}`, title: (t) => `${t.name}, ${t.state_code} off the bike`, type: "LocalBusiness", verb: "off the bike", intro: (t) => `What to do in ${t.name} with the afternoon after the ride.` },
