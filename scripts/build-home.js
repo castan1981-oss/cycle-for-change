@@ -118,7 +118,7 @@ const DEFS = `<svg aria-hidden="true" focusable="false" style="position:absolute
 // hero-wide-9 (tools/hero-film.py), the rail-yard take; those files stay in /film/ unused.
 const FILM = {
   phone: { mp4: "/film/hero-phone-13.mp4", webm: "/film/hero-phone-13.webm", poster: "/film/hero-phone-13", w: 608, h: 1080 },
-  wide: { mp4: "/film/hero-wide-10.mp4", webm: "/film/hero-wide-10.webm", poster: "/film/hero-wide-10", w: 1620, h: 960 },
+  wide: { mp4: "/film/hero-wide-11.mp4", webm: "/film/hero-wide-11.webm", poster: "/film/hero-wide-11", w: 1620, h: 960 },
 };
 // the two-panel film on a landscape screen at 760 and up; the one-frame film on phones and portrait tablets
 const WIDE_Q = "(min-width: 760px) and (min-aspect-ratio: 1/1)";
