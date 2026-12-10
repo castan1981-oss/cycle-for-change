@@ -131,3 +131,23 @@ What I looked at:
   - Clip 001 and the bird are gone.
   - `hero-wide-9.mp4` in git (`9ca67b2f`, since `aea7aac3a`) isn't the build I hashed on Oct 27 (`e0386b62`). So I re-read its 88 frames as they appear here rather than leaning on the hash.
 - **Alt: pass.** It's unchanged and still true of the phone poster and the wide poster's right panel. It says nothing about the left panel, which is partial, as before.
+
+## Wide 11, rebuilt: PASS
+
+Read Wed Dec 9, 2026, at commit `3a04a7c56`. Files: `hero-wide-11.mp4` `10616ac5`, `.webm` `57747291`, `.jpg` `fe149d26`, `.webp` `fdbc7d60`, `.avif` `7dfc5adb`. Both are 156 frames at 30 fps, 1620 × 960.
+
+- **The judder is gone (my block is cleared), in both encodes.**
+  - The right panel maps out k to take frame k for all 156 frames, in the MP4 and the WebM. That's no hold and no skip. Worst match 3.4/255; the next-best is at least 1.35 worse.
+  - The right panel's smallest frame step is 2.8 in the MP4 and 3.2 in the WebM, against a median of 4.7–5.2. The held frames stepped 0.2–0.7.
+- **Left panel: the mapping holds.**
+  - Out 0–87 are wide 9 frames 0–87, and out 88–155 are frames 0–67, each once, in order, in both encodes.
+  - No left-panel frame is held: the smallest step is 2.8.
+- **The seams are still cuts.**
+  - 87→88 is wide 9's own cut, with the right panel running straight through it (a step of 8.0).
+  - 155→0 cuts the left panel and the take's loop on the same frame (100.4 and 19.4).
+  - No blank, doubled or blended frame. The gutter is tar.
+- **Frame 0 and the posters.**
+  - Frame 0 is full on both panels (left mean 139, std 40).
+  - The `.jpg`, `.webp` and `.avif` posters are frame 0: 2.1–2.4/255 from it on each panel, against 10.1–10.3 from frame 1.
+- **WebM against MP4:** frame for frame, worst 3.2, where a one-frame offset costs 7.2.
+- **The rest of my Wide 11 pass stands.** The picture is the same as the read above (the same wide 9 frames, the same take), so the cars, faces, alt and seam findings carry over unchanged.
