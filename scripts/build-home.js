@@ -114,9 +114,11 @@ const DEFS = `<svg aria-hidden="true" focusable="false" style="position:absolute
 
 // —— 1. the hero: the film, the mark, who and what, one primary ——
 // the two films carry their own numbers (tools/hero-film.py --n / --wide-n); bump the one that was recut
+// Dec 9, 2026: one take (tools/hero-one-take.py; Robert picked "A" of three cuts). Oct 27 to Dec 9: hero-phone-8 /
+// hero-wide-9 (tools/hero-film.py), the rail-yard take; those files stay in /film/ unused.
 const FILM = {
-  phone: { mp4: "/film/hero-phone-8.mp4", webm: "/film/hero-phone-8.webm", poster: "/film/hero-phone-8", w: 608, h: 1080 },
-  wide: { mp4: "/film/hero-wide-9.mp4", webm: "/film/hero-wide-9.webm", poster: "/film/hero-wide-9", w: 1620, h: 960 },
+  phone: { mp4: "/film/hero-phone-13.mp4", webm: "/film/hero-phone-13.webm", poster: "/film/hero-phone-13", w: 608, h: 1080 },
+  wide: { mp4: "/film/hero-wide-11.mp4", webm: "/film/hero-wide-11.webm", poster: "/film/hero-wide-11", w: 1620, h: 960 },
 };
 // the two-panel film on a landscape screen at 760 and up; the one-frame film on phones and portrait tablets
 const WIDE_Q = "(min-width: 760px) and (min-aspect-ratio: 1/1)";
@@ -152,7 +154,7 @@ const HERO = `<!-- —— 1. the film. Robert's own footage, cut car-free (tools
       <source media="${WIDE_Q}" srcset="${FILM.wide.poster}.jpg">
       <source type="image/avif" srcset="${FILM.phone.poster}.avif">
       <source type="image/webp" srcset="${FILM.phone.poster}.webp">
-      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="Robert riding at the camera in a yellow helmet and a pink print jersey, railroad tracks behind him." fetchpriority="high">
+      <img src="${FILM.phone.poster}.jpg" width="${FILM.phone.w}" height="${FILM.phone.h}" alt="Robert riding at the camera in a yellow helmet and a teal jersey on a desert road, a big cloud sky behind him." fetchpriority="high">
     </picture>
     <video class="hero-film" id="heroFilm" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" tabindex="-1"
       data-phone-mp4="${FILM.phone.mp4}" data-phone-webm="${FILM.phone.webm}" data-wide-mp4="${FILM.wide.mp4}" data-wide-webm="${FILM.wide.webm}" data-wide-q="${WIDE_Q}"></video>
