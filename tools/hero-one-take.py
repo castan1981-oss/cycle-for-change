@@ -40,9 +40,9 @@ def master(out, inputs, fc):
 
 def encode(m, out_dir, base, crf_h264, crf_vp9):
     common = ["-an", "-map_metadata", "-1", "-pix_fmt", "yuv420p"]
-    run("-i", m, *common, "-c:v", "libx264", "-profile:v", "high", "-crf", str(crf_h264), "-preset", "slow", "-g", "60",
+    run("-i", m, *common, "-fps_mode", "passthrough", "-c:v", "libx264", "-profile:v", "high", "-crf", str(crf_h264), "-preset", "slow", "-g", "60",
         "-movflags", "+faststart", os.path.join(out_dir, base + ".mp4"))
-    run("-i", m, *common, "-c:v", "libvpx-vp9", "-crf", str(crf_vp9), "-b:v", "0", "-deadline", "good", "-cpu-used", "4",
+    run("-i", m, *common, "-fps_mode", "passthrough", "-c:v", "libvpx-vp9", "-crf", str(crf_vp9), "-b:v", "0", "-deadline", "good", "-cpu-used", "4",
         "-row-mt", "1", "-g", "60", os.path.join(out_dir, base + ".webm"))
     jpg = os.path.join(out_dir, base + ".jpg")
     run("-i", m, "-frames:v", "1", "-q:v", "3", jpg)
@@ -71,18 +71,31 @@ def main():
         master(m, ["-ss", str(TAKE_T0), "-i", take],
                f"[0:v]fps={FPS},scale=700:1244:flags=lanczos,crop=608:1080:46:125[out]")
         print("phone"); encode(m, a.out, f"hero-phone-{a.n}", 33, 47)
+        # wide: assembled frame by frame, so out frame k is take frame k and the left panel follows LEFT exactly.
+        # (A filter graph that paired the two by timestamp repeated every third take frame from out 89: the gate's
+        # block on the first wide 11, Dec 9.)
+        import numpy as np
+        def frames(args, w, h):
+            raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", *args, "-fps_mode", "passthrough",
+                                  "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+            return np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3)
+        lf = frames(["-i", left, "-vf", "crop=1134:960:0:0"], 1134, 960)
+        rf = frames(["-ss", str(TAKE_T0), "-i", take, "-vf", f"fps={FPS},scale=540:960:flags=lanczos,crop=480:960:30:0",
+                     "-frames:v", str(FRAMES)], 480, 960)
+        order = [f0 + i for f0, n in LEFT for i in range(n)]
+        assert len(order) == FRAMES and len(rf) == FRAMES and max(order) < len(lf), (len(order), len(rf), len(lf))
+        t = tuple(int(TAR[2:][i:i + 2], 16) for i in (0, 2, 4))
         m = os.path.join(tmp, "wide.mp4")
-        ins, parts = [], []
-        for i, (f0, n) in enumerate(LEFT):
-            ins += ["-i", left]
-            parts.append(f"[{i}:v]trim=start_frame={f0}:end_frame={f0 + n},setpts=PTS-STARTPTS,crop=1134:960:0:0[l{i}]")
-        k = len(LEFT)
-        ins += ["-ss", str(TAKE_T0), "-i", take]
-        fc = ";".join(parts) + ";" + "".join(f"[l{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0[l];" + (
-             f"[{k}:v]fps={FPS},scale=540:960:flags=lanczos,crop=480:960:30:0[r];"
-             f"[l]pad=1620:960:0:0:color={TAR}[p];[p][r]overlay=1140:0[out]")
-        master(m, ins, fc)
-        print("wide"); encode(m, a.out, f"hero-wide-{a.wide_n}", 36, 52)
+        enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                                "-s", "1620x960", "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-crf", "10",
+                                "-preset", "veryfast", "-pix_fmt", "yuv420p", m], stdin=subprocess.PIPE)
+        for k in range(FRAMES):
+            f = np.empty((960, 1620, 3), np.uint8); f[:] = t
+            f[:, :1134] = lf[order[k]]; f[:, 1140:] = rf[k]
+            enc.stdin.write(f.tobytes())
+        enc.stdin.close()
+        if enc.wait(): raise SystemExit("wide encode failed")
+        print("wide"); encode(m, a.out, f"hero-wide-{a.wide_n}", 33, 47)
 
 if __name__ == "__main__":
     main()

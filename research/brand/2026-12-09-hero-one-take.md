@@ -91,3 +91,43 @@ I didn't have his clips 001 and 029 (they're on the Mac), so the film files are 
 ## For Robert
 
 - A large dark bird, a vulture by its look, sits by the road in the left panel for about 1.7 s. Your call whether it stays.
+
+## Wide 11: BLOCK
+
+Read Wed Dec 9, 2026, at commit `5d0486ec4`. Files: `hero-wide-11.mp4` `42598496`, `.webm` `38304255`, `.jpg` `951f7047`, `.webp` `b4c5a4d6`, `.avif` `3467507c`.
+
+What I looked at:
+- All 156 frames of both encodes.
+- Each panel mapped back, frame by frame: the left to `hero-wide-9`, the right to wide 10's right panel (the same take).
+- All 88 left frames at half size, with zooms on the far road.
+
+**BLOCK: the right panel judders, out 89–155 (2.97–5.20 s), in the MP4 and the WebM.**
+- **What failed:**
+  - Out 0–88 are take frames 0–88, each once.
+  - From out 89, every third frame repeats the one before (a step of 0.2–0.7, against about 5 normally), and then a frame is skipped.
+  - Held: out 89, 92, 95 … 155 (23 frames). Never shown: take frames 89, 92, 95 … 155.
+- **What it looks like:** his face stutters for the back 2.2 s of every loop. That's the same hold-and-skip I blocked in v9 on Oct 27.
+- **Cause:** not his footage. Wide 10's right panel and `hero-phone-13` move on every frame. It came in where wide 11 was assembled from wide 10's right panel; that's where the second pass of the left panel starts.
+- **What to cut:** nothing. Re-assemble so out k shows take frame k for all 156 frames, then re-check that no right-panel step falls under about 1.5.
+
+**PASS on everything you asked:**
+- **Frame 0 is full on both panels.**
+  - Left: mean 140, std 40. Right: mean 101.
+  - The `.jpg`, `.webp` and `.avif` posters are frame 0: 2.5–2.6/255 from it on each panel, against 10.4 from frame 1.
+  - The WebM matches the MP4 frame for frame: worst 3.6, where a one-frame offset would cost 7.4.
+- **No blank or doubled frames at 87/88 or 155/0.**
+  - Out 0–87 are wide 9's left frames 0–87, and out 88–155 are its frames 0–67, each once, in order.
+  - The second pass matches the first within 2.8/255.
+  - No left-panel frame is held anywhere.
+- **The seams are cuts.**
+  - 87→88 is wide 9's own loop cut (the wheel to the road). The right panel runs straight through it (a step of 7.9, against a median of 4.5).
+  - 155→0 cuts the tunnel (wide 9 frame 67) to the road, on the same frame as the take's own loop jump (20.4). So the screen cuts once.
+  - Both read as shot changes, not glitches.
+- **Nothing new in the left panel against my Oct 27 read.**
+  - The road: his shadow, the gate pillar with its call box, houses, posts, the road curving into trees.
+  - The tunnel cropped low: bars, legs, the bright exit.
+  - The wheel shot: his leg and shoe, the grass verge and kerb, a manhole cover.
+  - No vehicle, and no face but his.
+  - Clip 001 and the bird are gone.
+  - `hero-wide-9.mp4` in git (`9ca67b2f`, since `aea7aac3a`) isn't the build I hashed on Oct 27 (`e0386b62`). So I re-read its 88 frames as they appear here rather than leaning on the hash.
+- **Alt: pass.** It's unchanged and still true of the phone poster and the wide poster's right panel. It says nothing about the left panel, which is partial, as before.
