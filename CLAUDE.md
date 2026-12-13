@@ -407,6 +407,25 @@ Someone Robert trusts found the phone homepage "overwhelming and hard to figure 
   is gone), no ride count under the reel, no second 1,422 or counts table under the search.
 - Check 390×844, 375×667, 360×640 and 430×932: everything down to the finder tiles on the first screen.
 
+### Homepage version B — on the `feat/home-b` branch only (Dec 12, 2026; a preview, not live)
+Robert, Dec 12, 2026: a story-led homepage in the direction of MAAP's art direction, to run as an A/B test against the
+editorial homepage ("Can we do a home page a and b test with users" … "Yes please"). On this branch `cfc-site/index.html`
+is written by **`node tools/home-b/build.js`** from `tools/home-b/page.html` (its own styles and script; no `/chrome.css`,
+`/home.css` or `/home.js`); the mark still comes from `scripts/mark-2027.js`. **Never run `scripts/build-home.js` here:** it
+puts version A back. Films `cfc-site/film/home-b-*-1.*` (the drone take as a 4.6 s loop, the dirt-road follow shot, the
+road cut without the three shots §10 flags in road-film-2, the group ride, the friends film), pictures
+`cfc-site/img/home-b/*-1.*` (jpg + webp + avif).
+- Where B differs from this file's rules, by his direction for this page: pink buttons and one pink room (§3 says the
+  pink is only the blank); no place · month captions ("I dont like dates and location on the photos"); films play on
+  phones while on screen (never under reduced motion, Save-Data or a slow connection; one Pause control); its own header
+  and footer instead of the site's; the finish-line and sunrise photos (§10 "off the site until Robert says": he asked
+  to keep both on this page).
+- **Not his words yet:** the sentence under "Learning to race." was drafted from his 2027 list. He rewrites it before
+  any visitor sees the page (§4). The third org reads "To be determined" on his word.
+- Analytics: every event from the page carries `home_variant: "b"` (`home_variant_view`, `org_ride_click`,
+  `ride_with_me_click`). Version A needs the same tag on main before a split is switched on. Netlify Split Testing
+  turns Edge Functions off for the site while it runs; check `/api/strava` on both sides first.
+
 ## 4. Voice, the never-list, health safety
 
 ### Voice
