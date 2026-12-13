@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "phoenix-az-arizona-gravel-riders-monday-morning-ride",
+    "name": "Monday Morning Ride",
+    "name_en": null,
+    "kind": "group-ride",
+    "status": "active",
+    "city": "Phoenix",
+    "neighborhood": null,
+    "region": "Arizona",
+    "state": "AZ",
+    "country": "US",
+    "lat": null,
+    "lng": null,
+    "geo_precision": null,
+    "tz": "America/Phoenix",
+    "discipline": [
+      "gravel"
+    ],
+    "schedule": "Every Monday morning, 6:30 am. The club moved the start to 6:30 on Nov 2, 2026 and posts time changes on its Strava club. The meeting spot is on the club's Strava event, not on a public page.",
+    "days": [
+      "mon"
+    ],
+    "time_local": "6:30 am",
+    "start_hhmm": "06:30",
+    "frequency": "weekly",
+    "monthly_rule": null,
+    "season": "year-round",
+    "season_months": null,
+    "start_location": {
+      "name": null,
+      "address": null
+    },
+    "distance_km": null,
+    "distance_miles": null,
+    "duration": null,
+    "duration_min": null,
+    "pace": null,
+    "drop_policy": "unknown",
+    "host": {
+      "name": "Arizona Gravel Riders",
+      "type": "club"
+    },
+    "founded_year": null,
+    "founded_note": null,
+    "cost": null,
+    "language": [
+      "en"
+    ],
+    "visitor_notes": "Join the Arizona Gravel Riders club on Strava to see where the ride meets and to RSVP; the start isn't on a public page. The club's own site says Strava is where it posts every ride. Distance, pace and whether it waits aren't posted.",
+    "description": "A Monday morning gravel ride in Phoenix, run by Arizona Gravel Riders, a club that rides the state's back roads, forest roads and canals. The club says it wants to bring gravel riding to people who haven't tried it. It rolls at 6:30 am and posts the meeting spot and any changes on its Strava club.",
+    "links": {
+      "website": "https://arizonagravelriders.wordpress.com/",
+      "instagram": null,
+      "facebook": null,
+      "strava": "https://www.strava.com/clubs/694852",
+      "meetup": null,
+      "other": []
+    },
+    "inclusive_focus": [],
+    "sources": [
+      "https://www.strava.com/clubs/694852",
+      "https://arizonagravelriders.wordpress.com/"
+    ],
+    "verified_on": "2026-12-13",
+    "last_seen": "2026-11-01",
+    "evidence": "The club's Strava page (read Dec 13, 2026) says it hosts a Monday morning ride, and its announcements of Oct 26, 2026 ('Monday Ride Time Change') and Nov 1, 2026 say the ride rolls at 6:30 am from Nov 2; the club's own site says Strava is where it posts all its rides.",
+    "confidence": "medium",
+    "refresh": {
+      "method": "strava-club",
+      "watch_url": "https://www.strava.com/clubs/694852",
+      "feed_url": null,
+      "notes": "The club page loads without a login and carries the club's dated announcements (time changes, cancellations) in its page data. The ride's own event page needs a login, so the start isn't public. The club's WordPress site points to Strava as its source of truth."
+    }
+  }
+]
