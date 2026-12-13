@@ -1,7 +1,8 @@
 # Cycle for Change — creative specification
 
 **Status: draft, foundation approved.** Creative Ruling 002-A (Dec 13, 2026) approved the foundation for continued
-staging development and settled the decisions in §11. The master compositions are next. Nothing in this file is live.
+staging development, and Founder Approval 002-C (Robert, the same day) settled four more decisions (§11). The approved
+copy is `design/COPY-DECK.md`. The Creative Director's 21 responsive master compositions are next. Nothing in this file is live.
 Production follows `CLAUDE.md` until Robert approves this file.
 
 | | |
@@ -14,6 +15,7 @@ Production follows `CLAUDE.md` until Robert approves this file.
 | Component reference | `/try/components/` (noindex; `node scripts/build-components.js`) |
 | Enforcement | `node scripts/creative-lock.js` on every pull request (`.github/workflows/creative-lock.yml`) |
 | Media rights | `design/MEDIA-REGISTER.md` |
+| Approved copy | `design/COPY-DECK.md` |
 | Approved by | — |
 | Approved on | — |
 
@@ -80,12 +82,12 @@ Developed from Homepage B. Version A is not restored. About seven screens on a p
 | # | Screen | Copy today (live, Homepage B) | Proposed copy and status |
 |---|---|---|---|
 | 1 | A ride can be more than a ride. | "A ride can be more than a ride." / "10,000 miles. Three organizations. One year of showing up." | **Ruled (002-A):** keep "A ride can be more than a ride." The line under it is "10,000 miles. / One year. / All on the bike." No "three organizations" until the third is confirmed. |
-| 2 | It changed me. | "Recovery and the bike changed my life." / "I'd like to say I'm cycling for other people. I'm really cycling for myself. I'm cycling because it changed me. That's the story." | **Ruled (002-A):** the "for myself" sentences come out of proposed brand copy. Nothing replaces them unless Robert writes or approves it. |
+| 2 | It changed me. | "Recovery and the bike changed my life." / "I'd like to say I'm cycling for other people. I'm really cycling for myself. I'm cycling because it changed me. That's the story." | **Approved (002-C):** "Recovery and the bike changed my life." stands alone as the personal statement. The rest of the paragraph is out (002-A, 002-C). |
 | 3 | 10,000 miles. | "10,000 miles." / "Three organizations. One year of showing up." | **Ruled (002-A):** "10,000 miles. / One year. / All on the bike." No "three organizations". Where the line sits between screens 1 and 3 is the composition's call; it is said once. |
 | 4 | The organizations. | "The orgs I ride for." and the two org cards, the third "To be determined". | Live. |
-| 5 | Learning to race. | "I'm new to racing. In 2027 I line up anyway: …" | **Drafted, not Robert's words** (`CLAUDE.md` §3). Needs his rewrite or his OK. |
+| 5 | Learning to race. | "I'm new to racing. In 2027 I line up anyway: …" | **Approved (002-C):** "Learning to race." is the heading. The sentence under it is still drafted, not his words: pending. |
 | 6 | The best part is who rides beside you. | "Part of the 10,000 miles. Come ride one." | Live. |
-| 7 | Closing brand statement | The mark with "change" on the plate. | > _For the Creative Director._ |
+| 7 | Closing brand statement | The mark with "change" on the plate. | **Approved (002-C):** "Watch it happen." is the shared closing statement, here and on every inner page's closing block. |
 
 The full copy deck, line by line with its source, is in the Creative Director package (`copy/homepage-copy.md`).
 
@@ -145,8 +147,9 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
    the proposed system; the live build waits for the compositions and Robert.
 8. ~~`/try/2027-look/` (the Dec 3 preview with a grained photo).~~ Ruled 002-A: held with the other unresolved previews.
 9. ~~Open draft PR #283.~~ Ruled 002-A: held.
-10. The closing block on every inner page (about 2,500 pages) says "I'd like to say I ride for everyone else. I ride
-    because it changed me." (`pledge()` in `scripts/chrome.js`). Is that part of the contested language?
+10. ~~The closing block's "I'd like to say I ride for everyone else. I ride because it changed me."~~ **Approved 002-C:**
+    the shared closing statement is "Watch it happen." The old line stays live in `pledge()` (`scripts/chrome.js`, about
+    2,500 pages) until the approved build changes it once, at the source.
 11. `/nov7/` (kept because the link is on social) carries a sign that reads cycle for + "me" ("Cycle for me. Ride with
     me in Phoenix."). Keep or retire.
 
@@ -155,11 +158,13 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
 1. The Creative Director sends master compositions.
 2. Robert approves them.
 3. Claude builds them on a branch off `creative/staging`. The lock must pass. No independent redesign.
-4. Robert checks the preview on his phone. Robert merges. Nothing merges itself while creative work is open (see the
-   proposed pause of the Build loop's self-merge).
+4. Robert checks the preview on his phone. Robert merges. Nothing merges itself while creative work is open: the Build
+   loop's self-merge is paused (Founder Approval 002-C, applied Dec 13, 2026). It still researches, builds and opens
+   pull requests, and writes in each one whether it would have merged.
 
 ## 10. Changes to this file
 
+- 2026-12-13 — Founder Approval 002-C recorded (§11); §4, §8, §9 updated; `design/COPY-DECK.md` added.
 - 2026-12-13 — Creative Ruling 002-A recorded (§11); §4, §5 and §8 updated to it.
 - 2026-12-13 — Scaffold from Directive 002 (Claude): status, precedence, continuity, mission, the seven screens with
   today's copy and its status, open decisions. Creative sections left for the Creative Director.
@@ -186,3 +191,26 @@ From the Creative Director, passed on by Robert. In force for the proposed syste
 - The contested "I ride for myself" language comes out of proposed brand copy. Robert's unedited journal is preserved.
   Replacement autobiographical copy needs Robert's approval.
 - Do not merge or deploy. Next: visual production and creative review of the supplied media package.
+
+### Creative Ruling 002-B (Dec 13, 2026)
+
+Presented by the Creative Director to Robert with four outstanding decisions and a media-package request. Its text is
+not on file in the repo; the four decisions it put to Robert are approved in 002-C below.
+
+### Founder Approval 002-C (Dec 13, 2026)
+
+Authority: Robert Castan. Issued through Cadence, Creative Director. Robert approved all four outstanding decisions
+presented in Creative Ruling 002-B.
+
+1. **Automatic production merges are paused** during the creative transformation. Research, verification and content
+   preparation continue. *Applied Dec 13, 2026, 1:39 pm Phoenix:* the "Cycle for Change build batch" scheduled task
+   opens its pull request and never merges or pushes to main, until Robert ends the pause.
+2. **"Watch it happen."** is the shared closing statement. Original journals, field notes and ride write-ups are
+   preserved as written.
+3. **"Recovery and the bike changed my life."** is the standalone personal statement for homepage screen 2.
+4. **"Learning to race."** is the heading for homepage screen 5. Additional autobiographical copy remains pending.
+
+Also from 002-C: keep every existing safety, privacy, accessibility and media-rights restriction; don't reopen settled
+creative decisions; don't merge or deploy; PR #287 stays in staging. Next: the complete Creative Director media package
+(002-B), then Cadence's 21 responsive master compositions from authentic, approved media. No further creative
+exploration is requested from Claude.

@@ -175,7 +175,10 @@ decorative monospace, capital labels outside buttons, grain, or a line kept out 
 for the Creative Director's approved master compositions, built on `creative/staging`, merged by Robert. **Creative Ruling
 002-A (Dec 13, 2026)** approved that foundation and settled the first decisions; they are in the specification's
 "Rulings" section (the proposed homepage copy, no "three organizations" until the third is confirmed, `oct12-gravel-2` out
-of documentary photography, three graded video templates archived, #283 and the other open previews held).
+of documentary photography, three graded video templates archived, #283 and the other open previews held). **Founder
+Approval 002-C** (Robert, the same day): Build-loop merges paused; "Watch it happen." is the shared closing statement;
+"Recovery and the bike changed my life." stands alone on homepage screen 2; "Learning to race." heads screen 5. The
+approved copy is `design/COPY-DECK.md`.
 
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
@@ -1455,7 +1458,9 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
 - **The Build loop** (Dec 13, 2026; modeled on castancollective.com's): small batches of fact pages (group rides,
   events, town guides) from `content/QUEUE.md`, each checked by `scripts/check-pages.py`, read by four reviewers
   (`trust/`), and merged by the run only when `loops/APPROVAL.md` calls it Tier A and every gate holds. The map of
-  every loop and the rules for every page: `loops/README.md`.
+  every loop and the rules for every page: `loops/README.md`. **Merging is paused** (Founder Approval 002-C, Dec 13,
+  2026): the scheduled run opens its pull request with a "Would merge" line and merges nothing until Robert ends the
+  creative transformation.
 
 ## 12. The briefing engine and the trust desk (Oct 17, 2026)
 
