@@ -80,8 +80,9 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   the repo root (`netlify.toml` → `publish = "cfc-site"`). Anything outside `cfc-site/` is not
   served. The repo-root `index.html`, `guides/`, `logo.css` and the `cfc-mark-*` / `cfc-roundel-*`
   SVGs are an old unpublished tree; don't build there.
-- Netlify build command: `npm install && node tools/build-rides.js && node scripts/build-events.js && node
-  scripts/build-calendar.js` (events and calendar since Oct 21, 2026, so a passed event date clears itself). If any of
+- Netlify build command: `npm install && node scripts/build-opinion.js && node tools/build-rides.js && node scripts/build-events.js && node
+  scripts/build-calendar.js && node scripts/build-review.js` (events and calendar since Oct 21, 2026, so a passed event date clears
+  itself; the review page since Dec 13, 2026, so its ride list and its "From riders" list are the day's). If any of
   them fails, the deploy fails and the previous deploy stays live.
 - Functions in `netlify/functions/`: `strava` (behind `/api/strava`, the tally), `strava-webhook`,
   `strava-connect`, `strava-week`, `mileage`, `instagram`, `submission-created`, `deploy-succeeded` (IndexNow, §7), `rsvp`
@@ -1131,6 +1132,28 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   that, never write a review, never post one he hasn't approved. Emails stay in Netlify and his inbox.
 - The committed ride pages can lag `data/ride-reviews.json` until the next local rebuild; the deploy is
   what counts (Netlify runs `tools/build-rides.js` on every deploy).
+- **The review page, `/review/`** (Dec 13, 2026; Cadence's Directive 010 for Robert's "Would you ride with them again?"
+  carousel: "Riders helping riders find the right group ride or race. A community resource, not a review system for
+  Cycle for Change events."). `node scripts/build-review.js` writes `cfc-site/review/index.html`, `thanks/` (where the
+  form lands without the script, noindex) and `picks.json` (every listed ride from `live.json`, every 2027 calendar
+  event); `review.css` and `review.js` beside them are by hand (bump `V` in the script). The deploy runs it last.
+  Dark, the carousel's look: tar, big tight type, numbered steps, the pink plate on one phrase, the picked answer in the
+  lifted pink with a pink underline; no cards, no pills. Never "Cycle for Change rides": they are other people's.
+  - **The Netlify form `review`**, the second shape in `tools/lib/reviews.js` (`v: 2`): which ride (`kind` `ride` or
+    `event`, the slug in `ride`), four answers by kind (`QUESTIONS`, the only place the wording lives; `TAGS` are the
+    words under a posted review), one optional line (links, emails and phone numbers come out). **No name, no place,
+    no email is asked**, and nothing typed in those fields is kept. A group ride's questions: pace as advertised (Yes /
+    Faster / Slower / Not posted → `right` / `harder` / `easier` / `unposted`), regroup, welcome, go back. A race or
+    event's: course as described, well run, welcome, do it again. The race set was written for Directive 010 and is
+    Robert's to change.
+  - **Same queue, same rules:** `tools/reviews-pull.js` reads both forms and opens one issue each (the answers as asked,
+    "no name asked"); the label `post` writes it to `data/ride-reviews.json` (`tools/reviews-post.js`, which checks a race's
+    slug against `data/calendar-2027.json`, `tools/lib/review-targets.js`); the email's Post it / Drop it works the same
+    (`submission-created.js`, `review.js`). A group ride's posted review shows on its ride page (`reviewItem()`, "A rider"
+    for the name) and in "From riders" on `/review/`; a race's shows on `/review/` only, until event pages carry reviews.
+  - `?ride=<slug>` / `?race=<slug>` arrives with it picked (a QR at a ride; the general QR is
+    `https://cycleforchange.org/review/?utm_source=qr`). `/privacy/#review` says what the form asks and where it goes;
+    keep the two in step. Tests: `tools/test/reviews.test.js` (v 2 cases) and `tools/test/review-page.test.js`.
 - **How we ride** (Oct 31, 2026; Robert: "put the Fruit Loop on that page and the other on the ride pages"): the
   group-ride etiquette film, nine things (question, the answer on the plate, one line on why; the flat rule is "Two stay
   with you", his Oct 30 call; no "3 of 9" on any chapter, Robert, Oct 31: so each one can be shared on its own).

@@ -13,6 +13,38 @@ const AGAIN = ["yes", "no"];
 const PACE = ["easier", "right", "harder"];
 const MIN_WORDS = 20, MAX_WORDS = 600, MAX_NAME = 30, MAX_FROM = 40;
 
+/*
+  Dec 13, 2026: the /review page (Cadence's Directive 010, "Riders helping riders find the right group ride or race").
+  A second shape, v 2: four taps and an optional line, anonymous (no name, no place, no email asked), for a group ride
+  from the directory or a race or event from the 2027 calendar. The two kinds ask different questions. The answers are
+  stored as these values; the words people see are in QUESTIONS and TAGS, here and nowhere else.
+*/
+const KINDS = ["ride", "event"];
+const QUESTIONS = {
+  ride: [
+    { key: "pace", q: "Was the pace as advertised?", a: [["right", "Yes"], ["harder", "Faster"], ["easier", "Slower"], ["unposted", "Not posted"]] },
+    { key: "regroup", q: "Did the group regroup?", a: [["yes", "Yes"], ["sometimes", "Sometimes"], ["no", "No"], ["na", "N/A"]] },
+    { key: "welcome", q: "Did you feel welcome?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
+    { key: "again", q: "Would you go back?", a: [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]] },
+  ],
+  event: [
+    { key: "course", q: "Was the course as described?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
+    { key: "run", q: "Was it well run?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
+    { key: "welcome", q: "Did you feel welcome?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
+    { key: "again", q: "Would you do it again?", a: [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]] },
+  ],
+};
+const TAGS = {
+  pace: { right: "Pace as posted", harder: "Faster than posted", easier: "Slower than posted", unposted: "Pace not posted" },
+  regroup: { yes: "Regrouped", sometimes: "Regrouped sometimes", no: "Didn’t regroup", na: null },
+  welcome: { yes: "Felt welcome", mostly: "Mostly welcome", no: "Didn’t feel welcome" },
+  course: { yes: "Course as described", mostly: "Course mostly as described", no: "Course not as described" },
+  run: { yes: "Well run", mostly: "Mostly well run", no: "Not well run" },
+  againRide: { yes: "Would ride it again", maybe: "Maybe again", no: "Wouldn’t ride it again" },
+  againEvent: { yes: "Would do it again", maybe: "Maybe again", no: "Wouldn’t do it again" },
+};
+const MIN_LINE = 2;   // the line is optional on /review; anything shorter than this is treated as left blank
+
 const LINK = /\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|co|app|ly|me|us|gg|tv|bike|cc)\b(?:\/\S*)?/gi;
 const EMAIL = /[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/gi;
 const PHONE = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g;
@@ -26,10 +58,18 @@ const strip = (s) => squash(String(s == null ? "" : s).replace(EMAIL, " ").repla
   clean(sub, slugs) — sub = a Netlify submission ({ id, created_at, data: {...} }) or its data with id/date;
   slugs = a Set of ride slugs. → { ok: true, review, flags } | { ok: false, reason }
 */
+// slugs: a Set of ride slugs (the ride-page form), or { rides, events } (the /review page names either kind)
+function sets(slugs) {
+  if (slugs && typeof slugs.has === "function") return { rides: slugs, events: slugs };
+  return { rides: (slugs && slugs.rides) || null, events: (slugs && slugs.events) || null };
+}
+
 function clean(sub, slugs) {
   const d = (sub && sub.data) || sub || {};
   const id = String((sub && sub.id) || d.id || "").trim();
   if (!/^[a-z0-9]{6,40}$/i.test(id)) return { ok: false, reason: "no submission id" };
+  if (String(d.v || "") === "2") return cleanV2(sub, d, id, sets(slugs));
+  slugs = sets(slugs).rides;
   const slug = String(d.ride || "").trim().toLowerCase();
   if (!slugs || !slugs.has(slug)) return { ok: false, reason: `not a ride we list ("${slug.slice(0, 80)}")` };
   const again = String(d.again || "").trim().toLowerCase();
@@ -57,9 +97,52 @@ function clean(sub, slugs) {
   return { ok: true, review: { id, slug, name, from, again, pace, words, date }, flags };
 }
 
+// v 2 (the /review page): anonymous, four answers by kind, the line optional
+function cleanV2(sub, d, id, s) {
+  if (String(d["bot-field"] || "").trim()) return { ok: false, reason: "the bot field was filled" };
+  const kind = String(d.kind || "").trim().toLowerCase();
+  if (!KINDS.includes(kind)) return { ok: false, reason: "no kind (group ride or race)" };
+  const slug = String(d.ride || "").trim().toLowerCase();
+  const set = kind === "event" ? s.events : s.rides;
+  if (!set || !set.has(slug)) return { ok: false, reason: `not a ${kind === "event" ? "race or event" : "ride"} we list ("${slug.slice(0, 80)}")` };
+  const answers = {};
+  for (const { key, q, a } of QUESTIONS[kind]) {
+    const v = String(d[key] || "").trim().toLowerCase();
+    if (!a.some(([val]) => val === v)) return { ok: false, reason: `no answer to "${q}"` };
+    answers[key] = v;
+  }
+  const rawWords = squash(d.words);
+  let words = strip(rawWords).slice(0, MAX_WORDS).trim();
+  if (words.length < MIN_LINE) words = "";
+  const at = String((sub && sub.created_at) || d.date || "");
+  const date = /^\d{4}-\d{2}-\d{2}/.test(at) ? at.slice(0, 10) : null;
+  if (!date) return { ok: false, reason: "no date" };
+  const flags = [];
+  if (rawWords && words !== rawWords.slice(0, MAX_WORDS).trim() && words) flags.push("A link, email or phone number came out of the words.");
+  const look = rawWords.match(LOOK);
+  if (look) flags.push(`It mentions “${look[0]}”. Ride pages carry no mental-health language; post it only if that’s fine where it is.`);
+  if (/@\w{2,}/.test(rawWords)) flags.push("It names an @handle.");
+  if (rawWords.length > 40 && rawWords === rawWords.toUpperCase() && /[A-Z]/.test(rawWords)) flags.push("It’s all capitals.");
+  return { ok: true, review: { id, v: 2, kind, slug, ...answers, words, date }, flags };
+}
+
+// the short tags under a review, in the order they're asked; v 1 keeps the words it always had
+function tagsOf(rv) {
+  if (!rv) return [];
+  if (rv.v !== 2) return [rv.again === "yes" ? "Would ride it again" : "Wouldn’t ride it again", rv.pace ? PACE_TAG[rv.pace] : null].filter(Boolean);
+  const again = (rv.kind === "event" ? TAGS.againEvent : TAGS.againRide)[rv.again];
+  return QUESTIONS[rv.kind].map(({ key }) => (key === "again" ? again : (TAGS[key] || {})[rv[key]])).filter(Boolean);
+}
+
 // a review read back from data/ride-reviews.json or an issue: the same shape, or null
 function valid(rv, slugs) {
   if (!rv || typeof rv !== "object") return null;
+  if (rv.v === 2) {
+    const data = { v: "2", kind: rv.kind, ride: rv.slug, words: rv.words };
+    for (const { key } of QUESTIONS[rv.kind] || []) data[key] = rv[key];
+    const r = clean({ id: rv.id, created_at: rv.date, data }, slugs);
+    return r.ok ? r.review : null;
+  }
   const r = clean({ id: rv.id, created_at: rv.date, data: { ride: rv.slug, again: rv.again, pace: rv.pace, words: rv.words, name: rv.name, from: rv.from } }, slugs);
   return r.ok ? r.review : null;
 }
@@ -72,7 +155,7 @@ const PACE_TAG = { easier: "Pace easier than it says", right: "Pace about right"
 function summary(list) {
   const n = list.length, yes = list.filter((r) => r.again === "yes").length;
   const counts = {};
-  list.forEach((r) => { if (r.pace) counts[r.pace] = (counts[r.pace] || 0) + 1; });
+  list.forEach((r) => { if (PACE.includes(r.pace)) counts[r.pace] = (counts[r.pace] || 0) + 1; });
   const paceAll = Object.values(counts).reduce((a, b) => a + b, 0);
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   const top = ranked[0] && (!ranked[1] || ranked[0][1] > ranked[1][1]) && ranked[0][1] * 2 >= paceAll ? ranked[0] : null;
@@ -91,4 +174,4 @@ function againText(s) {
 // newest first; a stable order for reviews on the same day
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || String(b.id).localeCompare(String(a.id));
 
-module.exports = { clean, valid, summary, againText, byNewest, PACE_TEXT, PACE_TAG, AGAIN, PACE, MIN_WORDS, MAX_WORDS };
+module.exports = { clean, valid, summary, againText, byNewest, tagsOf, PACE_TEXT, PACE_TAG, AGAIN, PACE, MIN_WORDS, MAX_WORDS, KINDS, QUESTIONS, TAGS };

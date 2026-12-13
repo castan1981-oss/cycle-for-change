@@ -2300,6 +2300,7 @@ function reviewsFor(slug, rides) {
     const slugs = new Set((rides || []).map((x) => x.slug));
     REVIEWS_BY = new Map();
     for (const raw of readJson(REVIEWS_FILE, [])) {
+      if (raw && raw.v === 2 && raw.kind === "event") continue;   // a race from /review: it shows on /review, not a ride page
       const rv = RV.valid(raw, slugs);
       if (!rv) { console.warn(`WARNING data/ride-reviews.json: skipped a review that doesn't pass the rules (${raw && raw.id})`); continue; }
       if (!REVIEWS_BY.has(rv.slug)) REVIEWS_BY.set(rv.slug, []);
@@ -2495,11 +2496,12 @@ function howWeRideBlock(r) {
     </section>`;
 }
 
+// Dec 13, 2026: a review from /review (v 2) has no name and may have no line; its tags are its four answers
 function reviewItem(rv) {
-  const tags = [rv.again === "yes" ? "Would ride it again" : "Wouldn’t ride it again", rv.pace ? RV.PACE_TAG[rv.pace] : null].filter(Boolean);
+  const tags = RV.tagsOf(rv);
   return `<li class="gr-rev">
-            <blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
-            <p class="gr-rev-by"><b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""} <span>${esc(monthOf(rv.date))}</span></p>
+            ${rv.words ? `<blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
+            ` : ""}<p class="gr-rev-by"><b>${esc(rv.name || "A rider")}</b>${rv.from ? `, ${esc(rv.from)}` : ""} <span>${esc(monthOf(rv.date))}</span></p>
             <ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           </li>`;
 }

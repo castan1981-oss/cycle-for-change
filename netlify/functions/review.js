@@ -7,7 +7,7 @@ const { verify } = require("./lib/review-link.js");
 const RV = require("../../tools/lib/reviews.js");
 const REPO = process.env.REVIEWS_REPO || "castan1981-oss/cycle-for-change";
 const FILE = "data/ride-reviews.json";
-const SLUG_OK = { has: (x) => /^[a-z0-9]+(-[a-z0-9]+){2,}$/.test(x) && x.length <= 140 };
+const SLUG_OK = { has: (x) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(x) && x.length <= 140 };   // shape only; the link is signed
 const escH = (t) => String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function page(title, inner) {
@@ -18,7 +18,11 @@ h1{font-size:24px;margin:0 0 16px}q{display:block;font-size:20px;margin:0 0 12px
 button,.b{display:inline-block;min-height:48px;padding:0 22px;font:800 14px/48px Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;border:2px solid #1C1A22;background:#1C1A22;color:#EFEDEA;cursor:pointer;text-decoration:none}
 .g{background:#EFEDEA;color:#1C1A22}a{color:#1C1A22}</style></head><body><main>${inner}</main></body></html>` };
 }
-const card = (rv) => `<q>${escH(rv.words)}</q><p class="by"><b>${escH(rv.name)}</b>${rv.from ? `, ${escH(rv.from)}` : ""} · ${escH(rv.date)} · <a href="/rides/${escH(rv.slug)}/#reviews">the ride page</a></p>`;
+// Dec 13, 2026: a /review review (v 2) has no name, maybe no line, and can be a race; it shows on /review then
+const where = (rv) => rv.v === 2 && rv.kind === "event" ? `<a href="/review/#recent">the review page</a>` : `<a href="/rides/${escH(rv.slug)}/#reviews">the ride page</a>`;
+const card = (rv) => rv.v === 2
+  ? `${rv.words ? `<q>${escH(rv.words)}</q>` : ""}<p class="by"><b>A rider</b> · ${escH(RV.tagsOf(rv).join(" · "))} · ${escH(rv.date)} · ${where(rv)}</p>`
+  : `<q>${escH(rv.words)}</q><p class="by"><b>${escH(rv.name)}</b>${rv.from ? `, ${escH(rv.from)}` : ""} · ${escH(rv.date)} · ${where(rv)}</p>`;
 
 async function gh(method, path, body) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, { method,
@@ -47,7 +51,7 @@ exports.handler = async (event) => {
   const q = event.httpMethod === "POST" ? Object.fromEntries(new URLSearchParams(event.isBase64Encoded ? Buffer.from(event.body || "", "base64").toString() : event.body || "")) : event.queryStringParameters || {};
   const raw = verify(q.d, q.s, process.env.REVIEWS_SECRET);
   const rv = raw && RV.valid(raw, SLUG_OK);
-  if (!rv) return page("Link not valid", `<h1>That link doesn’t work</h1><p>It’s expired or was changed. The review is still in Netlify under Forms → ride-review.</p>`);
+  if (!rv) return page("Link not valid", `<h1>That link doesn’t work</h1><p>It’s expired or was changed. The review is still in Netlify under Forms → ride-review (or review, from the review page).</p>`);
   const a = q.a === "drop" ? "drop" : "post";
   if (event.httpMethod !== "POST") {
     const form = `<form method="POST"><input type="hidden" name="a" value="${a}"><input type="hidden" name="d" value="${escH(q.d)}"><input type="hidden" name="s" value="${escH(q.s)}">`;
@@ -56,6 +60,6 @@ exports.handler = async (event) => {
   if (a === "drop") return page("Dropped", `<h1>Dropped</h1><p>It won’t go up.</p>${card(rv)}`);
   if (!process.env.GITHUB_TOKEN) return page("Not set up", `<h1>Almost</h1><p>GITHUB_TOKEN isn’t set in Netlify yet, so this can’t post.</p>`);
   const r = await postReview(rv);
-  if (r === "posted" || r === "already") return page("Posted", `<h1>${r === "posted" ? "Posted" : "Already up"}</h1><p>It’s on <a href="/rides/${escH(rv.slug)}/#reviews">the ride page</a> once the site finishes deploying, a few minutes.</p>${card(rv)}`);
+  if (r === "posted" || r === "already") return page("Posted", `<h1>${r === "posted" ? "Posted" : "Already up"}</h1><p>It’s on ${where(rv)} once the site finishes deploying, a few minutes.</p>${card(rv)}`);
   return page("Didn’t post", `<h1>That didn’t post</h1><p>${escH(r)}. Tap back and try again.</p>`);
 };

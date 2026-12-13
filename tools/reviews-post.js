@@ -12,6 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const RV = require("./lib/reviews.js");
+const RT = require("./lib/review-targets.js");
 
 const ROOT = path.join(__dirname, "..");
 const FILE = path.join(ROOT, "data", "ride-reviews.json");
@@ -21,8 +22,8 @@ function post(body, file = FILE) {
   if (!m) return { ok: false, reason: "no review in this issue" };
   let raw;
   try { raw = JSON.parse(m[1].replace(/\\u002d/g, "-")); } catch (e) { return { ok: false, reason: "the review line isn't readable" }; }
-  const rides = JSON.parse(fs.readFileSync(path.join(ROOT, "cfc-site", "rides", "rides.json"), "utf8"));
-  const rv = RV.valid(raw, new Set(rides.map((r) => r.slug)));
+  const T = RT.load(ROOT);   // Dec 13, 2026: a /review review can be about a race on the 2027 calendar too
+  const rv = RV.valid(raw, { rides: T.rides, events: T.events });
   if (!rv) return { ok: false, reason: "the review doesn't pass the rules" };
   const list = JSON.parse(fs.readFileSync(file, "utf8"));
   if (list.some((x) => x.id === rv.id)) return { ok: true, id: rv.id, slug: rv.slug, already: true };
