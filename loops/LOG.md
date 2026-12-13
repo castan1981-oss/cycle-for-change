@@ -1,0 +1,7 @@
+# Loop log
+
+One line per run, newest last. A run adds its line; nobody edits or removes one.
+Shape: `date time (Phoenix) · loop · queue item · tier · pages · pull request · result`
+
+2026-12-13 07:05 · setup · — · B · 0 pages · system/2026-12-13-build-loop · opened the setup pull request; waits for Robert
+2026-12-13 07:25 · setup · — · B · 0 pages · system/2026-12-13-build-loop · added the lessons check (L1–L14, S1–S3), the known-failures list and four targets (T1–T4); still waits for Robert

@@ -42,3 +42,14 @@ notes on a page ("we confirmed", "per the site"). The Editor (`@editor`) publish
   ## Writes
   `research/brand/<date>-<what>.md`: pass or block, each check in a line, the exact text or element
   that failed. Nothing else.
+
+  ## In the Build loop (loops/README.md): the voice reviewer
+  For each batch, read every new or changed page's words: the data the build turns into text
+  (`visitor_notes`, `description`, notes, summaries, FAQ) and the built page. Checks 1, 2 and 7 above, plus:
+  **nothing invented about Robert** (no sentence in his voice or about where he rides, what he thinks or
+  what he did unless it is his own words already on the site; the story-editor's embargo filter); no
+  pledge, vote or board language; the copy style in CLAUDE.md §4 (curly quotes, en dash ranges, US
+  spelling, sentence case). The look checks (3, 4, 6) only if the batch touched anything visual, which
+  it shouldn't. Write `trust/brand-ambassador/<YYYY-MM-DD>-<batch>-r<round>.md` in the shape
+  `trust/README.md` gives: the commit you read, PASS or FAIL, and for every block the exact replacement
+  (file, field or element, the text now, the text it should be). You still change nothing yourself.

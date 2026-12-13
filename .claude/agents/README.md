@@ -160,6 +160,21 @@ The gates stay where they are: `brand-ambassador` (pass/block), `access-speed` (
 `graphics-maps` (anything drawn). A pass ships when the critic's total rises, no line drops, no
 task gets slower, and both gates pass — as one PR Robert checks on his phone before it merges.
 
+## The Build loop reviewers (Dec 13, 2026)
+
+The Build loop (`loops/README.md`) builds fact pages in small batches and merges a batch itself only when it
+is Tier A and every reviewer passed (`loops/APPROVAL.md`). Four reviewers read each batch and write a dated
+PASS or FAIL record under `trust/<agent>/` (`trust/README.md`). Two are existing desks with a loop section;
+two are new. The builders are the existing desks (`ride-scout`, `ride-verifier`, `events-analyst`, the
+`/town` team); research notes go in `research/verify/`.
+
+| reviewer | agent | reads for | writes |
+|---|---|---|---|
+| editor | `editor` | every fact traced to this run's notes; the Checked box; no overstated date | `trust/editor/` |
+| source and credit | `source-credit` (new) | the organizer's own page, linked and credited; no other calendar's listing or wording; the records Tier A leaves alone | `trust/source-credit/` |
+| voice | `brand-ambassador` | CLAUDE.md §4: voice, retired phrases, banned words; nothing invented about Robert | `trust/brand-ambassador/` |
+| care | `care-reviewer` (new) | pages touching queer communities, health or recovery: the host's own words, no unsourced numbers, 988 and Trevor where mental health comes up | `trust/care-reviewer/` |
+
 ## The rest
 
 | agent | job |

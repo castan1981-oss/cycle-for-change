@@ -1,0 +1,1781 @@
+{
+ "_readme": "Each subject as a hub: its hub page, the pages built and the pages planned. The Build loop moves a planned page to built when its pull request ships, and updates `checked` on refresh. python3 scripts/score-hubs.py scores each hub and writes content/HUBS.md. Rules: loops/README.md.",
+ "updated": "2026-12-13",
+ "hubs": [
+  {
+   "id": "phoenix-rides",
+   "title": "Phoenix metro group rides",
+   "track": "Phoenix metro",
+   "family": "ride",
+   "hub": "/rides/az/phoenix/",
+   "also": [
+    "/rides/az/phoenix/all/",
+    "/rides/az/scottsdale/all/",
+    "/rides/az/chandler/all/",
+    "/rides/az/peoria/all/",
+    "/rides/az/phoenix/this-week/"
+   ],
+   "scope": "Listed rides within 45 miles of 33.4771, -112.0445 (PHOENIX_WEEK in tools/lib/week.js)",
+   "built": [
+    {
+     "path": "/rides/cave-creek-az-dfmba-saturday-group-rides/",
+     "title": "DFMBA Saturday Group Rides"
+    },
+    {
+     "path": "/rides/chandler-az-global-bikes-best-saturday-training/",
+     "title": "B.E.S.T. Beginner to Expert Saturday Training"
+    },
+    {
+     "path": "/rides/chandler-az-global-bikes-chandler-north-saturday-ride/",
+     "title": "Chandler North Saturday Circuit Ride"
+    },
+    {
+     "path": "/rides/chandler-az-global-bikes-wheel-suckers-taco-tuesday/",
+     "title": "Taco Tuesday Ride (Wheel Suckers)"
+    },
+    {
+     "path": "/rides/chandler-az-pmbc-mikes-sunday-ride/",
+     "title": "Mike's Sunday Ride"
+    },
+    {
+     "path": "/rides/chandler-az-pmbc-wednesday-no-drop/",
+     "title": "Wednesday No-Drop"
+    },
+    {
+     "path": "/rides/chandler-az-southeast-chandler-cycling-sunday-social-ride/",
+     "title": "Sunday Social Ride"
+    },
+    {
+     "path": "/rides/fountain-hills-az-mcdowell-mountain-cycles-ladies-mountain-bike-ride/",
+     "title": "MMC Ladies Mountain Bike Ride"
+    },
+    {
+     "path": "/rides/fountain-hills-az-mcdowell-mountain-cycles-saturday-road-ride/",
+     "title": "MMC Saturday Road Ride"
+    },
+    {
+     "path": "/rides/fountain-hills-az-mcdowell-mountain-cycles-sunday-funday-gravel/",
+     "title": "Sunday Funday Gravel Ride"
+    },
+    {
+     "path": "/rides/fountain-hills-az-mcdowell-mountain-cycles-tuesday-night-mtb/",
+     "title": "MMC Tuesday Night Ride"
+    },
+    {
+     "path": "/rides/gilbert-az-global-bikes-sunday-funday-ride/",
+     "title": "Gilbert Sunday Funday Ride"
+    },
+    {
+     "path": "/rides/goodyear-az-west-valley-cycle-saturday-group-ride/",
+     "title": "Saturday Group Ride (A and B)"
+    },
+    {
+     "path": "/rides/goodyear-az-west-valley-cycle-sunday-recovery-ride/",
+     "title": "Sunday Recovery Ride"
+    },
+    {
+     "path": "/rides/goodyear-az-west-valley-cycle-wednesday-happy-ride/",
+     "title": "Wednesday Happy Ride"
+    },
+    {
+     "path": "/rides/peoria-az-monday-night-meander/",
+     "title": "Monday Night Meander"
+    },
+    {
+     "path": "/rides/peoria-az-southwest-bicycles-cycling-club-friday-show-and-go/",
+     "title": "All Levels: Show & Go"
+    },
+    {
+     "path": "/rides/peoria-az-southwest-bicycles-cycling-club-sunday-c-ride/",
+     "title": "Sunday C Ride"
+    },
+    {
+     "path": "/rides/peoria-az-west-valley-casual-bike-rides-bear-claw-ride/",
+     "title": "Bear Claw Ride"
+    },
+    {
+     "path": "/rides/peoria-az-west-valley-casual-bike-rides-stadium-ride/",
+     "title": "Stadium Ride"
+    },
+    {
+     "path": "/rides/peoria-az-west-valley-casual-thursday-any-bike-ride/",
+     "title": "Whatever You Feel Like Ride"
+    },
+    {
+     "path": "/rides/peoria-az-west-valley-casual-true-beginner-ride/",
+     "title": "True Beginner Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-bullshifters-saturday-club-ride/",
+     "title": "Bullshifters Saturday Club Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-city-of-phoenix-silent-sunday-south-mountain/",
+     "title": "Silent Sunday at South Mountain"
+    },
+    {
+     "path": "/rides/phoenix-az-cycle-for-change-fruit-loop/",
+     "title": "The Fruit Loop"
+    },
+    {
+     "path": "/rides/phoenix-az-downtempo-ride/",
+     "title": "Phoenix Downtempo Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-foos-gone-fixed-wednesday-night-ride/",
+     "title": "Foos Gone Fixed Wednesday Night Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-global-bikes-ahwatukee-wednesday-ride/",
+     "title": "Ahwatukee Climbing Circuit Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-heavy-pedal-heavy-saturday/",
+     "title": "Heavy Saturday"
+    },
+    {
+     "path": "/rides/phoenix-az-heavy-pedal-heavy-thursday/",
+     "title": "Heavy Thursday"
+    },
+    {
+     "path": "/rides/phoenix-az-pmbc-granada-sunday-breakfast-ride/",
+     "title": "Granada Sunday Breakfast Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-taco-tuesday-south-mountain/",
+     "title": "Taco Tuesday Ride at South Mountain"
+    },
+    {
+     "path": "/rides/phoenix-az-the-velo-wednesday-shop-ride/",
+     "title": "Weekly Shop Ride"
+    },
+    {
+     "path": "/rides/phoenix-az-valley-epic-rides-night-rider-trail-100/",
+     "title": "Night Rider Series - North Phoenix"
+    },
+    {
+     "path": "/rides/queen-creek-az-santan-shredders-shift-into-the-weekend/",
+     "title": "Shift into the Weekend MTB Ride"
+    },
+    {
+     "path": "/rides/queen-creek-az-santan-shredders-wednesday-night-roll/",
+     "title": "Wednesday Night Roll: No Drop"
+    },
+    {
+     "path": "/rides/scottsdale-az-bicycle-haus-friday-shop-ride/",
+     "title": "Friday Shop Ride"
+    },
+    {
+     "path": "/rides/scottsdale-az-cyclologic-saturday-group-ride/",
+     "title": "Cyclologic Saturday Morning Group Ride"
+    },
+    {
+     "path": "/rides/scottsdale-az-cyclologic-sunday-gravel-ride/",
+     "title": "Cyclologic Sunday Gravel Ride"
+    },
+    {
+     "path": "/rides/scottsdale-az-phoenix-hiking-biking-group-tuesday-night-ride/",
+     "title": "Tuesday Night Bike Ride from R.T. O'Sullivan's"
+    },
+    {
+     "path": "/rides/scottsdale-az-phxwmn-femmes-friday/",
+     "title": "Femmes Friday"
+    },
+    {
+     "path": "/rides/scottsdale-az-phxwmn-womens-bos/",
+     "title": "Women's BOS"
+    },
+    {
+     "path": "/rides/scottsdale-az-scottsdale-cycling-gainey-thursday/",
+     "title": "Gainey Thursday"
+    },
+    {
+     "path": "/rides/scottsdale-az-scottsdale-cycling-gainey-tuesday/",
+     "title": "Gainey Tuesday (Flat Route)"
+    },
+    {
+     "path": "/rides/scottsdale-az-scottsdale-cycling-saturday-ride/",
+     "title": "The Saturday Ride (TSR)"
+    },
+    {
+     "path": "/rides/scottsdale-az-sunday-congregation/",
+     "title": "Sunday Congregation"
+    },
+    {
+     "path": "/rides/scottsdale-az-the-bike-lane-greenbelt-and-canal-rides/",
+     "title": "The Bike Lane AZ Bike-Path Rides"
+    },
+    {
+     "path": "/rides/scottsdale-az-triscottsdale-saturday-group-ride/",
+     "title": "TriScottsdale Saturday Group Ride"
+    },
+    {
+     "path": "/rides/scottsdale-az-triscottsdale-thursday-six-hill-ride/",
+     "title": "TriScottsdale Six-Hill Thursday Ride"
+    },
+    {
+     "path": "/rides/scottsdale-az-triscottsdale-tuesday-flat-and-fast/",
+     "title": "TriScottsdale Flat and Fast Tuesday Ride"
+    },
+    {
+     "path": "/rides/sun-city-az-sun-city-cycling-club-thursday-ride/",
+     "title": "Thursday Ride"
+    },
+    {
+     "path": "/rides/sun-city-az-sun-city-cycling-club-tuesday-casual-ride/",
+     "title": "Tuesday Casual Ride"
+    },
+    {
+     "path": "/rides/surprise-az-west-valley-casual-bike-rides-dirty-gravel-mtb-rides/",
+     "title": "Dirty Gravel/MTB Rides"
+    },
+    {
+     "path": "/rides/tempe-az-pmbc-saturday-cycling/",
+     "title": "Saturday Cycling"
+    },
+    {
+     "path": "/rides/tempe-az-pmbc-sunday-kickoff/",
+     "title": "The Sunday Kickoff"
+    },
+    {
+     "path": "/rides/tempe-az-regroup-coffee-ride/",
+     "title": "Regroup Saturday Coffee Ride"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "PHX Bike Bus",
+     "queue": "PHX-01",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: btwphx's Nov 4–10 post (project doc weekly-ride-carousel-nov-3-2026)"
+    },
+    {
+     "slug": null,
+     "title": "Critical Mass Phoenix",
+     "queue": "PHX-01",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: research/rides/az/az-phoenix-west-mtb-social.md"
+    },
+    {
+     "slug": null,
+     "title": "The Velo Wednesday Road (The Velo Bike Shop)",
+     "queue": "PHX-01",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: btwphx; the shop's town to confirm first"
+    },
+    {
+     "slug": null,
+     "title": "Coffee Grindin' (Arizona Gravel Riders)",
+     "queue": "PHX-01",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: btwphx; start town to confirm first"
+    },
+    {
+     "slug": null,
+     "title": "Black Girls Do Bike Phoenix",
+     "queue": "PHX-01",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-phoenix-west-mtb-social.md; Facebook-only so far"
+    },
+    {
+     "slug": null,
+     "title": "East Valley Short Loop (EVSL), Gilbert",
+     "queue": "PHX-02",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-east-valley.md, Tue and Thu 5:30 am"
+    },
+    {
+     "slug": null,
+     "title": "CPR Ride, Mesa",
+     "queue": "PHX-03",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: btwphx (@cpr_ride_mesa)"
+    },
+    {
+     "slug": null,
+     "title": "BikeMesa third-Friday ride",
+     "queue": "PHX-03",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md"
+    },
+    {
+     "slug": null,
+     "title": "Hawesaholics / Babes Ride On (Mesa MTB)",
+     "queue": "PHX-03",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md"
+    },
+    {
+     "slug": null,
+     "title": "ASU Cycling Friday Ride, Tempe",
+     "queue": "PHX-04",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md; calendar stale since 2023"
+    },
+    {
+     "slug": null,
+     "title": "TBL Major Taylor Phoenix Riders, Tempe",
+     "queue": "PHX-04",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md"
+    },
+    {
+     "slug": null,
+     "title": "BABES Ride, Tempe",
+     "queue": "PHX-04",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md"
+    },
+    {
+     "slug": null,
+     "title": "Venture West SoMo Thursday night ride",
+     "queue": "PHX-04",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-tempe-mesa-2026-10-16.md; the shop's town to confirm"
+    },
+    {
+     "slug": null,
+     "title": "Moxie Le GRVL Group Ride (Moxie Multisport)",
+     "queue": "PHX-05",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: btwphx; the shop's town to confirm"
+    },
+    {
+     "slug": null,
+     "title": "SouthWest Bicycles Cycling Club Sunday D ride",
+     "queue": "PHX-06",
+     "tier": "A",
+     "action": "new",
+     "note": "lead: az-phoenix-west-mtb-social.md; the host has one slot under the cap"
+    },
+    {
+     "slug": null,
+     "title": "Fixie Fun (West Valley Casual Cyclists), Peoria",
+     "queue": "PHX-06",
+     "tier": "A",
+     "action": "new",
+     "note": "held: the host already has 6 rides listed, over the 3-per-host cap"
+    },
+    {
+     "slug": null,
+     "title": "OutCyclists (LGBT road club), Scottsdale",
+     "queue": "PHX-08",
+     "tier": "B",
+     "action": "new",
+     "note": "queer audience: Tier B"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix Gravel Collective",
+     "queue": "PHX-08",
+     "tier": "B",
+     "action": "new",
+     "note": "names femme, trans, BIPOC riders: Tier B"
+    },
+    {
+     "slug": "phoenix-az-cycle-for-change-fruit-loop",
+     "title": "The Fruit Loop (back in spring 2027)",
+     "queue": "PHX-09",
+     "tier": "B",
+     "action": "refresh",
+     "path": "/rides/phoenix-az-cycle-for-change-fruit-loop/",
+     "note": "Robert's ride: nothing until he says"
+    },
+    {
+     "slug": null,
+     "title": "The Good Company rides",
+     "queue": "PHX-09",
+     "tier": "B",
+     "action": "new",
+     "note": "nothing until Robert says what and where"
+    }
+   ]
+  },
+  {
+   "id": "phoenix-guide",
+   "title": "Phoenix town guide",
+   "track": "Phoenix metro",
+   "family": "town",
+   "data": "data/towns/phoenix-az.json",
+   "hub": "/towns/arizona/phoenix/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/arizona/phoenix/",
+     "title": "Cycling in Phoenix, AZ: the guide"
+    },
+    {
+     "path": "/towns/arizona/phoenix/routes/",
+     "title": "Bike routes in Phoenix, AZ"
+    },
+    {
+     "path": "/towns/arizona/phoenix/bike-shops/",
+     "title": "Bike rental and bike shops in Phoenix, AZ"
+    },
+    {
+     "path": "/towns/arizona/phoenix/coffee/",
+     "title": "Coffee in Phoenix, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/phoenix/restaurants/",
+     "title": "Restaurants in Phoenix, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/phoenix/hotels/",
+     "title": "Hotels in Phoenix, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/phoenix/culture/",
+     "title": "Phoenix, AZ off the bike"
+    },
+    {
+     "path": "/towns/arizona/phoenix/bring-your-bike/",
+     "title": "Should you bring your bike to Phoenix, AZ?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Phoenix · routes",
+     "queue": "PHX-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · bike shops",
+     "queue": "PHX-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · coffee",
+     "queue": "PHX-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · restaurants",
+     "queue": "PHX-11",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · hotels",
+     "queue": "PHX-11",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · culture",
+     "queue": "PHX-11",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · bring your bike",
+     "queue": "PHX-11",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix · ",
+     "queue": "PHX-11",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/phoenix/"
+    },
+    {
+     "slug": null,
+     "title": "Phoenix affiliate booking links",
+     "queue": "PHX-12",
+     "tier": "B",
+     "action": "new",
+     "note": "money: only if Robert wants them"
+    }
+   ]
+  },
+  {
+   "id": "tucson-rides",
+   "title": "Tucson group rides",
+   "track": "Tucson",
+   "family": "ride",
+   "hub": "/rides/az/tucson/",
+   "also": [
+    "/rides/az/tucson/all/"
+   ],
+   "scope": "Listed rides within 30 miles of 32.2226, -110.9747",
+   "built": [
+    {
+     "path": "/rides/oro-valley-az-cactus-cycling-wednesday-oro-valley-ride/",
+     "title": "Wednesday Oro Valley Ride"
+    },
+    {
+     "path": "/rides/tucson-az-bicas-wtf-ride/",
+     "title": "BICAS WTF Ride"
+    },
+    {
+     "path": "/rides/tucson-az-bicycle-ranch-saturday-roundup/",
+     "title": "Bicycle Ranch Saturday Roundup"
+    },
+    {
+     "path": "/rides/tucson-az-cactus-cycling-friday-saguaro-east-ride/",
+     "title": "Friday Saguaro East Ride"
+    },
+    {
+     "path": "/rides/tucson-az-cactus-cycling-weekend-b-rides/",
+     "title": "Saturday and Sunday B Rides"
+    },
+    {
+     "path": "/rides/tucson-az-civano-cycling-club-morning-rides/",
+     "title": "Civano Cycling Club Morning Rides"
+    },
+    {
+     "path": "/rides/tucson-az-cyclovia-tucson/",
+     "title": "Cyclovia Tucson"
+    },
+    {
+     "path": "/rides/tucson-az-fuga-bicis-y-burros-second-sunday-ride/",
+     "title": "Bicis y Burros (Westside Second Sunday Ride)"
+    },
+    {
+     "path": "/rides/tucson-az-fuga-southside-ride/",
+     "title": "FUGA Southside Ride (Bicicleteada del Sur)"
+    },
+    {
+     "path": "/rides/tucson-az-gaba-el-tour-training-rides/",
+     "title": "GABA El Tour de Tucson Training Rides"
+    },
+    {
+     "path": "/rides/tucson-az-gaba-nw-social-rides/",
+     "title": "GABA NW Social Rides"
+    },
+    {
+     "path": "/rides/tucson-az-gaba-tuesday-social-ride/",
+     "title": "GABA Tuesday Social Ride"
+    },
+    {
+     "path": "/rides/tucson-az-jhavelina-hash-pedal-files-bike-hash/",
+     "title": "Pedal Files Bash (Bike Hash)"
+    },
+    {
+     "path": "/rides/tucson-az-the-shootout/",
+     "title": "The Shootout"
+    },
+    {
+     "path": "/rides/tucson-az-transit-cycles-third-thursday-ride/",
+     "title": "Third Thursday Westside Community Ride"
+    },
+    {
+     "path": "/rides/tucson-az-tuesday-morning-fast-ride/",
+     "title": "Tuesday Morning Fast Ride (TMFR)"
+    },
+    {
+     "path": "/rides/tucson-az-tuesday-night-ride/",
+     "title": "Tuesday Night Ride (TNR)"
+    },
+    {
+     "path": "/rides/tucson-az-womens-shootout/",
+     "title": "Women's Shootout Tucson"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "New Tucson rides from the scout (target 6)",
+     "queue": "TUS-01",
+     "tier": "A",
+     "action": "new",
+     "note": "leads: research/rides/az/az-tucson-north-state.md; Fair Wheel's Tuesday Morning Ride against the TMFR record"
+    },
+    {
+     "slug": null,
+     "title": "New Oro Valley and Marana rides (target 6)",
+     "queue": "TUS-02",
+     "tier": "A",
+     "action": "new"
+    }
+   ]
+  },
+  {
+   "id": "tucson-guide",
+   "title": "Tucson town guide",
+   "track": "Tucson",
+   "family": "town",
+   "data": "data/towns/tucson-az.json",
+   "hub": "/towns/arizona/tucson/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/arizona/tucson/",
+     "title": "Cycling in Tucson, AZ: the guide"
+    },
+    {
+     "path": "/towns/arizona/tucson/routes/",
+     "title": "Bike routes in Tucson, AZ"
+    },
+    {
+     "path": "/towns/arizona/tucson/bike-shops/",
+     "title": "Bike rental and bike shops in Tucson, AZ"
+    },
+    {
+     "path": "/towns/arizona/tucson/coffee/",
+     "title": "Coffee in Tucson, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/tucson/restaurants/",
+     "title": "Restaurants in Tucson, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/tucson/hotels/",
+     "title": "Hotels in Tucson, AZ for cyclists"
+    },
+    {
+     "path": "/towns/arizona/tucson/culture/",
+     "title": "Tucson, AZ off the bike"
+    },
+    {
+     "path": "/towns/arizona/tucson/bring-your-bike/",
+     "title": "Should you bring your bike to Tucson, AZ?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Tucson · routes",
+     "queue": "TUS-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · bike shops",
+     "queue": "TUS-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · coffee",
+     "queue": "TUS-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · restaurants",
+     "queue": "TUS-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · hotels",
+     "queue": "TUS-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · culture",
+     "queue": "TUS-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · bring your bike",
+     "queue": "TUS-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Tucson · ",
+     "queue": "TUS-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/arizona/tucson/"
+    }
+   ]
+  },
+  {
+   "id": "palm-springs-guide",
+   "title": "Palm Springs town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Tour de Palm Springs",
+   "data": "data/towns/palm-springs-ca.json",
+   "hub": "/towns/california/palm-springs/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/california/palm-springs/",
+     "title": "Cycling in Palm Springs, CA: the guide"
+    },
+    {
+     "path": "/towns/california/palm-springs/routes/",
+     "title": "Bike routes in Palm Springs, CA"
+    },
+    {
+     "path": "/towns/california/palm-springs/bike-shops/",
+     "title": "Bike rental and bike shops in Palm Springs, CA"
+    },
+    {
+     "path": "/towns/california/palm-springs/coffee/",
+     "title": "Coffee in Palm Springs, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/palm-springs/restaurants/",
+     "title": "Restaurants in Palm Springs, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/palm-springs/hotels/",
+     "title": "Hotels in Palm Springs, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/palm-springs/culture/",
+     "title": "Palm Springs, CA off the bike"
+    },
+    {
+     "path": "/towns/california/palm-springs/bring-your-bike/",
+     "title": "Should you bring your bike to Palm Springs, CA?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Palm Springs · routes",
+     "queue": "FRT-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · coffee",
+     "queue": "FRT-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · bike shops",
+     "queue": "FRT-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · restaurants",
+     "queue": "FRT-02",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · hotels",
+     "queue": "FRT-02",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · culture",
+     "queue": "FRT-02",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · bring your bike",
+     "queue": "FRT-02",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Palm Springs · ",
+     "queue": "FRT-02",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/palm-springs/"
+    }
+   ]
+  },
+  {
+   "id": "los-angeles-guide",
+   "title": "Los Angeles town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Center Ride Out",
+   "data": "data/towns/los-angeles-ca.json",
+   "hub": "/towns/california/los-angeles/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/california/los-angeles/",
+     "title": "Cycling in Los Angeles, CA: the guide"
+    },
+    {
+     "path": "/towns/california/los-angeles/routes/",
+     "title": "Bike routes in Los Angeles, CA"
+    },
+    {
+     "path": "/towns/california/los-angeles/bike-shops/",
+     "title": "Bike rental and bike shops near Los Angeles, CA"
+    },
+    {
+     "path": "/towns/california/los-angeles/coffee/",
+     "title": "Coffee in Los Angeles, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/los-angeles/restaurants/",
+     "title": "Restaurants in Los Angeles, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/los-angeles/hotels/",
+     "title": "Hotels in Los Angeles, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/los-angeles/culture/",
+     "title": "Los Angeles, CA off the bike"
+    },
+    {
+     "path": "/towns/california/los-angeles/bring-your-bike/",
+     "title": "Should you bring your bike to Los Angeles, CA?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Los Angeles · routes",
+     "queue": "FRT-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · coffee",
+     "queue": "FRT-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · bike shops",
+     "queue": "FRT-03",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · restaurants",
+     "queue": "FRT-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · hotels",
+     "queue": "FRT-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · culture",
+     "queue": "FRT-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · bring your bike",
+     "queue": "FRT-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Los Angeles · ",
+     "queue": "FRT-04",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/los-angeles/"
+    }
+   ]
+  },
+  {
+   "id": "ojai-guide",
+   "title": "Ojai town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Center Ride Out",
+   "data": "data/towns/ojai-ca.json",
+   "hub": "/towns/california/ojai/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/california/ojai/",
+     "title": "Cycling in Ojai, CA: the guide"
+    },
+    {
+     "path": "/towns/california/ojai/routes/",
+     "title": "Bike routes in Ojai, CA"
+    },
+    {
+     "path": "/towns/california/ojai/bike-shops/",
+     "title": "Bike rental and bike shops in Ojai, CA"
+    },
+    {
+     "path": "/towns/california/ojai/coffee/",
+     "title": "Coffee in Ojai, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/ojai/restaurants/",
+     "title": "Restaurants in Ojai, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/ojai/hotels/",
+     "title": "Hotels in Ojai, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/ojai/culture/",
+     "title": "Ojai, CA off the bike"
+    },
+    {
+     "path": "/towns/california/ojai/bring-your-bike/",
+     "title": "Should you bring your bike to Ojai, CA?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Ojai · culture",
+     "queue": "FRT-05",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/ojai/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Ojai · coffee",
+     "queue": "FRT-05",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/ojai/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Ojai · bike shops",
+     "queue": "FRT-05",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/ojai/bike-shops/"
+    }
+   ]
+  },
+  {
+   "id": "san-francisco-guide",
+   "title": "San Francisco town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Cycle to Zero, Recovery Ride",
+   "data": "data/towns/san-francisco-ca.json",
+   "hub": "/towns/california/san-francisco/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/california/san-francisco/",
+     "title": "Cycling in San Francisco, CA: the guide"
+    },
+    {
+     "path": "/towns/california/san-francisco/routes/",
+     "title": "Bike routes in San Francisco, CA"
+    },
+    {
+     "path": "/towns/california/san-francisco/bike-shops/",
+     "title": "Bike rental and bike shops in San Francisco, CA"
+    },
+    {
+     "path": "/towns/california/san-francisco/coffee/",
+     "title": "Coffee in San Francisco, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/san-francisco/restaurants/",
+     "title": "Restaurants in San Francisco, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/san-francisco/hotels/",
+     "title": "Hotels in San Francisco, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/san-francisco/culture/",
+     "title": "San Francisco, CA off the bike"
+    },
+    {
+     "path": "/towns/california/san-francisco/bring-your-bike/",
+     "title": "Should you bring your bike to San Francisco, CA?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "San Francisco · routes",
+     "queue": "FRT-06",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/routes/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · coffee",
+     "queue": "FRT-06",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · bike shops",
+     "queue": "FRT-06",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · restaurants",
+     "queue": "FRT-07",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · hotels",
+     "queue": "FRT-07",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · culture",
+     "queue": "FRT-07",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/culture/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · bring your bike",
+     "queue": "FRT-07",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "San Francisco · ",
+     "queue": "FRT-07",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/san-francisco/"
+    }
+   ]
+  },
+  {
+   "id": "guerneville-guide",
+   "title": "Guerneville town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Cycle to Zero",
+   "data": "data/towns/guerneville-ca.json",
+   "hub": "/towns/california/guerneville/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/california/guerneville/",
+     "title": "Cycling in Guerneville, CA: the guide"
+    },
+    {
+     "path": "/towns/california/guerneville/routes/",
+     "title": "Bike routes in Guerneville, CA"
+    },
+    {
+     "path": "/towns/california/guerneville/bike-shops/",
+     "title": "Bike rental and bike shops near Guerneville, CA"
+    },
+    {
+     "path": "/towns/california/guerneville/coffee/",
+     "title": "Coffee in Guerneville, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/guerneville/restaurants/",
+     "title": "Restaurants in Guerneville, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/guerneville/hotels/",
+     "title": "Hotels in Guerneville, CA for cyclists"
+    },
+    {
+     "path": "/towns/california/guerneville/culture/",
+     "title": "Guerneville, CA off the bike"
+    },
+    {
+     "path": "/towns/california/guerneville/bring-your-bike/",
+     "title": "Should you bring your bike to Guerneville, CA?"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Guerneville · routes",
+     "queue": "FRT-08",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/guerneville/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Guerneville · coffee",
+     "queue": "FRT-08",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/guerneville/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Guerneville · bike shops",
+     "queue": "FRT-08",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/california/guerneville/bike-shops/"
+    }
+   ]
+  },
+  {
+   "id": "new-york-guide",
+   "title": "New York town guide",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Cycle for the Cause",
+   "data": "data/towns/new-york-ny.json",
+   "hub": "/towns/new-york/new-york/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/new-york/new-york/",
+     "title": "New York, NY for cyclists"
+    },
+    {
+     "path": "/towns/new-york/new-york/bike-shops/",
+     "title": "Bike rental and bike shops in New York, NY"
+    },
+    {
+     "path": "/towns/new-york/new-york/restaurants/",
+     "title": "Restaurants in New York, NY for cyclists"
+    },
+    {
+     "path": "/towns/new-york/new-york/hotels/",
+     "title": "Hotels in New York, NY for cyclists"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "New York · routes",
+     "queue": "FRT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/new-york/new-york/routes/"
+    },
+    {
+     "slug": null,
+     "title": "New York · coffee",
+     "queue": "FRT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/new-york/new-york/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "New York · culture",
+     "queue": "FRT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/new-york/new-york/culture/"
+    },
+    {
+     "slug": null,
+     "title": "New York · bring your bike",
+     "queue": "FRT-10",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/new-york/new-york/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "New York · restaurants",
+     "queue": "FRT-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/new-york/new-york/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "New York · hotels",
+     "queue": "FRT-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/new-york/new-york/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "New York · bike shops",
+     "queue": "FRT-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/new-york/new-york/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "New York · ",
+     "queue": "FRT-10",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/new-york/new-york/"
+    }
+   ]
+  },
+  {
+   "id": "toronto-montreal",
+   "title": "Toronto and Montréal (Friends for Life)",
+   "track": "2027 fundraising-ride towns",
+   "family": "town",
+   "for": "Friends for Life Bike Rally",
+   "hub": null,
+   "also": [],
+   "built": [],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Toronto town guide",
+     "queue": "FRT-11",
+     "tier": "B",
+     "action": "new",
+     "note": "blocked: town guides are US-only in scripts/build-events.js"
+    },
+    {
+     "slug": null,
+     "title": "Montréal town guide",
+     "queue": "FRT-11",
+     "tier": "B",
+     "action": "new",
+     "note": "blocked: as above"
+    }
+   ]
+  },
+  {
+   "id": "events-2027-riding",
+   "title": "Event pages for the 2027 rides Robert is doing",
+   "track": "2027 events",
+   "family": "event",
+   "hub": "/events/2027/riding/",
+   "also": [
+    "/events/"
+   ],
+   "built": [
+    {
+     "path": "/events/center-ride-out/",
+     "title": "Center Ride Out 2027: Apr 23–25, Los Angeles, CA"
+    },
+    {
+     "path": "/events/cycle-to-zero/",
+     "title": "Cycle to Zero 2027: May 21–23, San Francisco, CA"
+    },
+    {
+     "path": "/events/unbound-gravel/",
+     "title": "Unbound Gravel 2027: Jun 3–6, Emporia, KS"
+    },
+    {
+     "path": "/events/seattle-to-portland/",
+     "title": "Seattle to Portland Bicycle Classic 2027: Jul 10–11"
+    },
+    {
+     "path": "/events/el-tour-de-tucson/",
+     "title": "El Tour de Tucson, Tucson, AZ: dates and routes"
+    }
+   ],
+   "planned": [
+    {
+     "slug": "belgian-waffle-ride-arizona",
+     "title": "Belgian Waffle Ride Arizona",
+     "queue": "EVT-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/belgian-waffle-ride-arizona/"
+    },
+    {
+     "slug": "sea-otter-classic",
+     "title": "Sea Otter Classic",
+     "queue": "EVT-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/sea-otter-classic/"
+    },
+    {
+     "slug": "chino-grinder",
+     "title": "Chino Grinder",
+     "queue": "EVT-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/chino-grinder/",
+     "note": "2027 date projected until the organizer posts it"
+    },
+    {
+     "slug": "tour-de-palm-springs",
+     "title": "Tour de Palm Springs",
+     "queue": "EVT-04",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/tour-de-palm-springs/",
+     "note": "charity ride"
+    },
+    {
+     "slug": "cycle-for-the-cause",
+     "title": "Cycle for the Cause",
+     "queue": "EVT-05",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/cycle-for-the-cause/",
+     "note": "charity ride, HIV/AIDS, the NYC LGBT Center"
+    },
+    {
+     "slug": "friends-for-life-bike-rally",
+     "title": "Friends for Life Bike Rally",
+     "queue": "EVT-06",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/friends-for-life-bike-rally/",
+     "note": "charity ride, HIV/AIDS; Canada"
+    },
+    {
+     "slug": "recovery-ride",
+     "title": "Recovery Ride",
+     "queue": "EVT-07",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/recovery-ride/",
+     "note": "recovery; date TBA"
+    }
+   ]
+  },
+  {
+   "id": "events-arizona",
+   "title": "Arizona event pages, 2027",
+   "track": "2027 events",
+   "family": "event",
+   "hub": "/events/state/arizona/",
+   "also": [
+    "/events/"
+   ],
+   "built": [
+    {
+     "path": "/events/el-tour-de-tucson/",
+     "title": "El Tour de Tucson, Tucson, AZ: dates and routes"
+    }
+   ],
+   "planned": [
+    {
+     "slug": "specialized-cactus-cup",
+     "title": "Specialized Cactus Cup",
+     "queue": "EVT-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/specialized-cactus-cup/"
+    },
+    {
+     "slug": "valley-of-the-sun-stage-race",
+     "title": "Valley of the Sun Stage Race",
+     "queue": "EVT-08",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/valley-of-the-sun-stage-race/"
+    },
+    {
+     "slug": "tucson-bicycle-classic",
+     "title": "Tucson Bicycle Classic",
+     "queue": "EVT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/tucson-bicycle-classic/"
+    },
+    {
+     "slug": "24-hours-in-the-old-pueblo",
+     "title": "24 Hours in the Old Pueblo",
+     "queue": "EVT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/24-hours-in-the-old-pueblo/"
+    },
+    {
+     "slug": "mt-lemmon-hill-climb",
+     "title": "Mt. Lemmon Hill Climb",
+     "queue": "EVT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/mt-lemmon-hill-climb/",
+     "note": "2027 date projected"
+    },
+    {
+     "slug": "owls-head-butte-metric-century",
+     "title": "Owl's Head Butte Metric Century",
+     "queue": "EVT-09",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/owls-head-butte-metric-century/",
+     "note": "2027 date projected"
+    },
+    {
+     "slug": "ruta-del-jefe",
+     "title": "Ruta del Jefe",
+     "queue": "EVT-10",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/ruta-del-jefe/"
+    },
+    {
+     "slug": "spirit-world-100",
+     "title": "Spirit World 100",
+     "queue": "EVT-10",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/spirit-world-100/"
+    },
+    {
+     "slug": "rez-gravel",
+     "title": "Rez Gravel",
+     "queue": "EVT-11",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/rez-gravel/",
+     "note": "a benefit weekend: the beneficiary is a fact, never an ask"
+    },
+    {
+     "slug": "pinyons-and-pines",
+     "title": "Pinyons and Pines",
+     "queue": "EVT-12",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/pinyons-and-pines/",
+     "note": "Flagstaff"
+    },
+    {
+     "slug": "tour-of-the-white-mountains",
+     "title": "Tour of the White Mountains",
+     "queue": "EVT-12",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/tour-of-the-white-mountains/",
+     "note": "Pinetop-Lakeside"
+    },
+    {
+     "slug": "pedal-the-petrified",
+     "title": "Pedal the Petrified",
+     "queue": "EVT-12",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/pedal-the-petrified/",
+     "note": "Holbrook; no organizer URL in the calendar yet"
+    },
+    {
+     "slug": "arizona-trail-race",
+     "title": "Arizona Trail Race",
+     "queue": "EVT-13",
+     "tier": "A",
+     "action": "new",
+     "path": "/events/arizona-trail-race/"
+    },
+    {
+     "slug": "tour-de-cure-arizona",
+     "title": "Tour de Cure: Arizona",
+     "queue": "EVT-14",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/tour-de-cure-arizona/",
+     "note": "charity ride"
+    },
+    {
+     "slug": "honorhealth-tour-de-scottsdale",
+     "title": "HonorHealth Tour de Scottsdale",
+     "queue": "EVT-14",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/honorhealth-tour-de-scottsdale/",
+     "note": "charity ride"
+    },
+    {
+     "slug": "bike-ms-arizona",
+     "title": "Bike MS: Arizona",
+     "queue": "EVT-14",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/bike-ms-arizona/",
+     "note": "charity ride"
+    },
+    {
+     "slug": "el-tour-de-zona",
+     "title": "El Tour de Zona",
+     "queue": "EVT-14",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/el-tour-de-zona/",
+     "note": "charity ride"
+    },
+    {
+     "slug": "project-echelon-fondo",
+     "title": "Project Echelon Fondo",
+     "queue": "EVT-14",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/project-echelon-fondo/",
+     "note": "charity ride; date TBA"
+    },
+    {
+     "slug": "whiskey-off-road",
+     "title": "Whiskey Off-Road",
+     "queue": "EVT-15",
+     "tier": "B",
+     "action": "new",
+     "path": "/events/whiskey-off-road/",
+     "note": "blocked: the event build's lint refuses the word Prescott"
+    }
+   ]
+  },
+  {
+   "id": "emporia-guide",
+   "title": "Emporia town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Unbound Gravel",
+   "data": "data/towns/emporia-ks.json",
+   "hub": "/towns/kansas/emporia/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/kansas/emporia/",
+     "title": "Emporia town guide"
+    },
+    {
+     "path": "/towns/kansas/emporia/restaurants/",
+     "title": "Emporia · restaurants"
+    },
+    {
+     "path": "/towns/kansas/emporia/hotels/",
+     "title": "Emporia · hotels"
+    },
+    {
+     "path": "/towns/kansas/emporia/bike-shops/",
+     "title": "Emporia · bike shops"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Emporia · routes",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · coffee",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · culture",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · bring your bike",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · restaurants",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · hotels",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · bike shops",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/bike-shops/"
+    }
+   ]
+  },
+  {
+   "id": "monterey-guide",
+   "title": "Monterey town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Sea Otter Classic",
+   "hub": null,
+   "also": [],
+   "built": [],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Monterey · guide front page",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · routes",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · bike shops",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · coffee",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/coffee/"
+    }
+   ]
+  },
+  {
+   "id": "chino-valley-guide",
+   "title": "Chino Valley town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Chino Grinder",
+   "hub": null,
+   "also": [],
+   "built": [],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Chino Valley · guide front page",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · routes",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · bike shops",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · coffee",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/coffee/"
+    }
+   ]
+  }
+ ]
+}

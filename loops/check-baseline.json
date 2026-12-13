@@ -1,0 +1,116 @@
+{
+ "_readme": "Pages that already failed scripts/check-pages.py when a check was added. They don't block a batch; a new failure does. Only Robert's merge changes this file (loops/ is Tier B). Written by check-pages.py --all --write-baseline.",
+ "written": "2026-12-13",
+ "known": {
+  "/guides/are-aero-wheels-worth-it/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/bike-hub-maintenance/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/bike-tire-pressure/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/bike-tire-tread/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/bike-wheel-sizes/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/bike-wheel-stiffness-comfort/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/charity-ride-fundraising-tips/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/charity-ride-packing-list/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/charity-rides/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/cycle-for-the-cause/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/heavy-pedal/": [
+   "no way to send a correction from the Checked box (a /contact/ link, or the page's #fix report form)",
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/guides/heavy-pedal/kit/": [
+   "no way to send a correction from the Checked box (a /contact/ link, or the page's #fix report form)",
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/guides/hill-country-ride-for-aids/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/pledge-per-mile-fundraising/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/prevent-bike-flat-tires/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/road-bike-tire-width/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/spoke-tension-wheel-truing/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/start-a-charity-ride-team/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/tubeless-bike-tires/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/what-happened-to-aids-lifecycle/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/guides/your-first-charity-ride/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/resources/adults/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/resources/teens/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/resources/young-adults/": [
+   "no \"Checked\" box: a .verified line that says Checked, with its date, its sources and a way to send a fix"
+  ],
+  "/rides/auburn-al-james-bros-saturday-shop-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://calendar.google.com/calendar/embed?src=3gp47l8ftrpp8812vhfnp9j9s4%40grou"
+  ],
+  "/rides/gurnee-il-bicycle-club-of-lake-county-bikes-and-bucks-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/bicycle-club-of-lake-county/events/ical/"
+  ],
+  "/rides/lake-bluff-il-bicycle-club-of-lake-county-tuesday-night-social-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/bicycle-club-of-lake-county/events/ical/"
+  ],
+  "/rides/lincolnshire-il-bicycle-club-of-lake-county-saturday-get-your-gravel-on/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/bicycle-club-of-lake-county/events/ical/"
+  ],
+  "/rides/morton-grove-il-lets-ride-wednesday-night-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/lets-ride-ages-40-fun-fit-social-riding/events/ical/"
+  ],
+  "/rides/park-ridge-il-park-ridge-community-bike-rides-saturday-social-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/park-ridge-community-bike-rides/events/ical/"
+  ],
+  "/rides/phoenix-az-cycle-for-change-fruit-loop/": [
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/rides/scottsdale-az-phoenix-hiking-biking-group-tuesday-night-ride/": [
+   "L1 a raw calendar feed is a button or the check link: https://www.meetup.com/phoenix-hiking-biking-and-everythinging-group/events/ical"
+  ],
+  "/towns/california/ojai/culture/": [
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/towns/california/palm-springs/coffee/": [
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/towns/california/palm-springs/restaurants/": [
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ],
+  "/towns/california/san-francisco/coffee/": [
+   "the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)"
+  ]
+ }
+}
