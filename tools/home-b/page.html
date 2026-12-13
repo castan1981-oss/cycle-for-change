@@ -25,7 +25,8 @@
   <link rel="apple-touch-icon" href="/favicon-180.png?v=2">
   <meta name="theme-color" content="#141218">
   <script>document.documentElement.className+=" js"</script>
-  <link rel="preload" as="image" href="/film/home-b-hero-1.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/film/hero-phone-8.avif" media="(max-width: 759px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/film/hero-wide-9.avif" media="(min-width: 760px) and (min-aspect-ratio: 1/1)" fetchpriority="high">
   <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <script type="application/ld+json">
@@ -50,10 +51,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid cur
 a{color:inherit}a:hover{color:inherit;opacity:.8}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 .hero{height:min(100vh,860px);min-height:640px}
-.hero-v{object-position:0 100%;transform:scale(1.22);transform-origin:0 100%}
-.hero-scrim{background:linear-gradient(180deg,rgba(20,18,24,.55) 0,rgba(20,18,24,0) 17%),linear-gradient(28deg,rgba(20,18,24,.86) 0,rgba(20,18,24,.55) 26%,rgba(20,18,24,0) 54%)}
+.hero-v{object-position:50% 50%}
+@media (max-width:759px),(max-aspect-ratio:1/1){.hero-v{object-position:50% 0}}
+.hero-scrim{background:linear-gradient(180deg,rgba(20,18,24,.72) 0,rgba(20,18,24,.5) 70px,rgba(20,18,24,0) 150px),linear-gradient(28deg,rgba(20,18,24,.86) 0,rgba(20,18,24,.55) 26%,rgba(20,18,24,0) 54%)}
 .hero-nav{padding:22px 48px}
 .hero-copy{left:48px;bottom:52px;width:min(560px,42vw);gap:30px}
+.hero-copy::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-170px;bottom:-52px;left:-48px;right:-180px;background:linear-gradient(180deg,rgba(20,18,24,0) 0,rgba(20,18,24,.66) 170px,rgba(20,18,24,.74) 100%);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 220px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 220px),transparent)}
 .ten-h{font-size:clamp(64px,13.2vw,204px);white-space:nowrap}
 .nav-links{display:flex}.m-only{display:none!important}
 .px{padding-inline:48px}
@@ -66,11 +69,11 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .ten{height:clamp(640px,60vw,880px)}.ten-img{object-position:50% 62%}
 @media (max-width:759px){
 .hero{height:min(100svh,780px);min-height:600px}
-.hero-v{object-position:38% 50%;transform:translateY(4%) scale(1.08);transform-origin:50% 50%}
 .ten-h{font-size:25vw;white-space:normal}
-.hero-scrim{background:linear-gradient(180deg,rgba(20,18,24,.8) 0,rgba(20,18,24,.5) 24%,rgba(20,18,24,0) 40%),linear-gradient(0deg,rgba(20,18,24,.88) 0,rgba(20,18,24,.5) 22%,rgba(20,18,24,0) 36%)}
+.hero-scrim{background:linear-gradient(180deg,rgba(20,18,24,.6) 0,rgba(20,18,24,0) 14%)}
 .hero-nav{padding:16px 20px}
-.hero-copy{left:20px;right:20px;top:84px;bottom:22px;width:auto;justify-content:space-between}
+.hero-copy{left:20px;right:20px;bottom:22px;width:auto;gap:24px}
+.hero-copy::before{top:-130px;bottom:-22px;left:-20px;right:-20px;background:linear-gradient(180deg,rgba(20,18,24,0) 0,rgba(20,18,24,.72) 130px,rgba(20,18,24,.84) 100%);-webkit-mask-image:none;mask-image:none}
 .nav-links{display:none}.m-only{display:flex!important}
 .px{padding-inline:20px}
 .split{display:grid}.why,.purp,.inv{grid-template-columns:1fr}
@@ -90,7 +93,15 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 <div id="top" style="background: #141218; color: #EFEDEA; font-family: 'Overpass', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; overflow: hidden; -webkit-font-smoothing: antialiased">
 
 <header class="hero" style="position: relative; overflow: hidden; background: #141218">
-<video class="hero-v" data-auto="1" src="/film/home-b-hero-1.mp4" poster="/film/home-b-hero-1.jpg" muted loop playsinline preload="auto" aria-label="Robert riding a mountain road above Phoenix, filmed from the air." style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<picture>
+<source media="(min-width: 760px) and (min-aspect-ratio: 1/1)" type="image/avif" srcset="/film/hero-wide-9.avif">
+<source media="(min-width: 760px) and (min-aspect-ratio: 1/1)" type="image/webp" srcset="/film/hero-wide-9.webp">
+<source media="(min-width: 760px) and (min-aspect-ratio: 1/1)" srcset="/film/hero-wide-9.jpg">
+<source type="image/avif" srcset="/film/hero-phone-8.avif">
+<source type="image/webp" srcset="/film/hero-phone-8.webp">
+<img class="hero-v" src="/film/hero-phone-8.jpg" width="608" height="1080" alt="Robert riding at the camera in a yellow helmet and a pink print jersey, railroad tracks behind him." fetchpriority="high" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</picture>
+<video class="hero-v" id="heroFilm" data-auto="1" data-phone="/film/hero-phone-8.mp4" data-wide="/film/hero-wide-9.mp4" data-wide-q="(min-width: 760px) and (min-aspect-ratio: 1/1)" muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div class="hero-scrim" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"></div>
 <nav class="hero-nav" aria-label="Main" style="position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px">
 <a href="#top" aria-label="Cycle for Change, top of the page" style="display: block; height: 28px; color: #EFEDEA">{{MARK_LINE}}</a>
@@ -266,6 +277,18 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
   var btn = document.getElementById("filmToggle"), paused = false;
   if (still || !vids.length || !("IntersectionObserver" in window)) return;
   function go(v) { if (paused) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  // the hero: the rail-yard take, one frame on phones and portrait screens, two panels on a landscape screen (Dec 13, 2026);
+  // it has no src until here, so a reader who asked for less motion keeps the still under it
+  var hv = document.getElementById("heroFilm");
+  function heroSrc() {
+    if (!hv || !window.matchMedia) return;
+    var s = matchMedia(hv.getAttribute("data-wide-q")).matches ? "wide" : "phone";
+    if (hv._s === s) return;
+    hv._s = s; hv.preload = "auto"; hv.src = hv.getAttribute("data-" + s); hv.load();
+    if (hv._on) go(hv);
+  }
+  heroSrc();
+  if (hv && window.matchMedia) { var hq = matchMedia(hv.getAttribute("data-wide-q")); if (hq.addEventListener) hq.addEventListener("change", heroSrc); else if (hq.addListener) hq.addListener(heroSrc); }
   var io = new IntersectionObserver(function (es) { es.forEach(function (en) { en.target._on = en.isIntersecting; if (en.isIntersecting) go(en.target); else en.target.pause(); }); }, { threshold: 0.12 });
   vids.forEach(function (v) { v.muted = true; io.observe(v); });
   if (btn) {

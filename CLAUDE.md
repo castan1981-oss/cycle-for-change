@@ -421,6 +421,13 @@ road cut without the three shots §10 flags in road-film-2, the group ride, the 
   phones while on screen (never under reduced motion, Save-Data or a slow connection; one Pause control); its own header
   and footer instead of the site's; the finish-line and sunrise photos (§10 "off the site until Robert says": he asked
   to keep both on this page).
+- **The first screen is the rail-yard take again** (Dec 13, 2026; Robert, asked what happened to "hero video of me riding",
+  then "That the hero build it"): version A's `hero-phone-8` on phones and portrait screens, `hero-wide-9` on a landscape
+  screen 760 and up, the still under the film as the page's LCP and the film given its src by the page's script (none under
+  reduced motion, Save-Data or a slow connection; a phone turned on its side gets the other one). On phones the words sit at
+  the foot so his face stays clear; the words carry their own scrim (`.hero-copy::before`). `python3 tools/home-b/contrast.py`
+  reads every line over every frame at nine sizes (exits 1 on a fail): run it after a recut or a change to the hero's words,
+  layout or scrim. The drone loop (`home-b-hero-1.*`) stays in the repo, unused.
 - **Not his words yet:** the sentence under "Learning to race." was drafted from his 2027 list. It went live as drafted on his
   "Merge"; it is still his to rewrite (§4). The third org reads "To be determined" on his word.
 - Analytics: every event from the page carries `home_variant: "b"` (`home_variant_view`, `org_ride_click`,
@@ -1696,4 +1703,5 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-01 — `/map/`, the whole map: one page of everything built since June 1, locked with a password of its own (ciphertext in the repo, decrypted in the browser; `tools/map-lock.js`). noindex, linked from nowhere.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
+- 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
