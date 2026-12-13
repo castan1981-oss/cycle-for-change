@@ -1,7 +1,8 @@
 # Cycle for Change — creative specification
 
-**Status: draft.** Waiting on the Creative Director's master compositions and Robert's approval.
-Nothing in this file is live. Production follows `CLAUDE.md` until Robert approves this file.
+**Status: draft, foundation approved.** Creative Ruling 002-A (Dec 13, 2026) approved the foundation for continued
+staging development and settled the decisions in §11. The master compositions are next. Nothing in this file is live.
+Production follows `CLAUDE.md` until Robert approves this file.
 
 | | |
 |---|---|
@@ -76,11 +77,11 @@ them as known debt so none are added):
 
 Developed from Homepage B. Version A is not restored. About seven screens on a phone:
 
-| # | Screen | Copy today (live, Homepage B) | Copy status |
+| # | Screen | Copy today (live, Homepage B) | Proposed copy and status |
 |---|---|---|---|
-| 1 | A ride can be more than a ride. | "A ride can be more than a ride." / "10,000 miles. Three organizations. One year of showing up." | Live. "Three organizations" while the third is to be determined: Robert's call. |
-| 2 | It changed me. | "Recovery and the bike changed my life." / "I'd like to say I'm cycling for other people. I'm really cycling for myself. I'm cycling because it changed me. That's the story." | **The "for myself" sentences come out of proposed copy** (Directive 002). Nothing replaces them unless Robert writes it. |
-| 3 | 10,000 miles. | "10,000 miles." / "Three organizations. One year of showing up." | Live. |
+| 1 | A ride can be more than a ride. | "A ride can be more than a ride." / "10,000 miles. Three organizations. One year of showing up." | **Ruled (002-A):** keep "A ride can be more than a ride." The line under it is "10,000 miles. / One year. / All on the bike." No "three organizations" until the third is confirmed. |
+| 2 | It changed me. | "Recovery and the bike changed my life." / "I'd like to say I'm cycling for other people. I'm really cycling for myself. I'm cycling because it changed me. That's the story." | **Ruled (002-A):** the "for myself" sentences come out of proposed brand copy. Nothing replaces them unless Robert writes or approves it. |
+| 3 | 10,000 miles. | "10,000 miles." / "Three organizations. One year of showing up." | **Ruled (002-A):** "10,000 miles. / One year. / All on the bike." No "three organizations". Where the line sits between screens 1 and 3 is the composition's call; it is said once. |
 | 4 | The organizations. | "The orgs I ride for." and the two org cards, the third "To be determined". | Live. |
 | 5 | Learning to race. | "I'm new to racing. In 2027 I line up anyway: …" | **Drafted, not Robert's words** (`CLAUDE.md` §3). Needs his rewrite or his OK. |
 | 6 | The best part is who rides beside you. | "Part of the 10,000 miles. Come ride one." | Live. |
@@ -88,12 +89,14 @@ Developed from Homepage B. Version A is not restored. About seven screens on a p
 
 The full copy deck, line by line with its source, is in the Creative Director package (`copy/homepage-copy.md`).
 
-Fixed by Directive 002:
+Fixed by Directive 002 and Ruling 002-A:
 
 - The rail-yard take stays the hero baseline (`hero-phone-8` / `hero-wide-9`).
 - Fewer autoplay films. Homepage B plays five today (the hero and four in the story: `home-b-alone`, `-road`,
   `-group`, `-friends`). > _For the Creative Director: which stay, which become stills._
-- No invented autobiography. A screen without Robert's words waits for them.
+- No invented autobiography. A screen without Robert's words waits for them. Replacement autobiographical copy needs
+  Robert's approval (002-A).
+- "Three organizations" is not said until the third is confirmed (002-A). The creative lock counts the phrase.
 
 > _For the Creative Director: one master composition per screen at 390, 768 and 1440 wide._
 
@@ -103,6 +106,12 @@ Directive 002: authentic documentary photography and film. Natural color. Clear 
 environments. "No artificial grain, filters, glitch, exaggerated grading or fabricated documentation of Robert's rides."
 
 Every picture or film used is in `design/MEDIA-REGISTER.md` with its rights, people and restrictions first.
+
+Ruled (002-A):
+- `oct12-gravel-2` is excluded from documentary photography (edited documentation). It is listed in
+  `design/tokens.json` → `excluded_media`, and the lock fails a page that references it.
+- Underground, Teal & Gold and Group Film are archived creative templates. They are kept, and their grades are never
+  applied to new photography or footage by default (`design/tokens.json` → `archived_templates`).
 
 > _For the Creative Director: crop and framing rules, captions (Homepage B has none by Robert's direction; the rest of
 > the site captions place · month), how a film sits on a screen, what a still looks like on a phone._
@@ -125,15 +134,17 @@ Today's components, as they render, are on `/try/components/`. That page is a re
 
 Not resolved here. Each needs Robert's word (or the Creative Director's composition, then Robert's word):
 
-1. The mark's usage rights: traced from the ASSOS CORE kit proof; who drew the lettering and on what terms.
-2. "Three organizations" in screens 1 and 3 while the third is to be determined.
+1. The mark's usage rights: traced from the ASSOS CORE kit proof; who drew the lettering and on what terms. (002-A keeps
+   the mark subject to this.)
+2. ~~"Three organizations" in screens 1 and 3.~~ Ruled 002-A: not announced until the third is confirmed.
 3. The "Learning to race." sentence: his rewrite, or his OK as drafted.
 4. Captions: none on Homepage B, place · month everywhere else.
 5. The pink: buttons and one room on Homepage B; the plate only everywhere else.
 6. Homepage B's own header and footer vs the site's chrome.
-7. When the Dec 3 mint, wine and Overpass Mono come off the live site (one build, after approval).
-8. `/try/2027-look/` (the Dec 3 preview with a grained photo): keep or remove.
-9. Open draft PR #283 (a different hero take, Dec 9): close, or hold until the compositions arrive.
+7. When the Dec 3 mint, wine and Overpass Mono come off the live site (one build, after approval). 002-A removed them from
+   the proposed system; the live build waits for the compositions and Robert.
+8. ~~`/try/2027-look/` (the Dec 3 preview with a grained photo).~~ Ruled 002-A: held with the other unresolved previews.
+9. ~~Open draft PR #283.~~ Ruled 002-A: held.
 10. The closing block on every inner page (about 2,500 pages) says "I'd like to say I ride for everyone else. I ride
     because it changed me." (`pledge()` in `scripts/chrome.js`). Is that part of the contested language?
 11. `/nov7/` (kept because the link is on social) carries a sign that reads cycle for + "me" ("Cycle for me. Ride with
@@ -149,5 +160,29 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
 
 ## 10. Changes to this file
 
+- 2026-12-13 — Creative Ruling 002-A recorded (§11); §4, §5 and §8 updated to it.
 - 2026-12-13 — Scaffold from Directive 002 (Claude): status, precedence, continuity, mission, the seven screens with
   today's copy and its status, open decisions. Creative sections left for the Creative Director.
+
+## 11. Rulings
+
+### Creative Ruling 002-A: Foundation Approval (Dec 13, 2026)
+
+From the Creative Director, passed on by Robert. In force for the proposed system; nothing here is live.
+
+- The technical foundation in PR #287 is approved for continued staging development: the design tokens, this
+  specification, the component reference, the media register and the creative lock stay.
+- Pausing automatic Tier A production merges during the redesign is recommended. **Robert must authorize the
+  scheduled-task change.** Research, verification and content preparation continue.
+- Mint, wine, decorative monospace and unnecessary capital labels are removed from the proposed creative system.
+- The lowercase mark, the pink plate and Overpass stay, subject to resolving the mark's usage rights.
+- PR #283 and the other unresolved creative previews are held.
+- `oct12-gravel-2` is excluded from documentary photography.
+- Underground, Teal & Gold and Group Film are preserved as archived creative templates. Their grades are not applied
+  automatically to new photography or footage.
+- The `crew` photo restriction is corrected to the documented clearance, within its scope (that photo and its copies).
+- Proposed homepage copy: "10,000 miles. / One year. / All on the bike." "A ride can be more than a ride." stays.
+- "Three organizations" is not announced until the third is confirmed.
+- The contested "I ride for myself" language comes out of proposed brand copy. Robert's unedited journal is preserved.
+  Replacement autobiographical copy needs Robert's approval.
+- Do not merge or deploy. Next: visual production and creative review of the supplied media package.

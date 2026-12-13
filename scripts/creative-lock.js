@@ -33,9 +33,17 @@ const SKIP = [/^cfc-site\/fonts\//, /^cfc-site\/rides\/.*\.json$/];
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// Robert's own words are never counted by the copy rule (Creative Ruling 002-A: "Preserve Robert's unedited journal").
+// The rule is for brand copy. His journal and field notes are whole pages of his writing; a ride write-up is the
+// #robert section of a ride page (data/ride-notes.json). Those stay exactly as he wrote them.
+const HIS_PAGES = [/^cfc-site\/journal\//, /^cfc-site\/field-notes\//];
+const HIS_BLOCKS = /<section\b[^>]*\bid="robert"[^>]*>[\s\S]*?<\/section>/gi;
+
 function rules(tokens) {
   const colors = Object.entries({ ...tokens.removed.colors, ...tokens.retired.colors });
   const fonts = [...tokens.removed.fonts, ...tokens.retired.fonts];
+  const excluded = Object.keys(tokens.excluded_media || {}).filter((k) => !k.startsWith("_"));
+  if (!excluded.length) excluded.push("\u0000never\u0000");
   const removedVars = Object.keys(tokens.removed.colors).map((k) => (k.match(/\((--[\w-]+)\)/) || [])[1]).filter(Boolean);
   const allowed = new Set(Object.values(tokens.color).map((c) => c.hex.toLowerCase()));
   for (const [, hex] of colors) {
@@ -57,6 +65,13 @@ function rules(tokens) {
       // ctx.font) or a custom property. "San Antonio" or "Fraunces Tavern" in a page's words is not a font.
       re: /(?:\bfont(?:-family)?|--[\w-]+)\s*(?:=\s*|:\s*)(["'`]?)([^;}\n>]*)/gi,
       pick: new RegExp(`(?:^|[\\s,:="'\`])(${fonts.map(esc).join("|")})(?=$|[\\s,"'\`;])`, "g"),
+      label: (m) => m[1],
+    },
+    {
+      id: "excluded-media",
+      what: "a picture kept out of documentary photography (design/tokens.json → excluded_media)",
+      where: "all",
+      re: new RegExp(`(${excluded.map(esc).join("|")})(?![0-9])`, "g"), // -800 and other sizes count
       label: (m) => m[1],
     },
     {
@@ -93,7 +108,7 @@ function rules(tokens) {
     {
       id: "copy",
       what: "a line that is not to be published",
-      where: "text",
+      where: "brand",
       re: new RegExp(
         [
           "(?:cycling|riding|cycle|ride) for myself", // Directive 002: the contested line comes out of proposed copy
@@ -109,6 +124,7 @@ function rules(tokens) {
           "passionate about",
           "synergy",
           "\\bleverage\\b",
+          "three organi[sz]ations", // Ruling 002-A: not announced until the third is confirmed
         ].join("|"),
         "gi",
       ),
@@ -165,7 +181,13 @@ function parts(rel, src) {
     // Words a script writes onto a page: string literals.
     for (const m of src.matchAll(/(["'`])((?:\\.|(?!\1)[^\\\n])*)\1/g)) text.push([m[2], m.index + 1]);
   }
-  return { css, style, text, all: [[src, 0]] };
+  let brand = text;
+  if (HIS_PAGES.some((r) => r.test(rel))) brand = [];
+  else if (ext === ".html") {
+    const his = [...src.matchAll(HIS_BLOCKS)].map((m) => [m.index, m.index + m[0].length]);
+    if (his.length) brand = text.filter(([, at]) => !his.some(([a, b]) => at >= a && at < b));
+  }
+  return { css, style, text, brand, all: [[src, 0]] };
 }
 
 function cssRules(css) {

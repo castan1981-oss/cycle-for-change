@@ -78,6 +78,24 @@ test("the contested line and the never-list are caught in the words, not in the 
   assert.strictEqual(run(site({ "cfc-site/a/index.html": "<p>Ride with me.</p><!-- cycling for myself -->" })).status, 0);
 });
 
+test("Robert's own words are never counted (Ruling 002-A: his journal stays unedited)", () => {
+  const line = "<p>I’m really cycling for myself.</p>";
+  assert.strictEqual(run(site({ "cfc-site/journal/2026-12-13/index.html": line })).status, 0);
+  assert.strictEqual(run(site({ "cfc-site/field-notes/a-note/index.html": line })).status, 0);
+  const ride = `<main><h1>TSR</h1><section class="gr-notes" id="robert"><h2>I rode it</h2>${line}</section></main>`;
+  assert.strictEqual(run(site({ "cfc-site/rides/tsr/index.html": ride })).status, 0);
+  // the same words outside his write-up are brand copy
+  assert.strictEqual(run(site({ "cfc-site/rides/tsr/index.html": ride + line })).status, 1);
+});
+
+test("Ruling 002-A: no three organizations until the third is confirmed, and the excluded photo stays out", () => {
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<p>10,000 miles. Three organizations. One year.</p>" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<p>10,000 miles. One year. All on the bike.</p>" })).status, 0);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<img src=\"/img/today/oct12-gravel-2.jpg\" alt=\"\">" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".t{background:url(/img/today/oct12-gravel-2-800.avif)}" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<img src=\"/img/today/oct12-love-1.jpg\" alt=\"\">" })).status, 0);
+});
+
 test("it's a ratchet: today's count passes, one more fails, fewer asks for an update", () => {
   const two = ".a{color:#9CF09A}.b{color:#9CF09A}";
   const base = { color: { "cfc-site/a.css": 2 } };
@@ -113,6 +131,9 @@ test("the design source matches the live token values", () => {
     assert.ok(m, `--fs-${k}`);
     assert.strictEqual(m[1].trim(), v, `--fs-${k}`);
   }
+  // The ruling's exclusions are recorded in the design source.
+  assert.ok(TOKENS.excluded_media["oct12-gravel-2"]);
+  assert.deepStrictEqual(Object.keys(TOKENS.archived_templates).filter((k) => !k.startsWith("_")), ["Underground", "Teal & Gold", "Group Film"]);
   // Nothing is both kept and removed.
   const kept = new Set(Object.values(TOKENS.color).map((c) => c.hex.toUpperCase()));
   for (const h of [...Object.values(TOKENS.removed.colors), ...Object.values(TOKENS.retired.colors)]) assert.ok(!kept.has(h.toUpperCase()), h);

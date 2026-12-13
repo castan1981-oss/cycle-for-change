@@ -11,7 +11,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   pledges, votes, signs a board or pays anything on the site. "Pledge" is never a verb for
   visitors. `/pledge/` 301s home (`netlify.toml`).
 - **The story:** cycling changed his life. He'd like to say he cycles for everyone else; he's
-  really cycling for himself. That honesty is the story. Recovery and queer identity can inform a
+  really cycling for himself. That honesty is the story. (Creative Ruling 002-A, Dec 13, 2026: the "for myself" line comes
+  out of proposed brand copy; his journal and write-ups stay as he wrote them; new autobiographical copy needs his OK.) Recovery and queer identity can inform a
   piece lightly. They never headline it and they are never a credential.
 - **The orgs he rides for:** one·n·ten (Phoenix), the Los Angeles LGBT Center, San Francisco AIDS
   Foundation. The money goes through their own rides, never through Robert or this site:
@@ -171,7 +172,10 @@ noindex; rebuild it after a chrome change). **The creative lock** (`node scripts
 `.github/workflows/creative-lock.yml`) fails a change that adds a removed or retired color, font or token, Google Fonts,
 decorative monospace, capital labels outside buttons, grain, or a line kept out of copy; today's counts are in
 `design/lock-baseline.json` and may only go down (`--update` after they do). No independent redesign: creative work waits
-for the Creative Director's approved master compositions, built on `creative/staging`, merged by Robert.
+for the Creative Director's approved master compositions, built on `creative/staging`, merged by Robert. **Creative Ruling
+002-A (Dec 13, 2026)** approved that foundation and settled the first decisions; they are in the specification's
+"Rulings" section (the proposed homepage copy, no "three organizations" until the third is confirmed, `oct12-gravel-2` out
+of documentary photography, three graded video templates archived, #283 and the other open previews held).
 
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
@@ -1393,8 +1397,12 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   Pass 6 high-key grade lifted the blacks and pulled skin toward bone; the hero has been "clear, crisp, ungraded" since
   Oct 5) as `cfc-site/img/ph/<key>-2.jpg` + `.avif` + `.webp`, registered in `scripts/photos.js`. To bring the grade back
   it's one setting (`CLEAN` in `tools/grade.py`). Never the first thing on a phone on a rides hub.
-- **Off the site until Robert says** (studio pass 1): `crew` (the sunset stop: a second rider's face, no OK on record)
-  and `people` (the finish line: a second man's face and a crowd) — riders-camelback runs in their place;
+- **`crew` is cleared** (the sunset stop): Robert, Oct 26, 2026, said the second rider is someone he knows and that it's
+  fine (the redesign handoff that day); this line said "no OK on record" until Creative Ruling 002-A corrected it on Dec 13,
+  2026. The OK covers this photo only: `photos/crew.jpg`, `crew-2x.jpg` and Homepage B's `img/home-b/crew-1`. It is not
+  an OK for other pictures of that rider or for anyone else in them.
+- **Off the site until Robert says** (studio pass 1): `people` (the finish line: a second man's face and a crowd; Homepage B
+  shows it on his word, §3) — riders-camelback runs in its place;
   `south-mountain` whole (a rider's face, front on, maybe not him) — `south-mountain-view` runs; `pv-camelback-road` (a
   pale shape behind a wall that may be a parked car) — Scottsdale's hub shows camelback-sunrise. The old card files
   (`card-pv`, `card-south`, `card-journal` — a parked car) are replaced by registry crops.

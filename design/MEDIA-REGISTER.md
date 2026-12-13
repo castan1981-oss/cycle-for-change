@@ -14,7 +14,7 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
 - Films (`cfc-site/film/*.mp4`): 19. Live: 13.
 - Other rows (mark, fonts, logos, sets, people's clips): 9.
 
-## Open rights questions (for Robert)
+## Rights questions (for Robert; 5 and 6 settled by Ruling 002-A)
 
 1. **The mark.** Traced from the ASSOS CORE kit proof (Nov 4, 2026). Who drew the lettering, and on what terms
    Cycle for Change uses it, is not on record. Directive 002 keeps the mark "subject to confirming usage rights".
@@ -24,10 +24,10 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
    picture, with a second rider and a crowd recognisable. No license or OK is on record.
 4. **Other riders' faces in films**: `friends-2` (`/nov7/`), `group-ride-1` (a field note), `home-b-friends-1`
    and `home-b-group-1` (Homepage B), `shop-ride-7` (Robert's call, Oct 9). No OKs are on record beyond his call.
-5. **The second rider in `crew`** was cleared by Robert on Oct 26, 2026, in chat. `CLAUDE.md` §10 still lists the
-   photo as off the site; one of the two should change.
-6. **`oct12-gravel-2` is an edited photo** (the old logo painted out of the gravel and the current mark painted in).
-   Directive 002 bars fabricated documentation of his rides. It is not live (Homepage A only).
+5. ~~The second rider in `crew`.~~ **Settled by Ruling 002-A:** cleared by Robert on Oct 26, 2026; `CLAUDE.md` §10
+   now says so. The OK covers this photo only (`crew`, `crew-2x`, Homepage B's `crew-1`).
+6. ~~`oct12-gravel-2`.~~ **Settled by Ruling 002-A:** excluded from documentary photography (edited documentation).
+   The creative lock fails a page that references it.
 
 ## Restricted or flagged
 
@@ -35,9 +35,9 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
 |---|---|---|---|---|---|
 | `card-pv-duo` | photo | unused | Robert (shadow) | Robert (selfie or his own camera) | Old card file, replaced by registry crops |
 | `card-south-duo` | photo | unused | None | Robert (selfie or his own camera) | Old card file, replaced by registry crops |
-| `crew-2x` | photo | unused | Robert and a second rider, both recognisable | Someone else took it; photographer not on record | CLAUDE.md §10 still lists it as off the site; update that line or the register |
+| `crew-2x` | photo | unused | Robert and a second rider, both recognisable | Someone else took it; photographer not on record | Cleared for this photo only (crew, crew-2x, Homepage B crew-1). Not an OK for other pictures of that rider or anyone else |
 | `crew-haus` | photo | unused | Robert | Robert (selfie or his own camera) | Shop jersey: a credit at most, never a partner (§5) |
-| `crew` | photo | live (Homepage B as crew-1) | Robert and a second rider, both recognisable | Someone else took it; photographer not on record | CLAUDE.md §10 still lists it as off the site; update that line or the register |
+| `crew` | photo | live (Homepage B as crew-1) | Robert and a second rider, both recognisable | Someone else took it; photographer not on record | Cleared for this photo only (crew, crew-2x, Homepage B crew-1). Not an OK for other pictures of that rider or anyone else |
 | `finish-line-2x` | photo | unused | Robert, a second rider and a crowd, recognisable | Event photo; photographer and license not on record | Off the rest of the site (§10). Third-party photographer likely: confirm license before any new use |
 | `finish-line` | photo | live (Homepage B as finish-1, on Robert's word) | Robert, a second rider and a crowd, recognisable | Event photo; photographer and license not on record | Off the rest of the site (§10). Third-party photographer likely: confirm license before any new use |
 | `mural-2x` | photo | unused | None | Robert's library; photographer not recorded | Mural artwork in frame: credit or crop if it becomes the subject |
@@ -66,7 +66,7 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
 | `fruit-loop-logo` | logo | live (/fruitloop/) |  | Robert's own drawing | Used exactly as given; Fruit Loop only |
 | `walter-turncoat` | font | kit only, not on pages |  | Apache License 2.0 | Fruit Loop only |
 | `haus-builds` | photo set | live (Friday Shop Ride page) |  | Bicycle Haüs | That page only; the Crux photo had Instagram text painted out (crux-ltd-2) |
-| `oct12-gravel-2` | photo | unused (Homepage A #today) |  | Robert (selfie or his own camera) | EDITED DOCUMENTATION: Directive 002 bars fabricated documentation of his rides. Use the original or not at all |
+| `oct12-gravel-2` | photo | excluded (Ruling 002-A); not live |  | Robert (selfie or his own camera) | EXCLUDED from documentary photography (Ruling 002-A): edited documentation. Listed in design/tokens.json excluded_media; the creative lock fails a page that uses it |
 | `homepage-b-stills` | photo set | live (Homepage B) | See the source rows | See the source rows | finish-1 and crew-1 carry the source rows' notes |
 | `cyclefor-clips` | video (people's own) | none on the site yet | The senders | The senders | 18+ only; 7-day take-back |
 
