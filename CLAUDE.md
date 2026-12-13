@@ -163,6 +163,16 @@ hand pages with no site chrome, so a change to the mark or the pink is made in t
 
 ## 3. Brand and design — the mark, After Hours, Overpass
 
+**Creative Directive 002 (Dec 13, 2026): a creative specification is being written.** `design/CREATIVE-SPEC.md` (draft)
+will win over every aesthetic rule in this section once Robert approves it; until then this section stands. It never
+overrides safety, privacy, Strava, the never-list, people in pictures or the accessibility floor. The design source is
+`design/tokens.json`; the components as they render today are on `/try/components/` (`node scripts/build-components.js`,
+noindex; rebuild it after a chrome change). **The creative lock** (`node scripts/creative-lock.js`, on every PR by
+`.github/workflows/creative-lock.yml`) fails a change that adds a removed or retired color, font or token, Google Fonts,
+decorative monospace, capital labels outside buttons, grain, or a line kept out of copy; today's counts are in
+`design/lock-baseline.json` and may only go down (`--update` after they do). No independent redesign: creative work waits
+for the Creative Director's approved master compositions, built on `creative/staging`, merged by Robert.
+
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
 pass brings no new mark, palette or typeface. What he changed is written here; everything else stands.

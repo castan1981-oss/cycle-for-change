@@ -1,0 +1,125 @@
+// The creative lock (scripts/creative-lock.js) and the design source (design/tokens.json). Creative Directive 002.
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawnSync } = require("child_process");
+
+const ROOT = path.join(__dirname, "..", "..");
+const LOCK = path.join(ROOT, "scripts/creative-lock.js");
+const TOKENS = JSON.parse(fs.readFileSync(path.join(ROOT, "design/tokens.json"), "utf8"));
+
+function site(files, baseline) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cfc-lock-"));
+  fs.mkdirSync(path.join(dir, "design"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "design/tokens.json"), path.join(dir, "design/tokens.json"));
+  for (const [rel, body] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), body);
+  }
+  if (baseline) fs.writeFileSync(path.join(dir, "design/lock-baseline.json"), JSON.stringify({ rules: baseline }));
+  return dir;
+}
+const run = (dir, ...a) => spawnSync(process.execPath, [LOCK, "--root", dir, ...a], { encoding: "utf8" });
+const list = (dir) => run(dir, "--list").stdout.trim().split("\n").filter(Boolean).map((l) => l.split("\t"));
+
+test("a site with only kept colors, Overpass and sentence case passes", () => {
+  const dir = site({
+    "cfc-site/a.css": ".eyebrow{font-family:\"Overpass\",sans-serif;color:#4A4E55}.btn{text-transform:uppercase;background:#1C1A22}",
+    "cfc-site/a/index.html": "<html><body><p>I ride because it changed me.</p></body></html>",
+  });
+  const r = run(dir);
+  assert.strictEqual(r.status, 0, r.stderr);
+});
+
+test("a removed or retired color fails, in a sheet, a style block or a style attribute", () => {
+  for (const body of [
+    ["cfc-site/x.css", ".a{color:#9CF09A}"],
+    ["cfc-site/x/index.html", "<style>.a{background:#5e1a3a}</style>"],
+    ["cfc-site/x/index.html", "<p style=\"color:#A84C58\">hi</p>"],
+  ]) {
+    const r = run(site({ [body[0]]: body[1] }));
+    assert.strictEqual(r.status, 1, body[1]);
+  }
+  // A hex inside a CSS comment draws nothing.
+  assert.strictEqual(run(site({ "cfc-site/x.css": "/* was #A84C58 */ .a{color:#B1406C}" })).status, 0);
+});
+
+test("a typeface counts only where a typeface is named", () => {
+  const dir = site({
+    "cfc-site/sa/index.html": "<h1>San Antonio rides</h1><script type=\"application/ld+json\">{\"name\":\"Fraunces Tavern\"}</script>",
+  });
+  assert.strictEqual(run(dir).status, 0);
+  for (const css of [".a{font-family:Anton,sans-serif}", ".a{font:700 1rem \"Space Mono\"}", ":root{--mono:\"Overpass Mono\",ui-monospace,monospace}"]) {
+    assert.strictEqual(run(site({ "cfc-site/a.css": css })).status, 1, css);
+  }
+  assert.strictEqual(run(site({ "cfc-site/a.svg": "<svg><text font-family=\"JetBrains Mono\">1</text></svg>" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.html": "<link href=\"https://fonts.googleapis.com/css2?family=Overpass\">" })).status, 1);
+});
+
+test("buttons keep capitals; labels don't", () => {
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".btn--sm,.gr-btn{text-transform:uppercase;letter-spacing:.04em}" })).status, 0);
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".eyebrow{text-transform:uppercase;letter-spacing:.07em}" })).status, 1);
+});
+
+test("the removed tokens can't be used, and grain can't come back", () => {
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".a{color:var(--spark)}" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".a{color:var(--wine, #000)}" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.svg": "<svg><filter><feTurbulence baseFrequency=\".8\"/></filter></svg>" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.css": ".hero{background:url(/img/grain-2.png)}" })).status, 1);
+});
+
+test("the contested line and the never-list are caught in the words, not in the code", () => {
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<p>I’m really cycling for myself.</p>" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<img alt=\"Thrilled to announce the ride\" src=x.jpg>" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a.js": "el.textContent = \"Pledge a mile\";" })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<p>Ride with me.</p><!-- cycling for myself -->" })).status, 0);
+});
+
+test("it's a ratchet: today's count passes, one more fails, fewer asks for an update", () => {
+  const two = ".a{color:#9CF09A}.b{color:#9CF09A}";
+  const base = { color: { "cfc-site/a.css": 2 } };
+  assert.strictEqual(run(site({ "cfc-site/a.css": two }, base)).status, 0);
+  assert.strictEqual(run(site({ "cfc-site/a.css": two + ".c{color:#9CF09A}" }, base)).status, 1);
+  const r = run(site({ "cfc-site/a.css": ".a{color:#9CF09A}" }, base));
+  assert.strictEqual(r.status, 0);
+  assert.match(r.stdout, /went down/);
+  // A file with nothing in the baseline gets nothing.
+  assert.strictEqual(run(site({ "cfc-site/a.css": two, "cfc-site/b.css": ".a{color:#9CF09A}" }, base)).status, 1);
+});
+
+test("--update writes what --list finds", () => {
+  const dir = site({ "cfc-site/a.css": ".eyebrow{text-transform:uppercase}", "cfc-site/b.css": ".a{color:var(--spark)}" });
+  assert.strictEqual(list(dir).length, 2);
+  assert.strictEqual(run(dir, "--update").status, 0);
+  const b = JSON.parse(fs.readFileSync(path.join(dir, "design/lock-baseline.json"), "utf8")).rules;
+  assert.deepStrictEqual(b.caps, { "cfc-site/a.css": 1 });
+  assert.deepStrictEqual(b.token, { "cfc-site/b.css": 1 });
+  assert.strictEqual(run(dir).status, 0);
+});
+
+test("the design source matches the live token values", () => {
+  const css = fs.readFileSync(path.join(ROOT, "cfc-site/chrome.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  for (const [name, c] of Object.entries(TOKENS.color)) {
+    const found = [...css.matchAll(new RegExp(`${c.token}\\s*:\\s*(#[0-9a-f]{6})`, "gi"))].map((m) => m[1].toUpperCase());
+    assert.ok(found.length, `${c.token} (${name}) is not declared in chrome.css`);
+    for (const h of found) assert.strictEqual(h, c.hex.toUpperCase(), `${c.token} (${name})`);
+  }
+  for (const [k, v] of Object.entries(TOKENS.space)) assert.match(css, new RegExp(`--${k}:${v}`), k);
+  for (const [k, v] of Object.entries(TOKENS.type.scale)) {
+    const m = css.match(new RegExp(`--fs-${k}\\s*:\\s*([^;]+);`));
+    assert.ok(m, `--fs-${k}`);
+    assert.strictEqual(m[1].trim(), v, `--fs-${k}`);
+  }
+  // Nothing is both kept and removed.
+  const kept = new Set(Object.values(TOKENS.color).map((c) => c.hex.toUpperCase()));
+  for (const h of [...Object.values(TOKENS.removed.colors), ...Object.values(TOKENS.retired.colors)]) assert.ok(!kept.has(h.toUpperCase()), h);
+  assert.ok(!TOKENS.removed.fonts.includes(TOKENS.type.family));
+});
+
+test("this repo passes its own lock", () => {
+  const r = spawnSync(process.execPath, [LOCK], { cwd: ROOT, encoding: "utf8" });
+  assert.strictEqual(r.status, 0, r.stderr);
+});

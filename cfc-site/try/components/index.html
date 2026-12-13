@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Components, reference — Cycle for Change</title>
+  <meta name="description" content="The site's components as they render today, for the creative team. A reference, not a page for riders.">
+  <link rel="canonical" href="https://cycleforchange.org/try/components/">
+  <link rel="alternate" type="application/rss+xml" title="Cycle for Change" href="https://cycleforchange.org/feed.xml">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cycle for Change">
+  <meta property="og:url" content="https://cycleforchange.org/try/components/">
+  <meta property="og:title" content="Components, reference — Cycle for Change">
+  <meta property="og:description" content="The site's components as they render today, for the creative team. A reference, not a page for riders.">
+  <meta property="og:image" content="https://cycleforchange.org/og-cfc-2.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Components, reference — Cycle for Change">
+  <meta name="twitter:description" content="The site's components as they render today, for the creative team. A reference, not a page for riders.">
+  <meta name="twitter:image" content="https://cycleforchange.org/og-cfc-2.png">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/favicon-180.png?v=2">
+  <link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/chrome.css?v=76">
+  <link rel="stylesheet" href="/events/events.css?v=76">
+  <link rel="stylesheet" href="/rides/rides.css?v=76">
+
+<style>
+.cx{padding-bottom:0}
+.cx .wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad,20px)}
+.cx-h1{font-size:var(--fs-h1);font-weight:800;line-height:1;margin:var(--s2) 0 var(--s3)}
+.cx-h2{font-size:var(--fs-h3);font-weight:800;margin:0 0 var(--s3)}
+.cx-sec{padding:var(--s5) 0;border-top:1px solid var(--line-s)}
+.cx-small{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.cx-note{margin:var(--s3) 0 0;font-size:var(--fs-small);color:var(--mute);max-width:60ch}
+.cx-note--off{border-left:3px solid var(--creosote-ink);padding-left:var(--s2);color:var(--asphalt)}
+.cx-jump{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s4) 0}
+.cx-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line-s);background:var(--paper);color:var(--asphalt);font-weight:700;font-size:.875rem;text-decoration:none}
+.cx-grid2{display:grid;gap:var(--s2);grid-template-columns:1fr}
+@media (min-width:760px){.cx-grid2{grid-template-columns:1fr 1fr}}
+.cx-tile{margin:0;padding:var(--s4) var(--s3) var(--s2);background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:var(--s2);color:var(--asphalt)}
+.cx-left{align-items:flex-start}
+.cx-tile figcaption{font-size:13px;font-weight:700;color:var(--mute)}
+.cx-dark{background:var(--asphalt);color:var(--paper)}
+.cx-dark figcaption{color:var(--dust)}
+.cx-pool{background:var(--pool)}
+.cx-pool figcaption{color:var(--dust)}
+.cx-mark{width:min(100%,300px);height:auto}
+.cx-mark--stack{width:min(100%,160px)}
+.cx-swatches,.cx-scale{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.cx-swatches{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.cx-sw{display:grid;gap:4px}
+.cx-chip{display:flex;align-items:flex-end;height:88px;padding:10px;font-weight:700;font-size:13px;border:1px solid var(--line)}
+.cx-type{display:grid;gap:4px;padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.cx-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s3);border:1px solid var(--line);margin-bottom:var(--s2)}
+.cx-row.cx-dark{border-color:var(--asphalt)}
+.cx-wrap{gap:var(--s1)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav site-head" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="Cycle for Change home">
+      <svg class="brand-mark" viewBox="0 0 514 97" aria-hidden="true" focusable="false"><defs><g id="cfCycle"><path d="M 202.2 48L 225 47.9C 222.5 38.5 212 33.9 203.4 38C 194.5 42.2 191.8 53.4 197.6 61.2C 203.4 69.1 215 69.7 221.7 62.3C 223.3 60.5 226.1 60.7 227.6 62.4C 229.2 64.1 228.9 66.4 227.3 68.2C 219.5 76.5 206.9 78 197.4 71.9C 187.8 65.8 183.8 53.7 188.3 43C 192.6 32.6 203.7 26.5 215 28.9C 225.7 31.2 233.8 40.7 233.7 52.1C 233.6 54.3 231.8 56 229.5 56L 202.2 56C 200 56 198.4 54 198.3 52.1C 198.3 50.1 199.8 48 202.2 48"/><path d="M 140.1 40.6C 133.8 35 124.4 35.1 118.5 40.9C 112.5 46.8 112.4 56.5 118.1 62.6C 124 68.9 133.6 69.2 140 63.4C 141.7 61.9 144.3 62.4 145.6 64C 147.2 65.8 146.7 68.2 144.9 69.8C 135.3 78.2 121 77.3 112.3 68.2C 103.6 59.1 103.7 44.7 112.4 35.6C 121.2 26.5 135.7 25.9 145.2 34.5C 146.9 36 146.9 38.3 145.6 40C 144.5 41.4 141.9 42.2 140.1 40.6"/><path d="M 36.6 40.6C 30.2 35 20.8 35.1 14.8 41.1C 9 47 8.9 56.6 14.6 62.7C 20.4 68.7 29.9 69.2 36.4 63.5C 38.1 62 40.6 62.3 42 64C 43.5 65.7 43.3 68.1 41.5 69.7C 31.9 78.2 17.5 77.4 8.8 68.3C 0.1 59.1 0.1 44.7 8.9 35.5C 17.7 26.5 32.3 25.9 41.7 34.5C 43.4 36 43.4 38.3 42.1 40C 41 41.4 38.4 42.2 36.6 40.6"/><path d="M 174.8 67.5C 177.2 67.5 179 69.4 179 71.5C 179 73.7 177.3 75.6 175 75.6L 169.7 75.6C 163.5 75.6 157.8 70.5 157.8 63.9L 157.8 4C 157.8 1.6 159.9 -0 161.8 0C 164.1 0.1 165.8 1.8 165.8 4.2L 165.8 63.4C 165.8 65.8 167.8 67.5 170 67.5L 174.8 67.5"/><path d="M 69.8 93.7C 68.8 95.8 66.2 96.2 64.6 95.5C 62.6 94.6 61.5 92.3 62.5 90.2L 90.5 31C 91.6 28.8 93.9 27.8 96 28.8C 98.2 29.9 98.9 32.2 97.8 34.5L 69.8 93.7"/><path d="M 73.9 56.6C 75 59 74.2 61.3 72.1 62.4C 70 63.4 67.6 62.3 66.6 60.1L 54.7 34.3C 53.7 32.2 54.5 29.8 56.5 28.8C 58.5 27.9 61 28.6 62 30.8L 73.9 56.6"/></g><g id="cfFor"><path d="M 326.1 37.2C 319.6 39.4 315.3 45.2 315.3 51.8C 315.2 58.6 319.4 64.5 325.9 66.8C 328.2 67.6 329.1 70.1 328.2 72.1C 327.2 74.2 325 75 322.8 74.2C 313.4 70.8 307.2 61.9 307.2 52C 307.2 42.1 313.4 33.1 322.8 29.7C 324.5 29.2 325.9 29.5 327.3 30.4C 328.1 29.3 329.2 28.4 330.8 28.4C 342.4 28.3 352.3 36.8 354.1 48.2C 356 59.4 349.4 70.7 338.4 74.3C 336.4 75 334.2 74 333.4 72.1C 332.7 70.3 333.3 67.6 335.5 66.9C 342.8 64.3 347.3 57.4 346.2 49.7C 345.1 42.4 338.9 36.7 331.2 36.5C 330.1 36.5 329 36 328 35.4C 327.6 36 326.9 36.9 326.1 37.2"/><path d="M 370 71.7C 370 74.2 367.7 75.6 365.9 75.6C 363.7 75.5 361.9 73.8 361.9 71.4L 361.9 32.2C 361.9 29.9 364 28.4 366.1 28.4C 367.8 28.4 370 29.9 370 32.3L 370 71.7"/><path d="M 279.3 14.8L 279.2 19.7C 279.2 21.9 277.4 23.5 275.4 23.6C 273.2 23.6 271.2 22 271.2 19.7L 271.2 14.4C 271.2 6.7 277.5 0.3 285.3 0.1L 295.7 0C 297.9 0 299.6 1.8 299.7 3.8C 299.8 6 298.1 8 295.8 8L 286.4 8.1C 282.6 8.1 279.4 10.7 279.3 14.8"/><path d="M 279.2 71.6C 279.2 73.9 277.3 75.5 275.4 75.6C 273.3 75.6 271.2 74 271.2 71.7L 271.2 45.2C 271.2 42.8 273.2 41.2 275.4 41.2C 277.6 41.3 279.3 43.1 279.3 45.4L 279.2 71.6"/><path d="M 395.9 40.6C 391.6 36.4 385.6 35.4 380.1 37.5C 378 38.4 375.7 37.1 375 35.1C 374.3 33.1 375.2 30.9 377.3 30C 385.7 26.6 395.1 28.6 401.6 34.9C 403.3 36.5 403.3 39 401.7 40.7C 400.2 42.2 397.7 42.3 395.9 40.6"/><path d="M 287.4 36.4L 265.8 36.4C 263.5 36.4 261.8 34.4 261.8 32.3C 261.9 30.1 263.7 28.4 266 28.4L 287.5 28.4C 289.7 28.4 291.4 30.4 291.4 32.3C 291.4 34.4 289.8 36.4 287.4 36.4"/></g><g id="cfPlate"><path class="mark-plate" fill="#C2557F" d="M 420.2 42.3L 419.6 35.8L 419.1 30.4L 418.6 24.1C 418.2 19.6 420.9 15.3 425.5 14.9L 432.1 14.3L 437.9 13.8L 443.7 13.3L 448.9 12.8L 455.1 12.3L 460.6 11.8L 466.6 11.3L 471.9 10.8L 477.9 10.3L 483.9 9.8L 489.4 9.3L 494.9 8.8L 497.6 8.5C 501.8 8.1 506.5 10.6 506.9 15.3L 510.4 53.4L 510.9 60.1L 511.4 65.8C 512.2 71 508.9 75.2 503.6 75.6L 498.5 76L 491.9 76.6L 481.2 77.5L 474.6 78.1L 469.1 78.6L 435.8 81.5L 433 81.8C 430.4 82 427.8 81.8 425.9 80C 424.4 78.6 423.2 77 423.1 74.9L 422.2 64.9L 421.6 58.3L 420.2 42.3"/></g></defs><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor"/></g><use href="#cfPlate"/></svg>
+      <span class="sr">Cycle for Change</span>
+    </a>
+    <!-- Studio pass 1: one nav list. Guides replaces Field notes (Field notes stays in the footer and on /guides/). -->
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/find-a-ride/">Find a ride</a>
+      <a href="/events/2027/">2027 calendar</a>
+      <a href="/towns/">Towns</a>
+      <a href="/guides/">Guides</a>
+      <a href="/resources/">Resources</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn--sm" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-top">
+    <span class="eyebrow">Cycle for Change</span>
+    <button class="menu-close" id="menuClose" type="button" aria-label="Close menu"></button>
+  </div>
+  <ul class="menu-list">
+    <li><a href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me <span>The next ride I&rsquo;m doing</span></a></li>
+    <li><a href="/find-a-ride/">Find a ride <span>1,426</span></a></li>
+    <li><a href="/events/2027/">2027 calendar <span>645</span></a></li>
+    <li><a href="/towns/">Towns <span>Riding somewhere new</span></a></li>
+    <li><a href="/guides/">Guides <span>Notes &middot; journal</span></a></li>
+    <li><a href="/resources/">Resources <span>Help lines, by age</span></a></li>
+  </ul>
+  <div class="menu-foot">
+    <span class="eyebrow">If it&rsquo;s now</span>
+    <span><a href="tel:988"><b>988</b> call or text</a>, any hour</span>
+    <span><b>Trevor Project</b> <a href="tel:18664887386">1-866-488-7386</a></span>
+  </div>
+</div>
+<p class="tally-line"><span class="wrap"><a href="/#road"><span class="tally-num" data-cur>&mdash;</span>&nbsp;<span data-season="training">training miles since June 1. The 10,000 start Jan 1.</span><span data-season="2027" hidden>miles in 2027, all on the bike.</span></a></span></p>
+<main id="main" class="cx">
+  <div class="wrap">
+    <p class="cx-small">Reference only · noindex · built 2026-12-13</p>
+    <h1 class="cx-h1">Components</h1>
+    <p class="lede">What the site's parts look like today. A reference for the Creative Director, not a proposal. Nothing
+      here is new: the samples are cut from live pages.</p>
+    <nav class="cx-jump" aria-label="On this page"><a href="#mark">The mark</a><a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons and links</a><a href="#picks">Picks</a><a href="#crumbs">Crumbs</a><a href="#doors">Doors</a><a href="#tiles">Tiles</a><a href="#rows">Rows</a><a href="#facts">Fact grid</a><a href="#fold">Fold</a><a href="#field">Field</a><a href="#photo">Photo</a><a href="#ending">The ending</a><a href="#homepage-b">Homepage B</a></nav>
+  </div>
+  <section class="cx-sec" id="mark" aria-labelledby="mark-h"><div class="wrap">
+    <h2 class="cx-h2" id="mark-h">The mark</h2>
+    
+    <p>From <code>scripts/mark-2027.js</code>, the only source. Five cuts and a file of its own. Only ever spells cycle for.
+      Usage rights still to confirm (design/MEDIA-REGISTER.md).</p>
+    <div class="cx-grid2">
+      <figure class="cx-tile"><svg class="cx-mark" viewBox="0 0 514 97" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor"/></g><use href="#cfPlate"/></svg><figcaption>LINE, on concrete</figcaption></figure>
+      <figure class="cx-tile cx-dark"><svg class="cx-mark" viewBox="0 0 514 97" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor"/></g><use href="#cfPlate"/></svg><figcaption>LINE, on bruise</figcaption></figure>
+      <figure class="cx-tile"><svg class="cx-mark cx-mark--stack" viewBox="0 0 252 196" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor" transform="translate(-261.7 112)"/></g><use href="#cfPlate" transform="translate(-261.7 112)"/></svg><figcaption>STACK</figcaption></figure>
+      <figure class="cx-tile cx-dark"><svg class="cx-mark cx-mark--stack" viewBox="0 0 252 196" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor" transform="translate(-261.7 112)"/></g><use href="#cfPlate" transform="translate(-261.7 112)"/></svg><figcaption>STACK, on bruise</figcaption></figure>
+      <figure class="cx-tile"><svg class="cx-mark" viewBox="0 0 404 97" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/><use href="#cfFor"/></g></svg><figcaption>WORD (for a sign whose plate is type)</figcaption></figure>
+      <figure class="cx-tile cx-pool"><img src="/favicon-512.png" alt="The icon: the mark stacked on its plate." width="96" height="96"><figcaption>FILE(): the icon</figcaption></figure>
+    </div>
+    <p class="cx-note">The footer's sign at the foot of this page is the mark with “change” on the plate.</p>
+  </div></section>
+  <section class="cx-sec" id="color" aria-labelledby="color-h"><div class="wrap">
+    <h2 class="cx-h2" id="color-h">Color</h2>
+    
+    <p>After Hours and the pink family, from <code>design/tokens.json</code>. Values match <code>/chrome.css</code>
+      (a test keeps them in step).</p>
+    <ul class="cx-swatches"><li class="cx-sw"><span class="cx-chip" style="background:#E1DFDB;color:#1C1A22">#E1DFDB</span>
+      <b>concrete</b><span class="cx-small"><code>--bone</code>. main light ground</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#D7D5D0;color:#1C1A22">#D7D5D0</span>
+      <b>concrete-2</b><span class="cx-small"><code>--bone-2</code>. second light ground</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#EFEDEA;color:#1C1A22">#EFEDEA</span>
+      <b>plaster</b><span class="cx-small"><code>--paper</code>. light type on dark; light fields</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#A9BDB8;color:#1C1A22">#A9BDB8</span>
+      <b>patina</b><span class="cx-small"><code>--dust</code>. the soft room</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#687F7C;color:#EFEDEA">#687F7C</span>
+      <b>patina-deep</b><span class="cx-small"><code>--dust-deep</code>. hairlines that must be seen (3.2:1 on concrete)</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#C2557F;color:#1C1A22">#C2557F</span>
+      <b>pink</b><span class="cx-small"><code>--plate</code>. the mark's plate, the blank</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#B1406C;color:#EFEDEA">#B1406C</span>
+      <b>pink-down</b><span class="cx-small"><code>--creosote</code>. the pink a step down; a plate with small type (4.7:1 with plaster)</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#983359;color:#EFEDEA">#983359</span>
+      <b>pink-ink</b><span class="cx-small"><code>--creosote-ink</code>. small pink text on light (4.5:1)</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#E3ABC0;color:#1C1A22">#E3ABC0</span>
+      <b>pink-lift</b><span class="cx-small"><code>--creosote-lift</code>. pink on dark (also --volt)</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#4A4E55;color:#EFEDEA">#4A4E55</span>
+      <b>gunmetal</b><span class="cx-small"><code>--mute</code>. labels, captions</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#2C4F55;color:#EFEDEA">#2C4F55</span>
+      <b>drained-pool</b><span class="cx-small"><code>--pool</code>. footer</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#1C1A22;color:#EFEDEA">#1C1A22</span>
+      <b>bruise</b><span class="cx-small"><code>--asphalt</code>. dark rooms, ink</span></li>
+<li class="cx-sw"><span class="cx-chip" style="background:#141218;color:#EFEDEA">#141218</span>
+      <b>tar</b><span class="cx-small"><code>--tar</code>. deepest dark</span></li></ul>
+    <p class="cx-note cx-note--off"><b>Removed by Directive 002, still live:</b> mint (<code>--spark</code>) and wine (<code>--wine</code>), the Dec 3 “2027 look”. Mint colors the labels in the dark rooms
+      (the closing block and the footer below); wine colors the town guides' place cards.</p>
+    <p class="cx-note">Rules: The pink means the blank and wet paint. Buttons and links are plaster or ink. No pink on hover or press. (Homepage B uses pink buttons and one pink room by Robert's direction; the specification decides whether that carries.) Pink on concrete is large text only (4.13:1). Small pink text is pink-ink. Plaster on the pink plate is 3.67:1, so a word on the plate is 19px bold or bigger.</p>
+  </div></section>
+  <section class="cx-sec" id="type" aria-labelledby="type-h"><div class="wrap">
+    <h2 class="cx-h2" id="type-h">Type</h2>
+    
+    <p>Overpass only, self-hosted. The fluid scale, as declared:</p>
+    <ul class="cx-scale"><li class="cx-type"><span class="cx-small">--fs-h1</span>
+      <span style="font-size:var(--fs-h1);font-weight:800;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-display</span>
+      <span style="font-size:var(--fs-display);font-weight:800;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-h2</span>
+      <span style="font-size:var(--fs-h2);font-weight:800;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-h3</span>
+      <span style="font-size:var(--fs-h3);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-h4</span>
+      <span style="font-size:var(--fs-h4);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-lede</span>
+      <span style="font-size:var(--fs-lede);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-intro</span>
+      <span style="font-size:var(--fs-intro);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-body</span>
+      <span style="font-size:var(--fs-body);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-small</span>
+      <span style="font-size:var(--fs-small);font-weight:400;line-height:1.1">Somebody always waits at the top</span></li>
+<li class="cx-type"><span class="cx-small">--fs-label</span>
+      <span style="font-size:var(--fs-label);font-weight:700;line-height:1.1">Somebody always waits at the top</span></li></ul>
+    <div class="cx-grid2">
+      <div class="cx-tile cx-left"><span class="cx-small">Label today</span><p class="eyebrow">Maricopa County · Arizona</p></div>
+      <div class="cx-tile cx-left"><span class="cx-small">Label, Directive 002</span><p class="eyebrow" style="font-family:var(--body);font-weight:700;letter-spacing:0;text-transform:none;color:var(--mute)">Maricopa County · Arizona</p></div>
+    </div>
+    <p class="cx-note cx-note--off"><b>Removed by Directive 002, still live:</b> Overpass Mono and the capital kickers on labels, eyebrows and fact terms (the left tile). Directive 002 keeps sentence case in Overpass, 13px / 700, gunmetal (the right tile, the site's rule before Dec 3).</p>
+  </div></section>
+  <section class="cx-sec" id="buttons" aria-labelledby="buttons-h"><div class="wrap">
+    <h2 class="cx-h2" id="buttons-h">Buttons and links</h2>
+    
+    <div class="cx-row"><a class="btn" href="#">Ride with me</a><a class="btn btn--ghost" href="#">Find a group ride</a><a class="btn btn--sm" href="#">Brief this ride</a></div>
+    <div class="cx-row cx-dark"><a class="btn btn--bone" href="#">Ride with me</a><a class="btn btn--ghost" href="#">Find a group ride</a></div>
+    <div class="cx-row"><a class="link" href="#">Read the last ride</a></div>
+    <p class="cx-note">Buttons alone keep capitals. One primary per screen. No pink on hover or press. (Homepage B uses pink buttons by Robert's direction; its own sheet.)</p>
+  </div></section>
+  <section class="cx-sec" id="picks" aria-labelledby="picks-h"><div class="wrap">
+    <h2 class="cx-h2" id="picks-h">Picks</h2>
+    <div class="cx-row cx-wrap"><div class="place-filter-btns" role="group" aria-label="Show only"><button type="button" class="pfil" data-f="repair" aria-pressed="false"><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><span>Repairs</span><span class="pfil-n">6</span></button><button type="button" class="pfil" data-f="rental" aria-pressed="false"><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><span>Rentals</span><span class="pfil-n">3</span></button><button type="button" class="pfil" data-f="fitting" aria-pressed="false"><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><span>Bike fits</span><span class="pfil-n">4</span></button><button type="button" class="pfil" data-f="shop-rides" aria-pressed="false"><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><span>Shop rides</span><span class="pfil-n">5</span></button></div></div><p class="cx-note">From the Phoenix bike shops page.</p>
+  </div></section>
+  <section class="cx-sec" id="crumbs" aria-labelledby="crumbs-h"><div class="wrap">
+    <h2 class="cx-h2" id="crumbs-h">Crumbs</h2>
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="#">Group rides</a></li><li><a href="#">Arizona</a></li><li><a href="#">Scottsdale</a></li><li><span aria-current="page">Friday Shop Ride</span></li></ol></nav><p class="cx-note">From a ride page.</p>
+  </div></section>
+  <section class="cx-sec" id="doors" aria-labelledby="doors-h"><div class="wrap">
+    <h2 class="cx-h2" id="doors-h">Doors</h2>
+    <nav class="res-grid" aria-label="The guide">
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">12</span><span class="res-k">Ride</span><b>Rides in Phoenix</b><span>12 routes with a route page each</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">4</span><span class="res-k">Coffee</span><b>Coffee in Phoenix</b><span>4 places · 2 at a ride start</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">7</span><span class="res-k">Fix</span><b>Bike shops in Phoenix</b><span>7 shops · 3 rent bikes</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">6</span><span class="res-k">Stay</span><b>Hotels in Phoenix</b><span>6 picks · ask about the bike when you book</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">5</span><span class="res-k">Eat</span><b>Restaurants in Phoenix</b><span>5 places for the night before and after</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-n num" aria-hidden="true">7</span><span class="res-k">Off the bike</span><b>Phoenix off the bike</b><span>7 places for the afternoon after</span></a>
+      <a class="res-card" href="#"><svg class="mk mk--res" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="res-k">Bring the bike</span><b>Getting your bike to Phoenix</b><span>Fly, ship or rent. Getting around. The rules.</span></a>
+    </nav><p class="cx-note">A town guide's tiles, from the Phoenix guide.</p>
+  </div></section>
+  <section class="cx-sec" id="tiles" aria-labelledby="tiles-h"><div class="wrap">
+    <h2 class="cx-h2" id="tiles-h">Tiles</h2>
+    <div class="gr-tiles">
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Road</span><span class="gr-tile-n">37<span class="visually-hidden"> rides</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Gravel</span><span class="gr-tile-n">2<span class="visually-hidden"> rides</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Mountain bike</span><span class="gr-tile-n">4<span class="visually-hidden"> rides</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Fixed gear</span><span class="gr-tile-n">1<span class="visually-hidden"> ride</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Social</span><span class="gr-tile-n">16<span class="visually-hidden"> rides</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">E-bikes welcome</span><span class="gr-tile-n">5<span class="visually-hidden"> rides</span></span></a>
+          <a class="gr-tile gr-door " href="#"><svg class="gr-tile-mark" aria-hidden="true" focusable="false"><use href="#"/></svg><span class="gr-tile-name">Mixed</span><span class="gr-tile-n">2<span class="visually-hidden"> rides</span></span></a>
+        </div><p class="cx-note">The kind-of-ride step, from the Phoenix rides hub.</p>
+  </div></section>
+  <section class="cx-sec" id="rows" aria-labelledby="rows-h"><div class="wrap">
+    <h2 class="cx-h2" id="rows-h">Rows</h2>
+    <div class="gr-grid"><div class="gr-card" data-slug="phoenix-az-the-velo-wednesday-shop-ride"
+   data-name="Weekly Shop Ride" data-city="Phoenix" data-state="AZ" data-country="US"
+   data-place="Arizona"
+   data-lat="33.47395" data-lng="-112.06485" data-disc="road"
+   data-tags="" data-days="wed" data-pace="steady"
+   data-host="The Velo Bike Shop" data-hood="Coronado">
+  <svg class="gr-mark" aria-hidden="true" focusable="false"><use href="#"/></svg>
+  <a class="gr-card-name" href="#">Weekly Shop Ride<span class="visually-hidden">, Road</span></a>
+  
+  <span class="gr-card-when">Every Wednesday, 6:00 am<i class="gr-dot" aria-hidden="true"> · </i>Phoenix · Coronado</span>
+  <span class="gr-card-meta"><span class="gr-card-checked">Checked Oct 10</span></span>
+  <button type="button" class="gr-save" data-save="phoenix-az-the-velo-wednesday-shop-ride" aria-pressed="false" aria-label="Save Weekly Shop Ride"><span aria-hidden="true">☆</span></button>
+</div>
+<div class="gr-card" data-slug="phoenix-az-cycle-for-change-fruit-loop"
+   data-name="The Fruit Loop" data-city="Phoenix" data-state="AZ" data-country="US"
+   data-place="Arizona"
+   data-lat="33.46" data-lng="-112.07395" data-disc="social"
+   data-tags="lgbtq no-drop beginner" data-days="fri" data-pace="easy steady"
+   data-host="Cycle for Change" data-hood="Roosevelt Row">
+  <svg class="gr-mark" aria-hidden="true" focusable="false"><use href="#"/></svg>
+  <a class="gr-card-name" href="#">The Fruit Loop<span class="visually-hidden">, Social</span></a>
+  
+  <span class="gr-card-when">Every Friday, 6:00 pm · on a seasonal break<i class="gr-dot" aria-hidden="true"> · </i>Phoenix · Roosevelt Row</span>
+  <span class="gr-card-meta"><em class="gr-wait gr-wait--waits">Waits for you</em><span class="gr-card-pc">14–16 mph</span><span class="gr-card-lg">14 mi</span><span class="gr-card-checked gr-card-checked--look">Checked Nov 17 · Confirm first</span></span>
+  <button type="button" class="gr-save" data-save="phoenix-az-cycle-for-change-fruit-loop" aria-pressed="false" aria-label="Save The Fruit Loop"><span aria-hidden="true">☆</span></button>
+</div>
+<div class="gr-card" data-slug="phoenix-az-foos-gone-fixed-wednesday-night-ride"
+   data-name="Foos Gone Fixed Wednesday Night Ride" data-city="Phoenix" data-state="AZ" data-country="US"
+   data-place="Arizona"
+   data-lat="33.50047" data-lng="-112.07406" data-disc="fixed social"
+   data-tags="" data-days="wed" data-pace="easy"
+   data-host="Foos Gone Fixed" data-hood="Central Phoenix">
+  <svg class="gr-mark" aria-hidden="true" focusable="false"><use href="#"/></svg>
+  <a class="gr-card-name" href="#">Foos Gone Fixed Wednesday Night Ride<span class="visually-hidden">, Fixed gear · Social</span></a>
+  
+  <span class="gr-card-when">Every Wednesday, 8:30 pm<i class="gr-dot" aria-hidden="true"> · </i>Phoenix · Central Phoenix</span>
+  <span class="gr-card-meta"><span class="gr-card-pc">Easy pace</span><span class="gr-card-lg">20 mi</span><span class="gr-card-checked">Checked Oct 25</span></span>
+  <button type="button" class="gr-save" data-save="phoenix-az-foos-gone-fixed-wednesday-night-ride" aria-pressed="false" aria-label="Save Foos Gone Fixed Wednesday Night Ride"><span aria-hidden="true">☆</span></button>
+</div></div><p class="cx-note">Three ride rows, from Phoenix's full list.</p>
+  </div></section>
+  <section class="cx-sec" id="facts" aria-labelledby="facts-h"><div class="wrap">
+    <h2 class="cx-h2" id="facts-h">Fact grid</h2>
+    <dl class="facts"><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Type</dt><dd>Charity ride</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Next edition</dt><dd><time datetime="2027-04-23">April 23–25, 2027</time></dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Usually</dt><dd>Late April</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Start</dt><dd><a href="#">Los Angeles, California</a></dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Distances</dt><dd><ul class="dist"><li><b>3 days, 200+ miles</b> — Los Angeles to Ojai on Day 1, 80-plus miles. A day in camp or an out-and-back on Day 2. Ojai back to the coast near Santa Monica on Day 3, 80-plus miles.</li><li><b>1 day</b> — 1-day riders ride Day 2 only, Saturday, April 24.</li></ul></dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Terrain</dt><dd>Canyon and mountain roads north out of Los Angeles to Ojai, then backcountry roads and the coast on the way back</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Riders</dt><dd>More than 300 riders and volunteers on the first ride in 2026</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Cost</dt><dd>$95 registration for 3-day riders, $195 for 1-day riders, plus the fundraising minimum. A Basecamp pass for people who aren’t riding or volunteering is $50.</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Founded</dt><dd>2026 by the Los Angeles LGBT Center, as an AIDS/LifeCycle legacy event</dd></div><div><svg class="mk" aria-hidden="true" focusable="false"><use href="#"/></svg><dt>Organizer</dt><dd><a href="#" rel="noopener">Los Angeles LGBT Center</a></dd></div></dl><p class="cx-note">From the Center Ride Out event page.</p>
+  </div></section>
+  <section class="cx-sec" id="fold" aria-labelledby="fold-h"><div class="wrap">
+    <h2 class="cx-h2" id="fold-h">Fold</h2>
+    <details class="gr-first gr-fold" open>
+      <summary><span>First time on this ride? Here&rsquo;s the drill</span></summary>
+      <dl>
+        <div><dt>Bring</dt><dd>a helmet, water, a spare tube or patch kit, a way to pay for the stop.</dd></div>
+        <div><dt>Arrive</dt><dd>Ten or fifteen minutes before 7:00 am. Tell whoever’s leading that you’re new.</dd></div>
+        <div><dt>Pace</dt><dd>Social. Nobody gets dropped. It’s no-drop: if you fall off the back, someone waits. That’s the point of a group ride.</dd></div>
+        <div><dt>Check</dt><dd>Look at <a href="#" rel="noopener nofollow">@bicyclehaus</a> the day of — that’s where cancellations, weather calls and start changes get posted.</dd></div>
+      </dl>
+    </details><p class="cx-note">From a ride page: a hairline above and below, + then −, never rotating.</p>
+  </div></section>
+  <section class="cx-sec" id="field" aria-labelledby="field-h"><div class="wrap">
+    <h2 class="cx-h2" id="field-h">Field</h2>
+    
+    <label class="cx-small" for="cx-field">Your name</label>
+    <input class="field" id="cx-field" type="text" autocomplete="off">
+    <p class="cx-note">A box with a 1px ink edge, plaster inside, 17px words, 52px tall.</p>
+  </div></section>
+  <section class="cx-sec" id="photo" aria-labelledby="photo-h"><div class="wrap">
+    <h2 class="cx-h2" id="photo-h">Photo</h2>
+    <figure class="ph ph--p"><picture><source type="image/avif" srcset="/img/ph/robert-boise-2.avif"><source type="image/webp" srcset="/img/ph/robert-boise-2.webp"><img src="/img/ph/robert-boise-2.jpg" alt="Robert standing with his bike on a bridge, sunglasses on, smiling." width="1080" height="1440" fetchpriority="high" decoding="async" style="object-position:50% 35%"></picture><figcaption>Boise, ID · May 2025</figcaption></figure><p class="cx-note">Clean edge, no grade, the place · month caption under it (scripts/photos.js). Homepage B has no captions by Robert's direction.</p>
+  </div></section>
+  <section class="cx-sec" id="ending" aria-labelledby="ending-h"><div class="wrap">
+    <h2 class="cx-h2" id="ending-h">The ending</h2>
+    
+    <p>Every inner page ends on the closing block, then the footer (both below, as they render on every page).</p>
+    <p class="cx-note">Its headline today is “I’d like to say I ride for everyone else. I ride because it changed me.” (<code>pledge()</code> in scripts/chrome.js), on about 2,500 pages. Whether it falls under the contested line Directive 002 takes out of proposed copy is Robert’s call (design/CREATIVE-SPEC.md, open decisions).</p>
+  </div></section>
+  <section class="cx-sec" id="homepage-b" aria-labelledby="homepage-b-h"><div class="wrap">
+    <h2 class="cx-h2" id="homepage-b-h">Homepage B</h2>
+    
+    <p>The live homepage has its own sheet and script (<code>tools/home-b/page.html</code>): its header, footer, pink buttons and
+      films are not on this page. Screenshots at 390, 768 and 1440 are in the Creative Director package.</p>
+  </div></section>
+<section class="pledge" aria-labelledby="pledge-h">
+  <h2 class="pledge-line" id="pledge-h">I&rsquo;d like to say I ride for everyone else. I ride because it changed me.</h2>
+  <p class="pledge-copy">In 2027 I ride 10,000 miles, all on the bike, and every ride gets written down. The money goes through the orgs&rsquo; own rides. It never touches me.</p>
+  <div class="cta-row"><a class="btn btn--bone" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me</a><a class="btn btn--ghost" href="/rides/">Find a group ride</a></div>
+</section>
+</main>
+<footer class="foot site-foot">
+  <aside class="ridebar" id="rideBar" aria-label="Ride with me" data-until="2027-02-06" data-rides="[{&quot;until&quot;:&quot;2026-11-21&quot;,&quot;date&quot;:&quot;Nov 21&quot;,&quot;name&quot;:&quot;El Tour de Tucson&quot;,&quot;where&quot;:&quot;102, 62 or 32 miles&quot;,&quot;href&quot;:&quot;/events/el-tour-de-tucson/&quot;},{&quot;until&quot;:&quot;2026-12-11&quot;,&quot;date&quot;:&quot;Spring&quot;,&quot;name&quot;:&quot;The Fruit Loop&quot;,&quot;where&quot;:&quot;Phoenix, moved from Dec 11&quot;,&quot;href&quot;:&quot;/fruitloop/&quot;},{&quot;until&quot;:&quot;2027-02-06&quot;,&quot;date&quot;:&quot;Feb 6&quot;,&quot;name&quot;:&quot;Tour de Palm Springs&quot;,&quot;where&quot;:&quot;Palm Springs, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#tour-de-palm-springs&quot;},{&quot;until&quot;:&quot;2027-03-06&quot;,&quot;date&quot;:&quot;Mar 5–6&quot;,&quot;name&quot;:&quot;Belgian Waffle Ride Arizona&quot;,&quot;where&quot;:&quot;Fountain Hills, AZ&quot;,&quot;href&quot;:&quot;/events/2027/riding/#belgian-waffle-ride-arizona&quot;},{&quot;until&quot;:&quot;2027-04-18&quot;,&quot;date&quot;:&quot;Apr 15–18&quot;,&quot;name&quot;:&quot;Sea Otter Classic&quot;,&quot;where&quot;:&quot;Monterey, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-sea-otter-classic&quot;},{&quot;until&quot;:&quot;2027-04-25&quot;,&quot;date&quot;:&quot;Apr 23–25&quot;,&quot;name&quot;:&quot;Center Ride Out&quot;,&quot;where&quot;:&quot;LA to Ojai and back&quot;,&quot;href&quot;:&quot;/events/2027/riding/#center-ride-out&quot;},{&quot;until&quot;:&quot;2027-05-23&quot;,&quot;date&quot;:&quot;May 21–23&quot;,&quot;name&quot;:&quot;Cycle to Zero&quot;,&quot;where&quot;:&quot;SF to the Russian River&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-to-zero&quot;},{&quot;until&quot;:&quot;2027-06-06&quot;,&quot;date&quot;:&quot;Jun 3–6&quot;,&quot;name&quot;:&quot;Unbound Gravel&quot;,&quot;where&quot;:&quot;Emporia, KS&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-unbound-gravel&quot;},{&quot;until&quot;:&quot;2027-07-11&quot;,&quot;date&quot;:&quot;Jul 10–11&quot;,&quot;name&quot;:&quot;Seattle to Portland&quot;,&quot;where&quot;:&quot;206 miles, one or two days&quot;,&quot;href&quot;:&quot;/events/2027/riding/#seattle-to-portland-bicycle-classic&quot;},{&quot;until&quot;:&quot;2027-08-06&quot;,&quot;date&quot;:&quot;Aug 1–6&quot;,&quot;name&quot;:&quot;Friends for Life Bike Rally&quot;,&quot;where&quot;:&quot;Toronto to Montréal&quot;,&quot;href&quot;:&quot;/events/2027/riding/#friends-for-life-bike-rally&quot;},{&quot;until&quot;:&quot;2027-09-26&quot;,&quot;date&quot;:&quot;Sep 24–26&quot;,&quot;name&quot;:&quot;Cycle for the Cause&quot;,&quot;where&quot;:&quot;New York, NY&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-for-the-cause&quot;}]" hidden>
+    <a class="ridebar-a" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next><span class="ridebar-d">Feb 6</span><span class="ridebar-t"><b>Ride with me</b><span class="ridebar-n">Tour de Palm Springs, Palm Springs, CA</span></span><span class="ridebar-go" aria-hidden="true">&rarr;</span></a>
+    <button class="ridebar-x" type="button" aria-label="Hide this for now"></button>
+  </aside>
+  <script src="/ridebar.js?v=39" defer></script>
+  <div class="wrap">
+    <!-- the footer answers the sign: cycle / for, and "change" on the plate. The letters are the header mark's paths
+         (#cfCycle, #cfFor), on every page. No wordmark in a font (the Oct 6 panel). -->
+    <div class="foot-sign" role="img" aria-label="Cycle for change">
+      <svg class="foot-cycle" viewBox="0 0 236 97" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfCycle"/></g></svg>
+      <span class="foot-row"><svg class="foot-for" viewBox="0 0 143 76" aria-hidden="true" focusable="false"><g class="mark-word" fill="currentColor"><use href="#cfFor" transform="translate(-261.7 0)"/></g></svg><span class="foot-plate">change</span></span>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <p class="eyebrow">Ride</p>
+        <a href="/rides/">Group rides</a>
+        <a href="/events/2027/">2027 calendar</a>
+        <a href="/towns/">Towns</a>
+        <a href="/tonight/">Tonight</a>
+        <a href="/brief/">Brief a ride</a>
+        <a href="/events/2027/riding/">My 2027 rides</a>
+        <a href="/#orgs">The orgs I ride for</a>
+      </div>
+      <div class="foot-col">
+        <p class="eyebrow">Read</p>
+        <a href="/field-notes/">Field notes</a>
+        <a href="/guides/">Guides</a>
+        <a href="/journal/">Journal</a>
+        <a href="/resources/">Resources</a>
+      </div>
+      <div class="foot-col">
+        <p class="eyebrow">Follow</p>
+        <a href="https://www.instagram.com/cyclefor_" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.strava.com/athletes/22899089" target="_blank" rel="noopener noreferrer">Strava</a>
+      </div>
+      <div class="foot-col signup" aria-label="Mile updates">
+        <p class="eyebrow">Mile updates</p>
+        <p class="note">The miles, the rides, where I went. They go up on Instagram.</p>
+        <a class="link" href="https://www.instagram.com/cyclefor_" target="_blank" rel="noopener noreferrer">@cyclefor_</a>
+      </div>
+    </div>
+    <div class="foot-crisis">
+      <span class="eyebrow">If it&rsquo;s now</span>
+      <span><a href="tel:988"><b>988</b> call or text</a>, any hour &middot; <span class="foot-tv"><b>Trevor Project</b> <a href="tel:18664887386">1-866-488-7386</a></span> or text START to 678-678</span>
+    </div>
+    <div class="foot-line"><span>Cycle for Change</span><span class="foot-trust"><a href="/methodology/">How rides are checked</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></span><span>Phoenix. Bike only.</span></div>
+  </div>
+</footer>
+<script src="/chrome.js?v=76" defer></script>
+<script src="/chrome.js?v=76" defer></script>
+</body>
+</html>
