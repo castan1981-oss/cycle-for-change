@@ -1427,6 +1427,10 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
 - Agents in `.claude/agents/` (see its README); commands `/rides`, `/town` in `.claude/commands/`.
 - Content loops never touch `scripts/build-home.js`, `cfc-site/index.html`, `cfc-site/home.js` or
   `netlify/functions/`.
+- **The Build loop** (Dec 13, 2026; modeled on castancollective.com's): small batches of fact pages (group rides,
+  events, town guides) from `content/QUEUE.md`, each checked by `scripts/check-pages.py`, read by four reviewers
+  (`trust/`), and merged by the run only when `loops/APPROVAL.md` calls it Tier A and every gate holds. The map of
+  every loop and the rules for every page: `loops/README.md`.
 
 ## 12. The briefing engine and the trust desk (Oct 17, 2026)
 
@@ -1692,3 +1696,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-01 — `/map/`, the whole map: one page of everything built since June 1, locked with a password of its own (ciphertext in the repo, decrypted in the browser; `tools/map-lock.js`). noindex, linked from nowhere.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
+- 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.

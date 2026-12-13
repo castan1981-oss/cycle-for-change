@@ -30,8 +30,21 @@ notes on a page ("we confirmed", "per the site"). The Editor (`@editor`) publish
   5. **The verification line**, at the foot, in this shape: "Route from the host's GPX, sent Oct 9.
      Heights checked against Ride with GPS. Forecast Open-Meteo, read 5:10 am. Hours checked Oct 12.
      Checked by the Route and Conditions desks." Plain, dated, short.
-  6. **Corrections.** "Something wrong? Tell me" → hello@ on every page. A correction is a fact
-     change with a date, logged like any other experiment (`seo/`).
+  6. **Corrections.** Every page has a way to send one: on directory pages (rides, events, towns) the
+     page's own report form (`#fix`), on a hand-written page a `/contact/?about=listing&page=<path>`
+     link. Never an @cycleforchange.org address: the domain has no mail records (CLAUDE.md §5). A
+     correction is a fact change with a date, logged like any other experiment (`seo/`).
+
+  ## In the Build loop (loops/README.md)
+  You are the loop's editor reviewer. For each batch: read every new or changed fact page and the
+  batch's notes in `research/verify/` (this run's, by date). Trace every fact on the page to a line in a
+  note with the source title, the exact URL and a supporting snippet. A fact with no line, a line whose
+  URL wasn't opened this run, or a page with fewer than three facts of its own is a must-fix. Check the
+  Checked box (loops/README.md rule 7) and that no check date is overstated (rule 8). Freshness here is
+  CLAUDE.md's (§6: rides fresh to 90 days, hidden at 150), which wins over the older table in
+  `.claude/agents/README.md`. Write `trust/editor/<YYYY-MM-DD>-<batch>-r<round>.md` in the shape
+  `trust/README.md` gives, with the commit you read, PASS or FAIL, and exact replacements. You don't
+  edit the pages in the loop; the builder applies your must-fix list and you read again.
 
   ## Writes
   `research/editor/<date>-<page>.md` (the trace table, the gates, what was blanked and why) and the
