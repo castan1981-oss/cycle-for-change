@@ -5,11 +5,14 @@ Score out of 100: 40 built (built ÷ built + new planned) · 30 passing the page
 
 | Score | Hub | Hub page | Built | New planned | Refreshes | Passing | Fresh | Linked | Queue items |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---|
+| 0 | Chino Valley town guide | — | 0 | 4 | 0 | 0% | 0% | 0% | TWN-03 |
+| 0 | Monterey town guide | — | 0 | 4 | 0 | 0% | 0% | 0% | TWN-02 |
 | 0 | Toronto and Montréal (Friends for Life) | — | 0 | 2 | 0 | 0% | 0% | 0% | FRT-11 |
 | 62 | Arizona event pages, 2027 | `/events/state/arizona/` | 1 | 19 | 0 | 100% | 100% | 100% | EVT-01, EVT-08, EVT-09, EVT-10, EVT-11, EVT-12, EVT-13, EVT-14, EVT-15 |
 | 77 | Event pages for the 2027 rides Robert is doing | `/events/2027/riding/` | 5 | 7 | 0 | 100% | 100% | 100% | EVT-01, EVT-02, EVT-03, EVT-04, EVT-05, EVT-06, EVT-07 |
+| 80 | Emporia town guide | `/towns/kansas/emporia/` | 4 | 4 | 3 | 100% | 100% | 100% | TWN-01 |
 | 80 | New York town guide | `/towns/new-york/new-york/` | 4 | 4 | 4 | 100% | 100% | 100% | FRT-09, FRT-10 |
-| 89 | Phoenix metro group rides | `/rides/az/phoenix/` | 56 | 19 | 1 | 98% | 100% | 100% | PHX-01, PHX-02, PHX-03, PHX-04, PHX-05, PHX-06, PHX-08, PHX-09 |
+| 89 | Phoenix metro group rides | `/rides/az/phoenix/` | 56 | 19 | 1 | 96% | 100% | 100% | PHX-01, PHX-02, PHX-03, PHX-04, PHX-05, PHX-06, PHX-08, PHX-09 |
 | 92 | Palm Springs town guide | `/towns/california/palm-springs/` | 8 | 0 | 8 | 75% | 100% | 100% | FRT-01, FRT-02 |
 | 96 | Ojai town guide | `/towns/california/ojai/` | 8 | 0 | 3 | 88% | 100% | 100% | FRT-05 |
 | 96 | Phoenix town guide | `/towns/arizona/phoenix/` | 8 | 1 | 8 | 100% | 100% | 100% | PHX-10, PHX-11, PHX-12 |
@@ -23,6 +26,7 @@ Score out of 100: 40 built (built ÷ built + new planned) · 30 passing the page
 
 ### Phoenix metro group rides (89)
 - fails the page check: `/rides/phoenix-az-cycle-for-change-fruit-loop/`: the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)
+- fails the page check: `/rides/scottsdale-az-phoenix-hiking-biking-group-tuesday-night-ride/`: L1 a raw calendar feed is a button or the check link: https://www.meetup.com/phoenix-hiking-biking-and-everythinging-group/events/ical  [msp.bike]
 
 ### Palm Springs town guide (92)
 - fails the page check: `/towns/california/palm-springs/coffee/`: the Checked box has no source links (outbound links in the line, a details.sources fold, or each place card's own site)

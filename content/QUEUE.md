@@ -11,6 +11,18 @@ item with more pages than a batch takes runs until it's done. A lead is where to
 
 No gear reviews, ever.
 
+## Targets (Robert, Dec 13, 2026: "your prompts should feel a little delusional")
+
+Set near impossible on purpose; the checks keep them honest. Every run reports where each one stands in its
+pull request. They steer the order inside a track; they never skip a gate or a tier.
+
+| # | Target | Today (Dec 13, 2026) | How it's measured | Who moves it |
+|---|---|---|---|---|
+| T1 | Every Phoenix metro group ride checked at its source in the last 30 days (the site's own rule is 90) | 13 of 56 | `verified_on` of the rides `content/hubs.json` lists under phoenix-rides | PHX-07 re-checks, Monday's job |
+| T2 | All 12 of Robert's 2027 rides have an event page, and each ride's town a full guide, before Feb 6, 2027 | 5 of 12 event pages | `content/hubs.json` hub events-2027-riding; the guides in Track 3 and TWN items | EVT-01 to EVT-07 (four wait for Robert: charity), FRT, TWN |
+| T3 | Every mistake the site has fixed once is a check that fails the build | 14 lessons (L1–L14) and 3 site checks in `scripts/check-pages.py`; 36 pages on the known list | `loops/check-baseline.json` shrinks to nothing; a new fix gets a lesson the same day | Robert's merges (scripts/ and loops/ are Tier B) |
+| T4 | Every rule in CLAUDE.md is either a check or cut, and the file is half its size | 1,694 lines | lines in CLAUDE.md; rules with a lesson | Robert (CLAUDE.md is his) |
+
 ## Track 1 · Phoenix metro, in full
 
 Group rides first, one town a batch, then the Phoenix guide. Lead lists: the Nov 3 carousel project doc
@@ -86,3 +98,13 @@ calendar's `riding` (his word) does.
 | EVT-13 | Southern Arizona | Arizona Trail Race | A | open | |
 | EVT-14 | Arizona charity rides | Tour de Cure Arizona · HonorHealth Tour de Scottsdale · Bike MS Arizona · El Tour de Zona · Project Echelon Fondo | B | waiting | Charity rides |
 | EVT-15 | Prescott | Whiskey Off-Road | B | blocked | The event build refuses the word "Prescott" (CLAUDE.md's rule is about Robert's origin, the lint is wider). Robert's call |
+
+## Track 5 · Towns of Robert's other 2027 rides (target T2)
+
+The towns of his non-charity rides that have no full guide yet. Same `/town` team, same rules.
+
+| ID | Item | Pages | Tier | Status | Notes |
+|---|---|---|---|---|---|
+| TWN-01 | Emporia, Kansas (Unbound Gravel) | routes · coffee · culture · bring your bike, then refresh restaurants · hotels · bike shops | A | open | Today an event-host page (restaurants, hotels, shops only, checked Sept 15). Two batches |
+| TWN-02 | Monterey, California (Sea Otter Classic) | a new guide: routes · bike shops · coffee, then the rest | A | open | No guide yet. Opens with `@town-editor` Job 1 |
+| TWN-03 | Chino Valley, Arizona (Chino Grinder) | a new guide: routes · bike shops · coffee | A | open | A small town: set `radius`. The event build refuses the word "Prescott", so the guide can't name the town next door |

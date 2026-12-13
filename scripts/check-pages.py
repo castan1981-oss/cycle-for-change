@@ -21,7 +21,11 @@ A page fails when it:
   4. is indexable and missing from every sitemap, or is noindex and sitting in one;
   5. carries its own Google Analytics snippet (the GA4 tag G-DWNR81WXS3 is added by Netlify snippet
      injection, CLAUDE.md §7: a second copy double-counts), or is a fact page that doesn't load
-     /chrome.js (the cfcTrack key events). With --live, the served page must carry G-DWNR81WXS3.
+     /chrome.js (the cfcTrack key events). With --live, the served page must carry G-DWNR81WXS3;
+  6. repeats a mistake the site has already fixed once (LESSONS, L1 to L14, each with the date it was learned).
+And the whole site fails when a sitemap lists a missing or redirected page, a file that must always exist is gone,
+or a release wording was edited (S1 to S3). Failures listed in loops/check-baseline.json are known and don't block;
+a new one does.
 
 Standard library only (Python 3.11+), so it runs on Robert's Mac, a cloud session and CI alike.
 Exit 0 when nothing fails, 1 when something does, 2 on a usage error. Warnings never fail a run.
@@ -323,7 +327,9 @@ def resolve_local(ref: str, page_path: str) -> tuple[str, str] | None:
     return ("missing", target)
 
 
-def check_page(file: str, live: str | None = None, today: dt.date | None = None) -> dict:
+def check_page(file: str, live: str | None = None, today: dt.date | None = None, fresh: bool = True) -> dict:
+    """fresh: the page was just built (a changed page). A committed page that wasn't rebuilt can carry yesterday's
+    "next ride"; the deploy rebuilds it daily, so on an old page a gone date is a warning, not a failure."""
     today = today or phx_today()
     path = page_url_path(file)
     fam = family(path)
@@ -413,6 +419,10 @@ def check_page(file: str, live: str | None = None, today: dt.date | None = None)
         except Exception as e:  # noqa: BLE001 — any fetch failure is a fail in live mode
             res["fail"].append(f"couldn't fetch {url}: {e}")
 
+    # 6. the lessons: every mistake already fixed once, as a check (LESSONS below)
+    for msg in lessons(path, fam, html, nodes, by_tag, blob, noindex, today):
+        (res["fail"] if fresh or "date already gone" not in msg else res["warn"]).append(msg)
+
     # 1. the Checked box
     box = checked_box(nodes, by_tag, fam, today)
     res["checked"] = box.get("date")
@@ -421,6 +431,196 @@ def check_page(file: str, live: str | None = None, today: dt.date | None = None)
             res["fail"].append(f)
         res["warn"].extend(box["warn"])
     return res
+
+
+# ——— the lessons ————————————————————————————————————————————————————————————
+# Every mistake the site has made and fixed once becomes a check here, so it can't come back quietly. Each entry is
+# the date it was learned and the rule in CLAUDE.md. A new lesson goes at the end with its date. (Robert, Dec 13,
+# 2026: "turn every bug we've ever fixed into a property test".)
+LESSONS = {
+    "L1": "2026-11-19 · msp.bike: a raw calendar feed is never a button or the check-before-you-go link, and a ride a community calendar carries gets no .ics or Google Calendar copy from us (CLAUDE.md §6, Community calendars)",
+    "L2": "2026-11-19 · run-out series: no Event markup for a date already gone, or for a ride on a break, paused or ended (§6 Freshness, §7)",
+    "L3": "2026-10-15 · Cycling 4 one·n·ten is off the site, and nothing points at /nov7/ (§1)",
+    "L4": "2026-10-05 · no pledge: never a link to /pledge/ or #board (§1)",
+    "L5": "2026-11-19 · Instagram is @cyclefor_, never @cycl_eforchange or @cycle_forchange (§1)",
+    "L6": "2026-10-05 · Overpass is self-hosted: Google Fonts drops the middot in one·n·ten (§3 Type)",
+    "L7": "2026-10-21 · one stylesheet version: /chrome.css always carries ?v= (§2)",
+    "L8": "2026-11-11 · retired marks and fonts: nothing links /mark.svg or /assets/logo.svg; no Outfit, Space Mono, Space Grotesk, Fraunces, JetBrains Mono or Anton (§3)",
+    "L9": "2026-10-09 · the domain has no mail records: no @cycleforchange.org address anywhere (§5)",
+    "L10": "2026-10-06 · Bicycle Haüs is 'My home shop' on the Phoenix guide only (§5 Town guides)",
+    "L11": "2026-10-27 · the Fruit Loop page never says free, every Friday, 18 and up or hosted by, and doesn't name the finish until the shop says yes (§5)",
+    "L12": "2026-11-19 · directory pages carry no second 'fix this' link: their own report form is the way (§5 Trust pages)",
+    "L13": "2026-10-06 · a page that talks about suicide or is a /resources/ page carries 988 and the Trevor Project 1-866-488-7386; /resources/ never carries the Ride with me bar (§4, §1)",
+    "L14": "2026-11-23 · the private pages stay noindex: /training/, /dashboard/, /map/, /nov7/, the Fruit Loop RSVP and tally (§1, §5, §8)",
+}
+PRIVATE = ("/training/", "/dashboard/", "/map/", "/nov7/", "/fruitloop/rsvp/", "/fruitloop/tally/")
+FEED_RE = re.compile(r"\.ics(\?|$)|calendar\.google\.com/calendar/(ical|embed)|[?&]ical=1\b|/ical/?(\?|$)|^webcal:", re.I)
+RETIRED_FONTS = re.compile(r"font-family\s*:[^;}\"']*\b(Outfit|Space Mono|Space Grotesk|Fraunces|JetBrains Mono|Anton)\b", re.I)
+
+
+def ride_status(slug: str) -> str | None:
+    if "status" not in _cache:
+        try:
+            data = json.load(open(os.path.join(SITE, "rides", "rides.json"), encoding="utf-8"))
+            rides = data["rides"] if isinstance(data, dict) else data
+            _cache["status"] = {r["slug"]: r.get("status") for r in rides}
+        except (OSError, ValueError, KeyError):
+            _cache["status"] = {}
+    return _cache["status"].get(slug)
+
+
+def ld_events(by_tag) -> list[dict]:
+    out = []
+    def walk(x):
+        if isinstance(x, dict):
+            t = x.get("@type")
+            if t == "Event" or (isinstance(t, list) and "Event" in t) or (isinstance(t, str) and t.endswith("Event") and t != "Event" and "startDate" in x):
+                out.append(x)
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    for s in by_tag.get("script", []):
+        if (s.attrs.get("type") or "").lower() == "application/ld+json":
+            try:
+                walk(json.loads("".join(s.text)))
+            except ValueError:
+                pass
+    return out
+
+
+def lessons(path, fam, html, nodes, by_tag, blob, noindex, today) -> list[str]:
+    out = []
+    def fail(code, what):
+        out.append(f"{code} {what}  [{LESSONS[code].split(' · ')[1].split(':')[0]}]")
+    anchors = by_tag.get("a", [])
+    # L1 the msp.bike lesson
+    for a in anchors:
+        h = a.attrs.get("href", "")
+        if FEED_RE.search(h) and h.startswith(("http", "webcal")):
+            if "btn" in (a.attrs.get("class") or "") or any("gr-checked-line" in x.cls() for x in a.ancestors()):
+                fail("L1", f"a raw calendar feed is a button or the check link: {h[:80]}")
+    if any("gr-cal" in n.cls() for n in nodes):
+        for a in anchors:
+            h = a.attrs.get("href", "")
+            if h.endswith("ride.ics") or "calendar.google.com/calendar/render" in h:
+                fail("L1", f"a ride a community calendar carries offers our own calendar copy: {h[:80]}")
+    # L2 no Event markup for a gone date or a ride that isn't running
+    parts = [x for x in path.strip("/").split("/") if x]
+    status = ride_status(parts[1]) if fam == "ride" else None
+    for e in ld_events(by_tag):
+        sd = str(e.get("startDate") or "")[:10]
+        try:
+            if sd and dt.date.fromisoformat(sd) < today and not e.get("endDate", "") >= today.isoformat():
+                fail("L2", f"Event markup for a date already gone: {sd}")
+        except ValueError:
+            pass
+        if status in ("seasonal-break", "paused", "ended"):
+            fail("L2", f"Event markup on a ride that is {status}")
+    # L3 the Nov 7 ride
+    if re.search(r"Cycling\s*4\s*one", blob, re.I):
+        fail("L3", "names Cycling 4 one·n·ten")
+    if path != "/nov7/" and any((a.attrs.get("href") or "").split("#")[0].split("?")[0] in ("/nov7/", "/nov7") for a in anchors):
+        fail("L3", "links to /nov7/")
+    # L4 no pledge
+    for a in anchors:
+        h = (a.attrs.get("href") or "").split("?")[0]
+        if h in ("/pledge/", "/pledge") or h.endswith("#board"):
+            fail("L4", f"links to {h}")
+    # L5 the Instagram handle
+    if re.search(r"cycl_eforchange|cycle_forchange", html, re.I):
+        fail("L5", "carries a retired Instagram handle")
+    # L6, L7, L8 fonts, stylesheet version, retired marks
+    for n in by_tag.get("link", []) + by_tag.get("script", []):
+        h = n.attrs.get("href") or n.attrs.get("src") or ""
+        if "fonts.googleapis.com" in h or "fonts.gstatic.com" in h:
+            fail("L6", f"loads Google Fonts: {h[:60]}")
+        if h == "/chrome.css":
+            fail("L7", "links /chrome.css without its ?v= version")
+    for a in anchors + by_tag.get("img", []):
+        h = (a.attrs.get("href") or a.attrs.get("src") or "").split("?")[0]
+        if h in ("/mark.svg", "/assets/logo.svg"):
+            fail("L8", f"points at a retired mark: {h}")
+    m = RETIRED_FONTS.search(html)
+    if m:
+        fail("L8", f"names a retired font: {m.group(1)}")
+    # L9 no address at the domain
+    m = re.search(r"[\w.+-]+@cycleforchange\.org", html, re.I)
+    if m:
+        fail("L9", f"prints an address at the domain: {m.group(0)}")
+    # L10 the home shop
+    if "My home shop" in blob and not path.startswith("/towns/arizona/phoenix/"):
+        fail("L10", "calls a shop 'My home shop' off the Phoenix guide")
+    # L11 the Fruit Loop page
+    if path == "/fruitloop/":
+        for pat, what in ((r"\bfree\b", "free"), (r"\bevery Friday\b", "every Friday"), (r"\b18 and up\b|\b18\+", "18 and up"),
+                          (r"\bhosted by\b", "hosted by"), (r"\bSkoden\b|\bCentral Records\b", "the finish shop's name")):
+            if re.search(pat, blob, re.I):
+                fail("L11", f"says {what}")
+    # L12 no second fix link on directory pages
+    if fam in ("ride", "event", "town") and any("about=listing" in (a.attrs.get("href") or "") for a in anchors):
+        fail("L12", "a directory page links /contact/?about=listing as a second fix link")
+    # L13 crisis lines
+    if re.search(r"\bsuicid", blob, re.I) or path.startswith("/resources/"):
+        if "988" not in blob or "488-7386" not in blob:
+            fail("L13", "talks about suicide or is a resources page without both 988 and the Trevor Project 1-866-488-7386")
+    if path.startswith("/resources/") and any(n.attrs.get("id") == "rideBar" for n in nodes) and not ridebar_guard():
+        fail("L13", "a resources page carries the Ride with me bar, and /ridebar.js no longer removes it there")
+    # L14 private pages
+    if path.startswith(PRIVATE) and not noindex:
+        fail("L14", "a private page without noindex")
+    return out
+
+
+def ridebar_guard() -> bool:
+    """/ridebar.js removes the bar on /resources/ pages (the 988 bar owns that spot)."""
+    if "guard" not in _cache:
+        try:
+            _cache["guard"] = "/^\\/resources\\//" in open(os.path.join(SITE, "ridebar.js"), encoding="utf-8").read()
+        except OSError:
+            _cache["guard"] = False
+    return _cache["guard"]
+
+
+def site_checks(base: str | None) -> list[str]:
+    """Checks on the whole site, not one page: every sitemap URL is a real page and not a redirect (CLAUDE.md §7),
+    the files that must always exist do, and the release wordings are never edited (§5)."""
+    out = []
+    for p in sorted(sitemap_paths()):
+        f = os.path.join(SITE, p.lstrip("/"))
+        if not (os.path.isfile(f) or os.path.isfile(os.path.join(f, "index.html")) or os.path.isfile(f.rstrip("/") + ".html")):
+            out.append(f"S1 a sitemap lists a page that doesn't exist: {p}")
+        elif redirected(p):
+            out.append(f"S1 a sitemap lists a redirected URL: {p}")
+    for must in ("02fdf11f9a0f2fd20baefc2d59a0addc.txt", "nov7/index.html"):
+        if not os.path.isfile(os.path.join(SITE, must)):
+            out.append(f"S2 a file that must always exist is gone: cfc-site/{must}")
+    if redirected("/nov7/"):
+        out.append("S2 /nov7/ is a redirect source; it must never 404 or redirect")
+    if base:
+        r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=MD", base, "--", "data/releases/"], cwd=ROOT, capture_output=True, text=True)
+        for f in r.stdout.split():
+            out.append(f"S3 a release wording was edited or removed: {f} (new wording is a new file)")
+    return out
+
+
+# ——— known failures (loops/check-baseline.json) ————————————————————————————————————————
+# Pages that already failed on the day a check was added. They don't block a batch, but a new failure does, and a
+# known one that's fixed is reported so it can come off the list. The list lives in loops/, so only Robert's merge
+# changes it: a run can't quiet a failure by adding it here.
+BASELINE = os.path.join(ROOT, "loops", "check-baseline.json")
+
+
+def fail_key(msg: str) -> str:
+    return re.sub(r':\s*".*$', "", re.sub(r"\s+\[.*\]$", "", msg)).strip()
+
+
+def load_baseline(path: str) -> dict[str, set[str]]:
+    if not path or not os.path.exists(path):
+        return {}
+    data = json.load(open(path, encoding="utf-8"))
+    return {k: set(v) for k, v in data.get("known", {}).items()}
 
 
 def context(blob: str, m: re.Match) -> str:
@@ -564,6 +764,9 @@ def main(argv=None) -> int:
     ap.add_argument("--json", help="write the full results here")
     ap.add_argument("--quiet", action="store_true", help="only failures and the summary")
     ap.add_argument("--paths", action="store_true", help="check the changed files against loops/APPROVAL.md's Tier A paths instead of pages")
+    ap.add_argument("--baseline", default=BASELINE, help="known failures that don't block (default loops/check-baseline.json)")
+    ap.add_argument("--no-baseline", action="store_true", help="report every failure, known or not")
+    ap.add_argument("--write-baseline", action="store_true", help="with --all: write every current failure to loops/check-baseline.json (a Tier B change)")
     ap.add_argument("--today", help="YYYY-MM-DD, for tests")
     a = ap.parse_args(argv)
     if a.paths:
@@ -576,27 +779,54 @@ def main(argv=None) -> int:
     else:
         files = changed_pages(a.base)
     files = [f for f in files if "/node_modules/" not in f]
-    if not files:
-        print("check-pages: no pages to check (nothing under cfc-site/ changed)")
+    site = site_checks(None if a.all or a.pages else a.base)
+    if not files and not site:
+        print("check-pages: no pages to check (nothing under cfc-site/ changed), and the site checks pass")
         return 0
-    results = [check_page(f, live=a.live, today=today) for f in files]
-    fails = [r for r in results if r["fail"]]
+    results = [check_page(f, live=a.live, today=today, fresh=not a.all) for f in files]
+    known = {} if a.no_baseline else load_baseline(a.baseline)
+    new_fail = 0
     for r in results:
+        r["known"] = [m for m in r["fail"] if fail_key(m) in known.get(r["page"], set())]
+        r["fail"] = [m for m in r["fail"] if m not in r["known"]]
+        new_fail += 1 if r["fail"] else 0
         for m in r["fail"]:
             print(f"FAIL {r['page']}  {m}")
         if not a.quiet:
+            for m in r["known"]:
+                print(f"known {r['page']}  {m}")
             for m in r["warn"]:
                 print(f"warn {r['page']}  {m}")
+        gone = known.get(r["page"], set()) - {fail_key(m) for m in r["known"]}
+        for g in sorted(gone):
+            print(f"warn {r['page']}  fixed, take it off loops/check-baseline.json: {g}")
+    site_known = known.get("(site)", set())
+    site_new = [m for m in site if fail_key(m) not in site_known]
+    for m in site_new:
+        print(f"FAIL (site)  {m}")
     fams: dict[str, list[int]] = {}
     for r in results:
         f = fams.setdefault(r["family"], [0, 0])
         f[0] += 1
         f[1] += 1 if r["fail"] else 0
-    print(f"\ncheck-pages {today}: {len(results)} pages, {len(fails)} failing · " + " · ".join(f"{k} {v[0] - v[1]}/{v[0]} pass" for k, v in sorted(fams.items())))
+    n_known = sum(1 for r in results if r["known"])
+    print(f"\ncheck-pages {today}: {len(results)} pages, {new_fail} failing" + (f", {n_known} with known failures (loops/check-baseline.json)" if n_known else "")
+          + (f", {len(site_new)} site failures" if site_new else "") + (" · " if results else "") + " · ".join(f"{k} {v[0] - v[1]}/{v[0]} pass" for k, v in sorted(fams.items())))
+    if a.write_baseline:
+        out = {"_readme": "Pages that already failed scripts/check-pages.py when a check was added. They don't block a batch; a new failure does. Only Robert's merge changes this file (loops/ is Tier B). Written by check-pages.py --all --write-baseline.",
+               "written": today.isoformat(),
+               "known": {r["page"]: sorted({fail_key(m) for m in r["fail"] + r["known"]}) for r in results if r["fail"] or r["known"]}}
+        if site:
+            out["known"]["(site)"] = sorted({fail_key(m) for m in site})
+        with open(BASELINE, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+        print(f"wrote {os.path.relpath(BASELINE, ROOT)}: {len(out['known'])} entries")
+        return 0
     if a.json:
         with open(a.json, "w", encoding="utf-8") as fh:
-            json.dump({"today": today.isoformat(), "results": results}, fh, indent=1)
-    return 1 if fails else 0
+            json.dump({"today": today.isoformat(), "site": site, "results": results}, fh, indent=1)
+    return 1 if new_fail or site_new else 0
 
 
 if __name__ == "__main__":

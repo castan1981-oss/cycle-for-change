@@ -41,7 +41,8 @@ Anything that is, says or touches:
 - The homepage, navigation, header, footer, CSS, layout, forms, analytics, the dashboard, any script, any
   photo or film.
 - `CLAUDE.md`, `loops/` (other than one new line in `loops/LOG.md`), `scripts/`, `tools/`, `.claude/`,
-  `.github/`, `netlify.toml`, `netlify/`.
+  `.github/`, `netlify.toml`, `netlify/`. That includes `loops/check-baseline.json`, the known failures: a run never
+  adds to it, so a failure can't be quieted by listing it.
 - `data/calendar-2027.json` (the "2027 Ride Directory" artifact owns it; its refresh overwrites hand edits).
 
 ## The gates: a Tier A pull request merges itself only when all of these hold

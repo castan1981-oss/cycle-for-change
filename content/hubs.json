@@ -1602,6 +1602,180 @@
      "note": "blocked: the event build's lint refuses the word Prescott"
     }
    ]
+  },
+  {
+   "id": "emporia-guide",
+   "title": "Emporia town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Unbound Gravel",
+   "data": "data/towns/emporia-ks.json",
+   "hub": "/towns/kansas/emporia/",
+   "also": [],
+   "built": [
+    {
+     "path": "/towns/kansas/emporia/",
+     "title": "Emporia town guide"
+    },
+    {
+     "path": "/towns/kansas/emporia/restaurants/",
+     "title": "Emporia · restaurants"
+    },
+    {
+     "path": "/towns/kansas/emporia/hotels/",
+     "title": "Emporia · hotels"
+    },
+    {
+     "path": "/towns/kansas/emporia/bike-shops/",
+     "title": "Emporia · bike shops"
+    }
+   ],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Emporia · routes",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · coffee",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/coffee/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · culture",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/culture/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · bring your bike",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/kansas/emporia/bring-your-bike/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · restaurants",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/restaurants/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · hotels",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/hotels/"
+    },
+    {
+     "slug": null,
+     "title": "Emporia · bike shops",
+     "queue": "TWN-01",
+     "tier": "A",
+     "action": "refresh",
+     "path": "/towns/kansas/emporia/bike-shops/"
+    }
+   ]
+  },
+  {
+   "id": "monterey-guide",
+   "title": "Monterey town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Sea Otter Classic",
+   "hub": null,
+   "also": [],
+   "built": [],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Monterey · guide front page",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · routes",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · bike shops",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Monterey · coffee",
+     "queue": "TWN-02",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/california/monterey/coffee/"
+    }
+   ]
+  },
+  {
+   "id": "chino-valley-guide",
+   "title": "Chino Valley town guide",
+   "track": "Towns of Robert's other 2027 rides",
+   "family": "town",
+   "for": "Chino Grinder",
+   "hub": null,
+   "also": [],
+   "built": [],
+   "planned": [
+    {
+     "slug": null,
+     "title": "Chino Valley · guide front page",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · routes",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/routes/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · bike shops",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/bike-shops/"
+    },
+    {
+     "slug": null,
+     "title": "Chino Valley · coffee",
+     "queue": "TWN-03",
+     "tier": "A",
+     "action": "new",
+     "path": "/towns/arizona/chino-valley/coffee/"
+    }
+   ]
   }
  ]
 }

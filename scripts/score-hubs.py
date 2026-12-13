@@ -62,7 +62,7 @@ def score(hub: dict, today: dt.date) -> dict:
             missing.append(b["path"])
             rows.append({"path": b["path"], "exists": False, "pass": False, "checked": None, "fresh": False, "linked": False, "fail": ["no such page"]})
             continue
-        r = CP.check_page(f, today=today)
+        r = CP.check_page(f, today=today, fresh=False)
         checked = r.get("checked")
         fact = r["family"] != "list"
         fresh = bool(checked) and (today - dt.date.fromisoformat(checked)).days <= 90

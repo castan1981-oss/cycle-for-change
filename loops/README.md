@@ -89,6 +89,24 @@ take main's copy of everything under `cfc-site/` that a build writes, keep your 
 builds again, commit. Data files (`rides.json`) merge as data: re-run the tool that wrote your records
 (`merge-ride-research.js` refuses a slug that's already in) instead of splicing JSON.
 
+## The lessons: every fixed mistake is a check
+
+Robert, Dec 13, 2026, sending "turn every bug we've ever fixed into a property test": `scripts/check-pages.py`
+carries each mistake the site has made and fixed once as a check with the date it was learned (`LESSONS`, L1 to
+L14: the msp.bike copying, Event markup on gone dates, the Nov 7 ride, pledge links, retired Instagram handles,
+Google Fonts, the stylesheet version, retired marks and fonts, addresses at a domain with no mail, the home shop,
+the Fruit Loop's words, a second fix link, crisis lines, private pages) and three site checks (S1 every sitemap URL
+is a real page and not a redirect, S2 the files that must always exist, S3 release wordings never edited).
+
+- **When a mistake is fixed, its lesson is added the same day** (a Tier B change: scripts/), at the end, with its
+  date and the CLAUDE.md section. A run that finds a mistake no lesson catches says so in its pull request.
+- **Known failures** are `loops/check-baseline.json`: the pages that already failed when a check was added (36 on
+  Dec 13, 2026). They don't block a batch; a new failure does, and a known one that gets fixed is reported so it can
+  come off. Only Robert's merge changes that file (it's in loops/), so a run can't quiet a failure by listing it.
+  `--no-baseline` shows everything.
+- On a committed page that wasn't rebuilt, a "next ride" date that has passed is a warning: the deploy rebuilds every
+  ride page daily. On a page a batch just built, it fails.
+
 ## The reviewers
 
 Every batch gets the first three; the fourth joins for any page touching queer communities, health or
