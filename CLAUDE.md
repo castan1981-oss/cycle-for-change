@@ -407,6 +407,26 @@ Someone Robert trusts found the phone homepage "overwhelming and hard to figure 
   is gone), no ride count under the reel, no second 1,422 or counts table under the search.
 - Check 390×844, 375×667, 360×640 and 430×932: everything down to the finder tiles on the first screen.
 
+### Homepage version B — live since Dec 12, 2026
+Robert, Dec 12, 2026: a story-led homepage in the direction of MAAP's art direction, to run as an A/B test against the
+editorial homepage ("Can we do a home page a and b test with users" … "Yes please"). Shown the preview he said "Merge lets
+see how it goes", so B is the homepage for everyone and no split is running. `cfc-site/index.html`
+is written by **`node tools/home-b/build.js`** from `tools/home-b/page.html` (its own styles and script; no `/chrome.css`,
+`/home.css` or `/home.js`); the mark still comes from `scripts/mark-2027.js`. While `tools/home-b/LIVE` exists, `scripts/build-home.js` leaves
+`index.html` alone (delete that file, or pass `--version-a`, to go back to A; A's sheets and `/home.js` are untouched). Films `cfc-site/film/home-b-*-1.*` (the drone take as a 4.6 s loop, the dirt-road follow shot, the
+road cut without the three shots §10 flags in road-film-2, the group ride, the friends film), pictures
+`cfc-site/img/home-b/*-1.*` (jpg + webp + avif).
+- Where B differs from this file's rules, by his direction for this page: pink buttons and one pink room (§3 says the
+  pink is only the blank); no place · month captions ("I dont like dates and location on the photos"); films play on
+  phones while on screen (never under reduced motion, Save-Data or a slow connection; one Pause control); its own header
+  and footer instead of the site's; the finish-line and sunrise photos (§10 "off the site until Robert says": he asked
+  to keep both on this page).
+- **Not his words yet:** the sentence under "Learning to race." was drafted from his 2027 list. It went live as drafted on his
+  "Merge"; it is still his to rewrite (§4). The third org reads "To be determined" on his word.
+- Analytics: every event from the page carries `home_variant: "b"` (`home_variant_view`, `org_ride_click`,
+  `ride_with_me_click`). Version A needs the same tag on main before a split is switched on. Netlify Split Testing
+  turns Edge Functions off for the site while it runs; check `/api/strava` on both sides first.
+
 ## 4. Voice, the never-list, health safety
 
 ### Voice
@@ -1671,3 +1691,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-08 — The homepage hero is Robert's own cut as a loop (his Dec 4 cut; he said merge on Dec 8): `film/hero-phone-12.*` (`tools/hero-loop.py`, his 15.35 s cut whole, started on the pink card, the editor's watermark filled in), one film for every screen, shown uncropped with nothing over it; the rest of the first screen takes the frame's own ground color (`--loop-ground`, `.hero--loop` in `/home.css`). His cut carries grain, glitch frames and "cycle for 2027": his call, on this film only; §3's rules stand everywhere else. `tools/hero-contrast.py` doesn't read this layout yet (no words over the film on phones). `CSS_V` 76.
 - 2026-12-01 — `/map/`, the whole map: one page of everything built since June 1, locked with a password of its own (ciphertext in the repo, decrypted in the browser; `tools/map-lock.js`). noindex, linked from nowhere.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
+- 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
