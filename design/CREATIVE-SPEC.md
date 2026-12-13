@@ -2,7 +2,8 @@
 
 **Status: draft, foundation approved.** Creative Ruling 002-A (Dec 13, 2026) approved the foundation for continued
 staging development, and Founder Approval 002-C (Robert, the same day) settled four more decisions (§11). The approved
-copy is `design/COPY-DECK.md`. The Creative Director's 21 responsive master compositions are next. Nothing in this file is live.
+copy is `design/COPY-DECK.md`. The 002-B media package is delivered; the Creative Director's master compositions
+(seven screens at 390, 768 and 1440) are next. Nothing in this file is live.
 Production follows `CLAUDE.md` until Robert approves this file.
 
 | | |
@@ -164,6 +165,7 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
 
 ## 10. Changes to this file
 
+- 2026-12-13 — Creative Ruling 002-B recorded (§11); the media register gains the 002-B fields.
 - 2026-12-13 — Founder Approval 002-C recorded (§11); §4, §8, §9 updated; `design/COPY-DECK.md` added.
 - 2026-12-13 — Creative Ruling 002-A recorded (§11); §4, §5 and §8 updated to it.
 - 2026-12-13 — Scaffold from Directive 002 (Claude): status, precedence, continuity, mission, the seven screens with
@@ -192,10 +194,28 @@ From the Creative Director, passed on by Robert. In force for the proposed syste
   Replacement autobiographical copy needs Robert's approval.
 - Do not merge or deploy. Next: visual production and creative review of the supplied media package.
 
-### Creative Ruling 002-B (Dec 13, 2026)
+### Creative Ruling 002-B (Dec 13, 2026): the media production package
 
-Presented by the Creative Director to Robert with four outstanding decisions and a media-package request. Its text is
-not on file in the repo; the four decisions it put to Robert are approved in 002-C below.
+Issued by Cadence (Creative Director) as a replacement text for the original 002-B, which never reached the technical
+lead; received the afternoon of Dec 13. The four decisions it had put to Robert are approved in 002-C below.
+
+- **Intention:** the human side of endurance. A documentary cycling identity with editorial restraint, built on Robert's
+  own photography, films and experiences. MAAP, ASSOS and SYN are quality references, not brands to imitate. Not a
+  synthetic cycling campaign.
+- **The package** (`CFC-002B-MEDIA-PACKAGE.zip`): index and status; photography by subject with a numbered contact sheet;
+  film with metadata and frame contact sheets; brand assets; homepage media mapping against the seven screens; staging
+  references at 390, 768 and 1440; rights and restrictions (this register, with six fields added to every row); and
+  `ORIGINALS-NEEDED.md`.
+- **Originals:** website copies are fine for review and selection. Full-resolution camera originals (HEIC, JPEG, RAW;
+  MOV or MP4 at native resolution and frame rate) are required for a selected asset when the website copy is too small,
+  a crop would hurt it, an edit has altered it, a hero film needs a new crop, or it goes to high-resolution social or
+  print. No upscaling. No screenshots in place of originals. Robert is never asked to export his whole library.
+- **Photography integrity (non-negotiable):** never regenerate his face or body; never reconstruct his kit, tattoos or
+  equipment; never fabricate documentary ride photography; no generative fill; no artificial grain, glitch, filters or
+  exaggerated grading; natural light and real places; cropping and composition, not effects. Underground, Teal & Gold
+  and Group Film stay archived.
+- **Next:** the Creative Director makes the master compositions for all seven screens at 390, 768 and 1440. Claude builds
+  approved compositions and does not reinterpret the direction. No production change, deployment or automatic merge.
 
 ### Founder Approval 002-C (Dec 13, 2026)
 
@@ -211,6 +231,6 @@ presented in Creative Ruling 002-B.
 4. **"Learning to race."** is the heading for homepage screen 5. Additional autobiographical copy remains pending.
 
 Also from 002-C: keep every existing safety, privacy, accessibility and media-rights restriction; don't reopen settled
-creative decisions; don't merge or deploy; PR #287 stays in staging. Next: the complete Creative Director media package
-(002-B), then Cadence's 21 responsive master compositions from authentic, approved media. No further creative
+creative decisions; don't merge or deploy; PR #287 stays in staging. Next: the 002-B media package, then the Creative
+Director's master compositions (seven screens at three widths) from authentic, approved media. No further creative
 exploration is requested from Claude.
