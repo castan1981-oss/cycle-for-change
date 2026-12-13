@@ -551,5 +551,12 @@ ${CHROME.FOOTER.replace(CHROME.CHROME_JS, "")}
 
 // the baked tally (every [data-miles], the four "last rides" rows, #tallyData) from data/tally.json, the last fetch
 // of /api/strava (scripts/tally.js); the deploy refreshes it on every rides build. Never a typed number.
-fs.writeFileSync(OUT, TALLY.applyTally(page, T0));
-console.log("wrote", path.relative(process.cwd(), OUT), page.length, "bytes");
+// Dec 12, 2026: the homepage that is live is version B (tools/home-b/build.js, CLAUDE.md §3). While tools/home-b/LIVE
+// exists this script leaves cfc-site/index.html alone, so a routine regenerate never puts version A back by accident.
+// To go back to A: delete tools/home-b/LIVE (or pass --version-a) and run this script.
+if (fs.existsSync(path.join(ROOT, "tools", "home-b", "LIVE")) && !process.argv.includes("--version-a")) {
+  console.log("build-home: version B is live (tools/home-b/LIVE); cfc-site/index.html left as it is");
+} else {
+  fs.writeFileSync(OUT, TALLY.applyTally(page, T0));
+  console.log("wrote", path.relative(process.cwd(), OUT), page.length, "bytes");
+}
