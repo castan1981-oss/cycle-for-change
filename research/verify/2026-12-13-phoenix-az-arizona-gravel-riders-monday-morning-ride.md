@@ -3,7 +3,8 @@
 - Page: /rides/phoenix-az-arizona-gravel-riders-monday-morning-ride/ (new)
 - Queue item: PHX-01 · Tier A
 - Researched: 2026-12-13, 2:05–2:45 pm (America/Phoenix) by the Build loop run (ride-scout desk)
-- Facts confirmed: 6 (a page needs 3 of its own)
+- Facts confirmed: 7 (a page needs 3 of its own)
+- Revised after round 1 of the reviews (editor, source-credit, voice): `links.website` to null, `season` to null, schedule and description rewritten, DST row added
 - Record: `research/rides/az/az-phx-01-2026-12-13.json`, merged through `tools/merge-ride-research.js` (confidence medium: the host states day and time with a dated 2026 signal, but the start isn't public)
 
 ## Facts
@@ -11,11 +12,12 @@
 |---|---|---|---|---|
 | Host, and that it's a Phoenix club | Arizona Gravel Riders, Phoenix | Arizona Gravel Riders · Strava club page | https://www.strava.com/clubs/694852 | "Arizona Gravel Riders Phoenix, Arizona" |
 | Day | Every Monday, morning | Arizona Gravel Riders · Strava club page (description) | https://www.strava.com/clubs/694852 | "We host a Monday morning ride" |
-| Time | 6:30 am, since Nov 2, 2026 | Club announcement "Monday Ride Time Change", posted by the club Oct 26, 2026 (in the club page's data) | https://www.strava.com/clubs/694852 | "Our Monday ride is moving its start time back to 6:30am" |
+| Time, and why it moved | 6:30 am since Nov 2, 2026, moved in step with the rest of the country leaving daylight saving time | Club announcement "Monday Ride Time Change", posted by the club Oct 26, 2026 (in the club page's data) | https://www.strava.com/clubs/694852 | "Our Monday ride is moving its start time back to 6:30am in tandem with the rest of the country’s departure from Daylight Saving Time." |
 | Time took effect Nov 2 | the club moved it to 6:30 on Nov 2, 2026 | Club announcement "Reminder: New Time starts tomorrow", posted by the club Nov 1, 2026 | https://www.strava.com/clubs/694852 | "Reminder 06:30 AM roll starts tomorrow." |
-| Kind of riding | Gravel; the club rides back roads, forest roads and canals | Arizona Gravel Riders (the club's own site) | https://arizonagravelriders.wordpress.com/ | "We ride Arizona's backroads, forest roads and canals" |
-| Who it's for | the club wants to bring gravel riding to people who haven't tried it | Arizona Gravel Riders · Strava club page (description) | https://www.strava.com/clubs/694852 | "We aim to introduce gravel riding and racing to those who haven't done it before." |
-| Where rides are posted | Strava, per the club's own site; the page sends visitors there | Arizona Gravel Riders (the club's own site) | https://arizonagravelriders.wordpress.com/ | "Strava is where we post all of our rides and serves as our source of truth." |
+| Kind of riding | Gravel; around the state the club's rides take in canals, forest roads and back roads | Arizona Gravel Riders (the club's own site) | https://arizonagravelriders.wordpress.com/ | "We ride Arizona's backroads, forest roads and canals" |
+| Who it's for | the club says one of its goals is getting people onto gravel for the first time | Arizona Gravel Riders · Strava club page (description) | https://www.strava.com/clubs/694852 | "We aim to introduce gravel riding and racing to those who haven't done it before." |
+| Where rides are posted | Strava, per the club's own site; the page's first button and its day-of check line point to the Strava club (`links.website` is null, the club's site is under "Where to find them" and in the Checked line) | Arizona Gravel Riders (the club's own site) | https://arizonagravelriders.wordpress.com/ | "Strava is where we post all of our rides and serves as our source of truth." |
+| When daylight saving time comes back | Mar 14, 2027 (the page tells riders to check the club's Strava page for the start time after that) | Daylight Saving Time 2027 · time.is (from the IANA time zone database) | https://time.is/DST_2027 | "United States Summer time starts … Transition time: 2027-03-14 07:00 UTC" |
 
 The announcements are the club's own posts (`originator_type: club`, `announcement: true` in the Strava club page's page data, read with curl; the page loads without a login). Nothing from Strava's API: the public web page only, as the directory's other Strava-club rides are read.
 
@@ -27,7 +29,7 @@ The club's Nov 1, 2026 announcement sets the 6:30 am roll for Monday Nov 2. No l
 - **The name "Coffee Grindin'".** That name comes only from btwphx's roundup (a lead). The club calls it "our Monday ride" / "a Monday morning ride", so the page uses "Monday Morning Ride".
 - **Distance, pace, drop policy.** Not posted by the club. A rider's reply in the club feed (Oct 5, 2026) gave "Roughly 90 mins: 16 miles and 630'", but it isn't the club speaking, so it's left off.
 - **The route.** The club's Oct 26 post jokes about a climb "up to Wrigley" and the "Biltmore balance beam", and a rider shared a route link on Nov 2; neither is the club's published route. Left off.
-- **The time before Nov 2.** The post says it moved "back to 6:30am" but not from what, so there's no `start_times` entry.
+- **The time before Nov 2, and after Mar 14, 2027.** The club says 6:30 is the time while the rest of the country is off daylight saving time, but not what the time was before Nov 2 or will be after daylight saving time returns. So there's no `start_times` entry (the schema can't say "not posted yet"), and `season` is null rather than "year-round": nothing the club posted says the time holds all year. The schedule line tells riders to check the club's Strava page after Mar 14, 2027. Round 1 of the reviews caught this: my first snippet stopped short of the club's reason.
 
 ## Left out on purpose
 - Every rider's name from the club feed (private people).
