@@ -223,13 +223,23 @@ def cmd_sheets(a):
     meta, items = inv["meta"], inv["items"]
     os.makedirs(a.out, exist_ok=True)
     font = "file://" + os.path.join(ROOT, "cfc-site", "fonts", "overpass-latin.woff2")
+    small = os.path.join(os.path.abspath(a.out), "_th")
+    os.makedirs(small, exist_ok=True)
+
+    def shrink(src, key):
+        """A 480 px copy for the sheet, so a sheet of phone-size copies stays small. The copy is only scaled."""
+        from PIL import Image
+        dst = os.path.join(small, hashlib.sha1(key.encode()).hexdigest()[:16] + ".jpg")
+        if not os.path.exists(dst):
+            im = Image.open(src); im.thumbnail((480, 480)); im.convert("RGB").save(dst, quality=80)
+        return dst
     made = []
     for key, prefix, title in CATS:
         rows = [it for it in items if it["category"] == key]
         if not rows: continue
         cells = []
         for it in rows:
-            pic = (f'<img src="file://{html.escape(it["thumb_path"])}">' if it.get("thumb_path")
+            pic = (f'<img src="file://{html.escape(shrink(it["thumb_path"], it["file"]))}">' if it.get("thumb_path")
                    else '<div class="x">Thumbnail not staged yet</div>')
             dims = it["copy_size"] + (f' · {float(it["seconds"]):.0f} s' if it.get("seconds") else "")
             when = " · ".join(x for x in (it["date"], it["place"]) if x) or "date not recorded"
@@ -239,7 +249,7 @@ def cmd_sheets(a):
                          f'<div class="m">{html.escape(it.get("original_short") or it["original"])}</div>'
                          + "".join(f'<div class="fl">{html.escape(f)}</div>' for f in short) + "</div>")
         page = (f'<!doctype html><meta charset=utf-8><style>{CSS % {"font": font}}</style>'
-                f'<h1>{html.escape(title)} · {prefix}</h1><p class=lede>{html.escape(meta["name"])} · {len(rows)} items, read only from '
+                f'<h1>{html.escape(a.title or title)} · {prefix}</h1><p class=lede>{html.escape(meta["name"])} · {len(rows)} items, read only from '
                 f'Robert\'s Mac. Under each picture: its number, file name, date and place, the size of the copy, and where the '
                 f'original is. Nothing is written on a picture. Flags are in pink. Private: not for the repo or the site.</p>'
                 f'<div class=g>{"".join(cells)}</div>')
@@ -317,6 +327,7 @@ def main():
     i.add_argument("--manifest"); i.add_argument("--notes"); i.add_argument("--name", default="Robert's library")
     i.add_argument("--no-site", action="store_true", help="don't compare with the site's photos")
     s = sub.add_parser("sheets"); s.add_argument("--inventory", required=True); s.add_argument("--out", required=True)
+    s.add_argument("--title", help="a heading for every sheet, in place of the category's name")
     sub.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "inventory":
