@@ -66,5 +66,5 @@ review-platform look. One cyclist passing knowledge to another.
 
 ## Still open from earlier rulings
 
-- Production and public promotion wait for Robert's approval (010-B §08).
+- Robert approved the staging screens, the four slides and the Story on Dec 13, 2026 ("I approve these"), and the page went live (PR #297).
 - A review Robert posts goes on the site through the hourly job within a day (no GitHub key is set in Netlify).
