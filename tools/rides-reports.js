@@ -18,7 +18,9 @@
       tools/lib/rides-freshness.js reads them: "gone" and "changed" put the ride first in the
       re-check queue and show a warning; "still-on" is a rider's word it's still happening.
     - new rides, and anything it can't match → data/rides-suggestions.json, deduped by id.
-  Never stores an email address.
+  Never stores an email address, and takes emails and phone numbers out of what riders type (Dec 13, 2026: these
+  files are public in the repo, so a note never carries anyone's contact details; the email field and the whole
+  submission stay in Netlify, where a person replies from).
 
   Pass 22 (Oct 2, 2026) — the host's own word. The form has "I run this ride" (role=host) and, for
   "Something changed", new_time + from_date; for "New ride", days, time, start, drop, for, link.
@@ -38,6 +40,10 @@ const S = require("./lib/rides-schema.js");
 
 const ROOT = path.join(__dirname, "..");
 const API = "https://api.netlify.com/api/v1";
+// what a rider typed goes into public files: emails and phone numbers come out (links stay: a host's page is public)
+const scrub = (s) => String(s == null ? "" : s)
+  .replace(/[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/gi, "[email in Netlify]")
+  .replace(/(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]?\d{3}[\s.-]?\d{4}\b/g, "[phone in Netlify]");
 const FORM = "ride-report";
 const RIDE_KEYS = ["feed_seen", "feed_next", "feed_via", "feed_src", "feed_candidate", "flags", "reports", "urls"];
 const KEEP_REPORTS = 20;
@@ -100,7 +106,7 @@ function newRideFields(d) {
   const o = {};
   const days = list(d.days, DAYS); if (days.length) o.days = days;
   const t = String(d.time || "").trim(); if (/^([01]\d|2[0-3]):[0-5]\d$/.test(t)) o.time = t;
-  const st = String(d.start || "").replace(/\s+/g, " ").trim().slice(0, 200); if (st) o.start = st;
+  const st = scrub(d.start).replace(/\s+/g, " ").trim().slice(0, 200); if (st) o.start = st;
   const dr = String(d.drop || "").trim(); if (DROP.includes(dr)) o.drop = dr;
   const fo = list(d.for, FOR); if (fo.length) o.for = fo;
   const ln = String(d.link || "").trim(); if (/^https?:\/\/\S+$/i.test(ln)) o.link = ln.slice(0, 500);
@@ -152,7 +158,7 @@ async function run(o = {}) {
     const id = String(s.id || s.number || "");
     if (!id) continue;
     const kind = String(d.kind || "").toLowerCase().trim();
-    const note = String(d.details || "").replace(/\s+/g, " ").trim().slice(0, 300);
+    const note = scrub(d.details).replace(/\s+/g, " ").trim().slice(0, 300);
     const host = isHost(d);
     const times = timeChange(d);
     const hit = kind === "new" ? null : matchRide({ page: d.page, ride: d.ride }, rides);
@@ -172,7 +178,7 @@ async function run(o = {}) {
       continue;
     }
     if (seenSuggestion.has(id)) { out.already++; continue; }
-    suggestions.push({ id, date, kind: kind || null, ...(host ? { host: true } : {}), ride: String(d.ride || "").trim().slice(0, 300), details: String(d.details || "").trim().slice(0, 1200) || null, page: d.page || null,
+    suggestions.push({ id, date, kind: kind || null, ...(host ? { host: true } : {}), ride: scrub(d.ride).trim().slice(0, 300), details: scrub(d.details).trim().slice(0, 1200) || null, page: d.page || null,
       ...times, ...(kind === "new" ? newRideFields(d) : {}), ...(kind !== "new" ? { unmatched: true } : {}) });
     seenSuggestion.add(id);
     if (host) out.host_updates++;
@@ -214,7 +220,7 @@ async function main() {
   }
 }
 
-module.exports = { run, matchRide, isHost, timeChange, newRideFields };
+module.exports = { run, matchRide, isHost, timeChange, newRideFields, scrub };
 if (require.main === module) {
   if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY && process.env.NETLIFY_API_TOKEN) {
     const r = require("child_process").spawnSync(process.execPath, ["--disable-warning=UNDICI-EHPA", ...process.argv.slice(1)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });

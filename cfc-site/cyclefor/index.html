@@ -33,7 +33,9 @@
      everyone else for five or ten seconds on video: what do you cycle for? The way in is their own Instagram (post it,
      tag @cyclefor_). The form below is the OK that lets him use their clip in his own reels, boosted posts and on
      this site: the Netlify form "cycle-for", the release text in data/releases/cyclefor-v2.md (never edited; a change is
-     v3), each OK → a GitHub issue labelled "release" (tools/cyclefor-pull.js, hourly). The clips stay in Netlify. -->
+     v3). Dec 13, 2026: each OK goes into the private queue Robert reads on /dashboard/ (netlify/functions/lib/ok-queue.js:
+     the page sends its words to /api/ok after Netlify takes the form, and submission-created.js takes the same OK from
+     the form, on the same ok_id). Never a GitHub issue. The record and the clips stay in Netlify. -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav site-head" id="nav">
   <div class="wrap nav-in">
@@ -124,6 +126,7 @@
         <input type="hidden" name="release" value="cyclefor-v2">
         <input type="hidden" name="agreed_at" value="" data-cf-at>
         <input type="hidden" name="page" value="/cyclefor/">
+        <input type="hidden" name="ok_id" value="" data-cf-okid>
         <p class="cf-hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="cf-field">
@@ -264,6 +267,6 @@
   </div>
 </footer>
 <script src="/chrome.js?v=76" defer></script>
-<script src="/cyclefor/cyclefor.js?v=1" defer></script>
+<script src="/cyclefor/cyclefor.js?v=2" defer></script>
 </body>
 </html>

@@ -30,8 +30,9 @@ function connect(event) {
     const data = JSON.parse(Buffer.from(event.blobs, "base64").toString("utf8"));
     const h = event.headers || {};
     const context = {
-      deployID: h["x-nf-deploy-id"],
-      siteID: h["x-nf-site-id"],
+      // an event-triggered call (submission-created) may carry no request headers: the runtime's own ids then
+      deployID: h["x-nf-deploy-id"] || process.env.DEPLOY_ID,
+      siteID: h["x-nf-site-id"] || process.env.SITE_ID,
       edgeURL: data.url,
       token: data.token,
     };

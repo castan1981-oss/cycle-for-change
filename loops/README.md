@@ -24,13 +24,12 @@ themselves, merge themselves when they're safe, and wait for him when they aren'
 
 | Loop | When | What it does | Merges itself? |
 |---|---|---|---|
-| **Build** (this folder) | Robert's scheduled task, one batch a run | Takes the next item in `content/QUEUE.md`, researches it, builds the pages, checks them, opens a `batch/` pull request | Tier A only, when every gate in `APPROVAL.md` holds |
+| **Build** (this folder) | Robert's scheduled task, one batch a run | Takes the next item in `content/QUEUE.md`, researches it, builds the pages, checks them, opens a `batch/` pull request | Tier A only, when every gate in `APPROVAL.md` holds; and one loop fix a run (`APPROVAL.md`, "Loop fixes") |
 | Rides watch | Mondays 2 am Phoenix (`rides-watch.yml`) | Reads every ride's pages and feeds → `data/rides-health.json`, the re-check queue, the "Rides to re-check" issue | No pull request |
 | Rides re-check | Mondays 3 am (`rides-reverify.yml`) | `/rides refresh 110` through `tools/rides-apply.js`, a `rides-upkeep` pull request | No, Robert merges |
 | Rides rebuild | Daily 4 am (`rides-weekly-rebuild.yml`) | Forces a deploy so next-ride dates stay current | Nothing to merge |
 | Rides check | Every pull request and push (`rides-check.yml`) | `tools/validate-rides.js` and the tests | A gate |
-| Reviews, check-ins, routes, releases in | Hourly (`ride-reviews.yml`) | Turns form entries into issues for Robert | No |
-| Review post | On Robert's tap (`ride-review-post.yml`) | Writes an approved review into `data/ride-reviews.json` | His tap is the approval |
+| Reviews, check-ins, routes, releases in | Hourly (`ride-reviews.yml`) | Nothing becomes an issue (Dec 13, 2026): reviews, video OKs, check-ins and routes wait in private queues he reads on `/dashboard/`; this takes in form entries the pages missed and writes the reviews he posted into `data/ride-reviews.json` on main | His Post it on the dashboard is the approval |
 | 2027 Ride Directory refresh | 1st and 15th, 7 am (claude.ai scheduled task) | Re-reads the artifact, `tools/calendar-from-artifact.js`, a pull request | No |
 | Weekly ride carousel | Mondays 5:41 am (claude.ai scheduled task) | `tools/week-kit/make.py`, sends Robert the slides | Nothing in git |
 | Field-notes content loop | Manual only (`cfc-loop.yml`, `loop-state.json`) | Drafts one field note for Robert's voice pass | No. The Build loop never touches it |
@@ -54,17 +53,20 @@ The run's own prompt is Robert's scheduled task. In short:
 5. **Build** the way the family is built (table below). Link it from its hub, put it in its sitemap, end it
    on the Checked box.
 6. **Check.** `node tools/validate-rides.js` and `node --test tools/test/*.test.js` for a rides batch (the
-   tests rewrite `cfc-site/about/index.html`; restore it with `git checkout -- cfc-site/about/index.html`
-   before committing). `python3 scripts/check-pages.py` until clean. `python3 scripts/score-hubs.py`. Serve
+   tests rewrite `cfc-site/about/index.html` and `cfc-site/review/`; restore them with
+   `git checkout -- cfc-site/about/index.html cfc-site/review` before committing). `python3 scripts/check-pages.py` until clean. `python3 scripts/score-hubs.py`. Serve
    `cfc-site/` locally and look at a 390 px screenshot of each new or changed fact page (CLAUDE.md §2,
    "Local preview"). The reviewers read and write their records (below). Fix the must-fix items, read
-   again. Two rounds at most; a batch that still fails waits for Robert.
+   again. Two rounds at most; a batch that still fails waits for Robert. The one exception: when the must-fix is
+   a bug in the build or the check and the batch's own data is right, the run makes a loop fix (`APPROVAL.md`),
+   rebuilds on it and has the reviewers read a third time.
 7. **Ship.** Branch `batch/<YYYY-MM-DD>-<short-name>`. Update the item in `content/QUEUE.md` and the hub in
    `content/hubs.json`, add one line to `loops/LOG.md`. One pull request, with the Search Lab line
    (CLAUDE.md §7).
 8. **Merge or wait** by `APPROVAL.md`. `python3 scripts/check-pages.py --paths` must pass for a self-merge.
    After the deploy preview is up, `python3 scripts/check-pages.py --live <preview URL>` confirms the GA4
-   tag on the served pages.
+   tag on the served pages. The `loops/LOG.md` line goes in last, with the final review records, so it says
+   only what happened. After the merge, the run opens each new page on the live site.
 
 ### How each page family is built
 
@@ -93,13 +95,14 @@ builds again, commit. Data files (`rides.json`) merge as data: re-run the tool t
 
 Robert, Dec 13, 2026, sending "turn every bug we've ever fixed into a property test": `scripts/check-pages.py`
 carries each mistake the site has made and fixed once as a check with the date it was learned (`LESSONS`, L1 to
-L14: the msp.bike copying, Event markup on gone dates, the Nov 7 ride, pledge links, retired Instagram handles,
+L15: the msp.bike copying, Event markup on gone dates, the Nov 7 ride, pledge links, retired Instagram handles,
 Google Fonts, the stylesheet version, retired marks and fonts, addresses at a domain with no mail, the home shop,
-the Fruit Loop's words, a second fix link, crisis lines, private pages) and three site checks (S1 every sitemap URL
+the Fruit Loop's words, a second fix link, crisis lines, private pages, a start measured from a city pin) and three site checks (S1 every sitemap URL
 is a real page and not a redirect, S2 the files that must always exist, S3 release wordings never edited).
 
-- **When a mistake is fixed, its lesson is added the same day** (a Tier B change: scripts/), at the end, with its
-  date and the CLAUDE.md section. A run that finds a mistake no lesson catches says so in its pull request.
+- **When a mistake is fixed, its lesson is added the same day**, at the end, with its date and the CLAUDE.md
+  section: in the loop fix's own pull request when a run fixes it (`APPROVAL.md`, "Loop fixes"), otherwise by
+  Robert's merge. A run that finds a mistake no lesson catches says so in its pull request.
 - **Known failures** are `loops/check-baseline.json`: the pages that already failed when a check was added (36 on
   Dec 13, 2026). They don't block a batch; a new failure does, and a known one that gets fixed is reported so it can
   come off. Only Robert's merge changes that file (it's in loops/), so a run can't quiet a failure by listing it.
@@ -121,7 +124,8 @@ and exact replacements for every must-fix item (`trust/README.md`).
 | Care | `@care-reviewer` | Queer communities, health, recovery: safe framing, the host's own words, 988 and Trevor where mental health comes up. |
 
 The builders don't review their own pages. A reviewer that wants a rule changed writes it under
-"For Robert" in its record; it never changes the rule.
+"For Robert" in its record; it never changes the rule. The editor also reads a loop fix's diff before the run
+merges it (`APPROVAL.md`, "Loop fixes").
 
 ## The rules for every page
 
@@ -169,6 +173,7 @@ These hold on every page the loop builds. Where CLAUDE.md is stricter, CLAUDE.md
 
 ## What a run never does
 
-Edit `CLAUDE.md`, `loops/` (beyond its one `LOG.md` line), `scripts/`, `tools/`, `.claude/`, `netlify.toml`
-or its own schedule. Push to main. Merge a pull request it didn't open, more than one a run, or any Tier B
-batch. If one of those files looks wrong, the run says so in its pull request and its summary.
+Edit `CLAUDE.md`, `loops/` (beyond its `LOG.md` lines), `scripts/`, `tools/`, `.claude/`, `netlify.toml`
+or its own schedule, outside the few files a loop fix may touch (`APPROVAL.md`, "Loop fixes"). Push to main.
+Merge a pull request it didn't open, more than one batch and one loop fix a run, or any Tier B batch. If one
+of those files looks wrong and a loop fix can't mend it, the run says so in its pull request and its summary.

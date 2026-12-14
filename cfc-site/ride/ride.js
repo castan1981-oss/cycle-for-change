@@ -1,7 +1,9 @@
 /* /ride/ — the ride check-in (Oct 9, 2026).
    Find the ride (location or name), check in with one tap, report a change, add photos or a clip,
-   leave a review. Everything goes to Netlify Forms and reaches Robert as a GitHub issue
-   (tools/checkins-pull.js, tools/reviews-pull.js). Nothing here writes to the site.
+   leave a review. Check-ins go to Netlify Forms; one that needs a look also goes to the private inbox only Robert reads
+   (/api/inbox; Dec 13, 2026, form privacy Phase 1), never an issue. A review
+   goes to /api/review, the private queue only Robert reads (Dec 13, 2026; Cadence's Ruling 010-A). Nothing here
+   writes to the site.
      /ride/            find my ride
      /ride/?r=<slug>   a ride's own code (a sticker at the start)
    Location is used once to find rides and never sent; a check-in carries only how far from the start
@@ -323,11 +325,31 @@
     }
     return fetch("/", { method: "POST", headers: headers, body: body }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
+  // Dec 13, 2026 (form privacy Phase 1): a check-in that needs a look ("something changed", or photos) also goes, as
+  // words only, to the private inbox Robert reads on /dashboard/ (/api/inbox). Both copies carry one random id, so they
+  // land as one entry. The photos and the clip stay in Netlify Forms; a plain yes stays there alone.
+  function newId(p) {
+    var a = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256);
+    return p + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
   function checkin(status, what, note, files) {
-    return postForm("ride-checkin", {
+    var f = {
       ride: cur.slug, status: status, what: what || "", note: note || "", at: stamp(),
-      page: location.pathname + (scanned ? "?r=" + cur.slug : "") + " · " + nearText()
-    }, files);
+      page: location.pathname + (scanned ? "?r=" + cur.slug : "") + " · " + nearText(), ci_id: newId("ci")
+    };
+    return postForm("ride-checkin", f, files).then(function (r) {
+      if (status !== "rolling") {
+        var photos = 0, clip = false;
+        (files || []).forEach(function (x) { if (/^photo/.test(x.field)) photos++; else if (x.field === "video") clip = true; });
+        try {
+          fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", keepalive: true,
+            body: JSON.stringify({ kind: "checkin", id: f.ci_id, ride: f.ride, status: status, what: f.what, note: f.note, at: f.at, page: f.page,
+              photos: photos, clip: clip, "bot-field": "" }) }).catch(function () {});
+        } catch (_) { /* Netlify has it; the form hook and the hourly pull take it in */ }
+      }
+      return r;
+    });
   }
   function busy(btn, on, text) {
     if (!btn) return;
@@ -380,10 +402,9 @@
       return;
     }
 
-    if (t.hasAttribute("data-again") || t.hasAttribute("data-pace")) {
-      var attr = t.hasAttribute("data-again") ? "data-again" : "data-pace";
-      var on = t.getAttribute("aria-pressed") !== "true";
-      $$("[" + attr + "]").forEach(function (c) { c.setAttribute("aria-pressed", c === t && on ? "true" : "false"); });
+    if (t.hasAttribute("data-q") && t.hasAttribute("data-v")) {   // one answer per question (Dec 13, 2026: the four taps; the search box carries data-q too)
+      var q = t.getAttribute("data-q");
+      $$('[data-q="' + q + '"]').forEach(function (c) { c.setAttribute("aria-pressed", c === t ? "true" : "false"); });
       return;
     }
 
@@ -505,30 +526,29 @@
   }
 
   /* —— review —— */
-  var rvForm = $("[data-review]"), rvWords = $("#rv-words"), rvCount = $("[data-count]");
-  $("#rv-name").value = get("cfc-name", "");
-  $("#rv-from").value = get("cfc-from", "");
-  rvWords.addEventListener("input", function () {
-    var n = rvWords.value.trim().length;
-    rvCount.textContent = n < 20 ? (20 - n) + " more characters, at least." : n + " / 600";
-  });
+  /* Dec 13, 2026: the same four taps and optional line as /review/, sent to the same private queue (/api/review), no name. */
+  var rvForm = $("[data-review]"), rvWords = $("#rv-words");
+  var QS = ["pace", "regroup", "welcome", "again"];
   rvForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("[data-rev-err]"), btn = rvForm.querySelector("button[type=submit]");
     err.textContent = "";
-    var again = $('[data-again][aria-pressed="true"]'), pace = $('[data-pace][aria-pressed="true"]');
-    var words = rvWords.value.trim(), name = $("#rv-name").value.trim(), from = $("#rv-from").value.trim();
-    if (!again) { err.textContent = "Would you ride it again? Tap yes or no."; $("[data-again]").focus(); return; }
-    if (words.length < 20) { err.textContent = "A little more, please. At least 20 characters."; rvWords.focus(); return; }
-    if (!name) { err.textContent = "Your first name, please."; $("#rv-name").focus(); return; }
-    put("cfc-name", name); put("cfc-from", from);
+    var picked = {}, missing = [];
+    QS.forEach(function (q) { var on = $('[data-q="' + q + '"][aria-pressed="true"]'); if (on) picked[q] = on.getAttribute("data-v"); else missing.push(q); });
+    if (missing.length) {
+      err.textContent = missing.length === 1 ? "One question still needs a tap." : missing.length + " questions still need a tap.";
+      $('[data-q="' + missing[0] + '"]').focus();
+      return;
+    }
     busy(btn, true);
-    postForm("ride-review", { ride: cur.slug, again: again.getAttribute("data-again"), pace: pace ? pace.getAttribute("data-pace") : "", words: words, name: name, from: from, email: "" })
+    fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+      body: JSON.stringify({ v: "2", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, welcome: picked.welcome, again: picked.again, words: rvWords.value.trim(), "bot-field": "" }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
       .then(function () {
         busy(btn, false);
-        rvWords.value = ""; rvCount.textContent = "At least 20 characters.";
-        $$("[data-again],[data-pace]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-        endScreen("Thanks, " + name + ".", "Robert reads every review. Yours goes on the ride page once he has.");
+        rvWords.value = "";
+        $$("[data-q]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        endScreen("Thanks.", "Robert reads every review, and nobody else sees it until he does. Yours goes on the ride page once he’s posted it.");
       })
       .catch(function () { busy(btn, false); err.textContent = "That didn’t go through. Check your signal and tap again. Your words are still here."; });
   });

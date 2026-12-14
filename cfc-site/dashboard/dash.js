@@ -5,7 +5,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var view = $("dView"), say = $("dSay");
-  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, items: null, master: null, prs: null, files: {}, urls: [], tab: "fresh" };
+  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, reviews: 0, oks: 0, items: null, master: null, prs: null, picks: null, files: {}, urls: [], tab: "fresh" };
   var REPO = "castan1981-oss/cycle-for-change";
 
   function el(tag, attrs, kids) {
@@ -34,7 +34,7 @@
   function start() {
     return api({ op: "home" }).then(function (j) {
       if (!j.ok) { door(true); if (j.status === 403) signSay("This sign-in is for Training only."); return; }
-      S.blocks = j.blocks || []; S.made = j.made; S.masterAt = j.master && j.master.t;
+      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.oks = j.oks || 0; S.inbox = j.inbox || 0; S.masterAt = j.master && j.master.t;
       door(false); route();
     }).catch(function () { door(true); signSay("Couldn't reach the site. Try again."); });
   }
@@ -75,7 +75,7 @@
     S.blocks.forEach(function (b) {
       var n = null;
       if (b.view === "made") n = el("span", { class: "d-block-n" }, [String(S.made.fresh), el("small", { text: "not posted yet" })]);
-      else if (b.view === "approval") { var w = S.made.waiting + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
+      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + S.oks + S.inbox + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
       else n = el("span", { class: "d-block-n" });
       grid.appendChild(el("a", { class: "d-block", href: "#/b/" + b.id }, [n, el("div", {}, [el("b", { text: b.name }), b.line ? el("span", { text: b.line }) : null])]));
     });
@@ -254,8 +254,244 @@
         return S.prs;
       }).catch(function () { return null; });
   }
+  // ---- rider reviews (Dec 13, 2026; Cadence's Ruling 010-A) ----
+  // The private queue: nothing a rider sends is public until he taps Post it here (or in the review email).
+  // The ride's name comes from the public list the review page uses; the review itself only from /api/dash.
+  var ANS = {
+    ride: [["pace", "Was the pace as advertised?", { right: "Yes", harder: "Faster", easier: "Slower", unposted: "Not posted" }],
+      ["regroup", "Did the group regroup?", { yes: "Yes", sometimes: "Sometimes", no: "No", na: "N/A" }],
+      ["welcome", "Did you feel welcome?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["again", "Would you go back?", { yes: "Yes", maybe: "Maybe", no: "No" }]],
+    event: [["course", "Was the course as described?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["run", "Was the event well organized?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["welcome", "Did you feel welcome?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["again", "Would you do it again?", { yes: "Yes", maybe: "Maybe", no: "No" }]]
+  };
+  function picks() {
+    if (S.picks) return Promise.resolve(S.picks);
+    return fetch("/review/picks.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var m = { ride: {}, event: {} };
+      (j.rides || []).forEach(function (r) { m.ride[r[0]] = { name: r[1], place: r[2] || "", href: "/rides/" + r[0] + "/" }; });
+      (j.events || []).forEach(function (e) { m.event[e[0]] = { name: e[1], place: e[2] || "", href: e[4] || "/events/2027/all/" }; });
+      S.picks = m; return m;
+    }).catch(function () { S.picks = { ride: {}, event: {} }; return S.picks; });
+  }
+  // Dec 13, 2026: with no GitHub key in Netlify, the site's own job puts approved reviews up (GitHub runs it two or
+  // three times a day). The job's page on GitHub has a Run workflow button for sooner.
+  var LATER = "Approved. It goes on the site within a day.";
+  var SOONER = "https://github.com/" + REPO + "/actions/workflows/ride-reviews.yml";
+  function later() {
+    return el("p", { class: "d-rv-state" }, [document.createTextNode(LATER + " "), el("a", { href: SOONER, target: "_blank", rel: "noopener", text: "Sooner: Run workflow on GitHub" })]);
+  }
+  function reviewCard(it, names, instant) {
+    var rv = it.review, kind = rv.kind === "event" ? "event" : "ride", li = el("li", { class: "d-rv" });
+    var t = rv.slug ? (names[kind][rv.slug] || null) : null;
+    var what = t ? el("a", { href: t.href, target: "_blank", rel: "noopener", text: t.name }) : el("span", { text: rv.slug ? rv.slug : "Typed: “" + (rv.said || "") + "”" });
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event" : "Group ride", t && t.place].filter(Boolean).join(" · ") })]));
+    if (rv.v === 2) {
+      var dl = el("dl", { class: "d-rv-ans" });
+      ANS[kind].forEach(function (q) { dl.appendChild(el("div", {}, [el("dt", { text: q[1] }), el("dd", { text: q[2][rv[q[0]]] || "—" })])); });
+      li.appendChild(dl);
+    } else {
+      li.appendChild(el("p", { class: "d-small", text: (rv.again === "yes" ? "Would ride it again" : "Wouldn't ride it again") + (rv.pace ? " · pace " + rv.pace : "") }));
+    }
+    li.appendChild(rv.words ? el("p", { class: "d-rv-words", text: "“" + rv.words + "”" }) : el("p", { class: "d-small", text: "No line, just the answers." }));
+    li.appendChild(el("p", { class: "d-small", text: (rv.v === 2 ? "Anonymous" : "Named on the old form: " + (rv.name || "") + (rv.from ? ", " + rv.from : "")) + " · came in " + day(it.at) }));
+    (it.flags || []).forEach(function (f) { li.appendChild(el("p", { class: "d-rv-flag", text: f })); });
+    if (it.state === "ok" && !instant) { li.appendChild(later()); return li; }
+    if (it.state === "ok") li.appendChild(el("p", { class: "d-rv-state", text: "Approved, but GitHub didn’t take it. Tap Post it again." }));
+    var slugIn = null;
+    if (!rv.slug) {
+      slugIn = el("input", { class: "d-field", id: "rvs-" + it.id, type: "url", inputmode: "url", placeholder: "Paste the " + (kind === "event" ? "race's" : "ride's") + " page address" });
+      li.appendChild(el("div", { class: "d-acts" }, [el("label", { class: "d-lab", for: "rvs-" + it.id, text: "Which " + (kind === "event" ? "race or event" : "ride") + " is it? Its page address" }), slugIn]));
+    }
+    var post = el("button", { type: "button", class: "d-btn d-btn--ink", text: "Post it" });
+    var drop = el("button", { type: "button", class: "d-btn", text: "Drop it" });
+    var armed = null;
+    post.addEventListener("click", function () {
+      if (slugIn && !slugIn.value.trim()) { tell("Paste the page address first.", true); slugIn.focus(); return; }
+      post.disabled = drop.disabled = true;
+      api({ op: "review-post", id: it.id, slug: slugIn ? slugIn.value : undefined }).then(function (j) {
+        if (!j.ok) { post.disabled = drop.disabled = false; tell(j.error === "slug" ? "That address isn't a ride or race page." : "That didn't post. Try again.", true); return; }
+        if (j.state !== "posted" && instant) { post.disabled = drop.disabled = false; tell("GitHub didn’t take it just now. Tap Post it again in a minute.", true); return; }
+        S.reviews = Math.max(0, S.reviews - 1);
+        tell(j.state === "posted" ? "Posted. It's on the page once the site finishes deploying." : LATER);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [j.state === "posted" ? el("p", { class: "d-rv-state", text: "Posted." }) : later()]));
+      }).catch(function () { post.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
+    });
+    drop.addEventListener("click", function () {
+      if (!armed) { drop.textContent = "Tap again to drop"; armed = setTimeout(function () { drop.textContent = "Drop it"; armed = null; }, 4000); return; }
+      clearTimeout(armed); armed = null;
+      post.disabled = drop.disabled = true;
+      api({ op: "review-drop", id: it.id }).then(function (j) {
+        if (!j.ok) { post.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("That didn't drop. Try again.", true); return; }
+        S.reviews = Math.max(0, S.reviews - 1);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: "Dropped. It won't go up." })]));
+      }).catch(function () { post.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("Couldn't reach the site. Try again.", true); });
+    });
+    li.appendChild(el("div", { class: "d-two d-rv-go" }, [post, drop]));
+    return li;
+  }
+  function reviews(box) {
+    box.appendChild(el("h2", { class: "d-group", text: "Rider reviews" }));
+    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "Only you see these. Nothing a rider sends shows anywhere until you post it." }));
+    Promise.all([api({ op: "reviews-list" }), picks()]).then(function (r) {
+      var j = r[0], names = r[1];
+      if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); return; }
+      S.reviews = j.items.filter(function (it) { return it.state !== "ok"; }).length;
+      if (!j.items.length) { box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." })); return; }
+      var ul = el("ul", { class: "d-rows d-rv-list" });
+      j.items.forEach(function (it) { ul.appendChild(reviewCard(it, names, j.instant)); });
+      box.appendChild(ul);
+    }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); });
+  }
+
+  // ---- video OKs from /cyclefor/ (Dec 13, 2026; form privacy Phase 3) ----
+  // The private queue: what he needs to match a clip to a person. The record and the clip stay in Netlify Forms.
+  function okCard(it, forms) {
+    var li = el("li", { class: "d-rv" });
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", { text: it.name + " cycles for " + it.answer }),
+      el("small", { text: ["Video OK", it.release, "came in " + day(it.at)].join(" · ") })]));
+    var facts = el("dl", { class: "d-rv-ans" });
+    var row = function (k, v) { facts.appendChild(el("div", {}, [el("dt", { text: k }), el("dd", {}, [v])])); };
+    row("Instagram", it.instagram ? el("a", { href: "https://www.instagram.com/" + encodeURIComponent(it.instagram) + "/", target: "_blank", rel: "noopener", text: "@" + it.instagram }) : document.createTextNode("Not given"));
+    row("Their post", it.post ? el("a", { href: it.post, target: "_blank", rel: "noopener", text: "Open it" }) : document.createTextNode("Not given"));
+    row("Clip", it.clip ? el("a", { href: forms, target: "_blank", rel: "noopener", text: "Sent. In Netlify Forms" }) : document.createTextNode("On their Instagram"));
+    row("The three boxes", document.createTextNode("All ticked"));
+    li.appendChild(facts);
+    li.appendChild(el("p", { class: "d-small", text: "Before you use it: the clip is theirs, everyone in it looks 18 or older, and nobody else you can recognize is in it unless they're fine with it. A take-back by DM: within 7 days, delete our posts with it, take it off the site, stop any boost." }));
+    if (it.state === "cleared") { li.appendChild(el("p", { class: "d-rv-state", text: "Cleared " + day(it.clearedAt) + "." })); return li; }
+    var clear = el("button", { type: "button", class: "d-btn d-btn--ink", text: "Cleared" });
+    var drop = el("button", { type: "button", class: "d-btn", text: "Drop it" });
+    var armed = null;
+    clear.addEventListener("click", function () {
+      clear.disabled = drop.disabled = true;
+      api({ op: "ok-clear", id: it.id }).then(function (j) {
+        if (!j.ok) { clear.disabled = drop.disabled = false; tell("That didn't save. Try again.", true); return; }
+        S.oks = Math.max(0, S.oks - 1);
+        li.replaceWith(okCard(j.item, forms));
+      }).catch(function () { clear.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
+    });
+    drop.addEventListener("click", function () {
+      if (!armed) { drop.textContent = "Tap again to drop"; armed = setTimeout(function () { drop.textContent = "Drop it"; armed = null; }, 4000); return; }
+      clearTimeout(armed); armed = null;
+      clear.disabled = drop.disabled = true;
+      api({ op: "ok-drop", id: it.id }).then(function (j) {
+        if (!j.ok) { clear.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("That didn't drop. Try again.", true); return; }
+        S.oks = Math.max(0, S.oks - 1);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: "Dropped. Off your list; the record stays in Netlify." })]));
+      }).catch(function () { clear.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("Couldn't reach the site. Try again.", true); });
+    });
+    li.appendChild(el("div", { class: "d-two d-rv-go" }, [clear, drop]));
+    return li;
+  }
+  function oks(box) {
+    box.appendChild(el("h2", { class: "d-group", text: "Video OKs" }));
+    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "From What do you cycle for. Only you see these." }));
+    api({ op: "oks-list" }).then(function (j) {
+      if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the OKs." })); return; }
+      var open = j.items.filter(function (it) { return it.state === "new"; }), done = j.items.filter(function (it) { return it.state === "cleared"; });
+      S.oks = open.length;
+      if (!open.length) box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." }));
+      else { var ul = el("ul", { class: "d-rows d-rv-list" }); open.forEach(function (it) { ul.appendChild(okCard(it, j.forms)); }); box.appendChild(ul); }
+      if (done.length) {
+        var det = el("details", { class: "d-fold" }, [el("summary", { text: "Cleared (" + done.length + ")" })]);
+        var ul2 = el("ul", { class: "d-rows d-rv-list" }); done.slice().reverse().forEach(function (it) { ul2.appendChild(okCard(it, j.forms)); });
+        det.appendChild(ul2); box.appendChild(det);
+      }
+    }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the OKs." })); });
+  }
+
+  // ---- check-ins and routes (Dec 13, 2026; form privacy Phases 1 and 2) ----
+  // The private inbox: what he needs to act on each one. The record, photos, clip, route file and email stay in Netlify Forms.
+  var DROPS = { drop: "They ride back alone", regroup: "We wait at a regroup", "no-drop": "Nobody gets left" };
+  function inboxCard(it, names, forms) {
+    var li = el("li", { class: "d-rv" }), t = names.ride[it.ride] || null;
+    var ride = t ? el("a", { href: t.href, target: "_blank", rel: "noopener", text: t.name }) : el("a", { href: "/rides/" + it.ride + "/", target: "_blank", rel: "noopener", text: it.ride });
+    var facts = el("dl", { class: "d-rv-ans" });
+    var row = function (k, v) { facts.appendChild(el("div", {}, [el("dt", { text: k }), el("dd", {}, [typeof v === "string" ? document.createTextNode(v) : v])])); };
+    var inForms = function (text) { return el("a", { href: forms, target: "_blank", rel: "noopener", text: text }); };
+    if (it.kind === "checkin") {
+      li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [ride]),
+        el("small", { text: [it.status === "changed" ? "Check-in: something changed" : "Check-in: photos", t && t.place, "came in " + day(it.at)].filter(Boolean).join(" · ") })]));
+      if (it.when) row("When", it.when);
+      row("Where", it.near === "no location" ? "No location" : it.near.charAt(0).toUpperCase() + it.near.slice(1));
+      row("How", it.via === "code" ? "Scanned the ride’s code" : "Found it on the check-in page");
+      if (it.status === "changed") row("What changed", it.what || "Something");
+      if (it.photos || it.clip) row("Sent", inForms([it.photos ? it.photos + (it.photos === 1 ? " photo" : " photos") : "", it.clip ? "a clip" : ""].filter(Boolean).join(" and ") + ". In Netlify Forms"));
+      li.appendChild(facts);
+      if (it.status === "changed") li.appendChild(it.note ? el("p", { class: "d-rv-words", text: "“" + it.note + "”" }) : el("p", { class: "d-small", text: "No note." }));
+      li.appendChild(el("p", { class: "d-small", text: it.status === "changed"
+        ? "One rider’s word never changes the page on its own. If it’s right, ask Claude to check the ride."
+        : "Nothing goes on the site from here. Anyone you can recognize in them needs to have said OK." }));
+    } else {
+      li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [ride]),
+        el("small", { text: ["Route from " + it.name + (it.role ? ", " + it.role : ""), "came in " + day(it.at)].join(" · ") })]));
+      row("File", it.file ? inForms(it.file.name + (it.file.kb ? " (" + it.file.kb + " KB)" : "") + ". In Netlify Forms") : "None");
+      row("Link", it.link ? el("a", { href: it.link, target: "_blank", rel: "noopener", text: "Open it" }) : it.other ? inForms("A link to another site. In Netlify Forms") : "None");
+      if (it.pace) row("Pace on the flats", it.pace[0] === it.pace[1] ? it.pace[0] + " mph" : it.pace[0] + "–" + it.pace[1] + " mph");
+      if (DROPS[it.drop]) row("If someone comes off", DROPS[it.drop]);
+      if (it.regroup) row("Regroup", it.regroup);
+      if (it.weekly) row("This route is", it.weekly === "once" ? "Just for the next ride" : "The route every time");
+      li.appendChild(facts);
+      li.appendChild(el("p", { class: "d-small", text: "To put it up, tell Claude: put up the route for " + (t ? t.name : it.ride) + ". It goes on the page with " + it.name + " credited." }));
+    }
+    if (it.state === "done") { li.appendChild(el("p", { class: "d-rv-state", text: "Done " + day(it.doneAt) + "." })); return li; }
+    var done = el("button", { type: "button", class: "d-btn d-btn--ink", text: "Done" });
+    var drop = el("button", { type: "button", class: "d-btn", text: "Drop it" });
+    var armed = null;
+    done.addEventListener("click", function () {
+      done.disabled = drop.disabled = true;
+      api({ op: "inbox-done", kind: it.kind, id: it.id }).then(function (j) {
+        if (!j.ok) { done.disabled = drop.disabled = false; tell("That didn't save. Try again.", true); return; }
+        S.inbox = Math.max(0, S.inbox - 1);
+        li.replaceWith(inboxCard(j.item, names, forms));
+      }).catch(function () { done.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
+    });
+    drop.addEventListener("click", function () {
+      if (!armed) { drop.textContent = "Tap again to drop"; armed = setTimeout(function () { drop.textContent = "Drop it"; armed = null; }, 4000); return; }
+      clearTimeout(armed); armed = null;
+      done.disabled = drop.disabled = true;
+      api({ op: "inbox-drop", kind: it.kind, id: it.id }).then(function (j) {
+        if (!j.ok) { done.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("That didn't drop. Try again.", true); return; }
+        S.inbox = Math.max(0, S.inbox - 1);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: "Dropped. Off your list; the record stays in Netlify." })]));
+      }).catch(function () { done.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("Couldn't reach the site. Try again.", true); });
+    });
+    li.appendChild(el("div", { class: "d-two d-rv-go" }, [done, drop]));
+    return li;
+  }
+  function inbox(cBox, rBox) {
+    cBox.appendChild(el("h2", { class: "d-group", text: "Check-ins" }));
+    cBox.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "From the check-in at a ride: something changed, or photos. Only you see these." }));
+    rBox.appendChild(el("h2", { class: "d-group", text: "Routes" }));
+    rBox.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "Sent by the people who run a ride. Only you see these." }));
+    Promise.all([api({ op: "inbox-list" }), picks()]).then(function (r) {
+      var j = r[0], names = r[1];
+      if (!j.ok) { cBox.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the check-ins." })); rBox.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the routes." })); return; }
+      var open = 0;
+      [[cBox, j.checkin || [], "Done"], [rBox, j.route || [], "Done"]].forEach(function (g) {
+        var box = g[0], items = g[1];
+        var now = items.filter(function (it) { return it.state === "new"; }), old = items.filter(function (it) { return it.state === "done"; });
+        open += now.length;
+        if (!now.length) box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." }));
+        else { var ul = el("ul", { class: "d-rows d-rv-list" }); now.forEach(function (it) { ul.appendChild(inboxCard(it, names, j.forms)); }); box.appendChild(ul); }
+        if (old.length) {
+          var det = el("details", { class: "d-fold" }, [el("summary", { text: g[2] + " (" + old.length + ")" })]);
+          var ul2 = el("ul", { class: "d-rows d-rv-list" }); old.slice().reverse().forEach(function (it) { ul2.appendChild(inboxCard(it, names, j.forms)); });
+          det.appendChild(ul2); box.appendChild(det);
+        }
+      });
+      S.inbox = open;
+    }).catch(function () { cBox.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the check-ins." })); });
+  }
+
   function approval() {
-    var a = el("div"), b = el("div"); view.appendChild(a); view.appendChild(b);
+    var r = el("div"), o = el("div"), ci = el("div"), ro = el("div"), a = el("div"), b = el("div");
+    [r, o, ci, ro, a, b].forEach(function (x) { view.appendChild(x); });
+    reviews(r);
+    oks(o);
+    inbox(ci, ro);
     a.appendChild(el("h2", { class: "d-group", text: "Things Claude made" }));
     loadItems(true).then(function (items) {
       var list = items.filter(function (it) { return it.ask && it.ok === null; });

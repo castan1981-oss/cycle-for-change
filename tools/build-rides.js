@@ -2291,7 +2291,7 @@ function readRow(r) {
 }
 // ---------- Oct 8, 2026: footage from the ride, and rider reviews ----------
 // data/ride-films.json: { slug: [{ src, poster, width, height, seconds, caption, alt, added }] } — the first one shows.
-// data/ride-reviews.json: approved reviews only (tools/reviews-post.js writes it when Robert labels the issue "post").
+// data/ride-reviews.json: approved reviews only (written when Robert taps Post it on /dashboard/; lib/review-queue.js).
 const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { return fallback; } };
 const FILMS = readJson(FILMS_FILE, {});
 let REVIEWS_BY = null;
@@ -2300,6 +2300,7 @@ function reviewsFor(slug, rides) {
     const slugs = new Set((rides || []).map((x) => x.slug));
     REVIEWS_BY = new Map();
     for (const raw of readJson(REVIEWS_FILE, [])) {
+      if (raw && raw.v === 2 && raw.kind === "event") continue;   // a race from /review: it shows on /review, not a ride page
       const rv = RV.valid(raw, slugs);
       if (!rv) { console.warn(`WARNING data/ride-reviews.json: skipped a review that doesn't pass the rules (${raw && raw.id})`); continue; }
       if (!REVIEWS_BY.has(rv.slug)) REVIEWS_BY.set(rv.slug, []);
@@ -2495,46 +2496,26 @@ function howWeRideBlock(r) {
     </section>`;
 }
 
+// Dec 13, 2026: a review from /review (v 2) has no name and may have no line; its tags are its four answers
+// Ruling 010-A: a review from the old form (v 1) carries the rider's first name and says "Signed"; one from /review/ or
+// the check-in (v 2) says "Anonymous". The note under the list says why, when the list has a signed one.
+const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous.";
 function reviewItem(rv) {
-  const tags = [rv.again === "yes" ? "Would ride it again" : "Wouldn’t ride it again", rv.pace ? RV.PACE_TAG[rv.pace] : null].filter(Boolean);
+  const tags = RV.tagsOf(rv);
   return `<li class="gr-rev">
-            <blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
-            <p class="gr-rev-by"><b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""} <span>${esc(monthOf(rv.date))}</span></p>
+            ${rv.words ? `<blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
+            ` : ""}<p class="gr-rev-by">${rv.v === 2 ? "<b>A rider</b>" : `<b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${rv.v === 2 ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
             <ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           </li>`;
 }
-// One review form per ride page, so its ids don't need a counter. (Until Oct 24, 2026 they were numbered in build
-// order, so every rebuild rewrote ~1,400 pages and a re-check PR touched 1,134 files.)
+// Dec 13, 2026: one review form for the whole site (Robert: "Yes merge"). "Review this ride" opens cycleforchange.org/review
+// with this ride picked: the four taps and a line, no name, the Netlify form "review" (tools/lib/reviews.js, v 2). The
+// ride page's own form (again, pace, 20 words, first name) is gone; the reviews it brought in still show. A link to #review
+// (the TSR boost graphic's QR, /shopride) lands here and /rides/ride.js sends it on to the form.
 function reviewForm(r) {
-  const id = (k) => `rv-${k}`;
-  const pick = (name, list, required) => list.map(([v, t], i) => `<label><input type="radio" name="${name}" value="${v}"${required && i === 0 ? " required" : ""}><span>${esc(t)}</span></label>`).join("");
   return `
-        <details class="gr-rev-write" id="review">
-          <summary class="btn btn--ghost gr-rev-open">Review this ride</summary>
-          <form class="gr-rev-form" name="ride-review" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-review>
-            <input type="hidden" name="form-name" value="ride-review">
-            <input type="hidden" name="ride" value="${attr(r.slug)}">
-            <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <fieldset class="gr-rev-pick">
-              <legend>Would you ride it again?</legend>
-              ${pick("again", [["yes", "Yes"], ["no", "Not for me"]], true)}
-            </fieldset>
-            <fieldset class="gr-rev-pick">
-              <legend>The pace <small>(optional)</small></legend>
-              ${pick("pace", [["easier", "Easier than it says"], ["right", "About right"], ["harder", "Harder than it says"]], false)}
-            </fieldset>
-            <label class="gr-rev-lab" for="${id("words")}">How did it go? <small>Who you rode with, how they treat someone new, what a first-timer should know.</small></label>
-            <textarea class="field" id="${id("words")}" name="words" rows="4" minlength="${RV.MIN_WORDS}" maxlength="${RV.MAX_WORDS}" required></textarea>
-            <div class="gr-rev-two">
-              <div><label class="gr-rev-lab" for="${id("name")}">First name</label><input class="field" id="${id("name")}" name="name" maxlength="30" autocomplete="given-name" required></div>
-              <div><label class="gr-rev-lab" for="${id("from")}">Where you ride from <small>(optional)</small></label><input class="field" id="${id("from")}" name="from" maxlength="40" autocomplete="address-level2"></div>
-            </div>
-            <label class="gr-rev-lab" for="${id("email")}">Email <small>(optional) Only if you want a reply. Never shown.</small></label>
-            <input class="field" id="${id("email")}" type="email" name="email" autocomplete="email">
-            <p class="gr-rev-note">We read every review before it goes up. First name only. Links come out.</p>
-            <div class="gr-rev-go"><button type="submit" class="btn btn--ink">Send it</button><p class="gr-rev-ok" role="status" hidden></p></div>
-          </form>
-        </details>`;
+        <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=${attr(encodeURIComponent(r.slug))}" data-review-go>Review this ride</a></p>
+        <p class="gr-rev-note">Four taps and a line. No name. Only Robert sees it until he posts it.</p>`;
 }
 function reviewsBlock(r, list, listed) {
   if (!list.length && !listed) return "";
@@ -2555,7 +2536,8 @@ function reviewsBlock(r, list, listed) {
         </ol>` : `<p class="gr-rev-none">No reviews yet. Rode it? Tell the next rider how it went.</p>`}
         ${rest.length ? `<details class="gr-rev-more"><summary>All ${s.n} reviews</summary><ol class="gr-rev-list">
           ${rest.map(reviewItem).join("\n          ")}
-        </ol></details>` : ""}
+        </ol></details>` : ""}${list.some((rv) => rv.v !== 2) ? `
+        <p class="gr-rev-note gr-rev-signed">${SIGNED_NOTE}</p>` : ""}
         ${listed ? reviewForm(r) : ""}
       </section>`;
 }
@@ -2714,7 +2696,8 @@ function routeBlock(r, rt, listed) {
     </section>`;
 }
 // Oct 9, 2026: the people who run a ride send its route here (Netlify form "ride-route", a file upload).
-// tools/routes-pull.js turns each one into a GitHub issue labelled "route"; nothing shows until Robert has read it.
+// Dec 13, 2026 (form privacy Phase 2): each one goes into the private inbox Robert reads on /dashboard/ (lib/inbox.js),
+// never a public issue; the file and the sender's email stay in Netlify Forms. Nothing shows until he has read it.
 
 function routeSend(r, rt) {
   const id = (k) => `rt-${k}`; // one route form per page; stable ids, no build-order counter
@@ -2726,6 +2709,7 @@ function routeSend(r, rt) {
         <form class="gr-rev-form" name="ride-route" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-route-send>
           <input type="hidden" name="form-name" value="ride-route">
           <input type="hidden" name="ride" value="${attr(r.slug)}">
+          <input type="hidden" name="route_id" value="">
           <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p class="gr-rev-note">For the people who run ${esc(r.name)}. Drop in the file and a couple of numbers. Robert reads every route before it goes up, credits you on the page and links back.</p>
           <label class="gr-rev-lab" for="${id("file")}">Route file <small>GPX, FIT or TCX</small></label>
@@ -2846,7 +2830,8 @@ function ridePage(r, all, hubFor, hubs) {
 
   // nearby: only rides that are on the lists; km outside the US
   const nearby = all.filter((o) => o.slug !== r.slug).map((o) => ({ o, d: miles(r, o) })).sort((a, b) => a.d - b.d).slice(0, 4);
-  const nearText = (d, o) => (d < 0.5 ? "same start" : isUS(r) ? `${Math.round(d)} mi` : `${Math.round(d * 1.609344)} km`);
+  // a city-level pin is not a start: no "same start" and no distance when either ride has one (Dec 13, 2026, lesson L15)
+  const nearText = (d, o) => (r.geo_precision === "city" || o.geo_precision === "city" ? "" : d < 0.5 ? "same start" : isUS(r) ? `${Math.round(d)} mi` : `${Math.round(d * 1.609344)} km`);
 
   const facts = [
     ["When", dp && tm ? `${dp}, ${tm}${isUS(r) ? "" : " local time"}` : r.schedule, onBreak(r) ? `On its seasonal break now.${back ? " " + back.long : ""}` : laterText && dp && tm ? [laterText, r.season_months ? `Season: ${r.season || "seasonal"}.` : null].filter(Boolean).join(" ") : r.season_months ? `Season: ${r.season || "seasonal"}` : r.season === "year-round" ? "Year-round" : (dp && tm && r.schedule && r.schedule !== `${dp}, ${tm}` ? r.schedule : null)],
@@ -3069,7 +3054,7 @@ ${BLOCKS.REPORT({ thing: "ride", name: r.name, kind: "changed", compact: true, i
 
   <nav class="related gr-related" id="nearby" aria-label="Nearby group rides">
     <h2>${listed ? "Nearby rides" : "Checked rides near here"}</h2>
-    ${nearby.map(({ o, d }) => `<a href="/rides/${o.slug}/">${esc(o.name)} <small>· ${esc(placeText(o))} · ${esc(kindLabel(o) || DISC_LABEL[o.discipline[0]] || o.discipline[0])} · ${nearText(d, o)}</small></a>`).join("\n    ")}
+    ${nearby.map(({ o, d }) => `<a href="/rides/${o.slug}/">${esc(o.name)} <small>· ${esc(placeText(o))} · ${esc(kindLabel(o) || DISC_LABEL[o.discipline[0]] || o.discipline[0])}${nearText(d, o) ? ` · ${nearText(d, o)}` : ""}</small></a>`).join("\n    ")}
     ${hub ? `<a href="${hub.path}">All rides near ${esc(hub.city)} →</a>` : ""}
     ${listed ? [...(hub ? [...tagsOf(r).map((t) => [TAG_SLUG[t], TAG_H1[t]]), ...r.discipline.map((d) => [DISC_SLUG[d], DISC_H1[d]])].filter(([s]) => s && LINKABLE.has(`${hub.path}${s}/`)).map(([s, h]) => `<a href="${hub.path}${s}/">${esc(h)} group rides in ${esc(hub.city)} →</a>`) : []), ...FACETS.filter((fc) => fc.pick(r) && LINKABLE.has(`${areaPath}${fc.slug}/`)).map((fc) => `<a href="${areaPath}${fc.slug}/">${esc(fc.h1)} in ${esc(areaText)} →</a>`)].join("\n    ") : ""}
     <a href="${areaPath}">All rides in ${esc(areaText)} →</a>
@@ -3079,7 +3064,7 @@ ${BLOCKS.REPORT({ thing: "ride", name: r.name, kind: "changed", compact: true, i
 ${CTA}
 </main>
 ` + foot(`
-<script src="/rides/ride.js?v=41" defer></script>${film || (listed && howFilmOf(r)) ? `
+<script src="/rides/ride.js?v=43" defer></script>${film || (listed && howFilmOf(r)) ? `
 <script src="/rides/film.js?v=1" defer></script>` : ""}${rt ? `
 <script src="/rides/route.js?v=1" defer></script>` : ""}`);
 }

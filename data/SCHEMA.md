@@ -349,9 +349,13 @@ The build fails on a ride that has a link, source or feed on a calendar's host a
 
 ## Rider reviews — `data/ride-reviews.json` (Oct 8, 2026)
 
-Approved reviews only, newest first, written by `tools/reviews-post.js` (never by hand):
-`{ id, slug, name, from|null, again: "yes"|"no", pace: "easier"|"right"|"harder"|null, words, date, posted }`.
-`id` is the Netlify submission id; `date` the day it was sent. Rules: `tools/lib/reviews.js`.
+Approved reviews only, newest first, never by hand: written when Robert taps Post it on `/dashboard/` (through the
+GitHub API, `netlify/functions/lib/review-queue.js`) or by the hourly `tools/reviews-pull.js`. Two shapes:
+- v 1, the ride pages' old form (until Dec 13, 2026), named:
+  `{ id, slug, name, from|null, again: "yes"|"no", pace: "easier"|"right"|"harder"|null, words, date, posted }`.
+- v 2, `/review/` and the check-in (Dec 13, 2026 on), anonymous:
+  `{ id, v: 2, kind: "ride"|"event", slug, <the four answers by kind>, words ("" when left blank), date, posted }`.
+`id` is the submission's id; `date` the day it was sent. Rules and the questions: `tools/lib/reviews.js`.
 
 ## Ride films — `data/ride-films.json` (Oct 8, 2026)
 

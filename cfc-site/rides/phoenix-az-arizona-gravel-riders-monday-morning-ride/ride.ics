@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:phoenix-az-arizona-gravel-riders-monday-morning-ride@cycleforchange.o
+ rg
+DTSTAMP:20261213T000000Z
+DTSTART;TZID=America/Phoenix:20261214T063000
+DTEND;TZID=America/Phoenix:20261214T083000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270512T235959Z
+SUMMARY:Monday Morning Ride — Phoenix\, AZ
+LOCATION:
+DESCRIPTION:Schedule: Every Monday\, 6:30 am since Nov 2\, 2026. The club
+  timed the change to the end of daylight saving time elsewhere in the US
+ \, which starts again on Mar 14\, 2027. Check the club's Strava page for
+  the time after that. Where the ride meets isn't on a public page.\nConf
+ irm with the host before you go.\nhttps://cycleforchange.org/rides/phoen
+ ix-az-arizona-gravel-riders-monday-morning-ride/
+URL:https://cycleforchange.org/rides/phoenix-az-arizona-gravel-riders-mon
+ day-morning-ride/
+END:VEVENT
+END:VCALENDAR

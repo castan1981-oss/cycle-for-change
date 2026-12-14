@@ -81,12 +81,17 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   the repo root (`netlify.toml` → `publish = "cfc-site"`). Anything outside `cfc-site/` is not
   served. The repo-root `index.html`, `guides/`, `logo.css` and the `cfc-mark-*` / `cfc-roundel-*`
   SVGs are an old unpublished tree; don't build there.
-- Netlify build command: `npm install && node tools/build-rides.js && node scripts/build-events.js && node
-  scripts/build-calendar.js` (events and calendar since Oct 21, 2026, so a passed event date clears itself). If any of
+- Netlify build command: `npm install && node scripts/build-opinion.js && node tools/build-rides.js && node scripts/build-events.js && node
+  scripts/build-calendar.js && node scripts/build-review.js` (events and calendar since Oct 21, 2026, so a passed event date clears
+  itself; the review page since Dec 13, 2026, so its ride list and its "From riders" list are the day's). If any of
   them fails, the deploy fails and the previous deploy stays live.
 - Functions in `netlify/functions/`: `strava` (behind `/api/strava`, the tally), `strava-webhook`,
   `strava-connect`, `strava-week`, `mileage`, `instagram`, `submission-created`, `deploy-succeeded` (IndexNow, §7), `rsvp`
-  (behind `/api/rsvp`, the Fruit Loop RSVP, §5). The retired
+  (behind `/api/rsvp`, the Fruit Loop RSVP, §5), `review-in` (behind `/api/review`, a rider review into the private
+  queue, §6), `ok-in` (behind `/api/ok`, a video OK into its private queue, §5), `inbox-in` (behind `/api/inbox`, a
+  check-in or a route into the private inbox, §6), `reviews-approved` (behind `/api/reviews/approved`, the reviews Robert
+  already said post, for the hourly job, §6), `review` (the review email's Post it /
+  Drop it), `training`, `dash`. The retired
   `votes` / `pledges` functions and the `/api/votes` redirect are being removed — don't call them,
   don't revive them, and never renew a Netlify token for them.
 
@@ -439,7 +444,7 @@ see how it goes", so B is the homepage for everyone and no split is running. `cf
 is written by **`node tools/home-b/build.js`** from `tools/home-b/page.html` (its own styles and script; no `/chrome.css`,
 `/home.css` or `/home.js`); the mark still comes from `scripts/mark-2027.js`. While `tools/home-b/LIVE` exists, `scripts/build-home.js` leaves
 `index.html` alone (delete that file, or pass `--version-a`, to go back to A; A's sheets and `/home.js` are untouched). Films `cfc-site/film/home-b-*-1.*` (the drone take as a 4.6 s loop, the dirt-road follow shot, the
-road cut without the three shots §10 flags in road-film-2, the group ride, the friends film), pictures
+road cut without the three shots §10 flags in road-film-2, the group ride; the friends film came off on Dec 13, 2026, Robert: no video with words in it, and its files stay in the repo unused), pictures
 `cfc-site/img/home-b/*-1.*` (jpg + webp + avif).
 - Where B differs from this file's rules, by his direction for this page: pink buttons and one pink room (§3 says the
   pink is only the blank); no place · month captions ("I dont like dates and location on the photos"); films play on
@@ -570,10 +575,17 @@ form is **the OK** that lets him use their clip in his reels, boosted posts and 
 - **The release wording is `data/releases/cyclefor-v2.md`** (Nov 19, 2026: the DM handle became @cyclefor_; v1 is what
   people agreed to before that and stays as it is). **Never edit either.** New wording = `cyclefor-v3.md` + the
   form's `release` value + the page text; the test (`tools/test/cyclefor.test.js`) keeps page and file identical.
-- Review: hourly, `tools/cyclefor-pull.js` (in `ride-reviews.yml`) opens one issue per complete OK, labelled
-  `release`: name, handle, answer, release version, time, a checklist. No email, no clip link (public repo); the
-  record and the clip stay in Netlify → Forms → cycle-for. Robert labels `cleared` to use it; closes to drop it.
-  Take-backs come by Instagram DM: within 7 days delete our posts with it, take it off the site, stop any boost.
+- **Review is private** (Dec 13, 2026; form privacy Phase 3 after Cadence's Ruling 010-B; until then each OK was meant
+  to become a public `release` issue, which never ran). An OK goes into a private queue (Netlify Blobs, store `oks`;
+  previews `oks-preview`; `netlify/functions/lib/ok-queue.js`) that Robert reads in **`/dashboard/` → Content approval →
+  Video OKs**: the name, the answer, the handle and post link, whether a clip came, the release version, the checklist,
+  **Cleared** or **Drop it** (Drop takes it off his list; the record stays in Netlify). Three ways in, one entry: the page
+  sends the words to `/api/ok` (`ok-in.js`) once Netlify takes the form, `submission-created.js` takes the same OK from the
+  form, both on the page's random `ok_id` (a hidden field in the form); `tools/cyclefor-pull.js` is the hourly backstop
+  for entries both missed (it needs the Netlify keys; counts-only log; never GitHub). Never the email, never the clip or
+  a link to it: the record and the clip stay in Netlify → Forms → cycle-for. Tests: `tools/test/ok-queue.test.js`,
+  `tools/test/cyclefor.test.js`. Take-backs come by Instagram DM: within 7 days delete our posts with it, take it off the
+  site, stop any boost.
 - Other people's faces in these clips are fine **with a cleared OK** (§10). Under 18: never.
 
 ### The Fruit Loop (`/fruitloop/`, Oct 23, 2026)
@@ -1140,22 +1152,74 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   tidied or recapped from Strava (§4, §10); people he names are his call. Now: TSR, Sat, Oct 10, 2026, his first one.
   A review (`data/ride-reviews.json`) is the short form, capped at 600 characters; a write-up is the long one.
 - **Reviews:** "Rider reviews" sits beside the film (or alone): counts, "would ride it again", the pace
-  most riders named, the newest three, the rest folded, and "Review this ride" (the Netlify form
-  `ride-review` — again yes/no, pace, words 20–600, first name, from, optional email). `#review` opens the
-  form; the tag at the top of the page links `#reviews` once there's one. `/shopride` → the shop ride's reviews.
-- **Nothing shows until Robert has read it.** Every hour `ride-reviews.yml` turns new reviews into GitHub
-  issues (label `post` publishes, close drops) — the path that always works. If Resend is set up in Netlify,
-  each review is also emailed to him (`netlify/functions/submission-created.js`, to `REVIEWS_EMAIL`, from
-  Resend's shared sender `onboarding@resend.dev` unless `REVIEWS_FROM` is set) with **Post it / Drop it**
-  buttons. They open `netlify/functions/review.js`: a confirm page (a GET never changes anything, since mail
-  apps pre-open links), then Post writes the review into `data/ride-reviews.json` on main through the GitHub
-  API → the deploy's rides build shows it. Links are signed (`REVIEWS_SECRET`, `lib/review-link.js`) and
-  carry the review, so nothing is stored in between; they last 60 days. Netlify env needed: `RESEND_API_KEY`,
-  `REVIEWS_EMAIL`, `REVIEWS_SECRET`, `GITHUB_TOKEN` (fine-grained, Contents read/write, this repo only).
-  Rules in `tools/lib/reviews.js` (tests: `tools/test/reviews.test.js`). Never edit a rider's words beyond
-  that, never write a review, never post one he hasn't approved. Emails stay in Netlify and his inbox.
+  most riders named, the newest three, the rest folded, and "Review this ride". **Since Dec 13, 2026 that button opens
+  `/review/?ride=<slug>`** (the one review form, below; Robert: "Yes merge"); a link to `#review` lands on the button and
+  `/rides/ride.js` sends it on. The ride page's own form (the Netlify form `ride-review`: again yes/no, pace, words
+  20–600, first name, from, optional email) is retired; the reviews it brought in keep their v 1 shape and still show.
+  The tag at the top of the page links `#reviews` once there's one. `/shopride` → the shop ride's reviews.
+- **Nothing shows until Robert has read it, and nothing unread is public** (Dec 13, 2026; Cadence's Ruling 010-A:
+  "Unmoderated submissions must not enter a publicly accessible GitHub issue queue." Until that day every review became
+  a public GitHub issue). A review goes from `/api/review` (`netlify/functions/review-in.js`) into **a private queue**:
+  Netlify Blobs, store `reviews` (deploy previews write to `reviews-preview`, which nothing publishes), rules in
+  `netlify/functions/lib/review-queue.js`. Robert reads it in **`/dashboard/` → Content approval → Rider reviews** (his
+  one sign-in; the coach's opens nothing there): the ride's name, the four answers, the line, the flags, **Post it** or
+  **Drop it** (a second tap to drop). Post writes the review into `data/ride-reviews.json` on main through the GitHub API
+  when `GITHUB_TOKEN` is set in Netlify (fine-grained, Contents read/write, this repo only; **none is set**, Robert,
+  Dec 13, 2026: "You do what is best"). Without it the review is marked approved, and the hourly `ride-reviews.yml`
+  (`tools/reviews-pull.js`) reads `/api/reviews/approved` (`reviews-approved.js`: approved reviews only, only what goes
+  on the page, never an unread one or a flag), re-checks each one, writes it and commits to main with the Action's own
+  token: no key anywhere. GitHub runs that job two or three times a day, so the dashboard says "within a day" and links
+  the job's Run workflow button for sooner. A review already in the file on main leaves the queue (`settle()`, read
+  from the public raw file). Drop deletes it; a posted one leaves the queue once it's in the file. The hourly job also takes
+  any entry of the two old Netlify review forms (`ride-review`, `review`) into the queue, once each, and its log prints
+  counts only (the log is public). **No review ever becomes an issue** (`ride-review-post.yml` and `tools/reviews-post.js`
+  are gone). If Resend is set up in Netlify, each review is also emailed to him (`lib/review-mail.js`, to
+  `REVIEWS_EMAIL`, from Resend's shared sender `onboarding@resend.dev` unless `REVIEWS_FROM` is set) with **Post it /
+  Drop it** buttons. They open `netlify/functions/review.js`: a confirm page (a GET never changes anything, since mail
+  apps pre-open links), then the same post (or drop) as the dashboard's. Links are signed (`REVIEWS_SECRET`,
+  `lib/review-link.js`) and carry the review; they last 60 days. A connection can send 12 reviews an hour (a one-way
+  code of its address and the hour, never kept with a review, cleared within hours); 500 unread is the cap.
+  Rules in `tools/lib/reviews.js` (tests: `tools/test/reviews.test.js`, `tools/test/review-queue.test.js`). Never edit a
+  rider's words beyond that, never write a review, never post one he hasn't approved. Never send review content to a
+  GitHub issue, a PR, a log or anything else public before he posts it.
 - The committed ride pages can lag `data/ride-reviews.json` until the next local rebuild; the deploy is
   what counts (Netlify runs `tools/build-rides.js` on every deploy).
+- **The review page, `/review/`** (Dec 13, 2026; Cadence's Directive 010 for Robert's "Would you ride with them again?"
+  carousel: "Riders helping riders find the right group ride or race. A community resource, not a review system for
+  Cycle for Change events."). `node scripts/build-review.js` writes `cfc-site/review/index.html`, `thanks/` (where the
+  form lands without the script, noindex) and `picks.json` (every listed ride from `live.json`, every 2027 calendar
+  event); `review.css` and `review.js` beside them are by hand (bump `V` in the script). The deploy runs it last.
+  Dark, the carousel's look: tar, big tight type, numbered steps, no cards, no pills. **The pink in three places only**
+  (Cadence's Ruling 010-A): the headline plate, the picked answer (lifted pink with a 3px pink underline, so it reads
+  without color) and the send button (the lifted pink with tar type, 9.7:1; hover and press go to plaster; the one
+  button on the site the frame's button rules don't decide, set outside the layer at the foot of `review.css`). The
+  step numbers and labels are patina. Never "Cycle for Change rides": they are other people's. Its closing block's
+  line is "Watch it happen." (`CHROME.pledge({ line })` in build-review.js), the line Ruling 010-A resolved against
+  Founder Approval 002-C for this page; the rest of the site keeps its closing line until Robert says otherwise.
+  - **Without the page script it still works** (Ruling 010-A: no circular path): both question sets show with a line
+    over each (the race set's fields are `e_<key>`), a box asks which ride or race it was (`ride_said`), and the form
+    posts to `/api/review`, which answers 303 to `/review/thanks/` or a short page that says what's missing and points
+    back to the form. A typed review waits on the dashboard until he pastes the ride's page address and posts it.
+  - **The review shape**, the second in `tools/lib/reviews.js` (`v: 2`): which ride (`kind` `ride` or
+    `event`, the slug in `ride`), four answers by kind (`QUESTIONS`, the only place the wording lives; `TAGS` are the
+    words under a posted review), one optional line (links, emails and phone numbers come out). **No name, no place,
+    no email is asked**, and nothing typed in those fields is kept. A group ride's questions: pace as advertised (Yes /
+    Faster / Slower / Not posted → `right` / `harder` / `easier` / `unposted`), regroup, welcome, go back. A race or
+    event's (Cadence's Ruling 010-A approved them): was the course as described, was the event well organized (the key is
+    still `run`), did you feel welcome, would you do it again.
+  - **Where it shows:** a group ride's posted review on its ride page and in "From riders" on `/review/`; a race's on
+    `/review/` only, until event pages carry reviews. The hourly publish checks a slug against the repo's own lists
+    (`tools/lib/review-targets.js`). **Signed and anonymous say which they are** (Ruling 010-A): an old-form review (v 1)
+    shows the first name and "Signed · <month>", a new one "A rider" and "Anonymous · <month>", and a list with a signed
+    one carries the line "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since
+    then are anonymous." (`SIGNED_NOTE` in build-rides.js and build-review.js).
+  - **The one review form** (Dec 13, 2026): a ride page's "Review this ride" opens `/review/?ride=<slug>`, and the
+    check-in's "How was it?" step (`cfc-site/ride/`, `ride.js` v4) asks the same four group-ride questions as chips and
+    sends to `/api/review`, no name. `tools/test/review-page.test.js` keeps the check-in's words equal to `QUESTIONS.ride`.
+  - `?ride=<slug>` / `?race=<slug>` arrives with it picked (a QR at a ride; the general QR is
+    `https://cycleforchange.org/review/?utm_source=qr`). `/privacy/#review` says what the form asks and where it goes;
+    keep the two in step. Tests: `tools/test/reviews.test.js` (v 2 cases), `tools/test/review-page.test.js` and
+    `tools/test/review-queue.test.js`.
 - **How we ride** (Oct 31, 2026; Robert: "put the Fruit Loop on that page and the other on the ride pages"): the
   group-ride etiquette film, nine things (question, the answer on the plate, one line on why; the flat rule is "Two stay
   with you", his Oct 30 call; no "3 of 9" on any chapter, Robert, Oct 31: so each one can be shared on its own).
@@ -1184,8 +1248,14 @@ for the pace. Every ride page now answers that, or says where the answer lives.
   Komoot, the Strava club — `RT.whereRoutesLive`) or "Nobody has sent us this ride's route yet", and the form.
 - **Where routes come from:** only the people who run the ride, or Robert's own ride file with their OK. Never
   Strava's API (§8, §10), never a route we drew. "Send us the route" (Netlify form `ride-route`, a file upload,
-  on every listed ride page) → `tools/routes-pull.js` (hourly, in `ride-reviews.yml`) → an issue labelled `route`
-  (no email, no file link; the file stays in Netlify → Forms → ride-route).
+  on every listed ride page) → **the private inbox** Robert reads on `/dashboard/` → Content approval → Routes (Dec 13,
+  2026; form privacy Phase 2; until then an issue labelled `route` was planned and never ran). The page sends the words
+  to `/api/inbox` once Netlify takes the form, `submission-created.js` takes the same entry from the form, both on the
+  page's random `route_id`; `tools/routes-pull.js` is the hourly backstop. The inbox holds the ride, the sender's name
+  and role, the file's name and size, a link only to a route site, pace, drop, regroup and weekly: never the email,
+  the file or a link to it (they stay in Netlify → Forms → ride-route). Rules in `netlify/functions/lib/inbox.js`
+  (store `routes`; previews `routes-preview`); tests `tools/test/inbox.test.js`. Robert taps Done or Drop it; to put
+  one up he tells Claude "put up the route for <ride>".
 - **Putting one up:** save the file as `data/routes/<slug>/<posted>.gpx`; add the entry to `data/ride-routes.json`
   (`gpx, posted, from, by, for_date, pace_mph, drop, regroup, cues, note` — rules in `tools/lib/routes.js`);
   `python3 tools/route-build.py <slug>` (Pillow + network: OSM tiles one ride at a time, opentopodata heights when
@@ -1194,7 +1264,8 @@ for the pace. Every ride page now answers that, or says where the answer lives.
 - Weekly routes (TSR): `for_date` = the ride's date. After it passes the page says "The route from Sat, Oct 10.
   Routes change every week; this week's isn't in yet." Turns (`cues`) only in the host's words, with miles.
 - Pins: 485 of 1,423 rides have only a city-level pin (`geo_precision: "city"`). Route pages use the route's
-  first point for directions. Oct 9 fixed the three Gainey Village rides (pin was 0.6 mi south, by Hash Kitchen)
+  first point for directions. A city pin is not a start: a Nearby row says neither "same start" nor a distance when
+  either ride has one (Dec 13, 2026; `nearText()` in build-rides.js, lesson L15 in `scripts/check-pages.py`). Oct 9 fixed the three Gainey Village rides (pin was 0.6 mi south, by Hash Kitchen)
   and Yuma's Foothills ride, through `rides-apply.js` with `checked_on` = their old `verified_on` (a pin fix
   isn't a re-check). Batch: `research/rides/upkeep/2026-10-09-start-pins.json`. Oct 19 (Tier A batch 1, #190):
   24 more pins, 940 → 964; the part reports list what a person could check by hand. Learned: a `changed` entry flips a
@@ -1354,8 +1425,10 @@ dashboards … organized on one page in blocks … I wouldn't wanna go more than
   kind, caption, files; `--ask` when it needs his OK). He opens it, shares it from the page (the phone's share sheet)
   or saves it to Files; nothing has to pass through Photos. His answer on an `--ask` piece comes back in
   `tools/made-put.py --list` (`ok`, `said`). Stand-ins and tests never go to the live store.
-- **Content approval** shows the `--ask` pieces he hasn't answered and the repo's open pull requests (read in his
-  browser from GitHub's public API). Rider reviews still come by email (§ reviews).
+- **Content approval** shows, in this order: rider reviews (§6), video OKs (§5), check-ins and routes (the private
+  inbox, §6), the `--ask` pieces he hasn't answered, and the repo's open pull requests (read in his browser from
+  GitHub's public API). A review he posts goes on the site within a day through the hourly job (§6), at once if a
+  `GITHUB_TOKEN` is ever set in Netlify.
 - **Master list**: the claude.ai project doc "master-list" is the master; `tools/made-put.py --master` puts a copy here.
 - `netlify/functions/dash.js` (behind `/api/dash`) and `netlify/functions/lib/dash.js`. The uploader's key is only its
   SHA-256 in the lib; the key is a file on Robert's Mac (`.git/cfc-dash-key` in his copy of the repo, untracked), so
@@ -1465,6 +1538,15 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   relaunch). Drafts one field note on the no-pledge model; Robert's voice pass decides.
 - `.github/workflows/cfc-ride-recap.yml` — **disabled** (Oct 6, 2026): it sent Strava data through
   Claude onto a public page. Ride write-ups are Robert's.
+- **Form entries never go to public issues** (Dec 13, 2026; Cadence's Ruling 010-B, the form privacy plan,
+  https://claude.ai/artifact/4iBA3sGe6mu8AJeaKy4pAK). Reviews (#288), video OKs (#292), check-ins and routes (the
+  inbox, Phases 1 and 2) each wait in a private queue Robert reads on `/dashboard/`. In `ride-reviews.yml` the hourly
+  steps are backstops into those queues (`tools/reviews-pull.js`, `tools/cyclefor-pull.js`, `tools/checkins-pull.js`,
+  `tools/routes-pull.js`): no issues, counts-only logs, and an entry sent from a deploy preview never reaches a live
+  queue. The workflow has no `issues: write`. They need the `NETLIFY_API_TOKEN` / `NETLIFY_SITE_ID` repo secrets, which
+  the repo doesn't have yet (every run so far skipped); adding them is safe now, and it also turns on the Monday
+  ride-report pull (`tools/rides-reports.js`), which files report notes in public data files with emails and phone
+  numbers taken out (`scrub()`). A script that opens issues never runs: `tools/test/form-issues-off.test.js` holds this.
 - `rides-watch.yml`, `rides-reverify.yml`, `rides-weekly-rebuild.yml`, `rides-check.yml` — §6.
 - Agents in `.claude/agents/` (see its README); commands `/rides`, `/town` in `.claude/commands/`.
 - Content loops never touch `scripts/build-home.js`, `cfc-site/index.html`, `cfc-site/home.js` or
@@ -1472,9 +1554,11 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
 - **The Build loop** (Dec 13, 2026; modeled on castancollective.com's): small batches of fact pages (group rides,
   events, town guides) from `content/QUEUE.md`, each checked by `scripts/check-pages.py`, read by four reviewers
   (`trust/`), and merged by the run only when `loops/APPROVAL.md` calls it Tier A and every gate holds. The map of
-  every loop and the rules for every page: `loops/README.md`. **Merging is paused** (Founder Approval 002-C, Dec 13,
-  2026): the scheduled run opens its pull request with a "Would merge" line and merges nothing until Robert ends the
-  creative transformation.
+  every loop and the rules for every page: `loops/README.md`. **Runs merge on their own** (Robert, Dec 13, 2026:
+  "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself,
+  and a run may fix and merge one small build-script bug its reviewers found (a loop fix, with its lesson). Tier B
+  still waits for him. The scheduled task's prompt has the last word: its Dec 13 merge pause (Founder Approval
+  002-C) holds until Robert changes that prompt.
 
 ## 12. The briefing engine and the trust desk (Oct 17, 2026)
 
@@ -1741,5 +1825,11 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
+- 2026-12-13 — `/review/`, the review page (Cadence's Directive 010 and Ruling 010-A; staged as PR #288, not live until Robert says): riders review group rides and races, four taps and a line, no name; the one review form for the site (ride pages and the check-in open it); reviews wait in a private queue Robert reads on `/dashboard/`, never a public issue; works without the page script; signed and anonymous reviews labelled.
+- 2026-12-13 — Video OKs go private (form privacy Phase 3; staged on top of #288): `/cyclefor/`'s OKs wait in a private queue Robert reads on `/dashboard/` (Cleared or Drop), never a public issue; `/api/ok`, `submission-created.js` and the hourly backstop all land on one entry; `/privacy/` says so, and that the check-in and route notes are switched off.
+- 2026-12-13 — #288 and #292 merged on Robert's go ("Good to go. Merge and get everything done"). Check-ins and routes go private (form privacy Phases 1 and 2): the private inbox (`lib/inbox.js`, `/api/inbox`, `submission-created.js`, the two hourly backstops), Check-ins and Routes on `/dashboard/`, `ride.js` v5 and `/rides/ride.js` v43; no hourly step opens an issue and the workflow lost `issues: write`; preview entries never reach a live queue (reviews too); ride-report notes lose emails and phone numbers before they're filed; `/privacy/` says all of it.
+- 2026-12-13 — Posting a review needs no key (Robert: "You do what is best"): the hourly job reads the approved reviews from `/api/reviews/approved` and commits them with its own token; the dashboard says "within a day" and links Run workflow for sooner.
 - 2026-12-13 — The canal film rebuilt clean on `creative/staging` (Ruling 002-D): all ten shots from Robert's iPhone clips in Photos, `friends-3a` / `friends-3b` (shot 4's two candidates), `/nov7/` on staging plays 3b; `tools/clean-film.py` gains the natural HDR chain, whole-frame snapping, a fixed seed and two-pass encoding to the old film's weight.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
+- 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
+- 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).

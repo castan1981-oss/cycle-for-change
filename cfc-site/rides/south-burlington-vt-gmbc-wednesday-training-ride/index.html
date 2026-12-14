@@ -47,7 +47,7 @@
       <a href="/resources/">Resources</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn--sm" href="/fruitloop/" data-ride-next>Ride with me</a>
+      <a class="btn btn--sm" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
     </div>
   </div>
@@ -58,7 +58,7 @@
     <button class="menu-close" id="menuClose" type="button" aria-label="Close menu"></button>
   </div>
   <ul class="menu-list">
-    <li><a href="/fruitloop/" data-ride-next>Ride with me <span>The next ride I&rsquo;m doing</span></a></li>
+    <li><a href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me <span>The next ride I&rsquo;m doing</span></a></li>
     <li><a href="/find-a-ride/">Find a ride <span>1,426</span></a></li>
     <li><a href="/events/2027/">2027 calendar <span>645</span></a></li>
     <li><a href="/towns/">Towns <span>Riding somewhere new</span></a></li>
@@ -126,32 +126,8 @@
         <p class="gr-rev-none">No reviews yet. Rode it? Tell the next rider how it went.</p>
         
         
-        <details class="gr-rev-write" id="review">
-          <summary class="btn btn--ghost gr-rev-open">Review this ride</summary>
-          <form class="gr-rev-form" name="ride-review" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-review>
-            <input type="hidden" name="form-name" value="ride-review">
-            <input type="hidden" name="ride" value="south-burlington-vt-gmbc-wednesday-training-ride">
-            <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <fieldset class="gr-rev-pick">
-              <legend>Would you ride it again?</legend>
-              <label><input type="radio" name="again" value="yes" required><span>Yes</span></label><label><input type="radio" name="again" value="no"><span>Not for me</span></label>
-            </fieldset>
-            <fieldset class="gr-rev-pick">
-              <legend>The pace <small>(optional)</small></legend>
-              <label><input type="radio" name="pace" value="easier"><span>Easier than it says</span></label><label><input type="radio" name="pace" value="right"><span>About right</span></label><label><input type="radio" name="pace" value="harder"><span>Harder than it says</span></label>
-            </fieldset>
-            <label class="gr-rev-lab" for="rv-words">How did it go? <small>Who you rode with, how they treat someone new, what a first-timer should know.</small></label>
-            <textarea class="field" id="rv-words" name="words" rows="4" minlength="20" maxlength="600" required></textarea>
-            <div class="gr-rev-two">
-              <div><label class="gr-rev-lab" for="rv-name">First name</label><input class="field" id="rv-name" name="name" maxlength="30" autocomplete="given-name" required></div>
-              <div><label class="gr-rev-lab" for="rv-from">Where you ride from <small>(optional)</small></label><input class="field" id="rv-from" name="from" maxlength="40" autocomplete="address-level2"></div>
-            </div>
-            <label class="gr-rev-lab" for="rv-email">Email <small>(optional) Only if you want a reply. Never shown.</small></label>
-            <input class="field" id="rv-email" type="email" name="email" autocomplete="email">
-            <p class="gr-rev-note">We read every review before it goes up. First name only. Links come out.</p>
-            <div class="gr-rev-go"><button type="submit" class="btn btn--ink">Send it</button><p class="gr-rev-ok" role="status" hidden></p></div>
-          </form>
-        </details>
+        <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=south-burlington-vt-gmbc-wednesday-training-ride" data-review-go>Review this ride</a></p>
+        <p class="gr-rev-note">Four taps and a line. No name. Only Robert sees it until he posts it.</p>
       </section>
     </div>
 
@@ -176,6 +152,7 @@
         <form class="gr-rev-form" name="ride-route" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-route-send>
           <input type="hidden" name="form-name" value="ride-route">
           <input type="hidden" name="ride" value="south-burlington-vt-gmbc-wednesday-training-ride">
+          <input type="hidden" name="route_id" value="">
           <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p class="gr-rev-note">For the people who run GMBC Wednesday Evening Training Ride. Drop in the file and a couple of numbers. Robert reads every route before it goes up, credits you on the page and links back.</p>
           <label class="gr-rev-lab" for="rt-file">Route file <small>GPX, FIT or TCX</small></label>
@@ -213,10 +190,10 @@
     </dl>
 
       <figure class="gr-map gr-map--ride">
-        <svg class="gr-map-svg" viewBox="0 0 400 643" role="img" aria-labelledby="gm1509"><title id="gm1509">Map of Vermont with this ride's start</title>
-          <path class="gr-map-land" id="gm1509-land" d="M27.1,9.2L77.4,8L158.9,8L187.2,10.2L231.2,11.4L390.6,8.5L382.8,15.7L392,37L379.2,54.9L376.4,70.2L365.8,82.7L373.6,107L380.7,116.1L379.2,133.4L371.5,136.5L375.7,150.6L364.4,155.8L359.4,166.5L349.5,175.8L332.5,179.1L328.9,191.4L317.6,196.4L310.5,193.3L285.7,200.9L278.6,215.3L282.9,223.4L278.6,236.9L285.7,253L285.7,264.1L277.2,280.3L268.7,290.7L268.7,310.7L255.3,326.5L256,341.5L251.7,351.9L238.3,362L231.9,372.3L227.6,397.8L217,405.6L213.5,422.9L217,431.1L209.9,462.6L214.2,476.6L205.7,491.5L202.8,523.6L206.4,538.7L200,546.3L204.3,558.4L198.6,568.8L189.4,571.1L188.7,584.3L182.3,601.2L190.8,624.8L195,622.5L201.4,634.7L42.7,629.7L37,614.6L39.9,606.1L39.9,589L44.1,491L45.6,410.9L36.3,404.2L34.9,391.7L21.5,391.7L16.5,407.2L9.4,401.1L14.4,374.4L25.7,351.6L17.2,338.3L20.8,323.2L13.7,307.4L14.4,283.2L8,276.8L13.7,258.1L17.2,237.1L30.7,222.2L33.5,213.7L28.5,186.7L37,167.7L34.2,151.3L20.8,130.3L17.9,113.7L20.8,106.3L22.2,84.3L29.3,71.2L20,57.6L22.9,42.5L27.8,35.3Z"/>
-          <clipPath id="gm1509-clip"><use href="#gm1509-land"/></clipPath>
-          <g class="gr-map-detail" clip-path="url(#gm1509-clip)" aria-hidden="true"><image class="gr-map-pic" href="/rides/maps/detail/vt.svg" x="0" y="0" width="400" height="643" preserveAspectRatio="none"/></g>
+        <svg class="gr-map-svg" viewBox="0 0 400 643" role="img" aria-labelledby="gm1510"><title id="gm1510">Map of Vermont with this ride's start</title>
+          <path class="gr-map-land" id="gm1510-land" d="M27.1,9.2L77.4,8L158.9,8L187.2,10.2L231.2,11.4L390.6,8.5L382.8,15.7L392,37L379.2,54.9L376.4,70.2L365.8,82.7L373.6,107L380.7,116.1L379.2,133.4L371.5,136.5L375.7,150.6L364.4,155.8L359.4,166.5L349.5,175.8L332.5,179.1L328.9,191.4L317.6,196.4L310.5,193.3L285.7,200.9L278.6,215.3L282.9,223.4L278.6,236.9L285.7,253L285.7,264.1L277.2,280.3L268.7,290.7L268.7,310.7L255.3,326.5L256,341.5L251.7,351.9L238.3,362L231.9,372.3L227.6,397.8L217,405.6L213.5,422.9L217,431.1L209.9,462.6L214.2,476.6L205.7,491.5L202.8,523.6L206.4,538.7L200,546.3L204.3,558.4L198.6,568.8L189.4,571.1L188.7,584.3L182.3,601.2L190.8,624.8L195,622.5L201.4,634.7L42.7,629.7L37,614.6L39.9,606.1L39.9,589L44.1,491L45.6,410.9L36.3,404.2L34.9,391.7L21.5,391.7L16.5,407.2L9.4,401.1L14.4,374.4L25.7,351.6L17.2,338.3L20.8,323.2L13.7,307.4L14.4,283.2L8,276.8L13.7,258.1L17.2,237.1L30.7,222.2L33.5,213.7L28.5,186.7L37,167.7L34.2,151.3L20.8,130.3L17.9,113.7L20.8,106.3L22.2,84.3L29.3,71.2L20,57.6L22.9,42.5L27.8,35.3Z"/>
+          <clipPath id="gm1510-clip"><use href="#gm1510-land"/></clipPath>
+          <g class="gr-map-detail" clip-path="url(#gm1510-clip)" aria-hidden="true"><image class="gr-map-pic" href="/rides/maps/detail/vt.svg" x="0" y="0" width="400" height="643" preserveAspectRatio="none"/></g>
           <path class="gr-map-edge" d="M27.1,9.2L77.4,8L158.9,8L187.2,10.2L231.2,11.4L390.6,8.5L382.8,15.7L392,37L379.2,54.9L376.4,70.2L365.8,82.7L373.6,107L380.7,116.1L379.2,133.4L371.5,136.5L375.7,150.6L364.4,155.8L359.4,166.5L349.5,175.8L332.5,179.1L328.9,191.4L317.6,196.4L310.5,193.3L285.7,200.9L278.6,215.3L282.9,223.4L278.6,236.9L285.7,253L285.7,264.1L277.2,280.3L268.7,290.7L268.7,310.7L255.3,326.5L256,341.5L251.7,351.9L238.3,362L231.9,372.3L227.6,397.8L217,405.6L213.5,422.9L217,431.1L209.9,462.6L214.2,476.6L205.7,491.5L202.8,523.6L206.4,538.7L200,546.3L204.3,558.4L198.6,568.8L189.4,571.1L188.7,584.3L182.3,601.2L190.8,624.8L195,622.5L201.4,634.7L42.7,629.7L37,614.6L39.9,606.1L39.9,589L44.1,491L45.6,410.9L36.3,404.2L34.9,391.7L21.5,391.7L16.5,407.2L9.4,401.1L14.4,374.4L25.7,351.6L17.2,338.3L20.8,323.2L13.7,307.4L14.4,283.2L8,276.8L13.7,258.1L17.2,237.1L30.7,222.2L33.5,213.7L28.5,186.7L37,167.7L34.2,151.3L20.8,130.3L17.9,113.7L20.8,106.3L22.2,84.3L29.3,71.2L20,57.6L22.9,42.5L27.8,35.3Z"/><circle class="gr-map-ring" cx="57.9" cy="163.8" r="100.4"/>
           <g class="gr-map-dots"><circle class="gr-map-dot gr-map-dot--dim" cx="192.1" cy="232.6" r="3.4"/><circle class="gr-map-dot gr-map-dot--dim" cx="193.2" cy="235" r="3.4"/><circle class="gr-map-dot gr-map-dot--dim" cx="52.6" cy="157.9" r="3.4"/><circle class="gr-map-dot gr-map-dot--dim" cx="59.9" cy="161.2" r="3.4"/><circle class="gr-map-dot gr-map-dot--dim" cx="156.3" cy="159.6" r="3.4"/></g><circle class="gr-map-halo" cx="55.9" cy="166.4" r="13"/><circle class="gr-map-here" cx="55.9" cy="166.4" r="6"/>
           <g class="gr-map-labels"><a href="/rides/vt/south-burlington/" aria-label="South Burlington, 4 rides"><circle class="gr-map-hub" cx="57.9" cy="163.8" r="6"/></a></g>
@@ -339,8 +316,8 @@
 
   <nav class="related gr-related" id="nearby" aria-label="Nearby group rides">
     <h2>Nearby rides</h2>
-    <a href="/rides/south-burlington-vt-gmbc-saturday-vp-training-ride/">GMBC Saturday (VP) Training Ride <small>· South Burlington, VT · Road · 2 mi</small></a>
-    <a href="/rides/burlington-vt-pride-rides-vermont-group-rides/">Pride Rides Vermont Group Rides <small>· Burlington, VT · Mountain bike · 2 mi</small></a>
+    <a href="/rides/south-burlington-vt-gmbc-saturday-vp-training-ride/">GMBC Saturday (VP) Training Ride <small>· South Burlington, VT · Road</small></a>
+    <a href="/rides/burlington-vt-pride-rides-vermont-group-rides/">Pride Rides Vermont Group Rides <small>· Burlington, VT · Mountain bike</small></a>
     <a href="/rides/stowe-vt-ranch-camp-ladies-rides/">Ranch Camp Ladies Rides <small>· Stowe, VT · Mountain bike · 25 mi</small></a>
     <a href="/rides/barre-vt-vermont-bicycle-shop-thursday-millstone-adventure-hour/">Thursday Night Millstone Adventure Hour <small>· Barre, VT · Mountain bike · 38 mi</small></a>
     <a href="/rides/vt/south-burlington/">All rides near South Burlington →</a>
@@ -353,14 +330,14 @@
 <section class="pledge" aria-labelledby="pledge-h">
   <h2 class="pledge-line" id="pledge-h">I&rsquo;d like to say I ride for everyone else. I ride because it changed me.</h2>
   <p class="pledge-copy">In 2027 I ride 10,000 miles, all on the bike, and every ride gets written down. The money goes through the orgs&rsquo; own rides. It never touches me.</p>
-  <div class="cta-row"><a class="btn btn--bone" href="/fruitloop/" data-ride-next>Ride with me</a><a class="btn btn--ghost" href="/rides/">Find a group ride</a></div>
+  <div class="cta-row"><a class="btn btn--bone" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me</a><a class="btn btn--ghost" href="/rides/">Find a group ride</a></div>
 </section>
 
 </main>
 
 <footer class="foot site-foot">
-  <aside class="ridebar" id="rideBar" aria-label="Ride with me" data-until="2026-12-11" data-rides="[{&quot;until&quot;:&quot;2026-11-21&quot;,&quot;date&quot;:&quot;Nov 21&quot;,&quot;name&quot;:&quot;El Tour de Tucson&quot;,&quot;where&quot;:&quot;102, 62 or 32 miles&quot;,&quot;href&quot;:&quot;/events/el-tour-de-tucson/&quot;},{&quot;until&quot;:&quot;2026-12-11&quot;,&quot;date&quot;:&quot;Spring&quot;,&quot;name&quot;:&quot;The Fruit Loop&quot;,&quot;where&quot;:&quot;Phoenix, moved from Dec 11&quot;,&quot;href&quot;:&quot;/fruitloop/&quot;},{&quot;until&quot;:&quot;2027-02-06&quot;,&quot;date&quot;:&quot;Feb 6&quot;,&quot;name&quot;:&quot;Tour de Palm Springs&quot;,&quot;where&quot;:&quot;Palm Springs, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#tour-de-palm-springs&quot;},{&quot;until&quot;:&quot;2027-03-06&quot;,&quot;date&quot;:&quot;Mar 5–6&quot;,&quot;name&quot;:&quot;Belgian Waffle Ride Arizona&quot;,&quot;where&quot;:&quot;Fountain Hills, AZ&quot;,&quot;href&quot;:&quot;/events/2027/riding/#belgian-waffle-ride-arizona&quot;},{&quot;until&quot;:&quot;2027-04-18&quot;,&quot;date&quot;:&quot;Apr 15–18&quot;,&quot;name&quot;:&quot;Sea Otter Classic&quot;,&quot;where&quot;:&quot;Monterey, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-sea-otter-classic&quot;},{&quot;until&quot;:&quot;2027-04-25&quot;,&quot;date&quot;:&quot;Apr 23–25&quot;,&quot;name&quot;:&quot;Center Ride Out&quot;,&quot;where&quot;:&quot;LA to Ojai and back&quot;,&quot;href&quot;:&quot;/events/2027/riding/#center-ride-out&quot;},{&quot;until&quot;:&quot;2027-05-23&quot;,&quot;date&quot;:&quot;May 21–23&quot;,&quot;name&quot;:&quot;Cycle to Zero&quot;,&quot;where&quot;:&quot;SF to the Russian River&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-to-zero&quot;},{&quot;until&quot;:&quot;2027-06-06&quot;,&quot;date&quot;:&quot;Jun 3–6&quot;,&quot;name&quot;:&quot;Unbound Gravel&quot;,&quot;where&quot;:&quot;Emporia, KS&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-unbound-gravel&quot;},{&quot;until&quot;:&quot;2027-07-11&quot;,&quot;date&quot;:&quot;Jul 10–11&quot;,&quot;name&quot;:&quot;Seattle to Portland&quot;,&quot;where&quot;:&quot;206 miles, one or two days&quot;,&quot;href&quot;:&quot;/events/2027/riding/#seattle-to-portland-bicycle-classic&quot;},{&quot;until&quot;:&quot;2027-08-06&quot;,&quot;date&quot;:&quot;Aug 1–6&quot;,&quot;name&quot;:&quot;Friends for Life Bike Rally&quot;,&quot;where&quot;:&quot;Toronto to Montréal&quot;,&quot;href&quot;:&quot;/events/2027/riding/#friends-for-life-bike-rally&quot;},{&quot;until&quot;:&quot;2027-09-26&quot;,&quot;date&quot;:&quot;Sep 24–26&quot;,&quot;name&quot;:&quot;Cycle for the Cause&quot;,&quot;where&quot;:&quot;New York, NY&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-for-the-cause&quot;}]" hidden>
-    <a class="ridebar-a" href="/fruitloop/" data-ride-next><span class="ridebar-d">Spring</span><span class="ridebar-t"><b>Ride with me</b><span class="ridebar-n">The Fruit Loop, Phoenix, moved from Dec 11</span></span><span class="ridebar-go" aria-hidden="true">&rarr;</span></a>
+  <aside class="ridebar" id="rideBar" aria-label="Ride with me" data-until="2027-02-06" data-rides="[{&quot;until&quot;:&quot;2026-11-21&quot;,&quot;date&quot;:&quot;Nov 21&quot;,&quot;name&quot;:&quot;El Tour de Tucson&quot;,&quot;where&quot;:&quot;102, 62 or 32 miles&quot;,&quot;href&quot;:&quot;/events/el-tour-de-tucson/&quot;},{&quot;until&quot;:&quot;2026-12-11&quot;,&quot;date&quot;:&quot;Spring&quot;,&quot;name&quot;:&quot;The Fruit Loop&quot;,&quot;where&quot;:&quot;Phoenix, moved from Dec 11&quot;,&quot;href&quot;:&quot;/fruitloop/&quot;},{&quot;until&quot;:&quot;2027-02-06&quot;,&quot;date&quot;:&quot;Feb 6&quot;,&quot;name&quot;:&quot;Tour de Palm Springs&quot;,&quot;where&quot;:&quot;Palm Springs, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#tour-de-palm-springs&quot;},{&quot;until&quot;:&quot;2027-03-06&quot;,&quot;date&quot;:&quot;Mar 5–6&quot;,&quot;name&quot;:&quot;Belgian Waffle Ride Arizona&quot;,&quot;where&quot;:&quot;Fountain Hills, AZ&quot;,&quot;href&quot;:&quot;/events/2027/riding/#belgian-waffle-ride-arizona&quot;},{&quot;until&quot;:&quot;2027-04-18&quot;,&quot;date&quot;:&quot;Apr 15–18&quot;,&quot;name&quot;:&quot;Sea Otter Classic&quot;,&quot;where&quot;:&quot;Monterey, CA&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-sea-otter-classic&quot;},{&quot;until&quot;:&quot;2027-04-25&quot;,&quot;date&quot;:&quot;Apr 23–25&quot;,&quot;name&quot;:&quot;Center Ride Out&quot;,&quot;where&quot;:&quot;LA to Ojai and back&quot;,&quot;href&quot;:&quot;/events/2027/riding/#center-ride-out&quot;},{&quot;until&quot;:&quot;2027-05-23&quot;,&quot;date&quot;:&quot;May 21–23&quot;,&quot;name&quot;:&quot;Cycle to Zero&quot;,&quot;where&quot;:&quot;SF to the Russian River&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-to-zero&quot;},{&quot;until&quot;:&quot;2027-06-06&quot;,&quot;date&quot;:&quot;Jun 3–6&quot;,&quot;name&quot;:&quot;Unbound Gravel&quot;,&quot;where&quot;:&quot;Emporia, KS&quot;,&quot;href&quot;:&quot;/events/2027/riding/#life-time-unbound-gravel&quot;},{&quot;until&quot;:&quot;2027-07-11&quot;,&quot;date&quot;:&quot;Jul 10–11&quot;,&quot;name&quot;:&quot;Seattle to Portland&quot;,&quot;where&quot;:&quot;206 miles, one or two days&quot;,&quot;href&quot;:&quot;/events/2027/riding/#seattle-to-portland-bicycle-classic&quot;},{&quot;until&quot;:&quot;2027-08-06&quot;,&quot;date&quot;:&quot;Aug 1–6&quot;,&quot;name&quot;:&quot;Friends for Life Bike Rally&quot;,&quot;where&quot;:&quot;Toronto to Montréal&quot;,&quot;href&quot;:&quot;/events/2027/riding/#friends-for-life-bike-rally&quot;},{&quot;until&quot;:&quot;2027-09-26&quot;,&quot;date&quot;:&quot;Sep 24–26&quot;,&quot;name&quot;:&quot;Cycle for the Cause&quot;,&quot;where&quot;:&quot;New York, NY&quot;,&quot;href&quot;:&quot;/events/2027/riding/#cycle-for-the-cause&quot;}]" hidden>
+    <a class="ridebar-a" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next><span class="ridebar-d">Feb 6</span><span class="ridebar-t"><b>Ride with me</b><span class="ridebar-n">Tour de Palm Springs, Palm Springs, CA</span></span><span class="ridebar-go" aria-hidden="true">&rarr;</span></a>
     <button class="ridebar-x" type="button" aria-label="Hide this for now"></button>
   </aside>
   <script src="/ridebar.js?v=39" defer></script>
@@ -410,7 +387,7 @@
 <script src="/chrome.js?v=76" defer></script>
 <script src="/rides/save.js" defer></script>
 <script src="/events/report.js" defer></script>
-<script src="/rides/ride.js?v=41" defer></script>
+<script src="/rides/ride.js?v=43" defer></script>
 <script src="/rides/film.js?v=1" defer></script>
 <script src="/rides/map.js" defer></script>
 </body>

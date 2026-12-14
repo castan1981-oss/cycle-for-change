@@ -16,9 +16,19 @@
 //   doc-put     { text }  /  doc-get   the master list                                            (the key / him)
 //   blocks-put  { blocks }             the blocks on the page and their links (eight at most)     (the key)
 //   GET ?op=part&id=&f=&n=   one part of a file;   GET ?op=thumb&id=   the small picture          (him)
+//   reviews-list                       rider reviews waiting in the private queue (lib/review-queue.js)  (him)
+//   review-post { id, slug? }          post one (slug: the ride, for one typed by hand)              (him)
+//   review-drop { id }                 drop one: it never goes up                                    (him)
+//   oks-list                           video OKs from /cyclefor/ in the private queue (lib/ok-queue.js)  (him)
+//   ok-clear { id }  /  ok-drop { id } cleared to use / taken off the list (the record stays in Netlify)  (him)
+//   inbox-list                         check-ins and routes in the private inbox (lib/inbox.js)       (him)
+//   inbox-done { kind, id }  /  inbox-drop { kind, id }  dealt with / taken off the list (the record stays in Netlify)  (him)
 
 const L = require("./lib/dash");
 const T = require("./lib/training");
+const Q = require("./lib/review-queue");
+const O = require("./lib/ok-queue");
+const I = require("./lib/inbox");
 const blobs = require("./lib/blobs");
 
 const HEAD = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Content-Type": "application/json; charset=utf-8" };
@@ -80,8 +90,80 @@ exports.handler = async (event) => {
       if (!me) return json(403, { ok: false, error: "signin" });
       const doc = await store.get("doc/master", { type: "json" });
       const blocks = await store.get("doc/blocks", { type: "json" });
-      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null,
+      let reviews = 0, oks = 0, inbox = 0;
+      try { reviews = (await Q.list(blobs.store(Q.storeName(h)))).filter((it) => it.state !== "ok").length; } catch (_) { /* the block says so when opened */ }
+      try { oks = (await O.list(blobs.store(O.storeName(h)))).filter((it) => it.state === "new").length; } catch (_) { /* same */ }
+      for (const k of Object.keys(I.KINDS)) {
+        try { inbox += (await I.list(blobs.store(I.storeName(k, h)))).filter((it) => it.state === "new").length; } catch (_) { /* same */ }
+      }
+      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null, reviews, oks, inbox,
         blocks: Array.isArray(blocks) && blocks.length ? blocks : L.DEFAULT_BLOCKS });
+    }
+
+    // ---- rider reviews (Dec 13, 2026; Cadence's Ruling 010-A): the private queue, read and answered only here ----
+    if (op === "reviews-list" || op === "review-post" || op === "review-drop") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const rq = blobs.store(Q.storeName(h));
+      if (op === "reviews-list") {
+        try { await Q.prune(rq, now); } catch (_) { /* next time */ }
+        try { await Q.settle(rq, await Q.postedIds()); } catch (_) { /* a posted one leaves next time */ }
+        return json(200, { ok: true, items: await Q.list(rq), instant: !!process.env.GITHUB_TOKEN });
+      }
+      if (!Q.idOk(input.id)) return json(400, { ok: false, error: "id" });
+      const it = await Q.get(rq, input.id);
+      if (!it) return json(404, { ok: false, error: "none" });
+      if (op === "review-drop") { await Q.drop(rq, it.id); return json(200, { ok: true, state: "dropped" }); }
+      const rv = { ...it.review };
+      if (!rv.slug) {                                    // typed by hand, no page script: he names the ride
+        const slug = Q.pickSlug(input.slug, rv.kind);
+        if (!slug) return json(400, { ok: false, error: "slug" });
+        rv.slug = slug;
+        delete rv.said;
+      }
+      it.review = rv; it.state = "ok"; it.okAt = new Date(now).toISOString();
+      await Q.put(rq, it);
+      const r = await Q.publish(rv);
+      if (r === "posted" || r === "already") { await Q.drop(rq, it.id); return json(200, { ok: true, state: "posted" }); }
+      return json(200, { ok: true, state: "ok", note: r === "later" ? "" : r });   // approved; the hourly publish puts it up
+    }
+
+    // ---- video OKs from /cyclefor/ (Dec 13, 2026; form privacy Phase 3): the private queue, read and answered only here ----
+    if (op === "oks-list" || op === "ok-clear" || op === "ok-drop") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const oq = blobs.store(O.storeName(h));
+      if (op === "oks-list") {
+        try { await Q.prune(oq, now); } catch (_) { /* next time */ }
+        return json(200, { ok: true, items: await O.list(oq), forms: O.FORMS_PAGE });
+      }
+      if (!O.idOk(input.id)) return json(400, { ok: false, error: "id" });
+      const it = await O.get(oq, input.id);
+      if (!it) return json(404, { ok: false, error: "none" });
+      if (op === "ok-drop") { await O.drop(oq, it.id); return json(200, { ok: true, state: "dropped" }); }
+      it.state = "cleared"; it.clearedAt = new Date(now).toISOString();
+      await oq.setJSON(`o/${it.id}`, it);
+      return json(200, { ok: true, state: "cleared", item: it });
+    }
+    // ---- check-ins and routes (Dec 13, 2026; form privacy Phases 1 and 2): the private inbox, read and answered only here ----
+    if (op === "inbox-list" || op === "inbox-done" || op === "inbox-drop") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      if (op === "inbox-list") {
+        const out = { ok: true, forms: I.FORMS_PAGE };
+        for (const k of Object.keys(I.KINDS)) {
+          const st = blobs.store(I.storeName(k, h));
+          try { await Q.prune(st, now); } catch (_) { /* next time */ }
+          out[k] = await I.list(st);
+        }
+        return json(200, out);
+      }
+      const kind = String(input.kind || "");
+      if (!I.kindOk(kind) || !I.idOk(kind, input.id)) return json(400, { ok: false, error: "id" });
+      const st = blobs.store(I.storeName(kind, h));
+      const it = await I.get(st, kind, input.id);
+      if (!it) return json(404, { ok: false, error: "none" });
+      if (op === "inbox-drop") { await I.drop(st, kind, it.id); return json(200, { ok: true, state: "dropped" }); }
+      it.state = "done"; it.doneAt = new Date(now).toISOString();
+      await st.setJSON(`i/${it.id}`, it);
+      return json(200, { ok: true, state: "done", item: it });
     }
     if (op === "made-list") {
       const list = await readIndex(store);
