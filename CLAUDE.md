@@ -1519,7 +1519,11 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
 - **The Build loop** (Dec 13, 2026; modeled on castancollective.com's): small batches of fact pages (group rides,
   events, town guides) from `content/QUEUE.md`, each checked by `scripts/check-pages.py`, read by four reviewers
   (`trust/`), and merged by the run only when `loops/APPROVAL.md` calls it Tier A and every gate holds. The map of
-  every loop and the rules for every page: `loops/README.md`.
+  every loop and the rules for every page: `loops/README.md`. **Runs merge on their own** (Robert, Dec 13, 2026:
+  "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself,
+  and a run may fix and merge one small build-script bug its reviewers found (a loop fix, with its lesson). Tier B
+  still waits for him. The scheduled task's prompt has the last word: its Dec 13 merge pause (Founder Approval
+  002-C) holds until Robert changes that prompt.
 
 ## 12. The briefing engine and the trust desk (Oct 17, 2026)
 
@@ -1792,3 +1796,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — Posting a review needs no key (Robert: "You do what is best"): the hourly job reads the approved reviews from `/api/reviews/approved` and commits them with its own token; the dashboard says "within a day" and links Run workflow for sooner.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
+- 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).
