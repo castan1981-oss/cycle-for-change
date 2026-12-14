@@ -88,7 +88,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   `strava-connect`, `strava-week`, `mileage`, `instagram`, `submission-created`, `deploy-succeeded` (IndexNow, §7), `rsvp`
   (behind `/api/rsvp`, the Fruit Loop RSVP, §5), `review-in` (behind `/api/review`, a rider review into the private
   queue, §6), `ok-in` (behind `/api/ok`, a video OK into its private queue, §5), `inbox-in` (behind `/api/inbox`, a
-  check-in or a route into the private inbox, §6), `review` (the review email's Post it /
+  check-in or a route into the private inbox, §6), `reviews-approved` (behind `/api/reviews/approved`, the reviews Robert
+  already said post, for the hourly job, §6), `review` (the review email's Post it /
   Drop it), `training`, `dash`. The retired
   `votes` / `pledges` functions and the `/api/votes` redirect are being removed — don't call them,
   don't revive them, and never renew a Netlify token for them.
@@ -1138,9 +1139,13 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   `netlify/functions/lib/review-queue.js`. Robert reads it in **`/dashboard/` → Content approval → Rider reviews** (his
   one sign-in; the coach's opens nothing there): the ride's name, the four answers, the line, the flags, **Post it** or
   **Drop it** (a second tap to drop). Post writes the review into `data/ride-reviews.json` on main through the GitHub API
-  (`GITHUB_TOKEN` in Netlify: fine-grained, Contents read/write, this repo only) and the deploy shows it; without the
-  token, or if GitHub is busy, it's marked approved and the hourly `ride-reviews.yml` (`tools/reviews-pull.js`) writes
-  it and commits to main. Drop deletes it; a posted one leaves the queue once it's in the file. The hourly job also takes
+  when `GITHUB_TOKEN` is set in Netlify (fine-grained, Contents read/write, this repo only; **none is set**, Robert,
+  Dec 13, 2026: "You do what is best"). Without it the review is marked approved, and the hourly `ride-reviews.yml`
+  (`tools/reviews-pull.js`) reads `/api/reviews/approved` (`reviews-approved.js`: approved reviews only, only what goes
+  on the page, never an unread one or a flag), re-checks each one, writes it and commits to main with the Action's own
+  token: no key anywhere. GitHub runs that job two or three times a day, so the dashboard says "within a day" and links
+  the job's Run workflow button for sooner. A review already in the file on main leaves the queue (`settle()`, read
+  from the public raw file). Drop deletes it; a posted one leaves the queue once it's in the file. The hourly job also takes
   any entry of the two old Netlify review forms (`ride-review`, `review`) into the queue, once each, and its log prints
   counts only (the log is public). **No review ever becomes an issue** (`ride-review-post.yml` and `tools/reviews-post.js`
   are gone). If Resend is set up in Netlify, each review is also emailed to him (`lib/review-mail.js`, to
@@ -1397,8 +1402,8 @@ dashboards … organized on one page in blocks … I wouldn't wanna go more than
   `tools/made-put.py --list` (`ok`, `said`). Stand-ins and tests never go to the live store.
 - **Content approval** shows, in this order: rider reviews (§6), video OKs (§5), check-ins and routes (the private
   inbox, §6), the `--ask` pieces he hasn't answered, and the repo's open pull requests (read in his browser from
-  GitHub's public API). A review he posts goes on the site at once only while `GITHUB_TOKEN` is set in Netlify; without
-  it, or the hourly job's Netlify keys, it waits as approved and the dashboard says so.
+  GitHub's public API). A review he posts goes on the site within a day through the hourly job (§6), at once if a
+  `GITHUB_TOKEN` is ever set in Netlify.
 - **Master list**: the claude.ai project doc "master-list" is the master; `tools/made-put.py --master` puts a copy here.
 - `netlify/functions/dash.js` (behind `/api/dash`) and `netlify/functions/lib/dash.js`. The uploader's key is only its
   SHA-256 in the lib; the key is a file on Robert's Mac (`.git/cfc-dash-key` in his copy of the repo, untracked), so
@@ -1784,5 +1789,6 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — `/review/`, the review page (Cadence's Directive 010 and Ruling 010-A; staged as PR #288, not live until Robert says): riders review group rides and races, four taps and a line, no name; the one review form for the site (ride pages and the check-in open it); reviews wait in a private queue Robert reads on `/dashboard/`, never a public issue; works without the page script; signed and anonymous reviews labelled.
 - 2026-12-13 — Video OKs go private (form privacy Phase 3; staged on top of #288): `/cyclefor/`'s OKs wait in a private queue Robert reads on `/dashboard/` (Cleared or Drop), never a public issue; `/api/ok`, `submission-created.js` and the hourly backstop all land on one entry; `/privacy/` says so, and that the check-in and route notes are switched off.
 - 2026-12-13 — #288 and #292 merged on Robert's go ("Good to go. Merge and get everything done"). Check-ins and routes go private (form privacy Phases 1 and 2): the private inbox (`lib/inbox.js`, `/api/inbox`, `submission-created.js`, the two hourly backstops), Check-ins and Routes on `/dashboard/`, `ride.js` v5 and `/rides/ride.js` v43; no hourly step opens an issue and the workflow lost `issues: write`; preview entries never reach a live queue (reviews too); ride-report notes lose emails and phone numbers before they're filed; `/privacy/` says all of it.
+- 2026-12-13 — Posting a review needs no key (Robert: "You do what is best"): the hourly job reads the approved reviews from `/api/reviews/approved` and commits them with its own token; the dashboard says "within a day" and links Run workflow for sooner.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
