@@ -11,6 +11,7 @@
   read the repo's files; they check a slug's shape only and the hourly pull checks it against these lists.
 */
 "use strict";
+const RV = require("./reviews.js");
 const fs = require("fs");
 const path = require("path");
 
@@ -51,7 +52,7 @@ function load(root = ROOT) {
 // the entry a review points at, whichever kind it is
 function targetOf(rv, t) {
   if (!rv) return null;
-  return (rv.v === 2 && rv.kind === "event" ? t.eventMap : t.rideMap).get(rv.slug) || null;
+  return (RV.isEvent(rv) ? t.eventMap : t.rideMap).get(rv.slug) || null;
 }
 
 module.exports = { rides, events, load, targetOf, read };

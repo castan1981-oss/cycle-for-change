@@ -21,8 +21,8 @@ button,.b{display:inline-block;min-height:48px;padding:0 22px;font:800 14px/48px
 .g{background:#EFEDEA;color:#1C1A22}a{color:#1C1A22}</style></head><body><main>${inner}</main></body></html>` };
 }
 // Dec 13, 2026: a /review review (v 2) has no name, maybe no line, and can be a race; it shows on /review then
-const where = (rv) => rv.v === 2 && rv.kind === "event" ? `<a href="/review/#recent">the review page</a>` : `<a href="/rides/${escH(rv.slug)}/#reviews">the ride page</a>`;
-const card = (rv) => rv.v === 2
+const where = (rv) => RV.isEvent(rv) ? `<a href="/review/#recent">the review page</a>` : `<a href="/rides/${escH(rv.slug)}/#reviews">the ride page</a>`;
+const card = (rv) => RV.anon(rv)
   ? `${rv.words ? `<q>${escH(rv.words)}</q>` : ""}<p class="by"><b>A rider</b> · ${escH(RV.tagsOf(rv).join(" · "))} · ${escH(rv.date)} · ${where(rv)}</p>`
   : `<q>${escH(rv.words)}</q><p class="by"><b>${escH(rv.name)}</b>${rv.from ? `, ${escH(rv.from)}` : ""} · ${escH(rv.date)} · ${where(rv)}</p>`;
 

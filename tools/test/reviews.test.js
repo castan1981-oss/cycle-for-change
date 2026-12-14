@@ -50,7 +50,8 @@ test("v2: a group ride review with no line and no name comes through", () => {
   const c = RV.clean(sub2({ name: "Should not be kept", from: "Nor this" }), SETS);
   assert.ok(c.ok, c.reason);
   assert.deepStrictEqual(c.review, { id: "74f1a2b3c4d5e6f708192a3c", v: 2, kind: "ride", slug: "scottsdale-az-bicycle-haus-friday-shop-ride", pace: "harder", regroup: "sometimes", welcome: "yes", again: "maybe", words: "", date: "2026-12-13" });
-  assert.deepStrictEqual(RV.tagsOf(c.review), ["Faster than posted", "Regrouped sometimes", "Felt welcome", "Maybe again"]);
+  // Ruling 010-B: a group ride shows no verdict on its hosts, so a v 2 review keeps its pace and regroup only
+  assert.deepStrictEqual(RV.tagsOf(c.review), ["Faster than posted", "Regrouped sometimes"]);
 });
 test("v2: a race takes the race questions and a slug from the calendar", () => {
   const c = RV.clean(sub2({ kind: "event", ride: "rez-gravel", course: "mostly", run: "yes", welcome: "mostly", again: "yes", pace: "", regroup: "" }), SETS);
@@ -90,7 +91,39 @@ test("v2 without the page script: the typed ride comes through, flagged, and can
   assert.strictEqual(RV.clean(sub2({ ride: "", ride_said: "  " }), SETS).ok, false);
   assert.strictEqual(RV.clean(sub2({ ride: "", ride_said: "x".repeat(400) }), SETS).review.said.length, RV.MAX_SAID);
 });
-test("v1 reviews keep their words and tags exactly", () => {
+test("v1 reviews keep their words and their pace, and no longer show a verdict", () => {
   const c = RV.clean(sub({}), SLUGS);
-  assert.deepStrictEqual(RV.tagsOf(c.review), ["Would ride it again", "Pace about right"]);
+  assert.strictEqual(c.review.words.length > 0, true);
+  assert.deepStrictEqual(RV.tagsOf(c.review), ["Pace about right"]);   // Ruling 010-B: no "would ride it again"
+});
+
+// Dec 13, 2026, later: Cadence's Ruling 010-B, "Rider intelligence, not ratings". A group ride gets tips: four practical
+// questions, no welcome or go-back question (not even privately), and "Riders say" counts only these tips.
+const sub3 = (over) => ({ id: "84f1a2b3c4d5e6f708192a3d", created_at: "2026-12-13T23:00:00.000Z",
+  data: { v: "3", kind: "ride", ride: "scottsdale-az-bicycle-haus-friday-shop-ride", pace: "right", regroup: "yes", first: "yes", size: "10to25", words: "Park behind the shop.", ...over } });
+test("v3: the four approved group-ride questions, and nothing that judges the hosts", () => {
+  assert.deepStrictEqual(RV.QUESTIONS.ride.map((x) => x.q), ["Was the pace as posted?", "Did the group regroup?", "Good for a first group ride?", "How big was the group?"]);
+  assert.deepStrictEqual(RV.QUESTIONS.ride.map((x) => x.a.map(([, l]) => l)), [["About right", "Faster", "Slower", "Not posted"], ["Yes", "Sometimes", "No", "N/A"], ["Yes", "Maybe", "Not really"], ["Under 10", "10–25", "26–50", "51+"]]);
+  assert.ok(!RV.QUESTIONS.ride.some((x) => /welcome|go back|again/i.test(x.q)));
+  assert.deepStrictEqual(RV.QUESTIONS.event.map((x) => x.q), ["Was the course as described?", "Was the event well organized?", "Did you feel welcome?", "Would you do it again?"]);   // races keep theirs
+  const c = RV.clean(sub3({ welcome: "no", again: "no" }), SETS);
+  assert.ok(c.ok, c.reason);
+  assert.ok(!("welcome" in c.review) && !("again" in c.review));          // not kept, even if sent
+  assert.deepStrictEqual(RV.tagsOf(c.review), ["Pace as posted", "Regrouped", "Good for a first group ride", "10–25 riders"]);
+  assert.ok(RV.isTip(c.review) && RV.anon(c.review) && !RV.isEvent(c.review));
+  assert.strictEqual(RV.clean(sub3({ size: "" }), SETS).ok, false);
+  assert.ok(RV.valid(c.review, SETS));
+});
+test("Riders say counts v3 tips only, says how many, and never turns one tip into everyone", () => {
+  const one = RV.clean(sub3({}), SETS).review;
+  const old = RV.clean(sub2({}), SETS).review;                            // a v 2 review: never counted as a tip
+  let s = RV.ridersSay([one, old]);
+  assert.strictEqual(s.n, 1);
+  assert.deepStrictEqual(s.rows.map((r) => [r.label, RV.sayText(r)]), [["Pace", "About as posted"], ["Regroups", "Yes"], ["First group ride", "Yes"], ["Group size", "10–25 riders"]]);
+  const two = { ...one, id: "x2", pace: "harder", regroup: "na" }, three = { ...one, id: "x3" };
+  s = RV.ridersSay([one, two, three]);
+  assert.strictEqual(s.n, 3);
+  assert.strictEqual(RV.sayText(s.rows.find((r) => r.key === "pace")), "About as posted (2), Faster than posted (1)");
+  assert.strictEqual(RV.sayText(s.rows.find((r) => r.key === "regroup")), "Yes (all 2)");   // N/A isn't counted
+  assert.ok(!/%|score|rating|star/i.test(JSON.stringify(s)));
 });

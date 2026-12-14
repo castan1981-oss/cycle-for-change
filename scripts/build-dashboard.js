@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 5;   // Dec 13, 2026: reviews, video OKs, check-ins and routes; a posted review goes up through the hourly job
+const V = 6;   // Dec 13, 2026: ride tips (Ruling 010-B) in Content approval
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

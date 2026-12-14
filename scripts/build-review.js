@@ -30,7 +30,7 @@ const CHROME = require("./chrome.js");
 const RV = require("../tools/lib/reviews.js");
 const RT = require("../tools/lib/review-targets.js");
 
-const V = 2;   // Dec 13, 2026: Ruling 010-A (private queue, no-script path, the pink send)
+const V = 3;   // Dec 13, 2026: Ruling 010-B, rider tips for group rides ("Ride it. Pass it on.")
 const ROOT = path.resolve(__dirname, "..");
 const DIR = path.join(ROOT, "cfc-site", "review");
 const esc = CHROME.esc, attr = CHROME.attr;
@@ -60,21 +60,22 @@ const recentItem = (rv) => {
   const t = RT.targetOf(rv, T);
   if (!t) return "";
   return `<li class="rv-item">
-        <p class="rv-item-what"><a href="${attr(t.href)}">${esc(t.name)}</a><span>${esc(t.place)}</span></p>
-        <ul class="rv-tags">${RV.tagsOf(rv).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <p class="rv-item-what"><a href="${attr(t.href)}">${esc(t.name)}</a><span>${RV.isEvent(rv) ? "Race review" : "Group ride tip"} · ${esc(t.place)}</span></p>
+        ${RV.tagsOf(rv).length ? `<ul class="rv-tags">${RV.tagsOf(rv).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${rv.words ? `<blockquote class="rv-words"><p>“${esc(rv.words)}”</p></blockquote>` : ""}
-        <p class="rv-by">${rv.v === 2 ? "A rider" : `${esc(rv.name)}${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${rv.v === 2 ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
+        <p class="rv-by">${RV.anon(rv) ? "A rider" : `${esc(rv.name)}${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${RV.anon(rv) ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
       </li>`;
 };
 const recentList = posted.slice(0, SHOW);
 const recent = recentList.map(recentItem).filter(Boolean);
 // Ruling 010-A: a review from the ride pages' old form carries the rider's first name; say why it differs
-const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous.";
+const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Tips and reviews since then are anonymous.";
 
 // ---------- the form ----------
 // Both sets are in the page, open and live, so the form works without the page script (the rider answers the set for
-// what they rode; the kind decides which set is kept). The race set's fields are named e_<key> so the two sets' shared
-// questions (welcome, again) aren't one radio group. The script shows one set at a time and turns the other off.
+// what they rode; the kind decides which set is kept). The race set's fields are named e_<key> so the two sets never
+// share a radio group. Ruling 010-B: a group ride gets rider tips (pace, regroup, first group ride, size); a race keeps
+// its four review questions. The script shows one set at a time and turns the other off.
 const opts = (key, a, kind) => a.map(([v, label]) => `<label class="rv-opt"><input type="radio" name="${kind === "event" ? "e_" : ""}${key}" value="${attr(v)}"><span>${esc(label)}</span></label>`).join("");
 const askSet = (kind) => RV.QUESTIONS[kind].map(({ key, q, a }) => `
         <fieldset class="rv-ask">
@@ -82,13 +83,13 @@ const askSet = (kind) => RV.QUESTIONS[kind].map(({ key, q, a }) => `
           <div class="rv-opts">${opts(key, a, kind)}</div>
         </fieldset>`).join("");
 
-const title = "Review a group ride or race";
-const description = "Riders helping riders find the right group ride or race. Four quick answers and one line if you want. No account, no name; every review is read before it goes up.";
+const title = "Group ride tips and race reviews";
+const description = "Riders helping riders find the right group ride or race. Four taps and a tip for the next rider. No account, no name; every one is read before it goes up.";
 const url = "/review/";
 const ld = [{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Ride it. Review it.",
+  name: "Ride it. Pass it on.",
   url: CHROME.SITE + url,
   description,
   isAccessibleForFree: true,
@@ -109,14 +110,14 @@ ${CHROME.head({ title, description, url, ld, dark: true, styles: [`/review/revie
 ${CHROME.HEADER}
 <main id="main" class="wrap rv">
   <section class="rv-top">
-    <p class="rv-label">Group ride and race reviews</p>
-    <h1 class="rv-h1">Ride it. <span class="rv-plate">Review it.</span></h1>
+    <p class="rv-label">Group ride tips and race reviews</p>
+    <h1 class="rv-h1">Ride it. <span class="rv-plate">Pass it on.</span></h1>
     <p class="rv-lede">Riders helping riders find the right group ride or race. Four taps and a line.</p>
     <ul class="rv-promise"><li>No account</li><li>No name</li><li>Read by a person before it goes up</li></ul>
   </section>
 
   <form class="rv-form" id="reviewForm" method="POST" action="/api/review">
-    <input type="hidden" name="v" value="2">
+    <input type="hidden" name="v" value="3">
     <input type="hidden" name="ride" id="rideSlug" value="">
     <p class="rv-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
@@ -160,9 +161,9 @@ ${CHROME.HEADER}
 
     <section class="rv-step" aria-labelledby="s3">
       <h2 class="rv-n" id="s3"><span>03</span> And a line</h2>
-      <label class="rv-line-lab" for="words">Anything the next rider should know? <small>Optional</small></label>
+      <label class="rv-line-lab" for="words">One tip for the next rider <small>Optional</small></label>
       <textarea class="rv-line" id="words" name="words" rows="3" maxlength="${RV.MAX_WORDS}" placeholder="Where to park, how the regroup works, the coffee after."></textarea>
-      <p class="rv-hint">Leave other people’s names out. Links, emails and phone numbers come out.</p>
+      <p class="rv-hint">About the ride, not the people. Leave names out. Links, emails and phone numbers come out.</p>
     </section>
 
     <div class="rv-send">
@@ -174,9 +175,9 @@ ${CHROME.HEADER}
 
   <section class="rv-done" id="done" tabindex="-1" aria-labelledby="doneH" hidden>
     <h2 id="doneH">Got it. <span class="rv-plate">Thank you.</span></h2>
-    <p>Robert reads every review before it goes up. Until then nobody else sees it. Once it’s posted, it shows on <a id="doneWhere" href="/review/#recent">this page</a>.</p>
+    <p>Robert reads every tip and review before it goes up. Until then nobody else sees it. Once it’s posted, it shows on <a id="doneWhere" href="/review/#recent">this page</a>.</p>
     <div class="rv-done-go">
-      <button type="button" class="btn btn--bone" id="again">Review another ride</button>
+      <button type="button" class="btn btn--bone" id="again">Send another</button>
       <button type="button" class="btn btn--ghost" id="share">Share this page</button>
     </div>
     <p class="rv-share-ok" id="shareOk" role="status" hidden></p>
@@ -186,17 +187,17 @@ ${CHROME.HEADER}
     <h2 class="rv-n" id="recentH"><span>From riders</span></h2>
     ${recent.length ? `<ol class="rv-list">
       ${recent.join("\n      ")}
-    </ol>${recentList.some((rv) => rv.v !== 2) ? `
-    <p class="rv-signed">${SIGNED_NOTE}</p>` : ""}` : `<p class="rv-none">The first reviews show here once they’ve been read.</p>`}
+    </ol>${recentList.some((rv) => !RV.anon(rv)) ? `
+    <p class="rv-signed">${SIGNED_NOTE}</p>` : ""}` : `<p class="rv-none">The first tips show here once they’ve been read.</p>`}
   </section>
 
   <details class="rv-how">
-    <summary>How reviews work</summary>
+    <summary>How tips and reviews work</summary>
     <dl>
-      <dt>What you can review</dt><dd>Any of the ${n(rides.length)} group rides in <a href="/rides/">the directory</a>, or any of the ${n(events.length)} races and events on <a href="/events/2027/">the 2027 calendar</a>. These are other people’s rides. Cycle for Change doesn’t run them.</dd>
-      <dt>What we ask</dt><dd>A group ride: was the pace as advertised, did the group regroup, did you feel welcome, would you go back. A race or event: was the course as described, was the event well organized, did you feel welcome, would you do it again. Then one line, if you want.</dd>
-      <dt>Who reads it</dt><dd>Robert reads every review before it goes up, in a private queue only he can open. Nothing you send is public until he posts it. If he posts it, a group ride’s review shows on its ride page and here; a race’s shows here. If he doesn’t, it’s deleted.</dd>
-      <dt>What we keep</dt><dd>No account and no name. The review is stored privately at Netlify, which hosts the site. Want one taken down? <a href="/contact/">Write to us</a>. More on <a href="/privacy/#review">the privacy page</a>.</dd>
+      <dt>What it covers</dt><dd>Any of the ${n(rides.length)} group rides in <a href="/rides/">the directory</a>, or any of the ${n(events.length)} races and events on <a href="/events/2027/">the 2027 calendar</a>. These are other people’s rides. Cycle for Change doesn’t run them.</dd>
+      <dt>What we ask</dt><dd>A group ride gets tips, not ratings: was the pace as posted, did the group regroup, is it good for a first group ride, how big was the group. Most group rides are run by volunteers, so we pass on what you noticed, not a verdict on them. A race or event gets a review: was the course as described, was the event well organized, did you feel welcome, would you do it again. Then one line, if you want.</dd>
+      <dt>Who reads it</dt><dd>Robert reads every tip and review before it goes up, in a private queue only he can open. Nothing you send is public until he posts it, and a tip that goes after a person or accuses anyone of something doesn’t go up. If he posts it, a group ride’s tip shows on its ride page under Riders say and here; a race’s review shows here. If he doesn’t, it’s deleted.</dd>
+      <dt>What we keep</dt><dd>No account and no name. What you send is stored privately at Netlify, which hosts the site. Want one taken down? <a href="/contact/">Write to us</a>. More on <a href="/privacy/#review">the privacy page</a>.</dd>
     </dl>
   </details>
 
@@ -212,15 +213,15 @@ const thanks = `<!DOCTYPE html>
 <!-- Generated by scripts/build-review.js. Edit that script, not this file. -->
 <html lang="en">
 <head>
-${CHROME.head({ title: "Thanks for the review", description: "Your review is in. We read every review before it goes up.", url: "/review/thanks/", dark: true, robots: "noindex, follow", styles: [`/review/review.css`] })}
+${CHROME.head({ title: "Thanks for passing it on", description: "Your tip is in. We read every tip and review before it goes up.", url: "/review/thanks/", dark: true, robots: "noindex, follow", styles: [`/review/review.css`] })}
 </head>
 <body class="theme-dark rv-page">
 ${CHROME.HEADER}
 <main id="main" class="wrap rv">
   <section class="rv-done">
     <h1 class="rv-h1">Got it. <span class="rv-plate">Thank you.</span></h1>
-    <p>Robert reads every review before it goes up. Until then nobody else sees it. Once it’s posted, it shows on the ride’s page and on <a href="/review/#recent">the review page</a>.</p>
-    <div class="rv-done-go"><a class="btn btn--bone" href="/review/">Review another ride</a></div>
+    <p>Robert reads every tip and review before it goes up. Until then nobody else sees it. Once it’s posted, it shows on the ride’s page and on <a href="/review/#recent">this page</a>.</p>
+    <div class="rv-done-go"><a class="btn btn--bone" href="/review/">Send another</a></div>
   </section>
 ${CLOSE}
 </main>
@@ -233,4 +234,4 @@ fs.mkdirSync(path.join(DIR, "thanks"), { recursive: true });
 fs.writeFileSync(path.join(DIR, "index.html"), page);
 fs.writeFileSync(path.join(DIR, "thanks", "index.html"), thanks);
 fs.writeFileSync(path.join(DIR, "picks.json"), JSON.stringify(picks));
-console.log(`wrote cfc-site/review/ (${rides.length} rides, ${events.length} events, ${posted.length} posted reviews, page ${page.length} bytes)`);
+console.log(`wrote cfc-site/review/ (${rides.length} rides, ${events.length} events, ${posted.length} posted tips and reviews, page ${page.length} bytes)`);

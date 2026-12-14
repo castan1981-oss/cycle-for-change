@@ -257,6 +257,11 @@
   // ---- rider reviews (Dec 13, 2026; Cadence's Ruling 010-A) ----
   // The private queue: nothing a rider sends is public until he taps Post it here (or in the review email).
   // The ride's name comes from the public list the review page uses; the review itself only from /api/dash.
+  // Ruling 010-B (Dec 13, 2026): a group ride gets rider tips (v 3); a v 2 group-ride review shows as it was asked
+  var ANS3 = [["pace", "Was the pace as posted?", { right: "About right", harder: "Faster", easier: "Slower", unposted: "Not posted" }],
+    ["regroup", "Did the group regroup?", { yes: "Yes", sometimes: "Sometimes", no: "No", na: "N/A" }],
+    ["first", "Good for a first group ride?", { yes: "Yes", maybe: "Maybe", no: "Not really" }],
+    ["size", "How big was the group?", { under10: "Under 10", "10to25": "10–25", "26to50": "26–50", "51plus": "51+" }]];
   var ANS = {
     ride: [["pace", "Was the pace as advertised?", { right: "Yes", harder: "Faster", easier: "Slower", unposted: "Not posted" }],
       ["regroup", "Did the group regroup?", { yes: "Yes", sometimes: "Sometimes", no: "No", na: "N/A" }],
@@ -287,16 +292,16 @@
     var rv = it.review, kind = rv.kind === "event" ? "event" : "ride", li = el("li", { class: "d-rv" });
     var t = rv.slug ? (names[kind][rv.slug] || null) : null;
     var what = t ? el("a", { href: t.href, target: "_blank", rel: "noopener", text: t.name }) : el("span", { text: rv.slug ? rv.slug : "Typed: “" + (rv.said || "") + "”" });
-    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event" : "Group ride", t && t.place].filter(Boolean).join(" · ") })]));
-    if (rv.v === 2) {
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event review" : "Group ride tip", t && t.place].filter(Boolean).join(" · ") })]));
+    if (rv.v === 2 || rv.v === 3) {
       var dl = el("dl", { class: "d-rv-ans" });
-      ANS[kind].forEach(function (q) { dl.appendChild(el("div", {}, [el("dt", { text: q[1] }), el("dd", { text: q[2][rv[q[0]]] || "—" })])); });
+      (rv.v === 3 && kind === "ride" ? ANS3 : ANS[kind]).forEach(function (q) { dl.appendChild(el("div", {}, [el("dt", { text: q[1] }), el("dd", { text: q[2][rv[q[0]]] || "—" })])); });
       li.appendChild(dl);
     } else {
       li.appendChild(el("p", { class: "d-small", text: (rv.again === "yes" ? "Would ride it again" : "Wouldn't ride it again") + (rv.pace ? " · pace " + rv.pace : "") }));
     }
     li.appendChild(rv.words ? el("p", { class: "d-rv-words", text: "“" + rv.words + "”" }) : el("p", { class: "d-small", text: "No line, just the answers." }));
-    li.appendChild(el("p", { class: "d-small", text: (rv.v === 2 ? "Anonymous" : "Named on the old form: " + (rv.name || "") + (rv.from ? ", " + rv.from : "")) + " · came in " + day(it.at) }));
+    li.appendChild(el("p", { class: "d-small", text: (rv.v === 2 || rv.v === 3 ? "Anonymous" : "Named on the old form: " + (rv.name || "") + (rv.from ? ", " + rv.from : "")) + " · came in " + day(it.at) }));
     (it.flags || []).forEach(function (f) { li.appendChild(el("p", { class: "d-rv-flag", text: f })); });
     if (it.state === "ok" && !instant) { li.appendChild(later()); return li; }
     if (it.state === "ok") li.appendChild(el("p", { class: "d-rv-state", text: "Approved, but GitHub didn’t take it. Tap Post it again." }));
@@ -333,8 +338,8 @@
     return li;
   }
   function reviews(box) {
-    box.appendChild(el("h2", { class: "d-group", text: "Rider reviews" }));
-    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "Only you see these. Nothing a rider sends shows anywhere until you post it." }));
+    box.appendChild(el("h2", { class: "d-group", text: "Ride tips and race reviews" }));
+    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "Only you see these. Nothing a rider sends shows anywhere until you post it. Don’t post a tip that goes after a person or accuses anyone of something." }));
     Promise.all([api({ op: "reviews-list" }), picks()]).then(function (r) {
       var j = r[0], names = r[1];
       if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); return; }

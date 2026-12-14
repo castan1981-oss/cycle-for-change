@@ -142,7 +142,7 @@
       if (first) { missing[0].scrollIntoView({ block: "center" }); first.focus({ preventScroll: true }); }
       return;
     }
-    var body = { v: "2", kind: kind, ride: slugIn.value, words: $("words").value, "bot-field": (form.querySelector("[name=bot-field]") || {}).value || "" };
+    var body = { v: "3", kind: kind, ride: slugIn.value, words: $("words").value, "bot-field": (form.querySelector("[name=bot-field]") || {}).value || "" };
     Array.prototype.forEach.call(set.querySelectorAll("input:checked"), function (i) { body[i.name.replace(/^e_/, "")] = i.value; });
     send.disabled = true;
     fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })

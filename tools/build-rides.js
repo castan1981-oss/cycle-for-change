@@ -2300,7 +2300,7 @@ function reviewsFor(slug, rides) {
     const slugs = new Set((rides || []).map((x) => x.slug));
     REVIEWS_BY = new Map();
     for (const raw of readJson(REVIEWS_FILE, [])) {
-      if (raw && raw.v === 2 && raw.kind === "event") continue;   // a race from /review: it shows on /review, not a ride page
+      if (RV.isEvent(raw)) continue;   // a race from /review: it shows on /review, not a ride page
       const rv = RV.valid(raw, slugs);
       if (!rv) { console.warn(`WARNING data/ride-reviews.json: skipped a review that doesn't pass the rules (${raw && raw.id})`); continue; }
       if (!REVIEWS_BY.has(rv.slug)) REVIEWS_BY.set(rv.slug, []);
@@ -2496,48 +2496,55 @@ function howWeRideBlock(r) {
     </section>`;
 }
 
-// Dec 13, 2026: a review from /review (v 2) has no name and may have no line; its tags are its four answers
+// Dec 13, 2026: a review from /review (v 2) has no name and may have no line; its tags are its answers.
 // Ruling 010-A: a review from the old form (v 1) carries the rider's first name and says "Signed"; one from /review/ or
-// the check-in (v 2) says "Anonymous". The note under the list says why, when the list has a signed one.
-const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous.";
+// the check-in says "Anonymous". The note under the list says why, when the list has a signed one.
+// Later the same day, Cadence's Ruling 010-B ("Rider intelligence, not ratings"; Robert: people who put on group rides
+// might get angry): a group ride gets "Riders say", what riders noticed (the pace against what's posted, the regroup, a
+// first group ride, the group's size) and their tips. No verdicts, no scores, no "would ride it again": the hosts are
+// volunteers, and we inform, we don't judge. The counts come only from v 3 tips (tools/lib/reviews.js ridersSay()); older
+// reviews show as they were asked, minus any verdict, and are never counted as answers to the new questions.
+const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Tips and reviews since then are anonymous.";
 function reviewItem(rv) {
   const tags = RV.tagsOf(rv);
   return `<li class="gr-rev">
             ${rv.words ? `<blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
-            ` : ""}<p class="gr-rev-by">${rv.v === 2 ? "<b>A rider</b>" : `<b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${rv.v === 2 ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
-            <ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+            ` : ""}<p class="gr-rev-by">${RV.anon(rv) ? "<b>A rider</b>" : `<b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${RV.anon(rv) ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
+            ${tags.length ? `<ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           </li>`;
 }
-// Dec 13, 2026: one review form for the whole site (Robert: "Yes merge"). "Review this ride" opens cycleforchange.org/review
-// with this ride picked: the four taps and a line, no name, the Netlify form "review" (tools/lib/reviews.js, v 2). The
-// ride page's own form (again, pace, 20 words, first name) is gone; the reviews it brought in still show. A link to #review
-// (the TSR boost graphic's QR, /shopride) lands here and /rides/ride.js sends it on to the form.
+// Dec 13, 2026: one form for the whole site. "Pass on a tip" opens cycleforchange.org/review with this ride picked: four
+// taps and a line, no name (tools/lib/reviews.js, v 3). The ride page's own old form is gone; what it brought in still
+// shows. A link to #review (the TSR boost graphic's QR, /shopride) lands here and /rides/ride.js sends it on to the form.
 function reviewForm(r) {
   return `
-        <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=${attr(encodeURIComponent(r.slug))}" data-review-go>Review this ride</a></p>
+        <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=${attr(encodeURIComponent(r.slug))}" data-review-go>Pass on a tip</a></p>
         <p class="gr-rev-note">Four taps and a line. No name. Only Robert sees it until he posts it.</p>`;
 }
+// how many riders the page speaks for, said so one tip never reads as everyone (Ruling 010-B)
+const tipCount = (n) => (n === 1 ? "From one rider so far." : `From ${n} riders.`);
 function reviewsBlock(r, list, listed) {
   if (!list.length && !listed) return "";
-  const s = RV.summary(list);
+  const say = RV.ridersSay(list);
   const SHOW = 3;
-  const stats = s.n ? `
-        <div class="gr-rev-stats">
-          <p class="gr-rev-stat"><b class="num">${s.n}</b><span>${s.n === 1 ? "review" : "reviews"}</span></p>
-          <p class="gr-rev-stat"><b class="num">${s.n === 1 ? (s.yes ? "Yes" : "No") : s.yes === s.n ? "All" : `${s.yes} of ${s.n}`}</b><span>${s.n === 1 ? "would ride it again" : s.yes === s.n ? `${s.n} would ride it again` : "would ride it again"}</span></p>
-          ${s.pace ? `<p class="gr-rev-stat"><b>${esc(RV.PACE_TEXT[s.pace].replace(/^./, (c) => c.toUpperCase()))}</b><span>${s.paceAll === 1 ? "the pace, they said" : s.paceN === s.paceAll ? "the pace, everyone said" : "the pace, most said"}</span></p>` : ""}
-        </div>` : "";
-  const shown = list.slice(0, SHOW), rest = list.slice(SHOW);
+  const facts = say.n ? `
+        <p class="gr-rev-note gr-rev-count">${tipCount(say.n)}</p>
+        <dl class="facts gr-rev-say">
+          ${say.rows.map((row) => `<div><dt>${esc(row.label)}</dt><dd>${esc(RV.sayText(row))}</dd></div>`).join("\n          ")}
+        </dl>` : "";
+  const words = list.filter((rv) => rv.words || !RV.isTip(rv));   // a tip with no line has said its piece in the counts
+  const shown = words.slice(0, SHOW), rest = words.slice(SHOW);
   return `
       <section class="gr-reviews" id="reviews" aria-labelledby="gr-rev-h">
-        <h2 id="gr-rev-h">Rider reviews</h2>${stats}
-        ${s.n ? `<ol class="gr-rev-list">
+        <h2 id="gr-rev-h">Riders say</h2>${facts}
+        ${shown.length ? `<ol class="gr-rev-list">
           ${shown.map(reviewItem).join("\n          ")}
-        </ol>` : `<p class="gr-rev-none">No reviews yet. Rode it? Tell the next rider how it went.</p>`}
-        ${rest.length ? `<details class="gr-rev-more"><summary>All ${s.n} reviews</summary><ol class="gr-rev-list">
+        </ol>` : list.length ? "" : `<p class="gr-rev-none">Nothing yet. Rode it? Pass on a tip for the next rider.</p>`}
+        ${rest.length ? `<details class="gr-rev-more"><summary>All ${words.length} tips</summary><ol class="gr-rev-list">
           ${rest.map(reviewItem).join("\n          ")}
-        </ol></details>` : ""}${list.some((rv) => rv.v !== 2) ? `
-        <p class="gr-rev-note gr-rev-signed">${SIGNED_NOTE}</p>` : ""}
+        </ol></details>` : ""}${list.some((rv) => !RV.anon(rv)) ? `
+        <p class="gr-rev-note gr-rev-signed">${SIGNED_NOTE}</p>` : ""}${list.length && listed ? `
+        <p class="gr-rev-note gr-rev-host">Run this ride? <a class="link" href="#fix">If a tip is out of date, tell us.</a></p>` : ""}
         ${listed ? reviewForm(r) : ""}
       </section>`;
 }
@@ -2746,11 +2753,11 @@ function routeSend(r, rt) {
 // the people who run it. Design: the "Ride page, your stats, training" canvas (claude.ai project doc, Nov 23).
 function rideDoors(r, { rt, notes, revN }) {
   const b = rt && rt.built;
-  const rode = [notes ? `${notes} ${notes === 1 ? "write-up" : "write-ups"}` : null, revN ? `${revN} ${revN === 1 ? "review" : "reviews"}` : null].filter(Boolean).join(", ");
+  const rode = [notes ? `${notes} ${notes === 1 ? "write-up" : "write-ups"}` : null, revN ? `${revN} ${revN === 1 ? "rider tip" : "rider tips"}` : null].filter(Boolean).join(", ");
   return `
     <nav class="gr-tiles gr-ride-doors" aria-label="On this page">
       ${kindDoor({ href: "#route", name: "The route", sub: b ? "The map, the climbs, the file for your bike computer" : "Where the host posts it", markId: "distance" })}
-      ${kindDoor({ href: notes ? "#robert" : "#reviews", name: "Who rode it", sub: rode || "Rode it? Say how it went", markId: "riders" })}
+      ${kindDoor({ href: notes ? "#robert" : "#reviews", name: "Who rode it", sub: rode || "Rode it? Pass on a tip", markId: "riders" })}
       ${kindDoor({ href: "#host", name: "You run this ride?", sub: "Fix it, send the route, or take it down", markId: "organizer" })}
     </nav>`;
 }
@@ -2870,11 +2877,11 @@ function ridePage(r, all, hubFor, hubs) {
 
   // Oct 8, 2026: rider reviews, seen at the top of the page when there are any
   const revs = reviewsFor(r.slug, all);
-  const revSum = RV.summary(revs);
+  const revN = revs.length;
   const tags = (r.confidence === "low" ? `<span class="gr-tag gr-tag-warn" title="We found this ride but couldn't confirm every detail">Unconfirmed — check with the host</span>` : "")
     + (r.host && r.host.claimed ? `<span class="gr-tag gr-tag-ok">Verified by the organizer</span>` : "")
     + (listed && notesFor(r.slug).length ? `<a class="gr-tag gr-tag-rev" href="#robert">I rode it</a>` : "")   // studio pass 1: his write-up, one tap from the top
-    + (revSum.n ? `<a class="gr-tag gr-tag-rev" href="#reviews">${revSum.n} ${revSum.n === 1 ? "review" : "reviews"}, ${esc(RV.againText(revSum))}</a>` : "");
+    + (revN ? `<a class="gr-tag gr-tag-rev" href="#reviews">${revN === 1 ? "What 1 rider says" : `What ${revN} riders say`}</a>` : "");
   const film = filmOf(r);
   const rt = ROUTES.get(r.slug) || null;
 
@@ -3012,7 +3019,7 @@ ${banner}
       <span class="gr-toast" id="gr-toast" role="status" aria-live="polite"></span>
     </div>
     ${film ? `</div></div>` : ""}
-${listed ? rideDoors(r, { rt, notes: notesFor(r.slug).length, revN: revSum.n }) : ""}
+${listed ? rideDoors(r, { rt, notes: notesFor(r.slug).length, revN }) : ""}
 ${rt ? routeBlock(r, rt, listed) : ""}
 ${notesBlock(r, listed)}
 ${revs.length || listed ? `

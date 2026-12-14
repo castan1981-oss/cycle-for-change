@@ -64,8 +64,9 @@ function rateKey(h, now) {
 }
 
 /* One review as sent (form fields or JSON) → { ok, item } | { ok: false, reason } | { ok: true, bot: true }.
-   The review page and the check-in send the same fields: v=2, kind, ride (or ride_said with no script), the four
-   answers, words, and the hidden bot-field. */
+   The review page and the check-in send the same fields: v=3, kind, ride (or ride_said with no script), the four
+   answers, words, and the hidden bot-field. A v=2 send (a page someone kept open from before the rider-tips change)
+   is read with the questions it was asked. */
 function accept(input, now) {
   const d = input && typeof input === "object" ? input : {};
   if (String(d["bot-field"] || "").trim()) return { ok: true, bot: true };
@@ -73,11 +74,12 @@ function accept(input, now) {
   for (const k of ["kind", "ride", "ride_said", "words"]) if (d[k] != null) data[k] = String(d[k]).slice(0, 2000);
   // the race set's fields are e_<key> on the review page (both sets live without the script); a plain key works too
   const kind = String(d.kind || "").trim().toLowerCase() === "event" ? "event" : "ride";
-  for (const { key } of RV.QUESTIONS[kind]) {
+  const ver = String(d.v || "") === "2" ? 2 : 3;
+  for (const { key } of RV.questionsOf(ver, kind)) {
     const v = kind === "event" && d["e_" + key] != null ? d["e_" + key] : d[key];
     if (v != null) data[key] = String(v).slice(0, 40);
   }
-  data.v = "2";
+  data.v = String(ver);
   const c = RV.clean({ id: newId(), created_at: new Date(now).toISOString(), data }, SETS);
   if (!c.ok) return { ok: false, reason: c.reason };
   return { ok: true, item: { id: c.review.id, at: new Date(now).toISOString(), state: "new", review: c.review, flags: c.flags } };
