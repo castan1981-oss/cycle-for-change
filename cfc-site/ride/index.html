@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Check in to your ride — Cycle for Change</title>
-<meta name="description" content="At a group ride? Check in, add photos, leave a review. It keeps the ride listing honest for the next person.">
+<meta name="description" content="At a group ride? Check in, add photos, pass on a tip. It keeps the ride listing honest for the next person.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1C1A22">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -134,7 +134,7 @@
       <p class="muted">Keep other riders’ faces out unless they said yes. Location is stripped from photos before they leave your phone.</p>
     </div>
     <div class="stack push">
-      <button class="btn" type="button" data-go="review">Review this ride</button>
+      <button class="btn" type="button" data-go="review">Pass on a tip</button>
       <button class="link" type="button" data-go="end">Done</button>
     </div>
   </section>
@@ -145,15 +145,16 @@
     <div class="stack">
       <p class="lab" data-rev-ride></p>
       <h1 id="h-rev">How was it?</h1>
-      <p class="sub">Four taps and a line, for the next person thinking about showing up. Only Robert sees it until he posts it on the ride page.</p>
+      <p class="sub">Four taps and a tip, for the next person thinking about showing up. Only Robert sees it until he posts it on the ride page.</p>
     </div>
-    <!-- Dec 13, 2026: the same four taps as cycleforchange.org/review (tools/lib/reviews.js QUESTIONS.ride; the review
-         page test keeps the words equal). Anonymous: no name, no place. Sends to /api/review, the private queue. -->
+    <!-- Dec 13, 2026: the same four taps as cycleforchange.org/review (tools/lib/reviews.js QUESTIONS.ride, v 3: rider tips,
+         not ratings, Cadence's Ruling 010-B; the review page test keeps the words equal). Anonymous: no name, no place.
+         Sends to /api/review, the private queue. -->
     <form class="stack" style="gap:20px" data-review novalidate>
       <div class="field">
-        <span class="field__l" id="rv-pace-l">Was the pace as advertised?</span>
+        <span class="field__l" id="rv-pace-l">Was the pace as posted?</span>
         <div class="chips chips--2" role="group" aria-labelledby="rv-pace-l">
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="right">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="right">About right</button>
           <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="harder">Faster</button>
           <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="easier">Slower</button>
           <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="unposted">Not posted</button>
@@ -169,27 +170,28 @@
         </div>
       </div>
       <div class="field">
-        <span class="field__l" id="rv-welcome-l">Did you feel welcome?</span>
-        <div class="chips chips--3" role="group" aria-labelledby="rv-welcome-l">
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="yes">Yes</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="mostly">Mostly</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="no">No</button>
+        <span class="field__l" id="rv-first-l">Good for a first group ride?</span>
+        <div class="chips chips--3" role="group" aria-labelledby="rv-first-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="first" data-v="yes">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="first" data-v="maybe">Maybe</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="first" data-v="no">Not really</button>
         </div>
       </div>
       <div class="field">
-        <span class="field__l" id="rv-again-l">Would you go back?</span>
-        <div class="chips chips--3" role="group" aria-labelledby="rv-again-l">
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="yes">Yes</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="maybe">Maybe</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="no">No</button>
+        <span class="field__l" id="rv-size-l">How big was the group?</span>
+        <div class="chips chips--2" role="group" aria-labelledby="rv-size-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="size" data-v="under10">Under 10</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="size" data-v="10to25">10–25</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="size" data-v="26to50">26–50</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="size" data-v="51plus">51+</button>
         </div>
       </div>
       <div class="field">
-        <label for="rv-words">Anything the next rider should know? <span>(optional)</span></label>
+        <label for="rv-words">One tip for the next rider <span>(optional)</span></label>
         <textarea id="rv-words" rows="4" maxlength="600" placeholder="Where to park, how the regroup works, the coffee after."></textarea>
       </div>
-      <p class="small muted">No name. Leave other people’s names out. Links, emails and phone numbers come out.</p>
-      <button class="btn" type="submit">Send my review</button>
+      <p class="small muted">No name. About the ride, not the people: leave names out. Links, emails and phone numbers come out.</p>
+      <button class="btn" type="submit">Pass it on</button>
       <p class="small center err" data-rev-err role="alert"></p>
     </form>
   </section>
@@ -238,6 +240,6 @@
   <input name="bot-field">
 </form>
 
-<script src="/ride/ride.js?v=5"></script>
+<script src="/ride/ride.js?v=6"></script>
 </body>
 </html>

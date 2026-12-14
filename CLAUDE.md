@@ -1170,10 +1170,16 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   first; four paragraphs show, the rest under "The rest of it" (both crawled). **His words only** — never written,
   tidied or recapped from Strava (§4, §10); people he names are his call. Now: TSR, Sat, Oct 10, 2026, his first one.
   A review (`data/ride-reviews.json`) is the short form, capped at 600 characters; a write-up is the long one.
-- **Reviews:** "Rider reviews" sits beside the film (or alone): counts, "would ride it again", the pace
-  most riders named, the newest three, the rest folded, and "Review this ride". **Since Dec 13, 2026 that button opens
-  `/review/?ride=<slug>`** (the one review form, below; Robert: "Yes merge"); a link to `#review` lands on the button and
-  `/rides/ride.js` sends it on. The ride page's own form (the Netlify form `ride-review`: again yes/no, pace, words
+- **Riders say** (Dec 13, 2026, Cadence's Ruling 010-B, "Rider intelligence, not ratings"; Robert: "People who put on
+  group rides might get angry"): a group ride gets tips, not ratings. The block beside the film (or alone) is "Riders
+  say": how many riders it speaks for ("From one rider so far." / "From N riders."), then the pace, the regroup, a first
+  group ride and the group's size, each with every answer and its count (`RV.ridersSay()`, `sayText()`: one tip never
+  reads as everyone, a split reads as a split, N/A isn't counted), the tips (the newest three, the rest folded), "Run this
+  ride? If a tip is out of date, tell us." to the host's `#fix` form, and "Pass on a tip". **Never** stars, scores,
+  rankings, percentages, a negative verdict, "would ride it again", or one host set against another. Only v 3 tips count;
+  a v 1 or v 2 review shows its words and its pace (and regroup), never its welcome or go-back answer, and is never read
+  as an answer to the new questions. **The button opens `/review/?ride=<slug>`** (the one form, below); a link to
+  `#review` lands on the button and `/rides/ride.js` sends it on. The ride page's own form (the Netlify form `ride-review`: again yes/no, pace, words
   20–600, first name, from, optional email) is retired; the reviews it brought in keep their v 1 shape and still show.
   The tag at the top of the page links `#reviews` once there's one. `/shopride` → the shop ride's reviews.
 - **Nothing shows until Robert has read it, and nothing unread is public** (Dec 13, 2026; Cadence's Ruling 010-A:
@@ -1208,6 +1214,9 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   Cycle for Change events."). `node scripts/build-review.js` writes `cfc-site/review/index.html`, `thanks/` (where the
   form lands without the script, noindex) and `picks.json` (every listed ride from `live.json`, every 2027 calendar
   event); `review.css` and `review.js` beside them are by hand (bump `V` in the script). The deploy runs it last.
+  The headline is "Ride it. / Pass it on." (Ruling 010-B; it was "Ride it. Review it."), the label and title "Group ride
+  tips and race reviews"; the approved copy and spec for the page, Riders say and the campaign are
+  `research/design/2026-12-13-rider-tips/COPY-DECK.md` (it moves into `design/COPY-DECK.md` when PR #287 merges).
   Dark, the carousel's look: tar, big tight type, numbered steps, no cards, no pills. **The pink in three places only**
   (Cadence's Ruling 010-A): the headline plate, the picked answer (lifted pink with a 3px pink underline, so it reads
   without color) and the send button (the lifted pink with tar type, 9.7:1; hover and press go to plaster; the one
@@ -1219,21 +1228,25 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
     over each (the race set's fields are `e_<key>`), a box asks which ride or race it was (`ride_said`), and the form
     posts to `/api/review`, which answers 303 to `/review/thanks/` or a short page that says what's missing and points
     back to the form. A typed review waits on the dashboard until he pastes the ride's page address and posts it.
-  - **The review shape**, the second in `tools/lib/reviews.js` (`v: 2`): which ride (`kind` `ride` or
-    `event`, the slug in `ride`), four answers by kind (`QUESTIONS`, the only place the wording lives; `TAGS` are the
-    words under a posted review), one optional line (links, emails and phone numbers come out). **No name, no place,
-    no email is asked**, and nothing typed in those fields is kept. A group ride's questions: pace as advertised (Yes /
-    Faster / Slower / Not posted → `right` / `harder` / `easier` / `unposted`), regroup, welcome, go back. A race or
-    event's (Cadence's Ruling 010-A approved them): was the course as described, was the event well organized (the key is
-    still `run`), did you feel welcome, would you do it again.
+  - **The shape**, in `tools/lib/reviews.js`: which ride (`kind` `ride` or `event`, the slug in `ride`), four answers
+    by kind (`QUESTIONS`, the only place the wording lives; `TAGS` are the words under a posted one), one optional line
+    (links, emails and phone numbers come out). **No name, no place, no email is asked**, and nothing typed in those
+    fields is kept. **v 3** (since Ruling 010-B): a group ride's four, the approved wording only: Was the pace as posted?
+    (About right / Faster / Slower / Not posted → `right` / `harder` / `easier` / `unposted`), Did the group regroup?,
+    Good for a first group ride? (Yes / Maybe / Not really → `first`), How big was the group? (Under 10 / 10–25 / 26–50 /
+    51+ → `size`: `under10` … `51plus`); the line is "One tip for the next rider". The welcome and go-back questions are
+    gone for group rides, not kept privately. A race or event keeps the four Ruling 010-A approved: was the course as
+    described, was the event well organized (the key is still `run`), did you feel welcome, would you do it again; it
+    shows as a race review, never mixed with tips. **v 2** (the first evening's form) is read back with `QUESTIONS_V2`
+    and never counted. `RV.anon()`, `isEvent()`, `isTip()` are the one test for each.
   - **Where it shows:** a group ride's posted review on its ride page and in "From riders" on `/review/`; a race's on
     `/review/` only, until event pages carry reviews. The hourly publish checks a slug against the repo's own lists
     (`tools/lib/review-targets.js`). **Signed and anonymous say which they are** (Ruling 010-A): an old-form review (v 1)
     shows the first name and "Signed · <month>", a new one "A rider" and "Anonymous · <month>", and a list with a signed
-    one carries the line "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since
-    then are anonymous." (`SIGNED_NOTE` in build-rides.js and build-review.js).
-  - **The one review form** (Dec 13, 2026): a ride page's "Review this ride" opens `/review/?ride=<slug>`, and the
-    check-in's "How was it?" step (`cfc-site/ride/`, `ride.js` v4) asks the same four group-ride questions as chips and
+    one carries the line "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Tips and
+    reviews since then are anonymous." (`SIGNED_NOTE` in build-rides.js and build-review.js).
+  - **The one form** (Dec 13, 2026): a ride page's "Pass on a tip" opens `/review/?ride=<slug>`, and the
+    check-in's "How was it?" step (`cfc-site/ride/`, `ride.js` v6) asks the same four group-ride questions as chips and
     sends to `/api/review`, no name. `tools/test/review-page.test.js` keeps the check-in's words equal to `QUESTIONS.ride`.
   - `?ride=<slug>` / `?race=<slug>` arrives with it picked (a QR at a ride; the general QR is
     `https://cycleforchange.org/review/?utm_source=qr`). `/privacy/#review` says what the form asks and where it goes;
@@ -1855,4 +1868,5 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — Ruling 002-D.1 on `creative/staging`: `friends-3b` selected with a new poster (`friends-3b-2`, shot 3 from the camera original), `friends-3a` archived off the repo (`excluded_media`), `home-b-friends-2` (540×960, on no page), the permanent film standard and `design/FILM-RECOVERY.md`; `tools/film-find.py` finds a film's clips in his Photos library, read only (tested).
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
+- 2026-12-13 — Rider tips, not ratings (Cadence's Ruling 010-B; Robert: "People who put on group rides might get angry"): a group ride's four questions are now pace as posted, regroup, good for a first group ride and group size (form v 3; welcome and go-back gone, not kept privately); ride pages show "Riders say" with counts and tips and the host's "If a tip is out of date, tell us"; no verdict shows anywhere, old reviews included; races keep their four; `/review/` is "Ride it. Pass it on."; the check-in, the dashboard and `/privacy/` follow. Robert approved the staging screens, slides and Story the same evening ("I approve these") and it went live; an old ride review is labelled "Group ride review", never a tip.
 - 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).

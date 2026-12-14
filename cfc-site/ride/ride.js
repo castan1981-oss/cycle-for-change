@@ -1,6 +1,6 @@
 /* /ride/ — the ride check-in (Oct 9, 2026).
    Find the ride (location or name), check in with one tap, report a change, add photos or a clip,
-   leave a review. Check-ins go to Netlify Forms; one that needs a look also goes to the private inbox only Robert reads
+   pass on a tip. Check-ins go to Netlify Forms; one that needs a look also goes to the private inbox only Robert reads
    (/api/inbox; Dec 13, 2026, form privacy Phase 1), never an issue. A review
    goes to /api/review, the private queue only Robert reads (Dec 13, 2026; Cadence's Ruling 010-A). Nothing here
    writes to the site.
@@ -276,7 +276,7 @@
       if (t.mode === "after") ask += '<div class="note"><span class="lab">Today</span><span class="note__big">Rolled at ' + clock(t.start) + "</span></div>";
       if (done) {
         ask += '<p class="hello">You checked in today. Thank you.</p>' +
-          '<button class="btn" type="button" data-go="review">Review this ride</button>' +
+          '<button class="btn" type="button" data-go="review">Pass on a tip</button>' +
           '<button class="btn btn--ghost" type="button" data-go="done" data-done-mode="again">Add photos or a clip</button>';
       } else {
         ask += "<h2>" + (t.mode === "now" ? "Is it how the page says?" : "Were you on it? Was it how the page says?") + "</h2>" +
@@ -290,7 +290,7 @@
       ask += '<div class="note"><span class="lab">Not rolling right now. Next one</span><span class="note__big">' + esc(n ? whenNext(n) : "No date posted") + "</span>" + (cv ? "<p>" + esc(cv) + "</p>" : "") + "</div>" +
         (r.cal ? '<a class="btn" href="' + esc(r.cal.u) + '" rel="noopener nofollow">Put it in my calendar, on ' + esc(r.cal.n) + "</a>"
           : '<a class="btn" href="/rides/' + encodeURIComponent(r.slug) + '/ride.ics">Put it in my calendar</a>') +
-        '<button class="btn btn--ghost" type="button" data-go="review">Ridden it? Review it</button>' +
+        '<button class="btn btn--ghost" type="button" data-go="review">Ridden it? Pass on a tip</button>' +
         '<button class="link" type="button" data-go="changed">Something’s wrong with this ride</button>';
     }
     $("[data-ride-ask]").innerHTML = ask;
@@ -528,7 +528,7 @@
   /* —— review —— */
   /* Dec 13, 2026: the same four taps and optional line as /review/, sent to the same private queue (/api/review), no name. */
   var rvForm = $("[data-review]"), rvWords = $("#rv-words");
-  var QS = ["pace", "regroup", "welcome", "again"];
+  var QS = ["pace", "regroup", "first", "size"];   // Ruling 010-B: rider tips, not ratings (tools/lib/reviews.js v 3)
   rvForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("[data-rev-err]"), btn = rvForm.querySelector("button[type=submit]");
@@ -542,13 +542,13 @@
     }
     busy(btn, true);
     fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-      body: JSON.stringify({ v: "2", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, welcome: picked.welcome, again: picked.again, words: rvWords.value.trim(), "bot-field": "" }) })
+      body: JSON.stringify({ v: "3", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, first: picked.first, size: picked.size, words: rvWords.value.trim(), "bot-field": "" }) })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
       .then(function () {
         busy(btn, false);
         rvWords.value = "";
         $$("[data-q]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-        endScreen("Thanks.", "Robert reads every review, and nobody else sees it until he does. Yours goes on the ride page once he’s posted it.");
+        endScreen("Thanks.", "Robert reads every tip, and nobody else sees it until he does. Yours goes on the ride page once he’s posted it.");
       })
       .catch(function () { busy(btn, false); err.textContent = "That didn’t go through. Check your signal and tap again. Your words are still here."; });
   });
