@@ -145,10 +145,10 @@
     <div class="stack">
       <p class="lab" data-rev-ride></p>
       <h1 id="h-rev">How was it?</h1>
-      <p class="sub">Four taps and a line, for the next person thinking about showing up. Robert reads it before it goes on the ride page.</p>
+      <p class="sub">Four taps and a line, for the next person thinking about showing up. Only Robert sees it until he posts it on the ride page.</p>
     </div>
     <!-- Dec 13, 2026: the same four taps as cycleforchange.org/review (tools/lib/reviews.js QUESTIONS.ride; the review
-         page test keeps the words equal). Anonymous: no name, no place. Posts to the Netlify form "review". -->
+         page test keeps the words equal). Anonymous: no name, no place. Sends to /api/review, the private queue. -->
     <form class="stack" style="gap:20px" data-review novalidate>
       <div class="field">
         <span class="field__l" id="rv-pace-l">Was the pace as advertised?</span>
@@ -237,11 +237,7 @@
   <input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="video">
   <input name="bot-field">
 </form>
-<!-- the Netlify form "review" (Dec 13, 2026): the same fields as the form on /review/ -->
-<form name="review" method="POST" action="/review/thanks/" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-  <input name="v"><input name="kind"><input name="ride"><input name="pace"><input name="regroup"><input name="welcome"><input name="again"><input name="course"><input name="run"><textarea name="words"></textarea><input name="bot-field">
-</form>
 
-<script src="/ride/ride.js?v=3"></script>
+<script src="/ride/ride.js?v=4"></script>
 </body>
 </html>

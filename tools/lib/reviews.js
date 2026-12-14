@@ -1,7 +1,9 @@
 /*
   tools/lib/reviews.js — rider reviews on ride pages (Oct 8, 2026). One place for the rules, used by
-  tools/build-rides.js (the summary), tools/reviews-pull.js (a Netlify submission → a review a person
-  reads) and tools/reviews-post.js (the approved review → data/ride-reviews.json).
+  tools/build-rides.js and scripts/build-review.js (what shows), netlify/functions/review-in.js (a review sent →
+  the private queue), the dashboard's Post it / Drop it (netlify/functions/dash.js) and tools/reviews-pull.js (an
+  approved review → data/ride-reviews.json). Since Dec 13, 2026 (Cadence's Ruling 010-A) nothing unread is public:
+  the queue is Netlify Blobs, read only by Robert, signed in.
 
   A review is the rider's own words. Nothing here rewrites them: it trims, takes links, emails and
   phone numbers out (the form says "Links come out"), and refuses what isn't a review. A person reads
@@ -29,7 +31,7 @@ const QUESTIONS = {
   ],
   event: [
     { key: "course", q: "Was the course as described?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
-    { key: "run", q: "Was it well run?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
+    { key: "run", q: "Was the event well organized?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },   // Cadence's Ruling 010-A
     { key: "welcome", q: "Did you feel welcome?", a: [["yes", "Yes"], ["mostly", "Mostly"], ["no", "No"]] },
     { key: "again", q: "Would you do it again?", a: [["yes", "Yes"], ["maybe", "Maybe"], ["no", "No"]] },
   ],
@@ -39,11 +41,12 @@ const TAGS = {
   regroup: { yes: "Regrouped", sometimes: "Regrouped sometimes", no: "Didn’t regroup", na: null },
   welcome: { yes: "Felt welcome", mostly: "Mostly welcome", no: "Didn’t feel welcome" },
   course: { yes: "Course as described", mostly: "Course mostly as described", no: "Course not as described" },
-  run: { yes: "Well run", mostly: "Mostly well run", no: "Not well run" },
+  run: { yes: "Well organized", mostly: "Mostly well organized", no: "Not well organized" },
   againRide: { yes: "Would ride it again", maybe: "Maybe again", no: "Wouldn’t ride it again" },
   againEvent: { yes: "Would do it again", maybe: "Maybe again", no: "Wouldn’t do it again" },
 };
 const MIN_LINE = 2;   // the line is optional on /review; anything shorter than this is treated as left blank
+const MAX_SAID = 120; // Ruling 010-A: without JavaScript the rider types the ride's name; a person picks the ride before it posts
 
 const LINK = /\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|co|app|ly|me|us|gg|tv|bike|cc)\b(?:\/\S*)?/gi;
 const EMAIL = /[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/gi;
@@ -104,7 +107,9 @@ function cleanV2(sub, d, id, s) {
   if (!KINDS.includes(kind)) return { ok: false, reason: "no kind (group ride or race)" };
   const slug = String(d.ride || "").trim().toLowerCase();
   const set = kind === "event" ? s.events : s.rides;
-  if (!set || !set.has(slug)) return { ok: false, reason: `not a ${kind === "event" ? "race or event" : "ride"} we list ("${slug.slice(0, 80)}")` };
+  // no page script: no picker, so the rider typed the ride's name (ride_said). It waits for a person to pick the ride.
+  const said = slug ? "" : strip(d.ride_said).slice(0, MAX_SAID).trim();
+  if (!said && (!set || !set.has(slug))) return { ok: false, reason: `not a ${kind === "event" ? "race or event" : "ride"} we list ("${slug.slice(0, 80)}")` };
   const answers = {};
   for (const { key, q, a } of QUESTIONS[kind]) {
     const v = String(d[key] || "").trim().toLowerCase();
@@ -123,6 +128,10 @@ function cleanV2(sub, d, id, s) {
   if (look) flags.push(`It mentions “${look[0]}”. Ride pages carry no mental-health language; post it only if that’s fine where it is.`);
   if (/@\w{2,}/.test(rawWords)) flags.push("It names an @handle.");
   if (rawWords.length > 40 && rawWords === rawWords.toUpperCase() && /[A-Z]/.test(rawWords)) flags.push("It’s all capitals.");
+  if (said) {
+    flags.push(`Sent without the page script, so the rider typed the ${kind === "event" ? "race" : "ride"}: “${said}”. Pick it before posting.`);
+    return { ok: true, review: { id, v: 2, kind, slug: null, said, ...answers, words, date }, flags };
+  }
   return { ok: true, review: { id, v: 2, kind, slug, ...answers, words, date }, flags };
 }
 
@@ -138,6 +147,7 @@ function tagsOf(rv) {
 function valid(rv, slugs) {
   if (!rv || typeof rv !== "object") return null;
   if (rv.v === 2) {
+    if (!rv.slug) return null;   // typed by hand and not picked yet
     const data = { v: "2", kind: rv.kind, ride: rv.slug, words: rv.words };
     for (const { key } of QUESTIONS[rv.kind] || []) data[key] = rv[key];
     const r = clean({ id: rv.id, created_at: rv.date, data }, slugs);
@@ -174,4 +184,4 @@ function againText(s) {
 // newest first; a stable order for reviews on the same day
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || String(b.id).localeCompare(String(a.id));
 
-module.exports = { clean, valid, summary, againText, byNewest, tagsOf, PACE_TEXT, PACE_TAG, AGAIN, PACE, MIN_WORDS, MAX_WORDS, KINDS, QUESTIONS, TAGS };
+module.exports = { clean, valid, summary, againText, byNewest, tagsOf, PACE_TEXT, PACE_TAG, AGAIN, PACE, MIN_WORDS, MAX_WORDS, MAX_SAID, KINDS, QUESTIONS, TAGS };

@@ -281,6 +281,13 @@
   to = "/.netlify/functions/dash"
   status = 200
 
+# Dec 13, 2026: a ride review sent from /review/ or the check-in (netlify/functions/review-in.js). It goes into the
+# private queue Robert reads on /dashboard/ (Cadence's Ruling 010-A), never into a Netlify form or a public issue.
+[[redirects]]
+  from = "/api/review"
+  to = "/.netlify/functions/review-in"
+  status = 200
+
 # —— Live since 2026-09-18 ——
 # The coming-soon gate is gone: /field-notes, /guides, /resources and /journal
 # are served again. Real files win; anything else gets cfc-site/404.html.

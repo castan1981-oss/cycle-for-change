@@ -1,6 +1,8 @@
 /* /review/ — the page script (Dec 13, 2026; scripts/build-review.js writes the page).
    Finds the ride in /review/picks.json (group rides from the directory, races and events from the 2027 calendar),
-   swaps the four questions by kind, posts to the Netlify form "review" and says thanks only after Netlify takes it.
+   swaps the four questions by kind, sends to /api/review (the private queue Robert reads on /dashboard/; Cadence's
+   Ruling 010-A) and says thanks only after it's in. Without this script the page still works: both question sets
+   show, the rider types the ride's name, and the form posts to the same door.
    ?ride=<slug> or ?race=<slug> arrives with that one picked (a QR at a ride, a link from a ride page).
    Nothing is stored in the browser. */
 (function () {
@@ -14,6 +16,8 @@
   var data = null, kind = "ride", active = -1, shown = [], chosen = null;
 
   form.noValidate = true;   // the script checks the four answers itself and says which are missing
+  form.classList.add("rv-js");
+  find.hidden = false;      // the picker needs this script; without it the page shows a box to type the ride's name
   var norm = function (s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); };
   var fmt = function (x) { return Number(x).toLocaleString("en-US"); };
 
@@ -138,11 +142,12 @@
       if (first) { missing[0].scrollIntoView({ block: "center" }); first.focus({ preventScroll: true }); }
       return;
     }
-    var body = new URLSearchParams();
-    new FormData(form).forEach(function (v, k) { if (typeof v === "string") body.append(k, v); });
+    var body = { v: "2", kind: kind, ride: slugIn.value, words: $("words").value, "bot-field": (form.querySelector("[name=bot-field]") || {}).value || "" };
+    Array.prototype.forEach.call(set.querySelectorAll("input:checked"), function (i) { body[i.name.replace(/^e_/, "")] = i.value; });
     send.disabled = true;
-    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() })
+    fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
       .then(function (res) {
+        if (res.status === 429) throw new Error("busy");
         if (!res.ok) throw new Error("bad status");
         if (window.cfcTrack) window.cfcTrack("review_sent", { kind: kind, ride: slugIn.value, from: "review_page" });
         var where = $("doneWhere");
@@ -156,8 +161,8 @@
         done.scrollIntoView({ block: "start" });
         send.disabled = false;
       })
-      .catch(function () {
-        showErr("That didn’t go through. Try again in a minute.");
+      .catch(function (e) {
+        showErr(e && e.message === "busy" ? "That’s a lot of reviews from one place. Give it an hour." : "That didn’t go through. Try again in a minute.");
         send.disabled = false;
       });
   });

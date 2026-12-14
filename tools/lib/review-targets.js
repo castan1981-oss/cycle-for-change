@@ -7,7 +7,7 @@
     events — the 2027 calendar, data/calendar-2027.json (races, gravel, fondos, charity rides; not the retired list)
   Each entry: { slug, name, place, href }. href is where the review shows once it's posted: a ride's own page at
   #reviews; an event's own page when it has one (cfc-site/events/<slug>/), else its row on the calendar's month page.
-  Used by tools/reviews-pull.js, tools/reviews-post.js and scripts/build-review.js. The functions in netlify/ don't
+  Used by tools/reviews-pull.js and scripts/build-review.js. The functions in netlify/ don't
   read the repo's files; they check a slug's shape only and the hourly pull checks it against these lists.
 */
 "use strict";

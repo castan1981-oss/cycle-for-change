@@ -2291,7 +2291,7 @@ function readRow(r) {
 }
 // ---------- Oct 8, 2026: footage from the ride, and rider reviews ----------
 // data/ride-films.json: { slug: [{ src, poster, width, height, seconds, caption, alt, added }] } — the first one shows.
-// data/ride-reviews.json: approved reviews only (tools/reviews-post.js writes it when Robert labels the issue "post").
+// data/ride-reviews.json: approved reviews only (written when Robert taps Post it on /dashboard/; lib/review-queue.js).
 const readJson = (file, fallback) => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { return fallback; } };
 const FILMS = readJson(FILMS_FILE, {});
 let REVIEWS_BY = null;
@@ -2497,11 +2497,14 @@ function howWeRideBlock(r) {
 }
 
 // Dec 13, 2026: a review from /review (v 2) has no name and may have no line; its tags are its four answers
+// Ruling 010-A: a review from the old form (v 1) carries the rider's first name and says "Signed"; one from /review/ or
+// the check-in (v 2) says "Anonymous". The note under the list says why, when the list has a signed one.
+const SIGNED_NOTE = "Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous.";
 function reviewItem(rv) {
   const tags = RV.tagsOf(rv);
   return `<li class="gr-rev">
             ${rv.words ? `<blockquote class="gr-rev-words"><p>“${esc(rv.words)}”</p></blockquote>
-            ` : ""}<p class="gr-rev-by"><b>${esc(rv.name || "A rider")}</b>${rv.from ? `, ${esc(rv.from)}` : ""} <span>${esc(monthOf(rv.date))}</span></p>
+            ` : ""}<p class="gr-rev-by">${rv.v === 2 ? "<b>A rider</b>" : `<b>${esc(rv.name)}</b>${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${rv.v === 2 ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>
             <ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           </li>`;
 }
@@ -2512,7 +2515,7 @@ function reviewItem(rv) {
 function reviewForm(r) {
   return `
         <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=${attr(encodeURIComponent(r.slug))}" data-review-go>Review this ride</a></p>
-        <p class="gr-rev-note">Four taps and a line. No name. We read every review before it goes up.</p>`;
+        <p class="gr-rev-note">Four taps and a line. No name. Only Robert sees it until he posts it.</p>`;
 }
 function reviewsBlock(r, list, listed) {
   if (!list.length && !listed) return "";
@@ -2533,7 +2536,8 @@ function reviewsBlock(r, list, listed) {
         </ol>` : `<p class="gr-rev-none">No reviews yet. Rode it? Tell the next rider how it went.</p>`}
         ${rest.length ? `<details class="gr-rev-more"><summary>All ${s.n} reviews</summary><ol class="gr-rev-list">
           ${rest.map(reviewItem).join("\n          ")}
-        </ol></details>` : ""}
+        </ol></details>` : ""}${list.some((rv) => rv.v !== 2) ? `
+        <p class="gr-rev-note gr-rev-signed">${SIGNED_NOTE}</p>` : ""}
         ${listed ? reviewForm(r) : ""}
       </section>`;
 }

@@ -79,8 +79,7 @@
     <ul class="rv-promise"><li>No account</li><li>No name</li><li>Read by a person before it goes up</li></ul>
   </section>
 
-  <form class="rv-form" id="reviewForm" name="review" method="POST" action="/review/thanks/" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="review">
+  <form class="rv-form" id="reviewForm" method="POST" action="/api/review">
     <input type="hidden" name="v" value="2">
     <input type="hidden" name="ride" id="rideSlug" value="">
     <p class="rv-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -94,57 +93,63 @@
           <label class="rv-opt"><input type="radio" name="kind" value="event"><span>A race or event</span></label>
         </div>
       </fieldset>
-      <div class="rv-find" id="find">
+      <div class="rv-find" id="find" hidden>
         <label class="rv-find-lab" for="findBox" id="findLab">Find the ride</label>
         <input class="rv-find-box" id="findBox" type="search" placeholder="Ride name or town" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="findList" aria-describedby="findCount">
         <ul class="rv-find-list" id="findList" role="listbox" aria-labelledby="findLab" hidden></ul>
         <p class="rv-find-count" id="findCount">1,426 group rides in the directory.</p>
       </div>
+      <noscript><div class="rv-find rv-said">
+        <label class="rv-find-lab" for="rideSaid">Which ride or race was it?</label>
+        <input class="rv-find-box" id="rideSaid" name="ride_said" type="text" maxlength="120" placeholder="Its name and the town" autocomplete="off" required>
+        <p class="rv-find-count">Type its name and the town. We match it to the listing before it goes up.</p>
+      </div></noscript>
       <div class="rv-picked" id="picked" hidden>
         <p class="rv-picked-name" id="pickedName"></p>
         <p class="rv-picked-place" id="pickedPlace"></p>
         <button type="button" class="rv-change" id="pickedChange">Change</button>
       </div>
       <p class="rv-miss" id="miss">Not on the list? <a href="/rides/add/">Tell us about the ride</a> and we’ll add it.</p>
-      <noscript><p class="rv-miss">Picking the ride needs JavaScript. Without it, tell us how it went in a DM on <a href="https://www.instagram.com/cyclefor_">Instagram</a>.</p></noscript>
     </section>
 
     <section class="rv-step" aria-labelledby="s2">
       <h2 class="rv-n" id="s2"><span>02</span> Four taps</h2>
       <div class="rv-set" data-set="ride">
+        <p class="rv-set-h">If it was a group ride</p>
         <fieldset class="rv-ask">
           <legend>Was the pace as advertised?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="pace" value="right" required><span>Yes</span></label><label class="rv-opt"><input type="radio" name="pace" value="harder"><span>Faster</span></label><label class="rv-opt"><input type="radio" name="pace" value="easier"><span>Slower</span></label><label class="rv-opt"><input type="radio" name="pace" value="unposted"><span>Not posted</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="pace" value="right"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="pace" value="harder"><span>Faster</span></label><label class="rv-opt"><input type="radio" name="pace" value="easier"><span>Slower</span></label><label class="rv-opt"><input type="radio" name="pace" value="unposted"><span>Not posted</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
           <legend>Did the group regroup?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="regroup" value="yes" required><span>Yes</span></label><label class="rv-opt"><input type="radio" name="regroup" value="sometimes"><span>Sometimes</span></label><label class="rv-opt"><input type="radio" name="regroup" value="no"><span>No</span></label><label class="rv-opt"><input type="radio" name="regroup" value="na"><span>N/A</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="regroup" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="regroup" value="sometimes"><span>Sometimes</span></label><label class="rv-opt"><input type="radio" name="regroup" value="no"><span>No</span></label><label class="rv-opt"><input type="radio" name="regroup" value="na"><span>N/A</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
           <legend>Did you feel welcome?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="welcome" value="yes" required><span>Yes</span></label><label class="rv-opt"><input type="radio" name="welcome" value="mostly"><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="welcome" value="no"><span>No</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="welcome" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="welcome" value="mostly"><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="welcome" value="no"><span>No</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
           <legend>Would you go back?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="again" value="yes" required><span>Yes</span></label><label class="rv-opt"><input type="radio" name="again" value="maybe"><span>Maybe</span></label><label class="rv-opt"><input type="radio" name="again" value="no"><span>No</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="again" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="again" value="maybe"><span>Maybe</span></label><label class="rv-opt"><input type="radio" name="again" value="no"><span>No</span></label></div>
         </fieldset>
       </div>
-      <div class="rv-set" data-set="event" hidden>
+      <div class="rv-set" data-set="event">
+        <p class="rv-set-h">If it was a race or event</p>
         <fieldset class="rv-ask">
           <legend>Was the course as described?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="course" value="yes" required disabled><span>Yes</span></label><label class="rv-opt"><input type="radio" name="course" value="mostly" disabled><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="course" value="no" disabled><span>No</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="e_course" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="e_course" value="mostly"><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="e_course" value="no"><span>No</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
-          <legend>Was it well run?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="run" value="yes" required disabled><span>Yes</span></label><label class="rv-opt"><input type="radio" name="run" value="mostly" disabled><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="run" value="no" disabled><span>No</span></label></div>
+          <legend>Was the event well organized?</legend>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="e_run" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="e_run" value="mostly"><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="e_run" value="no"><span>No</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
           <legend>Did you feel welcome?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="welcome" value="yes" required disabled><span>Yes</span></label><label class="rv-opt"><input type="radio" name="welcome" value="mostly" disabled><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="welcome" value="no" disabled><span>No</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="e_welcome" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="e_welcome" value="mostly"><span>Mostly</span></label><label class="rv-opt"><input type="radio" name="e_welcome" value="no"><span>No</span></label></div>
         </fieldset>
         <fieldset class="rv-ask">
           <legend>Would you do it again?</legend>
-          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="again" value="yes" required disabled><span>Yes</span></label><label class="rv-opt"><input type="radio" name="again" value="maybe" disabled><span>Maybe</span></label><label class="rv-opt"><input type="radio" name="again" value="no" disabled><span>No</span></label></div>
+          <div class="rv-opts"><label class="rv-opt"><input type="radio" name="e_again" value="yes"><span>Yes</span></label><label class="rv-opt"><input type="radio" name="e_again" value="maybe"><span>Maybe</span></label><label class="rv-opt"><input type="radio" name="e_again" value="no"><span>No</span></label></div>
         </fieldset>
       </div>
     </section>
@@ -157,15 +162,15 @@
     </section>
 
     <div class="rv-send">
-      <button type="submit" class="btn btn--bone" id="send">Send it</button>
+      <button type="submit" class="btn btn--bone rv-go" id="send">Send it</button>
       <p class="rv-err" id="err" role="alert" hidden></p>
-      <p class="rv-note">We read every review before it goes up. What shows is the ride, your four answers and your line. No name, no email.</p>
+      <p class="rv-note">Only Robert sees it until he posts it. What shows then is the ride, your four answers and your line. No name, no email.</p>
     </div>
   </form>
 
   <section class="rv-done" id="done" tabindex="-1" aria-labelledby="doneH" hidden>
     <h2 id="doneH">Got it. <span class="rv-plate">Thank you.</span></h2>
-    <p>We read every review before it goes up. Once it’s read, it shows on <a id="doneWhere" href="/review/#recent">this page</a>.</p>
+    <p>Robert reads every review before it goes up. Until then nobody else sees it. Once it’s posted, it shows on <a id="doneWhere" href="/review/#recent">this page</a>.</p>
     <div class="rv-done-go">
       <button type="button" class="btn btn--bone" id="again">Review another ride</button>
       <button type="button" class="btn btn--ghost" id="share">Share this page</button>
@@ -180,23 +185,24 @@
         <p class="rv-item-what"><a href="/rides/scottsdale-az-scottsdale-cycling-saturday-ride/#reviews">The Saturday Ride (TSR)</a><span>Scottsdale, AZ</span></p>
         <ul class="rv-tags"><li>Would ride it again</li></ul>
         <blockquote class="rv-words"><p>“TSR 1, Bobby 0. First real competitive group ride today and I learned a lot. Such great people, and the competition was really fun. It’s fast paced, with lots of talking in the beginning, but once you take that right turn onto Dynamite it’s hammer down: find your group and lock in. Rode over from Central Phoenix, about a 14 mile add-on at the start, which was fine, but I wasn’t fully ready with my fuel. Need to figure that out for next time. Already excited to go back next week.”</p></blockquote>
-        <p class="rv-by">Robert <span>Oct 2026</span></p>
+        <p class="rv-by">Robert, Central Phoenix <span>Signed · Oct 2026</span></p>
       </li>
     </ol>
+    <p class="rv-signed">Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous.</p>
   </section>
 
   <details class="rv-how">
     <summary>How reviews work</summary>
     <dl>
       <dt>What you can review</dt><dd>Any of the 1,426 group rides in <a href="/rides/">the directory</a>, or any of the 645 races and events on <a href="/events/2027/">the 2027 calendar</a>. These are other people’s rides. Cycle for Change doesn’t run them.</dd>
-      <dt>What we ask</dt><dd>A group ride: was the pace as advertised, did the group regroup, did you feel welcome, would you go back. A race or event: was the course as described, was it well run, did you feel welcome, would you do it again. Then one line, if you want.</dd>
-      <dt>Who reads it</dt><dd>Robert reads every review before it goes up. Until then it sits in the site’s public review queue (the issue list of the site’s code on GitHub) with your answers and your line. If it goes up, a group ride’s review shows on its ride page and here; a race’s shows here.</dd>
-      <dt>What we keep</dt><dd>No account and no name. The form goes to Netlify, which hosts the site. Want one taken down? <a href="/contact/">Write to us</a>. More on <a href="/privacy/#review">the privacy page</a>.</dd>
+      <dt>What we ask</dt><dd>A group ride: was the pace as advertised, did the group regroup, did you feel welcome, would you go back. A race or event: was the course as described, was the event well organized, did you feel welcome, would you do it again. Then one line, if you want.</dd>
+      <dt>Who reads it</dt><dd>Robert reads every review before it goes up, in a private queue only he can open. Nothing you send is public until he posts it. If he posts it, a group ride’s review shows on its ride page and here; a race’s shows here. If he doesn’t, it’s deleted.</dd>
+      <dt>What we keep</dt><dd>No account and no name. The review is stored privately at Netlify, which hosts the site. Want one taken down? <a href="/contact/">Write to us</a>. More on <a href="/privacy/#review">the privacy page</a>.</dd>
     </dl>
   </details>
 
 <section class="pledge" aria-labelledby="pledge-h">
-  <h2 class="pledge-line" id="pledge-h">I&rsquo;d like to say I ride for everyone else. I ride because it changed me.</h2>
+  <h2 class="pledge-line" id="pledge-h">Watch it happen.</h2>
   <p class="pledge-copy">In 2027 I ride 10,000 miles, all on the bike, and every ride gets written down. The money goes through the orgs&rsquo; own rides. It never touches me.</p>
   <div class="cta-row"><a class="btn btn--bone" href="/events/2027/riding/#tour-de-palm-springs" data-ride-next>Ride with me</a><a class="btn btn--ghost" href="/rides/">Find a group ride</a></div>
 </section>
@@ -251,6 +257,6 @@
   </div>
 </footer>
 <script src="/chrome.js?v=76" defer></script>
-<script src="/review/review.js?v=1" defer></script>
+<script src="/review/review.js?v=2" defer></script>
 </body>
 </html>

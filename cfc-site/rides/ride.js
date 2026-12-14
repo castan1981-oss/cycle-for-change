@@ -115,7 +115,7 @@
   /* Oct 8, 2026 — rider reviews. "Review this ride" opens the form (a <details>, so it works without
      this script); a link to #review opens it straight away. Posts to Netlify Forms like the other
      forms and says thanks only after Netlify takes it. Nothing shows on the page until a person has
-     read it (tools/reviews-pull.js → an issue → the "post" label → tools/reviews-post.js). */
+     read it. (Dec 13, 2026: the private queue on /dashboard/; netlify/functions/lib/review-queue.js.) */
   /* Dec 13, 2026: the form is /review/ now (the ride picked); an old link to #review goes straight on to it. */
   var write = document.getElementById("review");
   var form = write && write.querySelector("form[data-review]");

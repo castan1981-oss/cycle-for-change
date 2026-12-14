@@ -1,6 +1,7 @@
 "use strict";
-// Dec 13, 2026: the /review page (scripts/build-review.js). The form Netlify has to find, both question sets, the
-// honeypot, a page that works as a landing for a QR, and nothing that calls other people's rides ours.
+// Dec 13, 2026: the /review page (scripts/build-review.js). Cadence's Ruling 010-A: the form posts to the private queue
+// (/api/review), never a Netlify form; it works without the page script; the honeypot; a page that works as a landing
+// for a QR; nothing that calls other people's rides ours; the closing line on this page only.
 const test = require("node:test");
 const assert = require("node:assert");
 const fs = require("fs"), path = require("path"), cp = require("child_process");
@@ -10,21 +11,44 @@ cp.execFileSync("node", [path.join(ROOT, "scripts", "build-review.js")], { cwd: 
 const html = fs.readFileSync(path.join(ROOT, "cfc-site", "review", "index.html"), "utf8");
 const picks = JSON.parse(fs.readFileSync(path.join(ROOT, "cfc-site", "review", "picks.json"), "utf8"));
 
-test("the Netlify form is in the page with every field the pipeline reads", () => {
-  assert.match(html, /<form[^>]*name="review"[^>]*data-netlify="true"[^>]*netlify-honeypot="bot-field"/);
-  assert.match(html, /<form[^>]*action="\/review\/thanks\/"/);
-  for (const f of ["form-name", "v", "ride", "kind", "words", "bot-field"]) assert.match(html, new RegExp(`name="${f}"`), f);
+test("the form posts to the private queue, not to a Netlify form, with every field the door reads", () => {
+  assert.match(html, /<form class="rv-form" id="reviewForm" method="POST" action="\/api\/review">/);
+  assert.ok(!/data-netlify|netlify-honeypot|name="form-name"/.test(html));
+  for (const f of ["v", "ride", "kind", "words", "bot-field"]) assert.match(html, new RegExp(`name="${f}"`), f);
   for (const kind of RV.KINDS) for (const { key, q, a } of RV.QUESTIONS[kind]) {
-    assert.ok(html.includes(q.replace("’", "’")), q);
-    for (const [v] of a) assert.match(html, new RegExp(`name="${key}" value="${v}"`), `${key}=${v}`);
+    assert.ok(html.includes(q), q);
+    for (const [v] of a) assert.match(html, new RegExp(`name="${kind === "event" ? "e_" : ""}${key}" value="${v}"`), `${kind} ${key}=${v}`);
   }
-  assert.match(html, /name="form-name" value="review"/);
   assert.match(html, /name="v" value="2"/);
+  assert.ok(html.includes("Was the event well organized?"));
+  assert.ok(!html.includes("Was it well run?"));
 });
-test("the race questions start switched off, so the group ride ones are what a no-script post sends", () => {
-  const ev = html.split('data-set="event"')[1].split("</div>\n    </section>")[0];
+test("without the page script: both question sets live, a box to type the ride, nothing that loops back", () => {
+  const ev = html.split('data-set="event"')[1].split("</section>")[0];
   const inputs = ev.match(/<input [^>]*>/g) || [];
-  assert.ok(inputs.length >= 12 && inputs.every((i) => / disabled/.test(i)));
+  assert.ok(inputs.length >= 12 && inputs.every((i) => !/ disabled| required/.test(i)));
+  assert.match(html, /<div class="rv-set" data-set="event">/);           // not hidden in the markup
+  assert.match(html, /<div class="rv-find" id="find" hidden>/);           // the picker needs the script
+  const ns = html.match(/<noscript>([\s\S]*?)<\/noscript>/);
+  assert.ok(ns && /name="ride_said"[^>]*required/.test(ns[1]));
+  assert.ok(!/instagram/i.test(ns[1]));                                   // no detour off the page
+  const js = fs.readFileSync(path.join(ROOT, "cfc-site", "review", "review.js"), "utf8");
+  assert.match(js, /fetch\("\/api\/review"/);
+  assert.match(js, /find\.hidden = false/);
+  assert.match(js, /form\.classList\.add\("rv-js"\)/);
+});
+test("the page says the queue is private, and nowhere that it's public", () => {
+  assert.ok(!/public review queue|issue list|GitHub/i.test(html));
+  assert.match(html, /private queue only he can open/);
+});
+test("the closing line is the one Ruling 010-A resolved, on this page and its thanks page only", () => {
+  const t = fs.readFileSync(path.join(ROOT, "cfc-site", "review", "thanks", "index.html"), "utf8");
+  for (const page of [html, t]) {
+    assert.match(page, /<h2 class="pledge-line" id="pledge-h">Watch it happen\.<\/h2>/);
+    assert.ok(!page.includes("I&rsquo;d like to say I ride for everyone else"));
+  }
+  const chrome = fs.readFileSync(path.join(ROOT, "scripts", "chrome.js"), "utf8");
+  assert.ok(!/Watch it happen/.test(chrome));                              // not carried to the rest of the site
 });
 test("no name, no email asked, and never 'Cycle for Change rides'", () => {
   assert.ok(!/name="(name|email|from)"/.test(html));
@@ -43,7 +67,7 @@ test("the thanks page is noindex", () => {
   assert.match(t, /<meta name="robots" content="noindex, follow">/);
 });
 
-test("the check-in asks the same four group-ride questions, posts to the same form, and asks no name", () => {
+test("the check-in asks the same four group-ride questions, sends to the same private queue, and asks no name", () => {
   const ride = fs.readFileSync(path.join(ROOT, "cfc-site", "ride", "index.html"), "utf8");
   const js = fs.readFileSync(path.join(ROOT, "cfc-site", "ride", "ride.js"), "utf8");
   const step = ride.split('data-screen="review"')[1].split("</section>")[0];
@@ -52,9 +76,11 @@ test("the check-in asks the same four group-ride questions, posts to the same fo
     for (const [v, label] of a) assert.match(step, new RegExp(`data-q="${key}" data-v="${v}">${label.replace("/", "\\/")}</button>`), `${key}=${v}`);
   }
   assert.ok(!/rv-name|rv-from|First name/.test(step));
-  assert.match(ride, /<form name="review"[^>]*data-netlify="true"/);
-  assert.ok(!/<form name="ride-review"/.test(ride));
-  assert.match(js, /postForm\("review", \{ v: "2", kind: "ride"/);
+  assert.ok(!/<form name="review"/.test(ride) && !/<form name="ride-review"/.test(ride));
+  assert.match(js, /fetch\("\/api\/review"/);
+  assert.match(js, /JSON\.stringify\(\{ v: "2", kind: "ride", ride: cur\.slug/);
+  assert.ok(!/postForm\("review"/.test(js));
+  assert.match(js, /hasAttribute\("data-q"\) && t\.hasAttribute\("data-v"\)/);   // the search box isn't a chip
 });
 test("a ride page's Review this ride opens the review page with the ride picked", () => {
   const src = fs.readFileSync(path.join(ROOT, "tools", "build-rides.js"), "utf8");
@@ -65,4 +91,13 @@ test("an old link to a ride page's #review goes on to the review page", () => {
   const js = fs.readFileSync(path.join(ROOT, "cfc-site", "rides", "ride.js"), "utf8");
   assert.match(js, /querySelector\("\[data-review-go\]"\)/);
   assert.match(js, /if \(go\) \{ location\.replace\(go\.href\); return; \}/);
+});
+
+test("signed (old form) and anonymous reviews say which they are wherever they show", () => {
+  const src = fs.readFileSync(path.join(ROOT, "tools", "build-rides.js"), "utf8");
+  const page = fs.readFileSync(path.join(ROOT, "scripts", "build-review.js"), "utf8");
+  for (const f of [src, page]) {
+    assert.match(f, /rv\.v === 2 \? "Anonymous" : "Signed"/);
+    assert.ok(f.includes("Signed reviews came in before Dec 13, 2026, when the form asked for a first name. Reviews since then are anonymous."));
+  }
 });

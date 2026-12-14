@@ -1,7 +1,8 @@
 /* /ride/ — the ride check-in (Oct 9, 2026).
    Find the ride (location or name), check in with one tap, report a change, add photos or a clip,
-   leave a review. Everything goes to Netlify Forms and reaches Robert as a GitHub issue
-   (tools/checkins-pull.js, tools/reviews-pull.js). Nothing here writes to the site.
+   leave a review. Check-ins go to Netlify Forms and reach Robert as a GitHub issue (tools/checkins-pull.js). A review
+   goes to /api/review, the private queue only Robert reads (Dec 13, 2026; Cadence's Ruling 010-A). Nothing here
+   writes to the site.
      /ride/            find my ride
      /ride/?r=<slug>   a ride's own code (a sticker at the start)
    Location is used once to find rides and never sent; a check-in carries only how far from the start
@@ -380,7 +381,7 @@
       return;
     }
 
-    if (t.hasAttribute("data-q")) {   // one answer per question (Dec 13, 2026: the four taps)
+    if (t.hasAttribute("data-q") && t.hasAttribute("data-v")) {   // one answer per question (Dec 13, 2026: the four taps; the search box carries data-q too)
       var q = t.getAttribute("data-q");
       $$('[data-q="' + q + '"]').forEach(function (c) { c.setAttribute("aria-pressed", c === t ? "true" : "false"); });
       return;
@@ -504,7 +505,7 @@
   }
 
   /* —— review —— */
-  /* Dec 13, 2026: the same four taps and optional line as /review/, the same Netlify form ("review", v 2), no name. */
+  /* Dec 13, 2026: the same four taps and optional line as /review/, sent to the same private queue (/api/review), no name. */
   var rvForm = $("[data-review]"), rvWords = $("#rv-words");
   var QS = ["pace", "regroup", "welcome", "again"];
   rvForm.addEventListener("submit", function (e) {
@@ -519,12 +520,14 @@
       return;
     }
     busy(btn, true);
-    postForm("review", { v: "2", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, welcome: picked.welcome, again: picked.again, words: rvWords.value.trim() })
+    fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
+      body: JSON.stringify({ v: "2", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, welcome: picked.welcome, again: picked.again, words: rvWords.value.trim(), "bot-field": "" }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
       .then(function () {
         busy(btn, false);
         rvWords.value = "";
         $$("[data-q]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-        endScreen("Thanks.", "Robert reads every review. Yours goes on the ride page once he has.");
+        endScreen("Thanks.", "Robert reads every review, and nobody else sees it until he does. Yours goes on the ride page once he’s posted it.");
       })
       .catch(function () { busy(btn, false); err.textContent = "That didn’t go through. Check your signal and tap again. Your words are still here."; });
   });

@@ -1,6 +1,7 @@
 /* /review/ — ride reviews (Dec 13, 2026; scripts/build-review.js writes the page). The carousel's look on a page: tar
-   ground, plaster type, big tight headings, numbered steps on a short pink rule, the pink plate on one phrase, the picked
-   answer in the lifted pink with a pink underline. No cards, no heavy borders, no pills. Phones first (390). */
+   ground, plaster type, big tight headings, numbered steps on a short rule, no cards, no heavy borders, no pills.
+   Cadence's Ruling 010-A: the pink in three places only — the headline plate, the picked answer, the send button.
+   A picked answer is underlined as well as pink, so it reads without color. Phones first (390). */
 @layer section{
 body.rv-page{background:var(--tar);color:var(--paper)}
 .rv-page .pledge{border-top:1px solid var(--line-d)}
@@ -9,7 +10,7 @@ body.rv-page{background:var(--tar);color:var(--paper)}
 
 /* the top */
 .rv-top{padding:var(--s3) 0 var(--s4)}
-.rv-label{margin:0;display:flex;align-items:center;gap:14px;font:800 .9375rem/1.2 var(--display);color:var(--creosote-lift)}
+.rv-label{margin:0;display:flex;align-items:center;gap:14px;font:800 .9375rem/1.2 var(--display);color:var(--dust)}
 .rv-label::before{content:"";flex:none;width:32px;height:3px;background:currentColor}
 .rv-h1{margin:var(--s3) 0 0;font-size:clamp(3.5rem,2.4rem + 7.6vw,8.5rem);font-weight:800;line-height:.92;letter-spacing:-.045em;color:var(--paper)}
 .rv-plate{display:inline-block;margin-top:.12em;padding:.05em .2em .02em .13em;background:var(--plate);color:var(--paper);font-weight:900;border-radius:.07em;transform:rotate(-2.5deg);transform-origin:0 100%}
@@ -20,7 +21,7 @@ body.rv-page{background:var(--tar);color:var(--paper)}
 .rv-form{max-width:46rem}
 .rv-step{padding:var(--s4) 0;border-top:1px solid var(--line-d)}
 .rv-n{margin:0;display:flex;align-items:baseline;gap:14px;font:800 clamp(1.75rem,1.4rem + 1.6vw,2.75rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--paper)}
-.rv-n span{flex:none;display:inline-flex;align-items:center;gap:12px;font-size:.9375rem;letter-spacing:0;color:var(--creosote-lift);transform:translateY(-.35em)}
+.rv-n span{flex:none;display:inline-flex;align-items:center;gap:12px;font-size:.9375rem;letter-spacing:0;color:var(--dust);transform:translateY(-.35em)}
 .rv-n span::after{content:"";width:32px;height:3px;background:currentColor}
 .rv-recent .rv-n span{transform:none;font-size:.9375rem}
 .rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -29,10 +30,10 @@ body.rv-page{background:var(--tar);color:var(--paper)}
 .rv-ask{margin:var(--s4) 0 0;padding:0;border:0;min-width:0}
 .rv-ask legend{padding:0;margin:0 0 6px;font:800 clamp(1.375rem,1.2rem + .8vw,1.75rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--paper)}
 .rv-opts{display:flex;flex-wrap:wrap;gap:0 26px}
-.rv-opt{position:relative;display:inline-flex;align-items:center;min-height:48px;cursor:pointer}
+.rv-opt{position:relative;display:inline-flex;align-items:center;min-height:48px;min-width:44px;cursor:pointer}
 .rv-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.rv-opt span{font:700 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.2 var(--display);color:var(--bone-2);text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:8px}
-.rv-opt input:checked+span{color:var(--creosote-lift);text-decoration-color:var(--plate)}
+.rv-opt span{font:700 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.2 var(--display);color:var(--bone-2);text-decoration:none;text-underline-offset:8px}
+.rv-opt input:checked+span{color:var(--creosote-lift);text-decoration:underline 3px var(--plate);text-underline-offset:8px}
 .rv-opt input:focus-visible+span{outline:2px solid var(--paper);outline-offset:4px}
 .rv-opt input:disabled+span{opacity:.4}
 @media (hover:hover){.rv-opt:hover span{color:var(--paper)}.rv-opt input:checked+span{color:var(--creosote-lift)}}
@@ -73,7 +74,7 @@ body.rv-page{background:var(--tar);color:var(--paper)}
 .rv-send{padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line-d)}
 .rv-send .btn{min-width:12rem}
 .rv-note{margin:var(--s3) 0 0;max-width:30em;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
-.rv-err{margin:var(--s2) 0 0;font:800 1.0625rem/1.4 var(--display);color:var(--creosote-lift)}
+.rv-err{margin:var(--s2) 0 0;padding-left:12px;border-left:3px solid var(--paper);font:800 1.0625rem/1.4 var(--display);color:var(--paper)}
 
 /* done */
 .rv-done{padding:var(--s4) 0 var(--s5);max-width:46rem}
@@ -92,12 +93,19 @@ body.rv-page{background:var(--tar);color:var(--paper)}
 .rv-item-what a{text-decoration:none}
 .rv-item-what a:hover{text-decoration:underline}
 .rv-item-what span{display:block;margin-top:2px;font:600 .9375rem/1.3 var(--display);color:var(--dust)}
-.rv-tags{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font:700 .9375rem/1.4 var(--display);color:var(--creosote-lift)}
+.rv-tags{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font:700 .9375rem/1.4 var(--display);color:var(--bone-2)}
 .rv-words{margin:12px 0 0;padding:0}
 .rv-words p{margin:0;font:600 1.125rem/1.45 var(--display);color:var(--paper)}
 .rv-by{margin:10px 0 0;font:700 .9375rem/1.4 var(--display);color:var(--paper)}
 .rv-by span{margin-left:8px;font-weight:600;color:var(--dust)}
 .rv-none{margin:var(--s3) 0 0;font:600 1.0625rem/1.5 var(--display);color:var(--dust)}
+.rv-signed{margin:var(--s3) 0 0;max-width:32em;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
+
+/* without the page script both question sets show, each with its line; the script shows one and hides these */
+.rv-set-h{margin:var(--s4) 0 0;font:800 1rem/1.3 var(--display);color:var(--dust)}
+.rv-set+.rv-set{margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--line-d)}
+.rv-js .rv-set-h{display:none}
+.rv-js .rv-set+.rv-set{margin-top:0;padding-top:0;border-top:0}
 
 /* how it works */
 .rv-how{margin:0 0 var(--s5);padding:var(--s3) 0;border-top:1px solid var(--line-d);max-width:46rem}
@@ -114,3 +122,11 @@ body.rv-page{background:var(--tar);color:var(--paper)}
   .rv-step,.rv-send,.rv-recent,.rv-how{max-width:46rem}
 }
 }
+
+/* Ruling 010-A: on this page the send carries the pink (the lifted pink, the site's pink on a dark ground: tar type on
+   it is 9.7:1). Outside the layer on purpose: the frame's button rules are unlayered, and this is the one button on the
+   site they don't decide. Hover and press go to plaster, so no pink on hover or press. */
+.rv-page .rv-send .btn.rv-go{background:var(--creosote-lift);border-color:var(--creosote-lift);color:var(--tar)}
+.rv-page .rv-send .btn.rv-go:active{background:var(--paper);border-color:var(--paper);color:var(--tar)}
+@media (hover:hover){.rv-page .rv-send .btn.rv-go:hover{background:var(--paper);border-color:var(--paper);color:var(--tar)}}
+.rv-page .rv-send .btn.rv-go:disabled{border-style:dashed;border-color:var(--dust-deep);background:transparent;color:var(--dust)}
