@@ -3,7 +3,7 @@
    On the branch that carries B, this writes cfc-site/index.html in place of scripts/build-home.js:
      node tools/home-b/build.js
    The page is tools/home-b/page.html (its own styles and script, no /chrome.css, no /home.js); the mark comes from
-   scripts/mark-2027.js, never a copy. Films are cfc-site/film/home-b-*-1.* (the hero is version A's rail-yard take, hero-phone-8 / hero-wide-9, since Dec 13,
+   scripts/mark-2027.js, never a copy. Films are cfc-site/film/home-b-*-1.* (the hero is the one take, hero-phone-13 / hero-wide-11, since the evening of Dec 13, 2026; before that version A's rail-yard take, hero-phone-8 / hero-wide-9, since Dec 13,
    2026), pictures cfc-site/img/home-b/*-1.*.
    Do not run scripts/build-home.js on this branch: it would put version A back. */
 "use strict";
