@@ -15,28 +15,18 @@ come from the footage as the camera recorded it: the words are never painted out
 films fail today (`design/FILM-AUDIT.md`) and stay as they are on staging until their clips arrive. Then
 `tools/clean-film.py` finds every shot in the clips and rebuilds the same cut, same frames, same timing, nothing on it.
 
-**Where to look on your Mac:** the CFC Stockpile (`~/Pictures/CFC Stockpile/`, most likely `07-group-rides`), or Photos
-by the dates below. Put the clips for each film in one folder and add it to this chat from the Claude desktop app. The
-whole clip is fine: the tool finds the seconds it needs. If you made the film in an editor, its export with the words,
-title and effects switched off works too.
+**Where to look on your Mac:** Photos, by the dates below (the canal film's clips were all there, none in the CFC
+Stockpile). With the Mac awake and Photos open, Claude can find them itself: it compares every video's Photos preview
+with the film, checks the likely clips frame by frame, and downloads iCloud-only originals through the stockpile's
+`Fetch from iCloud`, read only. Nothing in Photos changes. If you made the film in an editor, its export with the
+words, title and effects switched off works too.
 
-### A. The canal film: `home-b-friends-1` (homepage) and `friends-2` (`/nov7/`). First.
+### A. The canal film: `home-b-friends-1` (homepage) and `friends-2` (`/nov7/`). **Done, Dec 13.**
 
-![The canal film, shot by shot](film-audit/canal-film-shots.jpg)
-
-- **Current:** one 15 s cut with a caption on every shot ("Most mornings, I don't ride alone." …), made for the
-  one·n·ten reel in early October 2026.
-- **Found on your Mac (Dec 13):** not in the CFC Stockpile (its eleven group-ride clips from Aug 29 to Sep 26 hold none
-  of the ten shots), but in Photos: seven of the ten shots come straight from your iPhone's files, IMG_9045, IMG_9029
-  (the canal) and IMG_9046 (Sep 19), IMG_8327 (Sep 12) and IMG_7282 (Aug 29). Nothing more needed for those.
-- **Still required, iCloud only:** IMG_9028 (Sep 19, 13:31, the rider in the orange jersey), IMG_9555 (Sep 26, 13:44,
-  riders from behind) and IMG_3179 (Sep 26, 16:04, the group at the stone wall; it came to you by Messages, so someone
-  else filmed it). The download is already queued in the stockpile's `_tools/icloud_ids.txt`: leave the Mac awake with
-  Photos open and it can be pulled in, or double-click `Fetch from iCloud` in that folder yourself.
-- **The split screen (shot 4), Ruling 002-E:** both pictures are prepared as full-frame candidates, each from its own
-  original: the group at the stone wall (IMG_3179) and the rider alongside (IMG_8327)
-  (`python3 tools/clean-film.py candidates --plan <plan.json>` writes one plan per picture). The Creative Director
-  picks one, or neither. Nothing is joined, filled or made up to rebuild the split.
+All ten shots came from your iPhone's own clips in Photos (not the stockpile): IMG_9045, IMG_9029 (the canal), IMG_9046
+and IMG_9028 (Sep 19), IMG_8327 (Sep 12), IMG_9555 and IMG_3179 (Sep 26), IMG_7282 (Aug 29). The clean cut is
+`friends-3a` / `friends-3b` (`design/FILM-AUDIT.md`). Nothing more needed from you for this film. IMG_3179, the group at
+the stone wall, came to you by Messages, so someone else filmed it: who, is a rights question (`MEDIA-REGISTER.md`, 4).
 
 ### B. `shop-ride-7` (the Friday Shop Ride page)
 

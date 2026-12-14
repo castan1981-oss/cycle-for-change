@@ -19,7 +19,7 @@ that stays still while the footage moves (a watermark or a corner logo does) fou
 color were measured to back up what the eye saw. The sheets are `design/film-audit/live-films.jpg` (every film on a
 page) and `design/film-audit/canal-film-shots.jpg` (the canal film, shot by shot).
 
-## The canal film: rejected, waiting on the original
+## The canal film: rejected, rebuilt clean from its camera originals (Dec 13)
 
 It is one 15-second cut on two pages:
 
@@ -56,53 +56,43 @@ June), then Robert's Mac. His two reels of the same cut saved to Photos on Oct 8
 his Photos library: every video from June 1 to Oct 8 (1,239) was compared with the cut's shots by its Photos preview
 frames, and each likely clip then checked frame by frame against the published film.
 
-**Found on his Mac: seven of the ten shots, from the iPhone's own files.** Each is the whole camera frame (the cut
-didn't crop), at real speed, checked frame by frame (a match of 0.97 to 0.999 on every frame, the words left out):
+**Found on his Mac: all ten shots, from the iPhone's own files** (seven first, the last three once his Mac woke and
+Photos downloaded them from iCloud). Each shot is checked frame by frame against the published film, the words left
+out. Most are the whole camera frame; shots 5 and 8 were a zoomed framing in the cut, and the clean cut keeps exactly
+that framing. All play at real speed:
 
-| Shot | Camera original | Date | From |
-|---|---|---|---|
-| 1 | IMG_9045 | Sep 19, 2026 | 0.20 s |
-| 2, **the canal** | IMG_9029 | Sep 19, 2026 | 2.80 s |
-| 3 | IMG_8327 | Sep 12, 2026 | 4.60 s |
-| 6 | IMG_8327 | Sep 12, 2026 | 0.90 s |
-| 7 | IMG_9046 | Sep 19, 2026 | 7.00 s |
-| 9 | IMG_7282 | Aug 29, 2026 | 5.47 s |
-| 10 | IMG_8327 | Sep 12, 2026 | 8.01 s |
+| Shot | Camera original | Date | From | Framing |
+|---|---|---|---|---|
+| 1 | IMG_9045 | Sep 19, 2026 | 0.20 s | whole frame |
+| 2, **the canal** | IMG_9029 | Sep 19, 2026 | 2.80 s | whole frame |
+| 3 | IMG_8327 | Sep 12, 2026 | 4.60 s | whole frame |
+| 4 | split screen: IMG_3179 over IMG_8327 | Sep 26 / Sep 12 | 0.61 s / 0.35 s | two candidates, below |
+| 5 | IMG_9028 | Sep 19, 2026 | 16.38 s | zoomed, ×1.34 |
+| 6 | IMG_8327 | Sep 12, 2026 | 0.90 s | whole frame |
+| 7 | IMG_9046 | Sep 19, 2026 | 7.00 s | whole frame |
+| 8 | IMG_9555 | Sep 26, 2026 | 0.00 s | zoomed, ×1.25 |
+| 9 | IMG_7282 | Aug 29, 2026 | 5.47 s | whole frame |
+| 10 | IMG_8327 | Sep 12, 2026 | 8.01 s | whole frame |
 
-![The published frame beside the same frame from the camera original](film-audit/canal-film-originals.jpg)
+![The published frame beside the same frame from the camera original; shot 4 shows both candidates](film-audit/canal-film-originals.jpg)
 
-**Still to come, all iCloud-only (the Mac went to sleep before they downloaded):**
+What changes from the published cut is only what the ruling asks: the words are gone, and so is the warm grade (shot 5's
+jersey was pushed to orange; on camera it's pink-red). Two of the published cut's in-between effects go with them: shot 8
+opened on a 0.2 s wipe and shot 9 on a short blend, and both are hard cuts now. Shot 4 was a split screen, itself an
+effect, so under Ruling 002-E each of its pictures becomes a full-frame candidate:
 
-- Shot 5, the rider in the orange jersey: IMG_9028 (Sep 19, 13:31, 33 s).
-- Shot 8, riders from behind: IMG_9555 (Sep 26, 13:44).
-- Shot 4, the split screen. Its top picture, the group at the stone wall, is IMG_3179 (Sep 26, 16:04), a clip that
-  came to him by Messages, so someone else filmed it; its bottom picture, a rider alongside, is IMG_8327 (Sep 12, here
-  already). Under Ruling 002-E each becomes a full-frame candidate from its own original, and the Creative Director
-  picks one or neither.
+- **`friends-3a`**: shot 4 is the group at the stone wall (IMG_3179, Sep 26). Someone else filmed it and sent it to him
+  by Messages; about a dozen faces, front on.
+- **`friends-3b`**: shot 4 is the rider alongside (IMG_8327, Sep 12), his own clip, the same ride as shots 3, 6 and 10.
 
-The download is queued: their Photos IDs are in the stockpile's `_tools/icloud_ids.txt`, and `Fetch from iCloud` in
-the same folder pulls them into `_incoming/`. The plan with every shot found so far is `design/film-audit/friends-plan.json`.
+Everything else in the two files is identical. Both are 720×1280, 15 s, mp4, webm and jpg, at `friends-2`'s weight
+(two-pass to its bitrate). The plan is `design/film-audit/friends-plan.json`.
 
-**On staging until then:** `home-b-friends-1` is off the staging homepage (Ruling 002-E) and `friends-2` stays on
-`/nov7/` as it is. Nothing was blurred, covered, cropped or regenerated. The creative lock counts both, so no page can
-add them. A cut with seven clean shots and three captioned ones would still fail the ruling, so nothing is swapped
-piecemeal.
-
-**When the last three arrive** (`tools/clean-film.py`, tested on a captioned cut built from repo footage):
-
-1. `python3 tools/clean-film.py match --film cfc-site/film/friends-2.mp4 --originals <the clips> --plan friends.json`
-   finds each shot (which clip, which second, what speed, which part of the frame) from the picture itself, with the
-   words ignored, and writes a sheet of the published frame beside the clean one. Shots 5 and 8 go into the plan;
-   `candidates --shot 4` writes the two plans for the split screen, rendered side by side for the Creative Director.
-2. `render` plays every shot again from its original, same frame, same timing, real speed, no grade, and writes
-   `home-b-friends-2` (540×960, mp4, jpg, webp, `--like cfc-site/film/home-b-friends-1.mp4`) and `friends-3`
-   (720×1280, mp4, webm, jpg), posters from the same moment as before. The iPhone's HDR is brought to standard range
-   with its colors moved to the web's first and only the brightest highlights rolled off: no saturation or contrast
-   push. Each file weighs what the one it replaces weighed (two-pass, the old film's bitrate), since camera footage
-   left to a quality setting came out five times heavier. A trial of the seven found shots looks right at full size.
-3. The pages point at the new numbers (`friends-3` on `/nov7/`; `home-b-friends-2` goes back on the homepage only if
-   the composition asks for it). Their `aria-label`s change to describe the footage, since the words are no
-   longer on screen. The lock count for the old files drops (`node scripts/creative-lock.js --update`).
+**On staging:** `/nov7/` plays `friends-3b` (its `aria-label` now describes the footage, since no words are on screen;
+the page's own heading stays as page text). That is a stand-in until the Creative Director picks 3a, 3b or the cut
+without shot 4; switching is one line in `cfc-site/nov7/index.html`. `home-b-friends-1` stays off the staging homepage
+(Ruling 002-E); a 540×960 copy of the chosen cut is one `render --size 540x960` if a composition wants it. The old
+files stay in the repo as rejected and counted by the lock; nothing was painted out, blurred or cropped around.
 
 Separate from this ruling and unchanged by it: shots 2–10 show other riders' faces, and no OKs are on record
 (`design/MEDIA-REGISTER.md`, question 4). A clean cut doesn't settle that.
@@ -117,7 +107,8 @@ Separate from this ruling and unchanged by it: shots 2–10 show other riders' f
 | `home-b-road-1` | Homepage, "The ride" | Clean | His shots at real speed and color |
 | `home-b-group-1` | Homepage, "The ride" | **Fails: filter** | The passing-rider shot carries a heavy vignette and a warm cast; the selfie's blacks are crushed and its color pushed (the most saturated footage on the site); the group photo at the wall is a still held for 3 s |
 | `home-b-friends-1` | Homepage, "The ride" | **Rejected (002-D)** | The canal film, above |
-| `friends-2` | `/nov7/` | **Fails: captions** | The same cut, above |
+| `friends-2` | `/nov7/` (production) | **Fails: captions** | The same cut, above |
+| `friends-3a`, `friends-3b` | `/nov7/` on staging (3b) | **Clean** | The canal film rebuilt from its camera originals; shot 4 is the Creative Director's pick |
 | `shop-ride-7` | Friday Shop Ride page | **Fails: type, overlays, filter** | Robert's CapCut cut: "WEEKEND / Loading" title, sliding bar and strip transitions, black-and-white sections, a flat orange end frame |
 | `tsr-1` | TSR ride page | **Fails: effect** | The first 1.6 s are a teal duotone with flash cuts and one halftone frame; the rest is clean. Its poster (`tsr-1b`) is clean |
 | `group-ride-1` | `/field-notes/phoenix-group-ride/` (noindex) | **Fails: filter** | The same footage and look as `home-b-group-1` |
@@ -149,13 +140,12 @@ number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/te
 - **Illustrative films:** `how-we-ride-3` and `fruit-loop-how-we-roll-2` are a creative review category of their own
   (`film_graphic` in `design/tokens.json`). They are not documentary footage and not failing films; they stay where
   they are and are never candidates for a documentary screen.
-- **The split screen:** shot 4 of the canal film will come as two full-frame candidates from its originals
-  (`tools/clean-film.py candidates`), one per picture, for the Creative Director to pick.
+- **The split screen:** shot 4 of the canal film comes as two full-frame candidates from its originals
+  (`tools/clean-film.py candidates`), one per picture, for the Creative Director to pick: `friends-3a` and `friends-3b`.
 
 ## Waiting on
 
-- **Robert:** for the canal film, only the three iCloud clips above (his Mac awake with Photos open is enough: the
-  download is queued); then the clips for the other films listed in `design/ORIGINALS-NEEDED.md`, "Required by
-  Ruling 002-D".
-- **The Creative Director:** shot 4 of the canal film (from its two candidates, or none); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
+- **Robert:** the clips for the other failing films listed in `design/ORIGINALS-NEEDED.md`, "Required by Ruling
+  002-D" (the canal film is done).
+- **The Creative Director:** shot 4 of the canal film (`friends-3a`, `friends-3b`, or the cut without it); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
   saw; whether a film waits on the page or comes off while its original is found (today: it waits, unchanged).

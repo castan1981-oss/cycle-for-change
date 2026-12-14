@@ -13,7 +13,7 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
 ## Counts
 
 - Photo sources (`cfc-site/photos/`): 48. Live on at least one page: 31.
-- Films (`cfc-site/film/*.mp4`): 19. Live: 13.
+- Films (`cfc-site/film/*.mp4`): 21 (19 read on Dec 13, plus the canal film's two clean cuts that evening). Live: 13.
 - Other rows (mark, fonts, logos, sets, people's clips): 9.
 - Added for Ruling 002-B: `why-1` (Homepage B's own file), `oct12-love-1` and the `south-mountain-view` crop.
 
@@ -25,8 +25,10 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
    `robert-desert`, `robert-peace`, `crew`). The photographer holds the copyright unless they've handed it over.
 3. **The finish-line photo** (`finish-line`, live on Homepage B as `finish-1`) looks like an event photographer's
    picture, with a second rider and a crowd recognisable. No license or OK is on record.
-4. **Other riders' faces in films**: `friends-2` (`/nov7/`), `group-ride-1` (a field note), `home-b-friends-1`
-   and `home-b-group-1` (Homepage B), `shop-ride-7` (Robert's call, Oct 9). No OKs are on record beyond his call.
+4. **Other riders' faces in films**: `friends-2` (`/nov7/`) and its clean cuts `friends-3a` / `friends-3b`,
+   `group-ride-1` (a field note), `home-b-friends-1` and `home-b-group-1` (Homepage B), `shop-ride-7` (Robert's call,
+   Oct 9). No OKs are on record beyond his call. Shot 4 of `friends-3a` (the group at the stone wall) was filmed by
+   someone else and came to him by Messages; its filmer isn't on record either.
 5. ~~The second rider in `crew`.~~ **Settled by Ruling 002-A:** cleared by Robert on Oct 26, 2026; `CLAUDE.md` §10
    now says so. The OK covers this photo only (`crew`, `crew-2x`, Homepage B's `crew-1`).
 6. ~~`oct12-gravel-2`.~~ **Settled by Ruling 002-A:** excluded from documentary photography (edited documentation).
@@ -44,9 +46,11 @@ animated overlays, filters or effects. The audit is `design/FILM-AUDIT.md`; the 
 each verdict.
 
 - **Rejected by name:** the canal film, `home-b-friends-1` (homepage), and the same cut as `friends-2` (`/nov7/`):
-  captions on every shot. Its clean original isn't in the repo, Descript, Drive or the CFC Stockpile (read Dec 13,
-  evening), so it is flagged for Robert (`design/ORIGINALS-NEEDED.md`, item A). It stays as it is on staging until then: never painted
-  out, blurred or cropped around.
+  captions on every shot. **Rebuilt clean the evening of Dec 13** from his iPhone's own clips in Photos (not the
+  stockpile): `friends-3a` and `friends-3b`, the same ten shots, framing, timing and real speed, no words and no grade.
+  They differ only in shot 4, which was a split screen: 3a shows the group at the stone wall, 3b the rider alongside,
+  each full frame. `/nov7/` on staging plays `friends-3b` until the Creative Director picks. The old files stay in the
+  repo as rejected, counted by the lock (`design/FILM-AUDIT.md`).
 - **Also fail:** `shop-ride-7` (title, transitions, black and white), `tsr-1` (a 1.6 s duotone opening),
   `home-b-group-1` and `group-ride-1` (a vignette and warm cast). Listed in `design/tokens.json` → `film_standard`; the
   creative lock fails a page that adds one.
@@ -76,7 +80,9 @@ each verdict.
 | `robert-desert` | photo | unused | Robert | Someone else took it; photographer not on record |  |
 | `robert-peace` | photo | live (also the weekly carousel print) | Robert | Someone else took it; photographer not on record | Reads as no jersey at a glance on a phone: the Creative Director's call |
 | `south-mountain` | photo | live as the south-mountain-view crop only | A rider front on, maybe not Robert | Robert's library; photographer not recorded | Whole frame off the site (§10) |
-| `friends-2` | film | live (/nov7/) | Other riders' faces | Robert (selfie or his own camera) | Faces need OKs or a recut before any new use |
+| `friends-2` | film | live (/nov7/); replaced on staging | Other riders' faces | Robert (selfie or his own camera) | Faces need OKs or a recut before any new use. Fails 002-D; clean cut is friends-3a / 3b |
+| `friends-3a` | film | staging candidate | Other riders' faces; shot 4 about a dozen at the stone wall | Robert's iPhone; shot 4 someone else's | Clean (002-D). Shot 4 is Cadence's call. Faces need OKs |
+| `friends-3b` | film | staging (/nov7/), candidate | Other riders' faces | Robert's iPhone | Clean (002-D). Shot 4 is Cadence's call. Faces need OKs |
 | `fruit-loop-how-we-roll-2` | film | live (/fruitloop/, its ride page) | Drawn figures only | Made in code for CFC | Fruit Loop look only |
 | `group-ride-1` | film | live (/field-notes/phoenix-group-ride/) | Other riders recognisable | Robert (selfie or his own camera) | Faces need OKs |
 | `hero-phone-12` | film | unused (retired Dec 8) | Robert | Robert (selfie or his own camera) | Retired treatments baked in: never reuse (Directive 002) |
@@ -150,14 +156,16 @@ each verdict.
 | `stanley-dock` | cfc-site/photos/stanley-dock.jpg | Not recorded (from his library) | From his library; presumed his own, photographer unconfirmed | None | None needed (only Robert, or no one recognisable) | Website copy as received (downscaled export). Served ungraded since Oct 21, 2026 as img/ph/stanley-dock-2 (JPG, AVIF, WebP). No retouching recorded. | — | Not in the repo. Expected in his Photos library; the CFC Stockpile's manifest.csv names each file's Photos ID. |
 | `vest-ride` | cfc-site/photos/vest-ride.jpg | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert | None needed (only Robert, or no one recognisable) | Website copy as received (downscaled export). No retouching recorded. | — | Not in the repo; where it came from is not recorded (likely his phone). |
 | `about-bike-3` | cfc-site/film/about-bike-3.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert; group from behind | None needed (only Robert, or no one recognisable) | Cut from tsr-1. | — | As tsr-1. |
-| `friends-2` | cfc-site/film/friends-2.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders' faces | None on record for the other riders | 15 s cut with captions baked in. | Faces need OKs or a recut before any new use. Fails the clean-film standard (Ruling 002-D): the same captioned cut as home-b-friends-1 (ORIGINALS-NEEDED A). | Camera originals: not in the repo. |
+| `friends-2` | cfc-site/film/friends-2.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders' faces | None on record for the other riders | 15 s cut with captions baked in. | Faces need OKs or a recut before any new use. Fails the clean-film standard (Ruling 002-D): the same captioned cut as home-b-friends-1. Its clean cut is friends-3a / friends-3b. | Camera originals found in Photos (Dec 13): see friends-3a / friends-3b. |
+| `friends-3a` | cfc-site/film/friends-3a.mp4 | Robert (his own iPhone); shot 4 someone else | His own footage; shot 4's filmer not on record | Other riders' faces; shot 4 about a dozen at the stone wall | None on record for the other riders | Rebuilt from the camera originals by tools/clean-film.py: friends-2's shots, framing, timing and real speed; HLG to SDR with no push; friends-2's bitrate. Plan: design/film-audit/friends-plan.json. | Clean (002-D). Shot 4 is the Creative Director's call between 3a and 3b. Faces still need OKs. | Photos: IMG_9045, IMG_9029, IMG_8327, IMG_9028, IMG_9046, IMG_9555, IMG_7282, IMG_3179 (Aug 29 to Sep 26, 2026). Not in the repo. |
+| `friends-3b` | cfc-site/film/friends-3b.mp4 | Robert (his own iPhone) | His own footage: no license needed | Other riders' faces | None on record for the other riders | As friends-3a; shot 4 is the rider alongside (IMG_8327), full frame. | Clean (002-D). On staging /nov7/. Shot 4 is the Creative Director's call. Faces still need OKs. | Photos: IMG_9045, IMG_9029, IMG_8327, IMG_9028, IMG_9046, IMG_9555, IMG_7282 (Aug 29 to Sep 26, 2026). Not in the repo. |
 | `fruit-loop-how-we-roll-2` | cfc-site/film/fruit-loop-how-we-roll-2.mp4 | Made in code for CFC | Made in code for CFC | Drawn figures only | None needed (only Robert, or no one recognisable) | Drawn in code. | Fruit Loop look only. Ruling 002-D: a drawn film; whether the clean-film rule covers it is the Creative Director's call. | Source in the repo (code). |
 | `group-ride-1` | cfc-site/film/group-ride-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders recognisable | None on record for the other riders | Short cut. | Faces need OKs. Fails the clean-film standard (Ruling 002-D): vignette and warm cast (ORIGINALS-NEEDED D). | Camera originals: not in the repo. |
 | `hero-phone-12` | cfc-site/film/hero-phone-12.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert | None needed (only Robert, or no one recognisable) | His Dec 4 cut with grain, glitch and type baked in. | Retired treatments baked in: never reuse (Directive 002) | Not in the repo. |
 | `hero-phone-8` | cfc-site/film/hero-phone-8.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert only | None needed (only Robert, or no one recognisable) | Cropped to 608×1080 from his Oct 27 clip; first 4.5 s window; no grade. | Hero baseline (Directive 002) | Rail-yard original found: CFC Stockpile/_originals/780D444D-656C-4AAE-9318-B754C023EC91/1789929494081.mov (1080×1920 HEVC, 30 fps, 6.4 s, with sound; recorded Sep 20, 2026). Copied into the 002-B package; not in the repo. |
 | `hero-wide-9` | cfc-site/film/hero-wide-9.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert only | None needed (only Robert, or no one recognisable) | Composited from two sources: the rail-yard clip (frames 54–141) and three shots of his "CFC Reel Hit v3" (road rows 580–1493, tunnel cropped low, last 0.5 s of the palms shot). No grade. | Hero baseline (Directive 002) | Rail-yard original found: CFC Stockpile/_originals/780D444D-656C-4AAE-9318-B754C023EC91/1789929494081.mov (1080×1920 HEVC, 30 fps, 6.4 s, with sound; recorded Sep 20, 2026). Copied into the 002-B package; not in the repo. The left panel's camera clips (behind "CFC Reel Hit v3") are not in the stockpile. |
 | `home-b-alone-1` | cfc-site/film/home-b-alone-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert | None needed (only Robert, or no one recognisable) | Cut and encoded for Homepage B, Dec 12, 2026. No grade recorded. | Ruling 002-D: to confirm whether its faded look is a filter (ORIGINALS-NEEDED E). | Not in the stockpile: the Apr 5, 2026 Paradise Valley follow clip there looks alike but does not match frame by frame. Not in the repo. |
-| `home-b-friends-1` | cfc-site/film/home-b-friends-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders | None on record for the other riders | Same footage family as friends-2. Words baked into the picture. | Same footage family as friends-2: confirm OKs. Fails the clean-film standard (Ruling 002-D): the canal film, captions on every shot. Rejected; waits for his clips (ORIGINALS-NEEDED A). | Camera originals: not in the repo. A clean version needs them. |
+| `home-b-friends-1` | cfc-site/film/home-b-friends-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders | None on record for the other riders | Same footage family as friends-2. Words baked into the picture. | Same footage family as friends-2: confirm OKs. Fails the clean-film standard (Ruling 002-D): the canal film, captions on every shot. Rejected. Its clean cut is friends-3a / friends-3b (720×1280; a 540×960 copy is one render if the homepage wants it). | Camera originals found in Photos (Dec 13): see friends-3a / friends-3b. |
 | `home-b-group-1` | cfc-site/film/home-b-group-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Other riders | None on record for the other riders | Cut from the same footage as group-ride-1. | Confirm faces are from behind or cleared. Fails the clean-film standard (Ruling 002-D): vignette and warm cast (ORIGINALS-NEEDED D). | Camera originals: not in the repo. |
 | `home-b-hero-1` | cfc-site/film/home-b-hero-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert | None needed (only Robert, or no one recognisable) | Looped from his Oct 28 drone reel. | — | The drone reel and its camera original: not in the repo. |
 | `home-b-road-1` | cfc-site/film/home-b-road-1.mp4 | Robert (selfie, over the bars, or his own camera) | His own picture: no license needed | Robert | None needed (only Robert, or no one recognisable) | Recut from road-film-2 without the three shots CLAUDE.md §10 flags (a car, a parked vehicle, an uncleared shape). | — | Camera originals of road-film-2's shots: not in the repo. |

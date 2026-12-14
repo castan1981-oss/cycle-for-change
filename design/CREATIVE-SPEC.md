@@ -278,6 +278,11 @@ Its clean clips weren't in the repo, Descript or Drive, and the Mac was offline:
 `home-b-alone-1` to confirm and the two drawn films to the Creative Director, and finds the rest clean. The rule is in
 the lock; `tools/clean-film.py` rebuilds a film from its clips once they come.
 
+*Later the same evening:* the canal film's clips were in Robert's Photos library. All ten shots are rebuilt from them
+(`friends-3a` / `friends-3b`: same shots, framing, timing and real speed, no words, no grade; shot 4's split screen is
+two full-frame candidates). `/nov7/` on staging plays `friends-3b` until the Creative Director picks; production is
+unchanged.
+
 ### Creative Ruling 002-E (Dec 13, 2026): original media and master composition preparation
 
 From the Creative Director, through Robert. Production stays frozen; Robert keeps final production authority.

@@ -110,8 +110,71 @@
     4.5,
     5.7
    ],
+   "halves": [
+    {
+     "half": "top",
+     "clip": "IMG_3179.MOV",
+     "t0": 0.6135,
+     "speed": 1,
+     "M": [
+      [
+       1.5,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.5,
+       0
+      ]
+     ],
+     "scale": 1.5,
+     "hdr": true
+    },
+    {
+     "half": "bottom",
+     "clip": "IMG_8327.MOV",
+     "t0": 0.3468,
+     "speed": 1,
+     "M": [
+      [
+       1.5,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.5,
+       0
+      ]
+     ],
+     "scale": 1.5,
+     "hdr": true
+    }
+   ],
+   "clip": "IMG_3179.MOV",
+   "t0": 0.7007,
+   "speed": 1.0,
+   "fit": 0.09,
+   "M": [
+    [
+     1.5019,
+     0.0,
+     -0.6035
+    ],
+    [
+     -0.0,
+     1.5019,
+     480.1986
+    ]
+   ],
+   "scale": 1.502,
+   "angle": -0.0,
+   "inliers": 221,
+   "coverage": 0.47,
+   "hdr": true,
    "ok": false,
-   "note": "needs a call: a split screen. Top picture: the group at the stone wall (IMG_3179, Sep 26, sent by Messages; iCloud only). Bottom picture: the rider alongside (IMG_8327, Sep 12). Each becomes a full-frame candidate (candidates --shot 4, Ruling 002-E); the Creative Director picks one or neither."
+   "note": "needs a call: only one half of the frame matches (a split screen or a collage)"
   },
   {
    "shot": 5,
@@ -123,8 +186,29 @@
     5.7,
     6.4
    ],
-   "ok": false,
-   "note": "waiting on its clip: IMG_9028 (Sep 19, 13:31, 33 s), iCloud only"
+   "ok": true,
+   "note": "matched: a zoomed framing of the camera frame (the cut's own), real speed",
+   "clip": "IMG_9028.MOV",
+   "t0": 16.3765,
+   "speed": 1.0,
+   "M": [
+    [
+     1.3437,
+     -0.0027,
+     58.0123
+    ],
+    [
+     0.0027,
+     1.3437,
+     149.5234
+    ]
+   ],
+   "scale": 1.344,
+   "angle": 0.12,
+   "hdr": true,
+   "fit": 0.799,
+   "inliers": 182,
+   "coverage": 0.71
   },
   {
    "shot": 6,
@@ -198,8 +282,29 @@
     9.4,
     11.6
    ],
-   "ok": false,
-   "note": "waiting on its clip: IMG_9555 (Sep 26, 13:44, 4.7 s), iCloud only"
+   "ok": true,
+   "note": "matched: a zoomed framing of the camera frame (the cut's own), real speed",
+   "clip": "IMG_9555.MOV",
+   "t0": 0.0,
+   "speed": 1.0,
+   "M": [
+    [
+     1.2482,
+     0.0009,
+     90.425
+    ],
+    [
+     -0.0009,
+     1.2482,
+     160.0614
+    ]
+   ],
+   "scale": 1.248,
+   "angle": -0.04,
+   "hdr": true,
+   "fit": 0.652,
+   "inliers": 141,
+   "coverage": 0.84
   },
   {
    "shot": 9,
@@ -279,11 +384,14 @@
   }
  ],
  "sources": [
+  "IMG_3179.MOV",
   "IMG_7282.MOV",
   "IMG_8327.MOV",
+  "IMG_9028.MOV",
   "IMG_9029.MOV",
   "IMG_9045.MOV",
-  "IMG_9046.MOV"
+  "IMG_9046.MOV",
+  "IMG_9555.MOV"
  ],
  "original": {
   "poster_frame": 0,
@@ -292,5 +400,6 @@
    "webm",
    "jpg"
   ]
- }
+ },
+ "note": "Creative Ruling 002-D: the canal film (friends-2 / home-b-friends-1) rebuilt from Robert's camera originals in Photos, Dec 13, 2026. Shot 4 was a split screen: `python3 tools/clean-film.py candidates --plan <this> --shot 4` writes candidate a (IMG_3179, the group at the stone wall) and candidate b (IMG_8327, the rider alongside), each full frame. Rendered as cfc-site/film/friends-3a and friends-3b (720x1280, --like friends-2.mp4)."
 }

@@ -71,8 +71,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   they don't need to know): a landing page, "Ride with me in Phoenix" (Robert, Oct 16: "everything above the fold, buttons,
   less verbiage"): the photo, the sign (CYCLE FOR + "me"), four big buttons that all fit a phone's first screen down
   to 375×548 — Find a group ride (ink, → /rides/az/phoenix/), Ride with me in 2027 (→ /events/2027/riding/), Read the
-  blog (→ his newest write-up, now TSR's `#robert`), Follow on Instagram — then the friends film cut to 15 s (`/film/friends-2.*`, ends on
-  "Somebody always waits at the top"). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
+  blog (→ his newest write-up, now TSR's `#robert`), Follow on Instagram — then the friends film cut to 15 s (`/film/friends-2.*`, captions in the picture; on
+  `creative/staging` the clean rebuild `friends-3b`, Ruling 002-D). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
 
 ## 2. How the site is built
 
@@ -1449,8 +1449,11 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   512 px slivers too small for either frame; the tan-jersey peace sign is left out too (it reads as shirtless at a glance
   on a phone; Robert's call to bring it back).
 - **Clean film** (Creative Ruling 002-D, Dec 13, 2026): no words, overlays, filters or effects in a website film. The
-  canal film (`home-b-friends-1`, and `friends-2` on `/nov7/`) is rejected and waits for Robert's clips; `shop-ride-7`,
-  `tsr-1`, `home-b-group-1` and `group-ride-1` fail too (`design/FILM-AUDIT.md`). A clean cut takes the next number.
+  canal film (`home-b-friends-1`, and `friends-2` on `/nov7/`) is rejected; the same evening it was rebuilt from his
+  iPhone's own clips in Photos as `friends-3a` / `friends-3b` (shot 4, a split screen, is two full-frame candidates for
+  the Creative Director; `/nov7/` on staging plays 3b). `shop-ride-7`, `tsr-1`, `home-b-group-1` and `group-ride-1` fail
+  too and wait for their clips (`design/FILM-AUDIT.md`). A clean cut takes the next number. An iPhone's HDR goes to
+  standard range through `tools/clean-film.py`'s chain (colors to BT.709 first, highlights rolled off, no push).
 - **Strava:** the tally and the ride log on the site may read Strava. Nothing else: **no Strava API
   data through any AI step or onto public pages beyond the tally / ride log.** Ride write-ups are
   Robert's own words, never machine-written recaps of Strava data. Bots and agents don't call
@@ -1738,4 +1741,5 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
+- 2026-12-13 — The canal film rebuilt clean on `creative/staging` (Ruling 002-D): all ten shots from Robert's iPhone clips in Photos, `friends-3a` / `friends-3b` (shot 4's two candidates), `/nov7/` on staging plays 3b; `tools/clean-film.py` gains the natural HDR chain, whole-frame snapping, a fixed seed and two-pass encoding to the old film's weight.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
