@@ -47,14 +47,17 @@ test("the page says the queue is private, and nowhere that it's public", () => {
   assert.ok(!/public review queue|issue list|GitHub/i.test(html));
   assert.match(html, /private queue only he can open/);
 });
-test("the closing line is the one Ruling 010-A resolved, on this page and its thanks page only", () => {
+test("the closing line is the approved one, here and in the shared closing block", () => {
   const t = fs.readFileSync(path.join(ROOT, "cfc-site", "review", "thanks", "index.html"), "utf8");
   for (const page of [html, t]) {
     assert.match(page, /<h2 class="pledge-line" id="pledge-h">Watch it happen\.<\/h2>/);
     assert.ok(!page.includes("I&rsquo;d like to say I ride for everyone else"));
   }
   const chrome = fs.readFileSync(path.join(ROOT, "scripts", "chrome.js"), "utf8");
-  assert.ok(!/Watch it happen/.test(chrome));                              // not carried to the rest of the site
+  // Dec 13, 2026 (Robert, Directive 011-A): the shared closing statement of Founder Approval 002-C is the default
+  // line for every inner page, and the retired one is in no default.
+  assert.match(chrome, /line \|\| "Watch it happen\."/);
+  assert.ok(!/line \|\| "I&rsquo;d like to say/.test(chrome));
 });
 test("no name, no email asked, and never 'Cycle for Change rides'", () => {
   assert.ok(!/name="(name|email|from)"/.test(html));

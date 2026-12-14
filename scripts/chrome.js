@@ -261,9 +261,11 @@ const CHROME_JS = `<script src="/chrome.js?v=${CSS_V}" defer></script>`;
    One component, one copy, everywhere. No "10000" mark (retired); prose says 10,000.
    Studio pass 1: two actions. "The live count" went: the tally line under the header is that link now. Nothing in
    <main> comes after this block (apply-chrome.py moves a hand page's back link and notes above it). */
+// The shared closing statement is "Watch it happen." (Founder Approval 002-C, Dec 13, 2026; design/COPY-DECK.md). It
+// replaced "I'd like to say I ride for everyone else. I ride because it changed me." on creative/staging (Directive 011-A).
 function pledge({ line, copy } = {}) {
   return `<section class="pledge" aria-labelledby="pledge-h">
-  <h2 class="pledge-line" id="pledge-h">${line || "I&rsquo;d like to say I ride for everyone else. I ride because it changed me."}</h2>
+  <h2 class="pledge-line" id="pledge-h">${line || "Watch it happen."}</h2>
   <p class="pledge-copy">${copy || "In 2027 I ride 10,000 miles, all on the bike, and every ride gets written down. The money goes through the orgs&rsquo; own rides. It never touches me."}</p>
   <div class="cta-row"><a class="btn btn--bone" href="${RIDE_HREF}" data-ride-next>Ride with me</a><a class="btn btn--ghost" href="/rides/">Find a group ride</a></div>
 </section>`;
