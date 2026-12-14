@@ -2505,38 +2505,14 @@ function reviewItem(rv) {
             <ul class="gr-rev-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           </li>`;
 }
-// One review form per ride page, so its ids don't need a counter. (Until Oct 24, 2026 they were numbered in build
-// order, so every rebuild rewrote ~1,400 pages and a re-check PR touched 1,134 files.)
+// Dec 13, 2026: one review form for the whole site (Robert: "Yes merge"). "Review this ride" opens cycleforchange.org/review
+// with this ride picked: the four taps and a line, no name, the Netlify form "review" (tools/lib/reviews.js, v 2). The
+// ride page's own form (again, pace, 20 words, first name) is gone; the reviews it brought in still show. A link to #review
+// (the TSR boost graphic's QR, /shopride) lands here and /rides/ride.js sends it on to the form.
 function reviewForm(r) {
-  const id = (k) => `rv-${k}`;
-  const pick = (name, list, required) => list.map(([v, t], i) => `<label><input type="radio" name="${name}" value="${v}"${required && i === 0 ? " required" : ""}><span>${esc(t)}</span></label>`).join("");
   return `
-        <details class="gr-rev-write" id="review">
-          <summary class="btn btn--ghost gr-rev-open">Review this ride</summary>
-          <form class="gr-rev-form" name="ride-review" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-review>
-            <input type="hidden" name="form-name" value="ride-review">
-            <input type="hidden" name="ride" value="${attr(r.slug)}">
-            <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-            <fieldset class="gr-rev-pick">
-              <legend>Would you ride it again?</legend>
-              ${pick("again", [["yes", "Yes"], ["no", "Not for me"]], true)}
-            </fieldset>
-            <fieldset class="gr-rev-pick">
-              <legend>The pace <small>(optional)</small></legend>
-              ${pick("pace", [["easier", "Easier than it says"], ["right", "About right"], ["harder", "Harder than it says"]], false)}
-            </fieldset>
-            <label class="gr-rev-lab" for="${id("words")}">How did it go? <small>Who you rode with, how they treat someone new, what a first-timer should know.</small></label>
-            <textarea class="field" id="${id("words")}" name="words" rows="4" minlength="${RV.MIN_WORDS}" maxlength="${RV.MAX_WORDS}" required></textarea>
-            <div class="gr-rev-two">
-              <div><label class="gr-rev-lab" for="${id("name")}">First name</label><input class="field" id="${id("name")}" name="name" maxlength="30" autocomplete="given-name" required></div>
-              <div><label class="gr-rev-lab" for="${id("from")}">Where you ride from <small>(optional)</small></label><input class="field" id="${id("from")}" name="from" maxlength="40" autocomplete="address-level2"></div>
-            </div>
-            <label class="gr-rev-lab" for="${id("email")}">Email <small>(optional) Only if you want a reply. Never shown.</small></label>
-            <input class="field" id="${id("email")}" type="email" name="email" autocomplete="email">
-            <p class="gr-rev-note">We read every review before it goes up. First name only. Links come out.</p>
-            <div class="gr-rev-go"><button type="submit" class="btn btn--ink">Send it</button><p class="gr-rev-ok" role="status" hidden></p></div>
-          </form>
-        </details>`;
+        <p class="gr-rev-write" id="review"><a class="btn btn--ghost" href="/review/?ride=${attr(encodeURIComponent(r.slug))}" data-review-go>Review this ride</a></p>
+        <p class="gr-rev-note">Four taps and a line. No name. We read every review before it goes up.</p>`;
 }
 function reviewsBlock(r, list, listed) {
   if (!list.length && !listed) return "";
@@ -3081,7 +3057,7 @@ ${BLOCKS.REPORT({ thing: "ride", name: r.name, kind: "changed", compact: true, i
 ${CTA}
 </main>
 ` + foot(`
-<script src="/rides/ride.js?v=41" defer></script>${film || (listed && howFilmOf(r)) ? `
+<script src="/rides/ride.js?v=42" defer></script>${film || (listed && howFilmOf(r)) ? `
 <script src="/rides/film.js?v=1" defer></script>` : ""}${rt ? `
 <script src="/rides/route.js?v=1" defer></script>` : ""}`);
 }

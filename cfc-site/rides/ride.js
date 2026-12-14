@@ -116,10 +116,14 @@
      this script); a link to #review opens it straight away. Posts to Netlify Forms like the other
      forms and says thanks only after Netlify takes it. Nothing shows on the page until a person has
      read it (tools/reviews-pull.js → an issue → the "post" label → tools/reviews-post.js). */
+  /* Dec 13, 2026: the form is /review/ now (the ride picked); an old link to #review goes straight on to it. */
   var write = document.getElementById("review");
   var form = write && write.querySelector("form[data-review]");
+  var go = document.querySelector("[data-review-go]");
   function openWrite() {
-    if (!write || location.hash !== "#review") return;
+    if (location.hash !== "#review") return;
+    if (go) { location.replace(go.href); return; }
+    if (!write) return;
     write.open = true;
     var first = write.querySelector("input[name=again]");
     setTimeout(function () { write.scrollIntoView({ block: "start" }); if (first) first.focus({ preventScroll: true }); }, 60);

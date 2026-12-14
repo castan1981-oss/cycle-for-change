@@ -145,34 +145,50 @@
     <div class="stack">
       <p class="lab" data-rev-ride></p>
       <h1 id="h-rev">How was it?</h1>
-      <p class="sub">For the next person thinking about showing up. Robert reads it before it goes on the ride page.</p>
+      <p class="sub">Four taps and a line, for the next person thinking about showing up. Robert reads it before it goes on the ride page.</p>
     </div>
+    <!-- Dec 13, 2026: the same four taps as cycleforchange.org/review (tools/lib/reviews.js QUESTIONS.ride; the review
+         page test keeps the words equal). Anonymous: no name, no place. Posts to the Netlify form "review". -->
     <form class="stack" style="gap:20px" data-review novalidate>
       <div class="field">
-        <span class="field__l" id="rv-again-l">Would you ride it again?</span>
-        <div class="chips chips--2" role="group" aria-labelledby="rv-again-l">
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-again="yes">Yes</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-again="no">No</button>
+        <span class="field__l" id="rv-pace-l">Was the pace as advertised?</span>
+        <div class="chips chips--2" role="group" aria-labelledby="rv-pace-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="right">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="harder">Faster</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="easier">Slower</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="pace" data-v="unposted">Not posted</button>
         </div>
       </div>
       <div class="field">
-        <span class="field__l" id="rv-pace-l">The pace <span>(optional)</span></span>
-        <div class="chips chips--3" role="group" aria-labelledby="rv-pace-l">
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-pace="easier">Easier than it says</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-pace="right">About right</button>
-          <button class="chip chip--sm" type="button" aria-pressed="false" data-pace="harder">Harder than it says</button>
+        <span class="field__l" id="rv-regroup-l">Did the group regroup?</span>
+        <div class="chips chips--2" role="group" aria-labelledby="rv-regroup-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="regroup" data-v="yes">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="regroup" data-v="sometimes">Sometimes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="regroup" data-v="no">No</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="regroup" data-v="na">N/A</button>
         </div>
       </div>
       <div class="field">
-        <label for="rv-words">In your words</label>
-        <textarea id="rv-words" rows="6" maxlength="600" placeholder="Who showed up, how it felt, what a first-timer should know."></textarea>
-        <span class="small muted" data-count>At least 20 characters.</span>
+        <span class="field__l" id="rv-welcome-l">Did you feel welcome?</span>
+        <div class="chips chips--3" role="group" aria-labelledby="rv-welcome-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="yes">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="mostly">Mostly</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="welcome" data-v="no">No</button>
+        </div>
       </div>
-      <div class="two">
-        <div class="field"><label for="rv-name">First name</label><input id="rv-name" type="text" maxlength="30" autocomplete="given-name"></div>
-        <div class="field"><label for="rv-from">Where you ride from <span>(optional)</span></label><input id="rv-from" type="text" maxlength="40" autocomplete="address-level2"></div>
+      <div class="field">
+        <span class="field__l" id="rv-again-l">Would you go back?</span>
+        <div class="chips chips--3" role="group" aria-labelledby="rv-again-l">
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="yes">Yes</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="maybe">Maybe</button>
+          <button class="chip chip--sm" type="button" aria-pressed="false" data-q="again" data-v="no">No</button>
+        </div>
       </div>
-      <p class="small muted">Links, emails and phone numbers come out.</p>
+      <div class="field">
+        <label for="rv-words">Anything the next rider should know? <span>(optional)</span></label>
+        <textarea id="rv-words" rows="4" maxlength="600" placeholder="Where to park, how the regroup works, the coffee after."></textarea>
+      </div>
+      <p class="small muted">No name. Leave other people’s names out. Links, emails and phone numbers come out.</p>
       <button class="btn" type="submit">Send my review</button>
       <p class="small center err" data-rev-err role="alert"></p>
     </form>
@@ -221,10 +237,11 @@
   <input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="video">
   <input name="bot-field">
 </form>
-<form name="ride-review" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-  <input name="ride"><input name="again"><input name="pace"><textarea name="words"></textarea><input name="name"><input name="from"><input name="email"><input name="bot-field">
+<!-- the Netlify form "review" (Dec 13, 2026): the same fields as the form on /review/ -->
+<form name="review" method="POST" action="/review/thanks/" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+  <input name="v"><input name="kind"><input name="ride"><input name="pace"><input name="regroup"><input name="welcome"><input name="again"><input name="course"><input name="run"><textarea name="words"></textarea><input name="bot-field">
 </form>
 
-<script src="/ride/ride.js?v=2"></script>
+<script src="/ride/ride.js?v=3"></script>
 </body>
 </html>

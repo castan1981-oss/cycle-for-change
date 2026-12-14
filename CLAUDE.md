@@ -1116,9 +1116,11 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
   tidied or recapped from Strava (§4, §10); people he names are his call. Now: TSR, Sat, Oct 10, 2026, his first one.
   A review (`data/ride-reviews.json`) is the short form, capped at 600 characters; a write-up is the long one.
 - **Reviews:** "Rider reviews" sits beside the film (or alone): counts, "would ride it again", the pace
-  most riders named, the newest three, the rest folded, and "Review this ride" (the Netlify form
-  `ride-review` — again yes/no, pace, words 20–600, first name, from, optional email). `#review` opens the
-  form; the tag at the top of the page links `#reviews` once there's one. `/shopride` → the shop ride's reviews.
+  most riders named, the newest three, the rest folded, and "Review this ride". **Since Dec 13, 2026 that button opens
+  `/review/?ride=<slug>`** (the one review form, below; Robert: "Yes merge"); a link to `#review` lands on the button and
+  `/rides/ride.js` sends it on. The ride page's own form (the Netlify form `ride-review`: again yes/no, pace, words
+  20–600, first name, from, optional email) is retired; the reviews it brought in keep their v 1 shape and still show.
+  The tag at the top of the page links `#reviews` once there's one. `/shopride` → the shop ride's reviews.
 - **Nothing shows until Robert has read it.** Every hour `ride-reviews.yml` turns new reviews into GitHub
   issues (label `post` publishes, close drops) — the path that always works. If Resend is set up in Netlify,
   each review is also emailed to him (`netlify/functions/submission-created.js`, to `REVIEWS_EMAIL`, from
@@ -1151,6 +1153,9 @@ still in Netlify (Forms) if he ever wants them; don't email them without his say
     slug against `data/calendar-2027.json`, `tools/lib/review-targets.js`); the email's Post it / Drop it works the same
     (`submission-created.js`, `review.js`). A group ride's posted review shows on its ride page (`reviewItem()`, "A rider"
     for the name) and in "From riders" on `/review/`; a race's shows on `/review/` only, until event pages carry reviews.
+  - **The one review form** (Dec 13, 2026): a ride page's "Review this ride" opens `/review/?ride=<slug>`, and the
+    check-in's "How was it?" step (`cfc-site/ride/`, `ride.js` v3) asks the same four group-ride questions as chips and
+    posts to the same form, no name. `tools/test/review-page.test.js` keeps the check-in's words equal to `QUESTIONS.ride`.
   - `?ride=<slug>` / `?race=<slug>` arrives with it picked (a QR at a ride; the general QR is
     `https://cycleforchange.org/review/?utm_source=qr`). `/privacy/#review` says what the form asks and where it goes;
     keep the two in step. Tests: `tools/test/reviews.test.js` (v 2 cases) and `tools/test/review-page.test.js`.

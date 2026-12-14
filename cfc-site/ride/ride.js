@@ -380,10 +380,9 @@
       return;
     }
 
-    if (t.hasAttribute("data-again") || t.hasAttribute("data-pace")) {
-      var attr = t.hasAttribute("data-again") ? "data-again" : "data-pace";
-      var on = t.getAttribute("aria-pressed") !== "true";
-      $$("[" + attr + "]").forEach(function (c) { c.setAttribute("aria-pressed", c === t && on ? "true" : "false"); });
+    if (t.hasAttribute("data-q")) {   // one answer per question (Dec 13, 2026: the four taps)
+      var q = t.getAttribute("data-q");
+      $$('[data-q="' + q + '"]').forEach(function (c) { c.setAttribute("aria-pressed", c === t ? "true" : "false"); });
       return;
     }
 
@@ -505,30 +504,27 @@
   }
 
   /* —— review —— */
-  var rvForm = $("[data-review]"), rvWords = $("#rv-words"), rvCount = $("[data-count]");
-  $("#rv-name").value = get("cfc-name", "");
-  $("#rv-from").value = get("cfc-from", "");
-  rvWords.addEventListener("input", function () {
-    var n = rvWords.value.trim().length;
-    rvCount.textContent = n < 20 ? (20 - n) + " more characters, at least." : n + " / 600";
-  });
+  /* Dec 13, 2026: the same four taps and optional line as /review/, the same Netlify form ("review", v 2), no name. */
+  var rvForm = $("[data-review]"), rvWords = $("#rv-words");
+  var QS = ["pace", "regroup", "welcome", "again"];
   rvForm.addEventListener("submit", function (e) {
     e.preventDefault();
     var err = $("[data-rev-err]"), btn = rvForm.querySelector("button[type=submit]");
     err.textContent = "";
-    var again = $('[data-again][aria-pressed="true"]'), pace = $('[data-pace][aria-pressed="true"]');
-    var words = rvWords.value.trim(), name = $("#rv-name").value.trim(), from = $("#rv-from").value.trim();
-    if (!again) { err.textContent = "Would you ride it again? Tap yes or no."; $("[data-again]").focus(); return; }
-    if (words.length < 20) { err.textContent = "A little more, please. At least 20 characters."; rvWords.focus(); return; }
-    if (!name) { err.textContent = "Your first name, please."; $("#rv-name").focus(); return; }
-    put("cfc-name", name); put("cfc-from", from);
+    var picked = {}, missing = [];
+    QS.forEach(function (q) { var on = $('[data-q="' + q + '"][aria-pressed="true"]'); if (on) picked[q] = on.getAttribute("data-v"); else missing.push(q); });
+    if (missing.length) {
+      err.textContent = missing.length === 1 ? "One question still needs a tap." : missing.length + " questions still need a tap.";
+      $('[data-q="' + missing[0] + '"]').focus();
+      return;
+    }
     busy(btn, true);
-    postForm("ride-review", { ride: cur.slug, again: again.getAttribute("data-again"), pace: pace ? pace.getAttribute("data-pace") : "", words: words, name: name, from: from, email: "" })
+    postForm("review", { v: "2", kind: "ride", ride: cur.slug, pace: picked.pace, regroup: picked.regroup, welcome: picked.welcome, again: picked.again, words: rvWords.value.trim() })
       .then(function () {
         busy(btn, false);
-        rvWords.value = ""; rvCount.textContent = "At least 20 characters.";
-        $$("[data-again],[data-pace]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
-        endScreen("Thanks, " + name + ".", "Robert reads every review. Yours goes on the ride page once he has.");
+        rvWords.value = "";
+        $$("[data-q]").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        endScreen("Thanks.", "Robert reads every review. Yours goes on the ride page once he has.");
       })
       .catch(function () { busy(btn, false); err.textContent = "That didn’t go through. Check your signal and tap again. Your words are still here."; });
   });

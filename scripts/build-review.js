@@ -18,6 +18,8 @@
   where every review goes: tools/reviews-pull.js opens an issue each hour, the label "post" puts it in
   data/ride-reviews.json (tools/reviews-post.js), and the deploy shows it: a group ride's review on its ride page and
   here, a race's here (event pages don't show reviews yet). /privacy/ says this; keep the two in step.
+  Since Dec 13, 2026 it is the one review form: a ride page's "Review this ride" opens /review/?ride=<slug>, and the
+  check-in's "How was it?" (cfc-site/ride/) asks the same four group-ride questions and posts to the same form.
 */
 const fs = require("fs");
 const path = require("path");
@@ -127,7 +129,7 @@ ${CHROME.HEADER}
         <button type="button" class="rv-change" id="pickedChange">Change</button>
       </div>
       <p class="rv-miss" id="miss">Not on the list? <a href="/rides/add/">Tell us about the ride</a> and we’ll add it.</p>
-      <noscript><p class="rv-miss">Finding the ride needs JavaScript. Every ride page has its own review form: <a href="/rides/">find the ride</a>, then “Review this ride”.</p></noscript>
+      <noscript><p class="rv-miss">Picking the ride needs JavaScript. Without it, tell us how it went in a DM on <a href="${attr(CHROME.INSTAGRAM || "https://www.instagram.com/cyclefor_")}">Instagram</a>.</p></noscript>
     </section>
 
     <section class="rv-step" aria-labelledby="s2">
