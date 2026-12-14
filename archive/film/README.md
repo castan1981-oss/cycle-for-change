@@ -21,7 +21,7 @@ Moved Dec 13, 2026, on `creative/staging`. Each was on no page of the staging si
 Still in `cfc-site/film/` and waiting on a decision, because a page plays them today: `shop-ride-7`, `tsr-1` and
 `group-ride-1` (all three fail the clean-film rule; Ruling 002-D keeps a failing film where it is until its camera
 original comes). Also still there, unused on the live homepage but needed by the editorial homepage's build if it is
-ever switched back and by the clean-film self-test: `road-film-3`, `home-b-hero-1`, `today-oct12-1`. `friends-3a` is
-the Creative Director's second candidate for the canal film's split-screen shot.
+ever switched back and by the clean-film self-test: `road-film-3`, `home-b-hero-1`, `today-oct12-1`. (`friends-3a`, the
+canal film's alternate, was archived to Robert's Mac by Ruling 002-D.1 and is not in the repo.)
 
 To bring one back: `git mv archive/film/<name>.* cfc-site/film/`.

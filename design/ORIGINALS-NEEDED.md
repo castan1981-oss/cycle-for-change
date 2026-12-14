@@ -25,8 +25,10 @@ words, title and effects switched off works too.
 
 All ten shots came from your iPhone's own clips in Photos (not the stockpile): IMG_9045, IMG_9029 (the canal), IMG_9046
 and IMG_9028 (Sep 19), IMG_8327 (Sep 12), IMG_9555 and IMG_3179 (Sep 26), IMG_7282 (Aug 29). The clean cut is
-`friends-3a` / `friends-3b` (`design/FILM-AUDIT.md`). Nothing more needed from you for this film. IMG_3179, the group at
-the stone wall, came to you by Messages, so someone else filmed it: who, is a rights question (`MEDIA-REGISTER.md`, 4).
+`friends-3b`, picked by Ruling 002-D.1 (`design/FILM-AUDIT.md`); the alternate `friends-3a` is archived on your Mac.
+Nothing more needed from you for the footage. Before it's published: your OK for the riders who can be recognized.
+IMG_3179, the group at the stone wall, came to you by Messages, so someone else filmed it: who, is a rights question
+(`MEDIA-REGISTER.md`, 4). It is in the archived 3a, not in 3b.
 
 ### B. `shop-ride-7` (the Friday Shop Ride page)
 
@@ -34,12 +36,21 @@ the stone wall, came to you by Messages, so someone else filmed it: who, is a ri
   transitions, black-and-white sections and an orange end frame.
 - **Exact originals required:** your clips from that ride (Oct 9, 2026, Bicycle Haüs to La Grande Orange), or the same
   CapCut project exported with the title, the transitions and the black-and-white off.
+- **Search so far (Dec 13, `tools/film-find.py`):** the cut has about twenty shots from three cameras: your iPhone, the
+  DJI (two timelapses) and the HOVER drone. The drone shot is found (HOVER_20261009_1791569532340 and its twin
+  …600926, both strong), and so is the black-and-white "WEEKEND" shot: its color original is 1791561995659.mov, on the
+  Mac, checked frame by frame. The timelapse and about half the iPhone shots have likely clips; the shop-front shots
+  don't yet. The other three clips on the Mac don't hold any shot; the rest are only in iCloud and are queued for
+  **Fetch from iCloud**.
 
 ### C. `tsr-1` (the TSR ride page)
 
 - **Current:** clean after its first 1.6 s, which are a teal duotone with flash cuts.
 - **Exact originals required:** your clips from your first Scottsdale Saturday ride (Oct 10, 2026): the night road in
   your headlight, the road over the bars, the group from behind, your selfie. (Item 16 below, now required.)
+- **Search so far (Dec 13):** the headlight shots are IMG_0979, the road and the group are IMG_0984 and IMG_0994 (all
+  strong, all in iCloud, queued). The selfie shots and the duotone opening aren't placed yet; the fetch should settle
+  them.
 
 ### D. `home-b-group-1` (homepage) and `group-ride-1` (a field note)
 
@@ -47,10 +58,15 @@ the stone wall, came to you by Messages, so someone else filmed it: who, is a ri
   and the group photo at the stone wall held as a still.
 - **Exact originals required:** the selfie clip and the passing-rider clip from that ride, and the group photo
   (HEIC or JPEG) if it's meant to stay.
+- **Search so far (Dec 13):** the passing rider is IMG_9553 (Sep 26, on the Mac, checked frame by frame). The "group
+  photo" is a clip, IMG_3179 (the one someone else filmed), slowed to half speed in the cut. Still missing: the selfie
+  (about the first 2.4 s, with a spin into it). Its likeliest clips are that morning's, in iCloud, queued.
 
 ### E. `home-b-alone-1` (homepage), to confirm
 
 Already item 4 below. Its washed-out look is either a filter or how the camera recorded it; the original settles which.
+Search so far (Dec 13): June clip IMG_2101 (iCloud, queued) comes closest. IMG_2651, the next closest and on the
+Mac, was checked frame by frame and isn't it.
 
 ## Required now (4: one found, three still needed)
 

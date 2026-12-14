@@ -72,7 +72,7 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   less verbiage"): the photo, the sign (CYCLE FOR + "me"), four big buttons that all fit a phone's first screen down
   to 375×548 — Find a group ride (ink, → /rides/az/phoenix/), Ride with me in 2027 (→ /events/2027/riding/), Read the
   blog (→ his newest write-up, now TSR's `#robert`), Follow on Instagram — then the friends film cut to 15 s (`/film/friends-2.*`, captions in the picture; on
-  `creative/staging` the clean rebuild `friends-3b`, Ruling 002-D). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
+  `creative/staging` the clean rebuild `friends-3b` with its poster `friends-3b-2`, Rulings 002-D and 002-D.1). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
 
 ## 2. How the site is built
 
@@ -192,6 +192,11 @@ day): failing films are off the next staging composition (production untouched);
 review category (`film_graphic`); a split-screen shot is prepared as two full-frame candidates
 (`tools/clean-film.py candidates`); Robert's library is inventoried read only (`design/INTAKE.md`,
 `tools/media-intake.py`), and the inventory never goes in git. The Creative Director selects the media; Claude doesn't.
+**Creative Ruling 002-D.1** (the same day): the clean canal cut `friends-3b` is selected (staging only, `/nov7/`), `friends-3a`
+is archived off the repo and never published (`excluded_media`), and the film standard is permanent: camera originals over
+social exports, natural HDR-to-SDR, no AI, no added type, grade, transition or reframing, posters that stand alone as
+photographs; typography belongs to the page, not the footage. The method is `design/FILM-RECOVERY.md` (`tools/film-find.py`
+finds a film's clips in his Photos library, read only; `tools/clean-film.py` rebuilds and encodes).
 
 **Creative Directive 011, preliminary ruling** (Cadence, Dec 13, 2026): a sitewide graphic language drawn from verified
 data, starting with five slots: R1 (ride page identity), R3 (week rhythm), R4 (pace and drop policy), R2 (ride share
@@ -1537,10 +1542,12 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   on a phone; Robert's call to bring it back).
 - **Clean film** (Creative Ruling 002-D, Dec 13, 2026): no words, overlays, filters or effects in a website film. The
   canal film (`home-b-friends-1`, and `friends-2` on `/nov7/`) is rejected; the same evening it was rebuilt from his
-  iPhone's own clips in Photos as `friends-3a` / `friends-3b` (shot 4, a split screen, is two full-frame candidates for
-  the Creative Director; `/nov7/` on staging plays 3b). `shop-ride-7`, `tsr-1`, `home-b-group-1` and `group-ride-1` fail
-  too and wait for their clips (`design/FILM-AUDIT.md`). A clean cut takes the next number. An iPhone's HDR goes to
-  standard range through `tools/clean-film.py`'s chain (colors to BT.709 first, highlights rolled off, no push).
+  iPhone's own clips in Photos as `friends-3b` (Ruling 002-D.1 picked it over `friends-3a`, which is archived off the
+  repo; `/nov7/` on staging plays 3b; `home-b-friends-2` is a 540×960 copy on no page). `shop-ride-7`, `tsr-1`,
+  `home-b-group-1` and `group-ride-1` fail too and wait for their clips (`design/FILM-AUDIT.md`,
+  `design/ORIGINALS-NEEDED.md`). A clean cut takes the next number. An iPhone's HDR goes to standard range through
+  `tools/clean-film.py`'s chain (colors to BT.709 first, highlights rolled off, no push). The whole method:
+  `design/FILM-RECOVERY.md`.
 - **Strava:** the tally and the ride log on the site may read Strava. Nothing else: **no Strava API
   data through any AI step or onto public pages beyond the tally / ride log.** Ride write-ups are
   Robert's own words, never machine-written recaps of Strava data. Bots and agents don't call
@@ -1845,6 +1852,7 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — #288 and #292 merged on Robert's go ("Good to go. Merge and get everything done"). Check-ins and routes go private (form privacy Phases 1 and 2): the private inbox (`lib/inbox.js`, `/api/inbox`, `submission-created.js`, the two hourly backstops), Check-ins and Routes on `/dashboard/`, `ride.js` v5 and `/rides/ride.js` v43; no hourly step opens an issue and the workflow lost `issues: write`; preview entries never reach a live queue (reviews too); ride-report notes lose emails and phone numbers before they're filed; `/privacy/` says all of it.
 - 2026-12-13 — Posting a review needs no key (Robert: "You do what is best"): the hourly job reads the approved reviews from `/api/reviews/approved` and commits them with its own token; the dashboard says "within a day" and links Run workflow for sooner.
 - 2026-12-13 — The canal film rebuilt clean on `creative/staging` (Ruling 002-D): all ten shots from Robert's iPhone clips in Photos, `friends-3a` / `friends-3b` (shot 4's two candidates), `/nov7/` on staging plays 3b; `tools/clean-film.py` gains the natural HDR chain, whole-frame snapping, a fixed seed and two-pass encoding to the old film's weight.
+- 2026-12-13 — Ruling 002-D.1 on `creative/staging`: `friends-3b` selected with a new poster (`friends-3b-2`, shot 3 from the camera original), `friends-3a` archived off the repo (`excluded_media`), `home-b-friends-2` (540×960, on no page), the permanent film standard and `design/FILM-RECOVERY.md`; `tools/film-find.py` finds a film's clips in his Photos library, read only (tested).
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
 - 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).

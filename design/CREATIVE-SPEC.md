@@ -4,7 +4,8 @@
 staging development, and Founder Approval 002-C (Robert, the same day) settled four more decisions (§11). The approved
 copy is `design/COPY-DECK.md`. The 002-B media package is delivered. Ruling 002-E (§11) takes the failing films off the
 staging homepage and starts a read-only inventory of Robert's original media; the Creative Director selects from it and
-then makes the master compositions (seven screens at 390, 768 and 1440). Nothing in this file is live.
+then makes the master compositions (seven screens at 390, 768 and 1440). Ruling 002-D.1 selects the clean canal film
+(`friends-3b`) and sets the permanent film standard (§5). Nothing in this file is live.
 Production follows `CLAUDE.md` until Robert approves this file.
 
 | | |
@@ -134,6 +135,18 @@ split screen, both of its pictures are prepared as full-frame candidates from th
 intake (`design/INTAKE.md`, `tools/media-intake.py`): nothing on his Mac is changed, and the inventory stays out of git.
 Nothing is generated, his appearance is never altered, and missing footage is never reconstructed.
 
+**The film standard (Ruling 002-D.1, permanent).** CFC films should feel like being there, not like an ad: underground
+cycling culture, real people, real movement, natural light, editorial restraint. Typography belongs to the website
+composition, not inside the footage.
+- Camera originals take precedence over social media exports.
+- Natural HDR-to-SDR conversion is allowed. Skin tones, clothing colors and the light of the place stay as they were.
+- No AI enhancement and no generated replacement footage.
+- No stabilization, reframing or "cinematic" treatment that isn't needed. The cut keeps its framing, timing, speed and
+  hard cuts; nothing is added (type, overlays, grading, transitions).
+- Delivered light enough for the web without visibly degrading the footage.
+- A poster frame is chosen to stand alone as an editorial photograph.
+How a film is recovered and encoded to this standard: `design/FILM-RECOVERY.md`.
+
 > _For the Creative Director: crop and framing rules, captions (Homepage B has none by Robert's direction; the rest of
 > the site captions place · month), how a film sits on a screen, what a still looks like on a phone._
 
@@ -183,6 +196,8 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
 
 ## 10. Changes to this file
 
+- 2026-12-13 — Creative Ruling 002-D.1 recorded (status, §5, §11): `friends-3b` selected, `friends-3a` archived, the
+  permanent film standard, the 540×960 copy prepared, `design/FILM-RECOVERY.md`.
 - 2026-12-13 — Creative Ruling 002-E recorded (status, §4, §5, §11): failing films off the staging homepage, the
   illustrative category, split-screen candidates in `tools/clean-film.py`, the read-only intake (`design/INTAKE.md`,
   `tools/media-intake.py`).
@@ -305,3 +320,32 @@ their four references. `film_graphic` is the illustrative category. `tools/clean
 a split screen, and `candidates` writes one plan per half, each a full frame of its own original; the self-test covers
 it. The intake is `design/INTAKE.md` and `tools/media-intake.py` (tested). The inventory itself is delivered to Robert
 privately, never committed: it describes his home, family and other people.
+
+### Creative Ruling 002-D.1 (Dec 13, 2026): canal film recovery
+
+From the Creative Director, through Robert. Conditional creative approval, staging only.
+
+- CFC films should feel like being there, not like an ad: underground cycling culture, real people, real movement,
+  natural light, editorial restraint.
+- `friends-3b` is the canonical candidate. Keep shot 4 (the rider alongside). Archive `friends-3a` as an alternate and
+  don't publish it. Keep the original framing, timing and speed, the natural camera colors and the hard cuts. No
+  typography, graphic overlays, artificial grading or added transitions.
+- The film standard, permanent (§5): camera originals over social exports; natural HDR-to-SDR conversion allowed;
+  authentic skin tones, clothing colors and light; no AI enhancement or generated footage; no unnecessary stabilization,
+  reframing or cinematic treatment; efficient web delivery without visible loss; posters that work as editorial
+  photographs. Typography belongs to the website composition, not inside the footage.
+- Keep `friends-3b` on staging `/nov7/`. Prepare the 540×960 copy for a future approved placement. Don't put the film
+  back on the homepage. Record the selection here and in the media register. Keep the recovery plan and the encoding
+  workflow reproducible. Recover the originals for items B to E the same way, with no new creative treatment.
+- Before publication: Robert confirms permissions for riders who can be recognized and for footage someone else filmed.
+  Final visual approval needs Cadence to review the rendered film itself: its loop, color, pacing and poster.
+- Production stays frozen. No merge, no production deploy, no unrelated changes. Robert keeps final publishing
+  authority.
+
+*Done on staging, Dec 13:* `friends-3b` is unchanged as rendered and plays on `/nov7/` with a new poster, `friends-3b-2`
+(shot 3 from the camera original: two riders from behind past the palms in the sunrise light; no face, no vehicle).
+`friends-3a` is gone from the repo and the site, archived on Robert's Mac, and named in `excluded_media` so the lock
+fails a page that brings it back. `home-b-friends-2` is the 540×960 copy, on no page. The method is written down in
+`design/FILM-RECOVERY.md`, with `tools/film-find.py` (finds a film's clips in his Photos library, read only; tested) and
+`tools/clean-film.py` (rebuilds and encodes; tested). B to E are being searched the same way
+(`design/ORIGINALS-NEEDED.md`); their iCloud-only clips are queued for **Fetch from iCloud** on his Mac.

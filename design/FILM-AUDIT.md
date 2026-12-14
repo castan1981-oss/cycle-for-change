@@ -85,14 +85,17 @@ effect, so under Ruling 002-E each of its pictures becomes a full-frame candidat
   by Messages; about a dozen faces, front on.
 - **`friends-3b`**: shot 4 is the rider alongside (IMG_8327, Sep 12), his own clip, the same ride as shots 3, 6 and 10.
 
-Everything else in the two files is identical. Both are 720×1280, 15 s, mp4, webm and jpg, at `friends-2`'s weight
-(two-pass to its bitrate). The plan is `design/film-audit/friends-plan.json`.
+Everything else in the two cuts was identical: 720×1280, 15 s, at `friends-2`'s weight (two-pass to its bitrate). The
+plan is `design/film-audit/friends-plan.json`.
 
-**On staging:** `/nov7/` plays `friends-3b` (its `aria-label` now describes the footage, since no words are on screen;
-the page's own heading stays as page text). That is a stand-in until the Creative Director picks 3a, 3b or the cut
-without shot 4; switching is one line in `cfc-site/nov7/index.html`. `home-b-friends-1` stays off the staging homepage
-(Ruling 002-E); a 540×960 copy of the chosen cut is one `render --size 540x960` if a composition wants it. The old
-files stay in the repo as rejected and counted by the lock; nothing was painted out, blurred or cropped around.
+**Selected (Ruling 002-D.1, below):** `friends-3b` is the canonical cut. `friends-3a` is archived as an alternate: never
+published, gone from the repo and the site, kept on Robert's Mac only (`CFC Stockpile/_review/clean-film/archive/`, the
+film and its plan), and named in `design/tokens.json` → `excluded_media` so the lock fails a page that brings it back.
+
+**On staging:** `/nov7/` plays `friends-3b` with its new poster `friends-3b-2` (its `aria-label` describes the footage,
+since no words are on screen; the page's own heading stays as page text). A 540×960 copy, `home-b-friends-2`, is made
+for a future approved placement and is on no page. `home-b-friends-1` stays off the staging homepage (Ruling 002-E).
+The old files stay in the repo as rejected and counted by the lock; nothing was painted out, blurred or cropped around.
 
 Separate from this ruling and unchanged by it: shots 2–10 show other riders' faces, and no OKs are on record
 (`design/MEDIA-REGISTER.md`, question 4). A clean cut doesn't settle that.
@@ -108,7 +111,9 @@ Separate from this ruling and unchanged by it: shots 2–10 show other riders' f
 | `home-b-group-1` | Homepage, "The ride" | **Fails: filter** | The passing-rider shot carries a heavy vignette and a warm cast; the selfie's blacks are crushed and its color pushed (the most saturated footage on the site); the group photo at the wall is a still held for 3 s |
 | `home-b-friends-1` | Homepage, "The ride" | **Rejected (002-D)** | The canal film, above |
 | `friends-2` | `/nov7/` (production) | **Fails: captions** | The same cut, above |
-| `friends-3a`, `friends-3b` | `/nov7/` on staging (3b) | **Clean** | The canal film rebuilt from its camera originals; shot 4 is the Creative Director's pick |
+| `friends-3b` | `/nov7/` on staging | **Clean, selected (002-D.1)** | The canal film rebuilt from its camera originals; shot 4 the rider alongside |
+| `friends-3a` | none | **Archived (002-D.1)** | The alternate, shot 4 the group at the stone wall; off the repo, on Robert's Mac, never published |
+| `home-b-friends-2` | none yet | **Clean, prepared** | `friends-3b` at 540×960 for a future approved placement (002-D.1) |
 | `shop-ride-7` | Friday Shop Ride page | **Fails: type, overlays, filter** | Robert's CapCut cut: "WEEKEND / Loading" title, sliding bar and strip transitions, black-and-white sections, a flat orange end frame |
 | `tsr-1` | TSR ride page | **Fails: effect** | The first 1.6 s are a teal duotone with flash cuts and one halftone frame; the rest is clean. Its poster (`tsr-1b`) is clean |
 | `group-ride-1` | `/field-notes/phoenix-group-ride/` (noindex) | **Fails: filter** | The same footage and look as `home-b-group-1` |
@@ -143,13 +148,41 @@ number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/te
   they are and are never candidates for a documentary screen.
 - **The split screen:** shot 4 of the canal film comes as two full-frame candidates from its originals
   (`tools/clean-film.py candidates`), one per picture, for the Creative Director to pick: `friends-3a` and `friends-3b`.
+  Picked: `friends-3b` (Ruling 002-D.1).
+
+## Ruling 002-D.1 (Dec 13, 2026): the canal film selected
+
+Conditional creative approval, staging only. What was done, on `creative/staging`:
+
+- **The cut:** `friends-3b` is canonical, as rendered: shot 4 the rider alongside, the camera's own framing, timing and
+  real speed, the natural HDR-to-SDR conversion and nothing else, the published cut's hard cuts. No type, overlay, grade
+  or added transition. Its encodes are unchanged from the 002-D render.
+- **The alternate:** `friends-3a` is archived (above). Not published anywhere.
+- **The poster:** `friends-3b-2.jpg` replaces the first-frame poster. It is a frame of shot 3 (IMG_8327 at 5.6 s): two
+  riders from behind on the road past the palms, the sunrise sky over them. It was pulled from the camera original
+  through the same conversion at full 1080×1920 and only then scaled to 720×1280, so it is sharper than a frame of the
+  encode. Chosen to stand alone as a photograph: one clear subject, the light of the morning, no face and no vehicle.
+  Considered and passed over: the canal (shot 2; an oncoming rider's face and a possible vehicle far down the path).
+  The poster is the Creative Director's to change.
+- **The loop:** on `/nov7/` the film plays once and stops (no `loop`); the control then reads "Play again". The cut ends
+  on two black frames, which is where the published cut ended. If a placement ever loops it, the seam is a hard cut from
+  black into shot 1; that is for the Creative Director to see in the rendered film.
+- **540 × 960:** `home-b-friends-2.mp4` (two-pass to `home-b-friends-1`'s bitrate, 1.7 MB) with a poster of the same
+  frame (`.jpg`, `.webp`). On no page; the homepage stays without the canal film until a placement is approved.
+- **Kept:** the plan (`design/film-audit/friends-plan.json`), the encoding workflow (`tools/clean-film.py render`) and
+  the way the clips were found (`tools/film-find.py`): `design/FILM-RECOVERY.md`.
+
+Before publication, still open: Robert's OK for the riders who can be recognized (shots 2–10), and Cadence's review of
+the rendered film itself (its loop, color, pacing and poster) on the deploy preview.
 
 ## Waiting on
 
 - **Robert:** the clips for the other failing films listed in `design/ORIGINALS-NEEDED.md`, "Required by Ruling
-  002-D" (the canal film is done).
-- **The Creative Director:** shot 4 of the canal film (`friends-3a`, `friends-3b`, or the cut without it); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
-  saw; whether a film waits on the page or comes off while its original is found (today: it waits, unchanged).
+  002-D" (the canal film is done; B to E are being searched the same way, and the ones only in iCloud are queued for
+  **Fetch from iCloud** on his Mac). The riders' OKs for `friends-3b` before it is published.
+- **The Creative Director:** the rendered `friends-3b` (loop, color, pacing, poster); whether `home-b-group-1`'s look and
+  `home-b-alone-1`'s fade count as filters once the originals show what the camera saw; whether a film waits on the page
+  or comes off while its original is found (today: it waits, unchanged).
 
 ## Archived off the site (Directive 011, preliminary ruling, Dec 13, 2026)
 
