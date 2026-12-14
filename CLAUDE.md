@@ -419,7 +419,7 @@ see how it goes", so B is the homepage for everyone and no split is running. `cf
 is written by **`node tools/home-b/build.js`** from `tools/home-b/page.html` (its own styles and script; no `/chrome.css`,
 `/home.css` or `/home.js`); the mark still comes from `scripts/mark-2027.js`. While `tools/home-b/LIVE` exists, `scripts/build-home.js` leaves
 `index.html` alone (delete that file, or pass `--version-a`, to go back to A; A's sheets and `/home.js` are untouched). Films `cfc-site/film/home-b-*-1.*` (the drone take as a 4.6 s loop, the dirt-road follow shot, the
-road cut without the three shots §10 flags in road-film-2, the group ride, the friends film), pictures
+road cut without the three shots §10 flags in road-film-2, the group ride; the friends film came off on Dec 13, 2026, Robert: no video with words in it, and its files stay in the repo unused), pictures
 `cfc-site/img/home-b/*-1.*` (jpg + webp + avif).
 - Where B differs from this file's rules, by his direction for this page: pink buttons and one pink room (§3 says the
   pink is only the blank); no place · month captions ("I dont like dates and location on the photos"); films play on
