@@ -45,6 +45,8 @@ async function takeIn(store, subs, now = Date.now()) {
   for (const sub of subs) {
     const id = String(sub.id || "");
     if (!Q.idOk(id) || posted.has(id) || (await store.getMetadata(`seen/${id}`))) continue;
+    // an entry sent from a deploy preview (a test: the "review" form only ever lived on staging) never reaches the live queue
+    if (Q.storeForReferrer((sub.data || {}).referrer) !== "reviews") { skipped++; await store.set(`seen/${id}`, "1"); continue; }
     const c = RV.clean(sub, Q.SETS);
     if (c.ok) { await Q.put(store, { id, at: new Date(now).toISOString(), state: "new", review: c.review, flags: c.flags, from: "form" }); added++; }
     else skipped++;

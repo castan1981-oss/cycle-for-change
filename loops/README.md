@@ -29,7 +29,7 @@ themselves, merge themselves when they're safe, and wait for him when they aren'
 | Rides re-check | Mondays 3 am (`rides-reverify.yml`) | `/rides refresh 110` through `tools/rides-apply.js`, a `rides-upkeep` pull request | No, Robert merges |
 | Rides rebuild | Daily 4 am (`rides-weekly-rebuild.yml`) | Forces a deploy so next-ride dates stay current | Nothing to merge |
 | Rides check | Every pull request and push (`rides-check.yml`) | `tools/validate-rides.js` and the tests | A gate |
-| Reviews, check-ins, routes, releases in | Hourly (`ride-reviews.yml`) | Check-ins, routes and releases become issues for Robert. Reviews never do (Dec 13, 2026): they wait in a private queue he reads on `/dashboard/`, and this writes the ones he posted into `data/ride-reviews.json` on main | His Post it on the dashboard is the approval |
+| Reviews, check-ins, routes, releases in | Hourly (`ride-reviews.yml`) | Nothing becomes an issue (Dec 13, 2026): reviews, video OKs, check-ins and routes wait in private queues he reads on `/dashboard/`; this takes in form entries the pages missed and writes the reviews he posted into `data/ride-reviews.json` on main | His Post it on the dashboard is the approval |
 | 2027 Ride Directory refresh | 1st and 15th, 7 am (claude.ai scheduled task) | Re-reads the artifact, `tools/calendar-from-artifact.js`, a pull request | No |
 | Weekly ride carousel | Mondays 5:41 am (claude.ai scheduled task) | `tools/week-kit/make.py`, sends Robert the slides | Nothing in git |
 | Field-notes content loop | Manual only (`cfc-loop.yml`, `loop-state.json`) | Drafts one field note for Robert's voice pass | No. The Build loop never touches it |

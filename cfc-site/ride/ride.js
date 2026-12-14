@@ -1,6 +1,7 @@
 /* /ride/ — the ride check-in (Oct 9, 2026).
    Find the ride (location or name), check in with one tap, report a change, add photos or a clip,
-   leave a review. Check-ins go to Netlify Forms and reach Robert as a GitHub issue (tools/checkins-pull.js). A review
+   leave a review. Check-ins go to Netlify Forms; one that needs a look also goes to the private inbox only Robert reads
+   (/api/inbox; Dec 13, 2026, form privacy Phase 1), never an issue. A review
    goes to /api/review, the private queue only Robert reads (Dec 13, 2026; Cadence's Ruling 010-A). Nothing here
    writes to the site.
      /ride/            find my ride
@@ -324,11 +325,31 @@
     }
     return fetch("/", { method: "POST", headers: headers, body: body }).then(function (r) { if (!r.ok) throw new Error(r.status); return r; });
   }
+  // Dec 13, 2026 (form privacy Phase 1): a check-in that needs a look ("something changed", or photos) also goes, as
+  // words only, to the private inbox Robert reads on /dashboard/ (/api/inbox). Both copies carry one random id, so they
+  // land as one entry. The photos and the clip stay in Netlify Forms; a plain yes stays there alone.
+  function newId(p) {
+    var a = new Uint8Array(12);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < 12; i++) a[i] = Math.floor(Math.random() * 256);
+    return p + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
   function checkin(status, what, note, files) {
-    return postForm("ride-checkin", {
+    var f = {
       ride: cur.slug, status: status, what: what || "", note: note || "", at: stamp(),
-      page: location.pathname + (scanned ? "?r=" + cur.slug : "") + " · " + nearText()
-    }, files);
+      page: location.pathname + (scanned ? "?r=" + cur.slug : "") + " · " + nearText(), ci_id: newId("ci")
+    };
+    return postForm("ride-checkin", f, files).then(function (r) {
+      if (status !== "rolling") {
+        var photos = 0, clip = false;
+        (files || []).forEach(function (x) { if (/^photo/.test(x.field)) photos++; else if (x.field === "video") clip = true; });
+        try {
+          fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", keepalive: true,
+            body: JSON.stringify({ kind: "checkin", id: f.ci_id, ride: f.ride, status: status, what: f.what, note: f.note, at: f.at, page: f.page,
+              photos: photos, clip: clip, "bot-field": "" }) }).catch(function () {});
+        } catch (_) { /* Netlify has it; the form hook and the hourly pull take it in */ }
+      }
+      return r;
+    });
   }
   function busy(btn, on, text) {
     if (!btn) return;
