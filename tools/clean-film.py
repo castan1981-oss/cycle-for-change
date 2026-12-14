@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""Cycle for Change: a website film rebuilt clean from its camera originals (Creative Ruling 002-D, Dec 13, 2026).
+
+The ruling: a website film carries no embedded headline, social caption, decorative type, logo, watermark, animated
+graphic overlay, filter or effect. When a film fails, its clean version comes from the original footage, keeping the
+cut's framing, movement and timing in the footage's natural color. Never AI removal of the words, never a blur, never
+a crop around them. This tool does that without anyone re-editing by eye:
+
+  1. match   finds every shot of the published film in the originals Robert sends: which clip, which moment, what
+             speed, and exactly which part of the frame the cut showed (a scale and offset found from the picture
+             itself, with the words ignored as outliers). It writes a plan and a contact sheet to check.
+  2. render  plays each shot again from its original through that same frame, at real speed unless the cut wasn't,
+             with no grade (HDR clips are tone-mapped to SDR the way the site's other films are), and encodes the
+             film under its next number, with its poster from the same moment the old poster showed.
+
+  python3 tools/clean-film.py match  --film cfc-site/film/home-b-friends-1.mp4 --originals <folder> --plan plan.json
+  python3 tools/clean-film.py render --plan plan.json --out cfc-site/film/home-b-friends-2 [--size 540x960] [--webm]
+
+A shot it can't match as one picture (a split screen, a collage, a still that isn't in the folder) is marked
+"needs a call" in the plan and stops the render until a person decides (drop it, or name the clip and time by hand).
+Nothing it writes has words, a filter or a grade in it; the originals stay out of git. Tests: tools/test/clean-film.test.js
+(python3 tools/clean-film.py selftest).
+"""
+import argparse, json, os, subprocess, sys
+
+import cv2
+import numpy as np
+
+MATCH_W = 480          # originals are searched at this width
+SEARCH_FPS = 10
+VIDEO_EXT = (".mov", ".mp4", ".m4v", ".mkv", ".webm")
+HDR = ("arib-std-b67", "smpte2084")
+# HDR to SDR, as the site's other films (no saturation or contrast push: natural color).
+TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0.5,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p"
+
+
+def probe(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=width,height,r_frame_rate,color_transfer:stream_side_data=rotation:stream_tags=rotate:format=duration",
+                          "-of", "json", path], capture_output=True, text=True, check=True)
+    j = json.loads(out.stdout)
+    s = j["streams"][0]
+    rot = 0
+    for sd in s.get("side_data_list", []) or []:
+        if "rotation" in sd: rot = int(sd["rotation"])
+    rot = rot or int((s.get("tags") or {}).get("rotate", 0))
+    w, h = s["width"], s["height"]
+    if abs(rot) % 180 == 90: w, h = h, w
+    num, den = (s.get("r_frame_rate") or "30/1").split("/")
+    return {"w": w, "h": h, "fps": float(num) / float(den or 1), "dur": float(j["format"]["duration"]),
+            "hdr": s.get("color_transfer") in HDR}
+
+
+def frames(path, info, vf, w, h, ss=None, t=None, gray=False):
+    """Decode through ffmpeg (it applies the rotation) as uint8 frames."""
+    pre = (TONEMAP + ",") if info["hdr"] else ""
+    cmd = ["ffmpeg", "-nostdin", "-v", "error"]
+    if ss is not None: cmd += ["-ss", f"{ss:.4f}"]
+    cmd += ["-i", path]
+    if t is not None: cmd += ["-t", f"{t:.4f}"]
+    pix, ch = ("gray", 1) if gray else ("bgr24", 3)
+    cmd += ["-an", "-vf", pre + vf, "-f", "rawvideo", "-pix_fmt", pix, "-"]
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    size = w * h * ch
+    try:
+        while True:
+            buf = p.stdout.read(size)
+            if len(buf) < size: break
+            a = np.frombuffer(buf, np.uint8)
+            yield a.reshape(h, w) if gray else a.reshape(h, w, 3)
+    finally:                                  # a caller that stops early doesn't leave ffmpeg running
+        p.stdout.close(); p.kill(); p.wait()
+
+
+def read_film(path):
+    cap = cv2.VideoCapture(path)
+    out = []
+    while True:
+        ok, fr = cap.read()
+        if not ok: break
+        out.append(fr)
+    return out, cap.get(cv2.CAP_PROP_FPS) or 30.0
+
+
+def cuts(film):
+    """Hard cuts: peaks in the frame-to-frame difference."""
+    d, prev = [0.0], None
+    for fr in film:
+        g = cv2.cvtColor(cv2.resize(fr, (96, int(96 * fr.shape[0] / fr.shape[1]))), cv2.COLOR_BGR2GRAY).astype(np.float32)
+        hist = cv2.calcHist([g.astype(np.uint8)], [0], None, [32], [0, 256]).ravel()
+        hist /= hist.sum()
+        if prev is not None: d.append(float(np.abs(g - prev[0]).mean() + 200 * np.abs(hist - prev[1]).sum()))
+        prev = (g, hist)
+    d = np.array(d)
+    med = np.median(d[1:]) if len(d) > 1 else 0
+    at = [i for i in range(1, len(d)) if d[i] > max(4 * med, 25) and d[i] == d[max(0, i - 3):i + 4].max()]
+    edges = [0] + at + [len(film)]
+    return [(a, b) for a, b in zip(edges, edges[1:]) if b > a]
+
+
+SIFT = cv2.SIFT_create(nfeatures=1500)
+MATCHER = cv2.BFMatcher(cv2.NORM_L2)
+
+
+def feats(gray):
+    return SIFT.detectAndCompute(gray, None)
+
+
+def relate(ka, da, kb, db):
+    """Edit frame a -> original frame b: a similarity transform (scale, small rotation, offset) and its inliers."""
+    if da is None or db is None or len(ka) < 8 or len(kb) < 8: return None, 0, None
+    good = [m for m, n in (p for p in MATCHER.knnMatch(da, db, k=2) if len(p) == 2) if m.distance < 0.75 * n.distance]
+    if len(good) < 8: return None, 0, None
+    src = np.float32([ka[m.queryIdx].pt for m in good])
+    dst = np.float32([kb[m.trainIdx].pt for m in good])
+    M, inl = cv2.estimateAffinePartial2D(src, dst, method=cv2.RANSAC, ransacReprojThreshold=4.0, maxIters=4000)
+    if M is None: return None, 0, None
+    inl = inl.ravel().astype(bool)
+    return M, int(inl.sum()), src[inl]
+
+
+class Clip:
+    def __init__(self, path):
+        self.path, self.info = path, probe(path)
+        self.mw = MATCH_W
+        self.mh = int(round(self.info["h"] * MATCH_W / self.info["w"] / 2)) * 2
+        self.k = self.info["w"] / self.mw               # match pixels -> native pixels
+        self.index = [feats(g) for g in frames(path, self.info, f"fps={SEARCH_FPS},scale={self.mw}:{self.mh}", self.mw, self.mh, gray=True)]
+
+    def near(self, t, span):
+        """Native-rate gray frames in [t - span, t + span] at match size, with their times."""
+        t0 = max(0.0, t - span)
+        fr = list(frames(self.path, self.info, f"scale={self.mw}:{self.mh}", self.mw, self.mh, ss=t0, t=2 * span, gray=True))
+        return [(t0 + i / self.info["fps"], g) for i, g in enumerate(fr)]
+
+
+def best_in(clips, ef, hint=None):
+    """The clip and moment an edit frame came from. With a hint (clip, t), only near that moment."""
+    kf = feats(ef)
+    best = (0, None, None, None, None)
+    for c in clips:
+        if hint and hint[0] is not c: continue
+        for i, (k, d) in enumerate(c.index):
+            t = i / SEARCH_FPS
+            if hint and abs(t - hint[1]) > 1.0: continue
+            M, n, pts = relate(kf[0], kf[1], k, d)
+            if n > best[0]: best = (n, c, t, M, pts)
+    n, c, t, M, pts = best
+    if not c: return None
+    # Refine to the exact frame: warp each nearby original frame into the edit's frame and compare.
+    Minv = cv2.invertAffineTransform(M)
+    h, w = ef.shape
+    score = lambda g: cv2.matchTemplate(cv2.warpAffine(g, Minv, (w, h)), ef, cv2.TM_CCOEFF_NORMED)[0, 0]
+    tt, g = max(c.near(t, 0.12), key=lambda tg: score(tg[1]))
+    M2, n2, pts2 = relate(kf[0], kf[1], *feats(g))
+    if M2 is not None and n2 >= n * 0.8: M, n, pts = M2, n2, pts2
+    return {"clip": c, "t": tt, "M": M, "inliers": n, "pts": pts}
+
+
+SPEEDS = (1.0, 0.5, 0.75, 1.25, 1.5, 2.0)
+
+
+def align(c, M, film, s, e, fps, t_mid):
+    """When the shot starts in the clip, and at what speed: every few frames of the shot against the clip, together.
+    One frame alone can't tell a still moment from the next second; the whole shot can. Real speed unless another
+    speed fits clearly better (his films are cut at real speed)."""
+    H, W = film[0].shape[:2]
+    sw, sh = 96, int(96 * H / W)
+    D = (e - s) / fps
+    lo = max(0.0, t_mid - D * 1.2 - 2.5)
+    near = c.near(lo + (min(c.info["dur"], t_mid + D * 1.2 + 2.5) - lo) / 2, (min(c.info["dur"], t_mid + D * 1.2 + 2.5) - lo) / 2)
+    if not near: return t_mid - (D / 2), 1.0, 0.0
+    S = np.diag([sw / W, sh / H, 1.0])
+    A = (S @ np.vstack([cv2.invertAffineTransform(M), [0, 0, 1]]))[:2]   # original (match px) -> small edit px
+    ts = np.array([t for t, _ in near])
+    small = [cv2.warpAffine(g, A, (sw, sh), flags=cv2.INTER_AREA).astype(np.float32) for _, g in near]
+    def z(a): a = a - a.mean(); return a / (np.linalg.norm(a) + 1e-6)
+    small = [z(x) for x in small]
+    picks = np.linspace(s, e - 1, min(9, e - s)).astype(int)
+    eds = [z(cv2.resize(cv2.cvtColor(film[f], cv2.COLOR_BGR2GRAY), (sw, sh), interpolation=cv2.INTER_AREA).astype(np.float32)) for f in picks]
+    best = {}
+    for sp in SPEEDS:
+        for t0 in ts:
+            idx = [int(np.argmin(np.abs(ts - (t0 + (f - s) / fps * sp)))) for f in picks]
+            if t0 + (e - 1 - s) / fps * sp > ts[-1] + 1.0 / c.info["fps"]: continue
+            score = float(np.mean([float((small[i] * ed).sum()) for i, ed in zip(idx, eds)]))
+            if score > best.get(sp, (-2, 0))[0]: best[sp] = (score, t0)
+    if not best: return t_mid - D / 2, 1.0, 0.0
+    sp = max(best, key=lambda k: best[k][0])
+    if 1.0 in best and best[sp][0] - best[1.0][0] < 0.03: sp = 1.0
+    return float(best[sp][1]), sp, best[sp][0]
+
+
+def coverage(pts, w, h):
+    """How much of the edit frame the matched points span, and whether they sit in one half only (a split screen)."""
+    if pts is None or len(pts) < 4: return 0.0, True
+    x0, y0 = pts.min(0); x1, y1 = pts.max(0)
+    area = (x1 - x0) * (y1 - y0) / (w * h)
+    one_half = (y1 < h * 0.55) or (y0 > h * 0.45)
+    return float(area), bool(one_half)
+
+
+def cmd_match(a):
+    film, fps = read_film(a.film)
+    H, W = film[0].shape[:2]
+    names = sorted(f for f in os.listdir(a.originals) if f.lower().endswith(VIDEO_EXT))
+    if not names: sys.exit(f"no video files in {a.originals}")
+    print(f"indexing {len(names)} clip(s) at {MATCH_W} px, {SEARCH_FPS} fps …", flush=True)
+    clips = [Clip(os.path.join(a.originals, n)) for n in names]
+    plan = {"film": a.film, "size": [W, H], "fps": fps, "frames": len(film), "shots": []}
+    sheet = []
+    for i, (s, e) in enumerate(cuts(film)):
+        shot = {"shot": i + 1, "frames": [s, e], "seconds": [round(s / fps, 3), round(e / fps, 3)]}
+        mid = (s + e) // 2
+        gm = cv2.cvtColor(film[mid], cv2.COLOR_BGR2GRAY)
+        if gm.mean() < 12 and gm.std() < 6:
+            shot.update(black=True, ok=True, note="black frames: rendered black")
+            plan["shots"].append(shot)
+            continue
+        r = best_in(clips, gm)
+        if not r or r["inliers"] < 25:
+            shot.update(ok=False, note="needs a call: no clip in the folder holds this shot")
+            plan["shots"].append(shot)
+            continue
+        c, k = r["clip"], r["clip"].k
+        t0, speed, fit = align(c, r["M"], film, s, e, fps, r["t"])
+        M = r["M"].copy()
+        M[:, :] *= k                                   # edit px -> native px of the original
+        scale = float(np.hypot(*r["M"][0, :2]) * k)
+        angle = float(np.degrees(np.arctan2(r["M"][1, 0], r["M"][0, 0])))
+        area, one_half = coverage(r["pts"], W, H)
+        if one_half:                                   # a plain sky can leave half the frame bare: only a second
+            other = gm.copy()                          # picture in the other half makes it a split screen
+            ys = r["pts"][:, 1]
+            if ys.max() < H * 0.55: other[:int(ys.max()) + 1] = int(gm.mean())
+            else: other[int(ys.min()):] = int(gm.mean())
+            r2 = best_in(clips, other)
+            split = bool(r2 and r2["inliers"] >= 25 and (r2["clip"] is not c or abs(r2["t"] - r["t"]) > 0.3
+                                                        or np.abs(r2["M"][:, 2] - r["M"][:, 2]).max() > W * 0.1 / k))
+            one_half = split
+        ok = r["inliers"] >= 25 and not one_half and abs(angle) < 2 and area > 0.12
+        note = "matched"
+        if one_half: note = "needs a call: only one half of the frame matches (a split screen or a collage)"
+        elif abs(angle) >= 2: note = f"needs a call: the cut is turned {angle:.1f} degrees from the original"
+        elif area <= 0.12: note = "needs a call: too little of the frame matches to trust it"
+        if ok and fit < 0.5: ok, note = False, f"needs a call: the shot only loosely follows the clip (fit {fit:.2f})"
+        if t0 < -0.05 or t0 + (e - s) / fps * speed > c.info["dur"] + 0.05:
+            ok, note = False, "needs a call: the shot runs past the ends of the clip"
+        shot.update(clip=os.path.basename(c.path), t0=round(max(0.0, t0), 4), speed=speed, fit=round(fit, 3), M=M.round(4).tolist(),
+                    scale=round(scale, 3), angle=round(angle, 2), inliers=r["inliers"], coverage=round(area, 2),
+                    hdr=c.info["hdr"], ok=ok, note=note)
+        plan["shots"].append(shot)
+        # The contact sheet: the published frame beside the same frame cut from the original.
+        nat = next(frames(c.path, c.info, "null", c.info["w"], c.info["h"], ss=r["t"], t=0.2))
+        clean = cv2.warpAffine(nat, cv2.invertAffineTransform(M), (W, H), flags=cv2.INTER_AREA if scale > 1.5 else cv2.INTER_LINEAR)
+        pair = np.hstack([film[mid], clean])
+        cv2.putText(pair, f"{i + 1}: {note[:40]}", (8, 24), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+        sheet.append(cv2.resize(pair, (int(pair.shape[1] * 360 / pair.shape[0]), 360)))
+        print(f"shot {i + 1:2d} {s / fps:6.2f}-{e / fps:6.2f}s  {os.path.basename(c.path)} @ {t0:.2f}s  x{scale:.2f}  speed {speed}  {note}", flush=True)
+    plan["sources"] = names
+    base = os.path.splitext(a.film)[0]
+    plan["original"] = {"poster_frame": poster_frame(a.film, film),
+                        "files": [e for e in ("mp4", "webm", "jpg", "webp", "avif") if os.path.exists(f"{base}.{e}")]}
+    json.dump(plan, open(a.plan, "w"), indent=1)
+    if sheet:
+        rows = [np.hstack(sheet[i:i + 4] + [np.zeros_like(sheet[0])] * (4 - len(sheet[i:i + 4]))) for i in range(0, len(sheet), 4)]
+        cv2.imwrite(os.path.splitext(a.plan)[0] + "-sheet.jpg", np.vstack(rows), [cv2.IMWRITE_JPEG_QUALITY, 82])
+    bad = [x for x in plan["shots"] if not x["ok"]]
+    print(f"plan: {a.plan}  ({len(plan['shots'])} shots, {len(bad)} need a call)")
+    return 1 if bad else 0
+
+
+def poster_frame(path, film):
+    """Which frame of the published film its poster shows, so the clean poster is the same moment."""
+    base = os.path.splitext(path)[0]
+    for ext in (".jpg", ".webp"):
+        if os.path.exists(base + ext):
+            p = cv2.imread(base + ext)
+            if p is None: continue
+            h, w = film[0].shape[:2]
+            p = cv2.resize(p, (w, h)).astype(np.float32)
+            return int(np.argmin([np.abs(f.astype(np.float32) - p).mean() for f in film]))
+    return 0
+
+
+def cmd_render(a):
+    plan = json.load(open(a.plan))
+    bad = [s for s in plan["shots"] if not s["ok"] and not s.get("drop")]
+    if bad and not a.force:
+        sys.exit("needs a call first: " + "; ".join(f"shot {s['shot']}: {s['note']}" for s in bad))
+    W0, H0 = plan["size"]
+    W, H = (int(v) for v in a.size.split("x")) if a.size else (W0, H0)
+    fps = plan["fps"]
+    src_dir = a.originals or os.path.dirname(a.plan)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    mp4 = a.out + ".mp4"
+    enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
+                            "-r", f"{fps}", "-i", "-", "-an", "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast",
+                            "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-map_metadata", "-1", mp4],
+                           stdin=subprocess.PIPE)
+    poster_at, written, still = plan.get("original", {}).get("poster_frame", 0), 0, None
+    S = np.diag([W0 / W, H0 / H, 1.0])                 # output px -> plan's edit px
+    for s in plan["shots"]:
+        n = s["frames"][1] - s["frames"][0]
+        if s.get("drop"): continue
+        if s.get("black"):
+            for _ in range(n): enc.stdin.write(np.zeros((H, W, 3), np.uint8).tobytes()); written += 1
+            continue
+        path = os.path.join(src_dir, s["clip"])
+        info = probe(path)
+        M = np.vstack([np.array(s["M"]), [0, 0, 1]]) @ S   # output px -> original px
+        scale = float(np.hypot(M[0, 0], M[0, 1]))
+        pre = max(1, int(scale // 1.5))                    # shrink big originals first so nothing aliases
+        vf = f"setpts=PTS/{s['speed']}," if s["speed"] != 1 else ""
+        vf += f"fps={fps}"
+        if pre > 1: vf += f",scale={info['w'] // pre}:{info['h'] // pre}:flags=area"
+        ww, hh = (info["w"] // pre, info["h"] // pre) if pre > 1 else (info["w"], info["h"])
+        Mp = np.diag([1 / pre, 1 / pre, 1.0]) @ M
+        got = 0
+        for fr in frames(path, info, vf, ww, hh, ss=s["t0"], t=n / fps * s["speed"] + 0.2):
+            if got == n: break
+            out = cv2.warpAffine(fr, Mp[:2], (W, H), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            enc.stdin.write(out.tobytes())
+            if written == poster_at: still = out
+            got += 1; written += 1
+        if not got: sys.exit(f"shot {s['shot']}: nothing decoded from {s['clip']} at {s['t0']} s")
+        while got < n:                                     # a clip that ends a frame early holds its last frame
+            enc.stdin.write(out.tobytes()); got += 1; written += 1
+    enc.stdin.close(); enc.wait()
+    keep = plan.get("original", {}).get("files", ["mp4", "jpg", "webp"])
+    if a.webm or "webm" in keep:
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", mp4, "-an", "-c:v", "libvpx-vp9", "-crf", "40", "-b:v", "0",
+                        "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-map_metadata", "-1", a.out + ".webm"], check=True)
+    if still is not None:
+        from PIL import Image
+        im = Image.fromarray(cv2.cvtColor(still, cv2.COLOR_BGR2RGB))
+        im.save(a.out + ".jpg", quality=82, optimize=True, progressive=True)
+        im.save(a.out + ".webp", quality=78, method=6)
+        if "avif" in keep: im.save(a.out + ".avif", quality=52)
+    else:
+        print("no poster: the old poster's moment is in a shot that was dropped; pick a frame by hand", file=sys.stderr)
+    print(f"{os.path.basename(a.out)}: {written} frames, {written / fps:.2f} s, {W}x{H}, poster frame {poster_at}")
+
+
+def selftest():
+    """Cut a captioned 'published film' from two repo films, then rebuild it clean from them and compare."""
+    import tempfile
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    film_dir = os.path.join(root, "cfc-site", "film")
+    tmp = tempfile.mkdtemp(prefix="clean-film-")
+    orig = os.path.join(tmp, "originals"); os.makedirs(orig)
+    for n in ("road-film-3.mp4", "home-b-hero-1.mp4", "home-film.mp4"):
+        os.symlink(os.path.join(film_dir, n), os.path.join(orig, n))
+    # Three shots, portrait 540x960, each a crop of a landscape original, with a caption burned across the middle.
+    shots = [("road-film-3.mp4", 1.00, 1.5, 520, 60, 640), ("home-b-hero-1.mp4", 0.60, 1.2, 300, 0, 810), ("road-film-3.mp4", 5.20, 1.0, 860, 100, 600)]
+    parts, truth = [], []
+    for i, (n, t, d, x, y, h) in enumerate(shots):
+        w = h * 540 // 960
+        p = os.path.join(tmp, f"p{i}.mp4")
+        vf = f"crop={w}:{h}:{x}:{y},scale=540:960,fps=30"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(t), "-i", os.path.join(orig, n), "-t", str(d), "-vf",
+                        vf + ",drawtext=text='Most mornings I ride':fontcolor=white:fontsize=40:x=(w-tw)/2:y=460:borderw=2",
+                        "-an", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", p], check=True)
+        clean = os.path.join(tmp, f"c{i}.mp4")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(t), "-i", os.path.join(orig, n), "-t", str(d), "-vf", vf,
+                        "-an", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", clean], check=True)
+        parts.append(p); truth.append(clean)
+    def cat(files, out):
+        lst = os.path.join(tmp, os.path.basename(out) + ".txt")
+        open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", out], check=True)
+    # A fourth shot as a split screen (two pictures stacked, as the friends film has one): it must stop for a call.
+    split = os.path.join(tmp, "p3.mp4")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", "4.0", "-t", "1.0", "-i", os.path.join(orig, "road-film-3.mp4"), "-ss", "2.4",
+                    "-t", "0.9", "-i", os.path.join(orig, "home-b-hero-1.mp4"), "-filter_complex",
+                    "[0:v]crop=810:720:300:40,scale=540:480[a];[1:v]crop=810:720:500:60,scale=540:480[b];[a][b]vstack=shortest=1,fps=30,"
+                    "drawtext=text='I ride with my friends':fontcolor=white:fontsize=40:x=(w-tw)/2:y=460:borderw=2",
+                    "-an", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", split], check=True)
+    edit, ref = os.path.join(tmp, "edit.mp4"), os.path.join(tmp, "ref.mp4")
+    cat(parts + [split], edit); cat(truth, ref)
+    plan = os.path.join(tmp, "plan.json")
+    ns = argparse.Namespace
+    cmd_match(ns(film=edit, originals=orig, plan=plan))
+    P = json.load(open(plan))
+    assert len(P["shots"]) == 4, [s["seconds"] for s in P["shots"]]
+    assert not P["shots"][3]["ok"] and "split" in P["shots"][3]["note"], P["shots"][3]
+    try:
+        cmd_render(argparse.Namespace(plan=plan, out=os.path.join(tmp, "x"), size=None, crf=16, webm=False, originals=orig, force=False))
+        raise AssertionError("rendered with a shot waiting for a call")
+    except SystemExit:
+        pass
+    P["shots"][3]["drop"] = True                       # the person's call: leave the split shot out
+    json.dump(P, open(plan, "w"))
+    for s, (n, t, d, x, y, h) in zip(P["shots"], shots):
+        assert s["ok"] and s["clip"] == n, s
+        assert abs(s["t0"] - t) <= 1.5 / 30, (s["t0"], t)
+        assert abs(s["M"][0][2] - x) <= 4 and abs(s["M"][1][2] - y) <= 4, (s["M"], x, y)
+        assert abs(s["scale"] - h / 960) <= 0.02, (s["scale"], h / 960)
+    cmd_render(ns(plan=plan, out=os.path.join(tmp, "clean"), size=None, crf=16, webm=False, originals=orig, force=False))
+    got, _ = read_film(os.path.join(tmp, "clean.mp4"))
+    want, _ = read_film(ref)
+    pub, _ = read_film(edit)
+    assert abs(len(got) - len(want)) <= 1, (len(got), len(want))
+    band = slice(440, 520)
+    for i in range(0, min(len(got), len(want)) - 1, 7):
+        g, w_, p = (f[band].astype(np.float32) for f in (got[i], want[i], pub[i]))
+        assert np.abs(g - w_).mean() < 9, f"frame {i} doesn't match the clean original ({np.abs(g - w_).mean():.1f})"
+        assert np.abs(g - p).mean() > np.abs(g - w_).mean() + 4, f"frame {i} still looks like the captioned film"
+    print("selftest: a split screen stops for a call; 3 shots found in the right clips at the right moments and framing; the rebuilt film matches the clean originals and carries no caption.")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("match"); m.add_argument("--film", required=True); m.add_argument("--originals", required=True); m.add_argument("--plan", required=True)
+    r = sub.add_parser("render"); r.add_argument("--plan", required=True); r.add_argument("--out", required=True)
+    r.add_argument("--originals", help="the folder the plan was matched against (default: beside the plan)")
+    r.add_argument("--size", help="WxH (default: the published film's size)"); r.add_argument("--crf", type=int, default=26)
+    r.add_argument("--webm", action="store_true"); r.add_argument("--force", action="store_true")
+    sub.add_parser("selftest")
+    a = ap.parse_args()
+    if a.cmd == "match": sys.exit(cmd_match(a))
+    if a.cmd == "render": cmd_render(a)
+    if a.cmd == "selftest": selftest()
+
+
+if __name__ == "__main__":
+    main()

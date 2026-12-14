@@ -96,6 +96,26 @@ test("Ruling 002-A: no three organizations until the third is confirmed, and the
   assert.strictEqual(run(site({ "cfc-site/a/index.html": "<img src=\"/img/today/oct12-love-1.jpg\" alt=\"\">" })).status, 0);
 });
 
+test("Ruling 002-D: a film that fails the clean-film standard can't be added to a page; its clean cut can", () => {
+  // The canal-side film, by its encode, its poster, or from the homepage source.
+  const canal = "<video src=\"/film/home-b-friends-1.mp4\" poster=\"/film/home-b-friends-1.jpg\"></video>";
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": canal })).status, 1);
+  assert.strictEqual(run(site({ "tools/home-b/page.html": canal })).status, 1);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<source src=\"/film/friends-2.webm\" type=\"video/webm\">" })).status, 1);
+  // A ride page's VideoObject names the film by its full address.
+  assert.strictEqual(run(site({ "cfc-site/rides/x/index.html": "<script type=\"application/ld+json\">{\"contentUrl\":\"https://cycleforchange.org/film/shop-ride-7.mp4\"}</script>" })).status, 1);
+  // The clean replacement takes the next number; the clean still of tsr-1 (tsr-1b) is not the film.
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<video src=\"/film/home-b-friends-2.mp4\" poster=\"/film/home-b-friends-2.jpg\"></video>" })).status, 0);
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<img src=\"/film/tsr-1b.jpg\" alt=\"\">" })).status, 0);
+  // A drawn explainer is recorded apart and isn't counted.
+  assert.strictEqual(run(site({ "cfc-site/a/index.html": "<video src=\"/film/how-we-ride-3.mp4\"></video>" })).status, 0);
+  // Every film the audit failed is recorded, and none is also a drawn film.
+  const failed = Object.keys(TOKENS.film_standard).filter((k) => !k.startsWith("_"));
+  assert.deepStrictEqual(failed.sort(), ["friends-2", "group-ride-1", "home-b-friends-1", "home-b-group-1", "shop-ride-7", "tsr-1"]);
+  for (const k of Object.keys(TOKENS.film_graphic)) assert.ok(!failed.includes(k), k);
+  for (const k of failed) assert.ok(fs.existsSync(path.join(ROOT, "cfc-site/film", `${k}.mp4`)), `${k}.mp4 is in the repo`);
+});
+
 test("it's a ratchet: today's count passes, one more fails, fewer asks for an update", () => {
   const two = ".a{color:#9CF09A}.b{color:#9CF09A}";
   const base = { color: { "cfc-site/a.css": 2 } };

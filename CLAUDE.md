@@ -178,7 +178,11 @@ for the Creative Director's approved master compositions, built on `creative/sta
 of documentary photography, three graded video templates archived, #283 and the other open previews held). **Founder
 Approval 002-C** (Robert, the same day): Build-loop merges paused; "Watch it happen." is the shared closing statement;
 "Recovery and the bike changed my life." stands alone on homepage screen 2; "Learning to race." heads screen 5. The
-approved copy is `design/COPY-DECK.md`.
+approved copy is `design/COPY-DECK.md`. **Creative Ruling 002-D** (the same day): website background and editorial films stay
+clean, with no embedded headline, caption, decorative type, logo, watermark, animated overlay, filter or effect. A
+failing film is rebuilt from its camera original (`tools/clean-film.py`), never by AI removal, a blur or a crop around
+the words; until the original comes it stays as it is. The audit and what's waiting is `design/FILM-AUDIT.md`; the
+failing films are `film_standard` in `design/tokens.json`, and the lock fails a page that adds one.
 
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
@@ -1440,6 +1444,9 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   (the handoff's test footage) stays out: a parked truck at the overlook, traffic in its last second, glitch frames, and
   512 px slivers too small for either frame; the tan-jersey peace sign is left out too (it reads as shirtless at a glance
   on a phone; Robert's call to bring it back).
+- **Clean film** (Creative Ruling 002-D, Dec 13, 2026): no words, overlays, filters or effects in a website film. The
+  canal film (`home-b-friends-1`, and `friends-2` on `/nov7/`) is rejected and waits for Robert's clips; `shop-ride-7`,
+  `tsr-1`, `home-b-group-1` and `group-ride-1` fail too (`design/FILM-AUDIT.md`). A clean cut takes the next number.
 - **Strava:** the tally and the ride log on the site may read Strava. Nothing else: **no Strava API
   data through any AI step or onto public pages beyond the tally / ride log.** Ride write-ups are
   Robert's own words, never machine-written recaps of Strava data. Bots and agents don't call

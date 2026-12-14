@@ -116,6 +116,13 @@ Ruled (002-A):
 - Underground, Teal & Gold and Group Film are archived creative templates. They are kept, and their grades are never
   applied to new photography or footage by default (`design/tokens.json` → `archived_templates`).
 
+Ruled (002-D): website background and editorial films stay clean. No embedded headlines, social captions,
+decorative type, logos or watermarks, animated graphic overlays, or artificial filters and effects. Accessibility
+captions and playback controls stay. A failing film is replaced from its camera original, keeping its natural color,
+framing and movement (`tools/clean-film.py`), never by AI removal, a blur or a crop around the words; if the original
+isn't found, Robert is asked for it and the film waits. The audit is `design/FILM-AUDIT.md`; the failing films are in
+`design/tokens.json` → `film_standard`, and the lock fails a page that adds one.
+
 > _For the Creative Director: crop and framing rules, captions (Homepage B has none by Robert's direction; the rest of
 > the site captions place · month), how a film sits on a screen, what a still looks like on a phone._
 
@@ -164,6 +171,8 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
    pull requests, and writes in each one whether it would have merged.
 
 ## 10. Changes to this file
+
+- 2026-12-13 — Creative Ruling 002-D recorded (§5, §11); the film audit, the `film` lock rule and `tools/clean-film.py`.
 
 - 2026-12-13 — Creative Ruling 002-B recorded (§11); the media register gains the 002-B fields.
 - 2026-12-13 — Founder Approval 002-C recorded (§11); §4, §8, §9 updated; `design/COPY-DECK.md` added.
@@ -234,3 +243,23 @@ Also from 002-C: keep every existing safety, privacy, accessibility and media-ri
 creative decisions; don't merge or deploy; PR #287 stays in staging. Next: the 002-B media package, then the Creative
 Director's master compositions (seven screens at three widths) from authentic, approved media. No further creative
 exploration is requested from Claude.
+
+### Creative Ruling 002-D (Dec 13, 2026): clean film presentation
+
+From the Creative Director, through Robert.
+
+- The canal-side cycling video is rejected in its current form: it has words in the picture. Find its original,
+  text-free version and replace the edited one with it, keeping natural color, framing and movement. If the original
+  isn't available, flag it for Robert to get from his Mac. Never use AI to remove the words, blur them or crop around
+  them.
+- Audit every website film for embedded headlines, social captions, decorative typography, logos and watermarks,
+  animated graphic overlays, and artificial filters and effects. Background and editorial films stay clean. Keep the
+  accessibility captions and playback controls that are needed. Keep the other clean films as they are.
+- A media correction, not a redesign. Built on staging for creative approval; production stays frozen (002-C).
+
+*Done on staging, Dec 13:* the canal film is `home-b-friends-1` (homepage) and the same cut as `friends-2` (`/nov7/`).
+Its clean clips weren't in the repo, Descript or Drive, and the Mac was offline: flagged for Robert
+(`design/ORIGINALS-NEEDED.md`, item A), and the film stays unchanged until they arrive. The audit
+(`design/FILM-AUDIT.md`) also fails `shop-ride-7`, `tsr-1`, `home-b-group-1` and `group-ride-1`, leaves
+`home-b-alone-1` to confirm and the two drawn films to the Creative Director, and finds the rest clean. The rule is in
+the lock; `tools/clean-film.py` rebuilds a film from its clips once they come.

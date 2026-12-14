@@ -4,8 +4,8 @@
 //
 // It reads the published site (cfc-site/) and Homepage B's source (tools/home-b/page.html) and counts what the
 // creative specification (design/CREATIVE-SPEC.md) keeps out: the removed and retired colors and fonts in
-// design/tokens.json, Google Fonts, decorative monospace, capital labels outside buttons, grain and filters, and the
-// lines that are not to be published.
+// design/tokens.json, Google Fonts, decorative monospace, capital labels outside buttons, grain and filters, the
+// lines that are not to be published, and the films that fail the clean-film standard (Creative Ruling 002-D).
 //
 // It is a ratchet. Today's site still carries some of these (the Dec 3 look is live until an approved build replaces
 // it), so today's counts are written down in design/lock-baseline.json. A change may lower a count, never raise one,
@@ -44,6 +44,8 @@ function rules(tokens) {
   const fonts = [...tokens.removed.fonts, ...tokens.retired.fonts];
   const excluded = Object.keys(tokens.excluded_media || {}).filter((k) => !k.startsWith("_"));
   if (!excluded.length) excluded.push("\u0000never\u0000");
+  const failedFilms = Object.keys(tokens.film_standard || {}).filter((k) => !k.startsWith("_"));
+  if (!failedFilms.length) failedFilms.push("\u0000never\u0000");
   const removedVars = Object.keys(tokens.removed.colors).map((k) => (k.match(/\((--[\w-]+)\)/) || [])[1]).filter(Boolean);
   const allowed = new Set(Object.values(tokens.color).map((c) => c.hex.toLowerCase()));
   for (const [, hex] of colors) {
@@ -72,6 +74,15 @@ function rules(tokens) {
       what: "a picture kept out of documentary photography (design/tokens.json → excluded_media)",
       where: "all",
       re: new RegExp(`(${excluded.map(esc).join("|")})(?![0-9])`, "g"), // -800 and other sizes count
+      label: (m) => m[1],
+    },
+    {
+      id: "film",
+      what: "a film that fails the clean-film standard (design/tokens.json → film_standard, Creative Ruling 002-D)",
+      where: "all",
+      // The film, its other encodes and its poster: /film/<key>.mp4, .webm, .jpg … A clean cut takes the next number
+      // (tsr-1b, the clean still, and home-b-friends-2 don't count).
+      re: new RegExp(`/film/(${failedFilms.map(esc).join("|")})\\.(?:mp4|webm|mov|jpg|webp|avif|png)\\b`, "g"),
       label: (m) => m[1],
     },
     {

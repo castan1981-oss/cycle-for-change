@@ -37,6 +37,25 @@ recognisable in it has said yes.** A blank or "not on record" is a question for 
 8. **Unknown permission is not approval.** Every "not recorded" or "UNRESOLVED" below is a question for Robert, and
    the asset waits until it's answered.
 
+## Clean film (Creative Ruling 002-D, Dec 13, 2026)
+
+Website background and editorial films carry no headlines, social captions, decorative type, logos, watermarks,
+animated overlays, filters or effects. The audit is `design/FILM-AUDIT.md`; the `restriction` column in the CSV carries
+each verdict.
+
+- **Rejected by name:** the canal film, `home-b-friends-1` (homepage), and the same cut as `friends-2` (`/nov7/`):
+  captions on every shot. Its clean original isn't in the repo, Descript or Drive, and the Mac was offline, so it is
+  flagged for Robert (`design/ORIGINALS-NEEDED.md`, item A). It stays as it is on staging until then: never painted
+  out, blurred or cropped around.
+- **Also fail:** `shop-ride-7` (title, transitions, black and white), `tsr-1` (a 1.6 s duotone opening),
+  `home-b-group-1` and `group-ride-1` (a vignette and warm cast). Listed in `design/tokens.json` → `film_standard`; the
+  creative lock fails a page that adds one.
+- **To confirm:** `home-b-alone-1` (a faded look: a filter, or the camera?).
+- **Drawn films, not footage:** `how-we-ride-3`, `fruit-loop-how-we-roll-2`. Whether the rule covers them is the
+  Creative Director's call (`film_graphic`).
+- **Clean:** `hero-phone-8`, `hero-wide-9`, `home-b-road-1`, `about-bike-3`, and the unused `home-b-hero-1`,
+  `road-film-3`, `today-oct12-1`. Unchanged.
+
 ## Restricted or flagged
 
 | id | kind | status | people | rights | restriction |

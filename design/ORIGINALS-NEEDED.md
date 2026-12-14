@@ -6,6 +6,57 @@ Cycle for Change · Ruling 002-B · Dec 13, 2026. The camera originals the maste
 
 **How to send them:** put them in one folder on your Mac, then add that folder to this chat in the Claude desktop app, or attach them here. Photos from your stockpile can be found by the place and month given; the CFC Stockpile's `manifest.csv` on your Mac names each one's Photos ID (it couldn't be read for this list: the Mac was offline).
 
+## Required by Ruling 002-D: clean film (Dec 13, 2026)
+
+Creative Ruling 002-D rejects website films with words, overlays or effects in the picture. A clean version can only
+come from the footage as the camera recorded it: the words are never painted out, blurred or cropped around. These
+films fail today (`design/FILM-AUDIT.md`) and stay as they are on staging until their clips arrive. Then
+`tools/clean-film.py` finds every shot in the clips and rebuilds the same cut, same frames, same timing, nothing on it.
+
+**Where to look on your Mac:** the CFC Stockpile (`~/Pictures/CFC Stockpile/`, most likely `07-group-rides`), or Photos
+by the dates below. Put the clips for each film in one folder and add it to this chat from the Claude desktop app. The
+whole clip is fine: the tool finds the seconds it needs. If you made the film in an editor, its export with the words,
+title and effects switched off works too.
+
+### A. The canal film: `home-b-friends-1` (homepage) and `friends-2` (`/nov7/`). First.
+
+![The canal film, shot by shot](film-audit/canal-film-shots.jpg)
+
+- **Current:** one 15 s cut with a caption on every shot ("Most mornings, I don't ride alone." …), made for the
+  one·n·ten reel in early October 2026.
+- **Exact originals required:** the clips behind its ten shots, all from your group rides around Phoenix before
+  Oct 8, 2026: (1) riders ahead on a road at sunrise; (2) **the canal at sunrise, a rider coming along the canal path**;
+  (3) two riders past palms with a dog walker; (4) the group at the stone wall, and a rider alongside (the split
+  screen); (5) the rider in the orange jersey talking to the camera; (6) a rider alongside with a park behind;
+  (7) a rider by a chain-link fence; (8) riders from behind on a palm-lined road; (9) a rider coming up through desert
+  green; (10) a rider alongside at sunset.
+- **If only some turn up:** the canal clip first. A shot whose clip doesn't turn up can't be rebuilt; the Creative
+  Director decides whether the cut goes up without it.
+
+### B. `shop-ride-7` (the Friday Shop Ride page)
+
+- **Current:** your CapCut cut of the Oct 9, 2026 shop ride with the "WEEKEND / Loading" title, sliding-bar
+  transitions, black-and-white sections and an orange end frame.
+- **Exact originals required:** your clips from that ride (Oct 9, 2026, Bicycle Haüs to La Grande Orange), or the same
+  CapCut project exported with the title, the transitions and the black-and-white off.
+
+### C. `tsr-1` (the TSR ride page)
+
+- **Current:** clean after its first 1.6 s, which are a teal duotone with flash cuts.
+- **Exact originals required:** your clips from your first Scottsdale Saturday ride (Oct 10, 2026): the night road in
+  your headlight, the road over the bars, the group from behind, your selfie. (Item 16 below, now required.)
+
+### D. `home-b-group-1` (homepage) and `group-ride-1` (a field note)
+
+- **Current:** your selfie on a group ride with riders behind you, a rider passing under a vignette and a warm cast,
+  and the group photo at the stone wall held as a still.
+- **Exact originals required:** the selfie clip and the passing-rider clip from that ride, and the group photo
+  (HEIC or JPEG) if it's meant to stay.
+
+### E. `home-b-alone-1` (homepage), to confirm
+
+Already item 4 below. Its washed-out look is either a filter or how the camera recorded it; the original settles which.
+
 ## Required now (4)
 
 These are on the staging homepage today and their website copies are too small, or too edited, for the compositions.
@@ -153,6 +204,8 @@ Candidates and current media whose copies work for review. Send them if you can;
 
 ![tsr-1.mp4](../cfc-site/film/tsr-1b.jpg)
 
+**Now required by Ruling 002-D (item C above).**
+
 - **Current size:** 864×1080 film
 - **Intended use:** A candidate for screen 6.
 - **Why the current copy isn't enough:** A 4:5 crop of an HDR clip, tone-mapped for the web.
@@ -164,7 +217,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 |---|---|
 | Every other photograph in 01-photography | The website copies (1800 to 2400 on the long side) are enough for review and selection. Originals only if one is chosen and the copy falls short. |
 | finish-line.jpg / finish-1 | Rights first: the event photographer's license, and OKs from the second rider and the crowd. No original until that is settled. |
-| home-b-group-1, home-b-friends-1, group-ride-1, friends-2, shop-ride-7 | Other riders' faces with no OKs on record, and baked-in words in three of them. OKs first; then the camera clips for clean cuts. |
+| ~~home-b-group-1, home-b-friends-1, group-ride-1, friends-2, shop-ride-7~~ | Moved up: Ruling 002-D requires their clips (items A, B and D above). Other riders' faces still need OKs before any new use. |
 | oct12-gravel-2 | Excluded from documentary photography (Ruling 002-A). |
 | hero-phone-12, road-film-2 | Retired treatments baked in; not car-free. Not candidates. |
 | Bicycle Haüs build photos | The shop's pictures, cleared for one page only. |
