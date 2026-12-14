@@ -16870,5 +16870,85 @@
   "outcome": "unreachable",
   "summary": "couldn't confirm: La Silla Rota topic page (the only watch URL) has returned 403 for seven watcher runs. The ride's own X account (@paseodetodos) requires a login to read. No search results confirmed October or November 2026 ride dates. To confirm: check @paseodetodos on X (last Thursday of November is Nov 26, December is Dec 31).",
   "fields": []
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "peoria-az-monday-night-meander",
+  "outcome": "changed",
+  "summary": "schedule; time_local 7:00 pm → 6:00 pm; start_hhmm 19:00 → 18:00; start_location; pace; inclusive_focus; visitor_notes; description; refresh; links — The group's Meetup feed and event pages (read Dec 14, 2026) list the Monday Night Meander on Dec 14 and Dec 21, 2026 at 6:00 pm from 8866 W Thunderbird Rd (Rio Vista park), 15 to 20 miles at 11 to 13 mph, and say it is not a beginners ride.",
+  "fields": [
+   "verified_on",
+   "last_seen",
+   "evidence",
+   "sources",
+   "schedule",
+   "time_local",
+   "start_hhmm",
+   "start_location",
+   "pace",
+   "inclusive_focus",
+   "visitor_notes",
+   "description",
+   "refresh",
+   "links",
+   "refresh"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "peoria-az-west-valley-casual-thursday-any-bike-ride",
+  "outcome": "changed",
+  "summary": "season — The group's Meetup event for Thu Dec 17, 2026 (read Dec 14, 2026) lists the ride at 7:00 pm at Biscuits Cafe, 8877 W. Thunderbird Rd., Peoria, in a weekly series to Jan 28, 2027; its text says the group meets at Rio Vista and rides 10 to 18 miles at night on any kind of bike.",
+  "fields": [
+   "verified_on",
+   "last_seen",
+   "evidence",
+   "sources",
+   "season"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "peoria-az-southwest-bicycles-cycling-club-friday-show-and-go",
+  "outcome": "changed",
+  "summary": "schedule; time_local 7:00 am → 8:00 am; start_hhmm 07:00 → 08:00; visitor_notes; description; links; refresh; pace — The club's RideWithGPS calendar (read Dec 14, 2026) lists All Levels: Show & Go every Friday from Oct 16 to Dec 18, 2026 except Oct 30 (canceled), starting at 7:00 am in October, 7:30 in November and 8:00 or 8:30 in December; the Dec 18 event puts it at SouthWest Bicycles, 19027 N …",
+  "fields": [
+   "verified_on",
+   "last_seen",
+   "evidence",
+   "sources",
+   "schedule",
+   "time_local",
+   "start_hhmm",
+   "visitor_notes",
+   "description",
+   "links",
+   "refresh",
+   "pace"
+  ]
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "peoria-az-southwest-bicycles-cycling-club-sunday-c-ride",
+  "outcome": "changed",
+  "summary": "name; schedule; days [\"sun\"] → [\"sat\",\"sun\"]; frequency weekly → irregular; time_local 6:30 am → —; start_hhmm 06:30 → —; start_location; pace; visitor_notes; description; links; refresh — The club's RideWithGPS calendar (read Dec 14, 2026) lists a C ride on nine weekends between Oct 10 and Dec 19, 2026, five on a Saturday and four on a Sunday, from changing starts; the events give 25 to 31 miles…",
+  "fields": [
+   "verified_on",
+   "last_seen",
+   "evidence",
+   "sources",
+   "name",
+   "schedule",
+   "days",
+   "frequency",
+   "time_local",
+   "start_hhmm",
+   "start_location",
+   "pace",
+   "visitor_notes",
+   "description",
+   "links",
+   "refresh"
+  ]
  }
 ]

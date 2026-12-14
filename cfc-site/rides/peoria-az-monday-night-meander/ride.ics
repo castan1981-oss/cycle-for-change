@@ -5,16 +5,18 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:peoria-az-monday-night-meander@cycleforchange.org
-DTSTAMP:20260915T000000Z
-DTSTART;TZID=America/Phoenix:20261214T190000
-DTEND;TZID=America/Phoenix:20261214T210000
-RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270506T235959Z
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=America/Phoenix:20261214T180000
+DTEND;TZID=America/Phoenix:20261214T200000
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270513T235959Z
 SUMMARY:Monday Night Meander — Peoria\, AZ
-LOCATION:West Valley Casual Bike Rides meet spot\, 8866 W Thunderbird Rd\
- , Peoria\, AZ 85381
-DESCRIPTION:Pace: casual.\nNo-drop.\nSchedule: Every Monday\, 7:00 pm.\nC
- onfirm with the host before you go.\nhttps://cycleforchange.org/rides/pe
- oria-az-monday-night-meander/
+LOCATION:Rio Vista park\, in the lot's northeast corner\, at its far end 
+ beyond the baseball fields\, 8866 W Thunderbird Rd\, Peoria\, AZ
+DESCRIPTION:Pace: 11 to 13 mph. The group says this isn't a beginners rid
+ e.\nNo-drop.\nSchedule: Every Monday. 6:00 pm in December 2026: the grou
+ p moves the start between 6 and 7 pm with the time of year and posts eac
+ h ride on its Meetup page.\nConfirm with the host before you go.\nhttps:
+ //cycleforchange.org/rides/peoria-az-monday-night-meander/
 URL:https://cycleforchange.org/rides/peoria-az-monday-night-meander/
 END:VEVENT
 END:VCALENDAR

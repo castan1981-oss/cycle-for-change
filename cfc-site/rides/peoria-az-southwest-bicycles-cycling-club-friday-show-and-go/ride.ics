@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:peoria-az-southwest-bicycles-cycling-club-friday-show-and-go@cyclefor
+ change.org
+DTSTAMP:20261214T000000Z
+DTSTART;TZID=America/Phoenix:20261218T080000
+DTEND;TZID=America/Phoenix:20261218T100000
+RRULE:FREQ=WEEKLY;BYDAY=FR;UNTIL=20270513T235959Z
+SUMMARY:All Levels: Show & Go — Peoria\, AZ
+LOCATION:SouthWest Bicycles\, in the back lot\, 19027 N 83rd Ave #2\, Peo
+ ria\, AZ 85382
+DESCRIPTION:Pace: All levels. No speed is posted.\nNo-drop.\nSchedule: Ev
+ ery Friday from the SouthWest Bicycles back lot in Peoria. The start mov
+ es with the season: 7:00 am in October 2026\, 7:30 in November\, 8:00 or
+  8:30 in December. The club posts each week's time on its RideWithGPS ca
+ lendar.\nConfirm with the host before you go.\nhttps://cycleforchange.or
+ g/rides/peoria-az-southwest-bicycles-cycling-club-friday-show-and-go/
+URL:https://cycleforchange.org/rides/peoria-az-southwest-bicycles-cycling
+ -club-friday-show-and-go/
+END:VEVENT
+END:VCALENDAR
