@@ -38,9 +38,10 @@ IMG_3179, the group at the stone wall, came to you by Messages, so someone else 
   CapCut project exported with the title, the transitions and the black-and-white off.
 - **Search so far (Dec 13, `tools/film-find.py`):** the cut has about twenty shots from three cameras: your iPhone, the
   DJI (two timelapses) and the HOVER drone. The drone shot is found (HOVER_20261009_1791569532340 and its twin
-  …600926, both strong). The timelapse and about half the iPhone shots have likely clips; the shop-front and
-  black-and-white shots don't yet. Four of that morning's clips are on the Mac and are being checked; the rest are only
-  in iCloud and are queued for **Fetch from iCloud**.
+  …600926, both strong), and so is the black-and-white "WEEKEND" shot: its color original is 1791561995659.mov, on the
+  Mac, checked frame by frame. The timelapse and about half the iPhone shots have likely clips; the shop-front shots
+  don't yet. The other three clips on the Mac don't hold any shot; the rest are only in iCloud and are queued for
+  **Fetch from iCloud**.
 
 ### C. `tsr-1` (the TSR ride page)
 

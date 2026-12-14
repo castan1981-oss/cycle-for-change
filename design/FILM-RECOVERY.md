@@ -95,7 +95,7 @@ that is only in iCloud is downloaded by Photos itself, unedited, into the stockp
 | Film | Shots | Clips | Status |
 |---|---|---|---|
 | The canal film (`friends-2`, `home-b-friends-1`) | 10 | 8 iPhone clips, Aug 29 to Sep 26, 2026 | Rebuilt as `friends-3b` (selected, 002-D.1); alternate `friends-3a` archived |
-| `shop-ride-7` (B) | about 20 | iPhone, DJI, HOVER drone, Oct 9 | Searching; drone shot found; iCloud clips queued |
+| `shop-ride-7` (B) | about 20 | iPhone, DJI, HOVER drone, Oct 9 | Searching; drone and black-and-white shots found; iCloud clips queued |
 | `tsr-1` (C) | 40 short shots | iPhone, Oct 10 | Searching; headlight, road and group clips found; queued |
 | `home-b-group-1` (D) | 4 | iPhone, Sep 26 | Passing rider and the stone wall found; the selfie still missing; queued |
 | `home-b-alone-1` (E) | 1 | iPhone, June | One candidate checked and ruled out; the next is queued |
