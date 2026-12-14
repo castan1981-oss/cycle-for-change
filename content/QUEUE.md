@@ -18,9 +18,9 @@ pull request. They steer the order inside a track; they never skip a gate or a t
 
 | # | Target | Today (Dec 13, 2026) | How it's measured | Who moves it |
 |---|---|---|---|---|
-| T1 | Every Phoenix metro group ride checked at its source in the last 30 days (the site's own rule is 90) | 13 of 56 | `verified_on` of the rides `content/hubs.json` lists under phoenix-rides | PHX-07 re-checks, Monday's job |
+| T1 | Every Phoenix metro group ride checked at its source in the last 30 days (the site's own rule is 90) | 14 of 57 | `verified_on` of the rides `content/hubs.json` lists under phoenix-rides | PHX-07 re-checks, Monday's job |
 | T2 | All 12 of Robert's 2027 rides have an event page, and each ride's town a full guide, before Feb 6, 2027 | 5 of 12 event pages | `content/hubs.json` hub events-2027-riding; the guides in Track 3 and TWN items | EVT-01 to EVT-07 (four wait for Robert: charity), FRT, TWN |
-| T3 | Every mistake the site has fixed once is a check that fails the build | 14 lessons (L1–L14) and 3 site checks in `scripts/check-pages.py`; 36 pages on the known list | `loops/check-baseline.json` shrinks to nothing; a new fix gets a lesson the same day | Robert's merges (scripts/ and loops/ are Tier B) |
+| T3 | Every mistake the site has fixed once is a check that fails the build | 15 lessons (L1–L15) and 3 site checks in `scripts/check-pages.py`; 36 pages on the known list | `loops/check-baseline.json` shrinks to nothing; a new fix gets a lesson the same day | Robert's merges (scripts/ and loops/ are Tier B) |
 | T4 | Every rule in CLAUDE.md is either a check or cut, and the file is half its size | 1,694 lines | lines in CLAUDE.md; rules with a lesson | Robert (CLAUDE.md is his) |
 
 ## Track 1 · Phoenix metro, in full
@@ -32,7 +32,7 @@ back in the item's notes for Robert.
 
 | ID | Item | Pages | Tier | Status | Notes |
 |---|---|---|---|---|---|
-| PHX-01 | Phoenix: new group rides | PHX Bike Bus · Critical Mass Phoenix · The Velo Wednesday Road · Coffee Grindin' (Arizona Gravel Riders) · Black Girls Do Bike Phoenix | A | in PR #289 | Dec 13, 2026: Coffee Grindin' built as Arizona Gravel Riders' Monday Morning Ride (Phoenix; the club calls it that; start only on its Strava event). The Velo Wednesday Road is the listed Wednesday shop ride, nothing new. PHX Bike Bus, Critical Mass Phoenix and Black Girls Do Bike Phoenix: no page with a date loaded (search, criticalmass.in, a bot wall), so they wait for Robert. Leads for a later run: The Velo's monthly Sunday South Mountain ride, Arizona Gravel Riders' Tuesday Gravelcross nights at Papago |
+| PHX-01 | Phoenix: new group rides | PHX Bike Bus · Critical Mass Phoenix · The Velo Wednesday Road · Coffee Grindin' (Arizona Gravel Riders) · Black Girls Do Bike Phoenix | A | done PR #289 | Dec 13, 2026: Coffee Grindin' built as Arizona Gravel Riders' Monday Morning Ride (Phoenix; the club says "our Monday ride", the page's name is ours from those words; start only on its Strava event). Re-check its start time the week of Mar 14, 2027. The Velo Wednesday Road is the listed Wednesday shop ride, nothing new. PHX Bike Bus, Critical Mass Phoenix and Black Girls Do Bike Phoenix: no page with a date loaded (search, criticalmass.in, a bot wall), so they wait for Robert. Leads for a later run: The Velo's monthly Sunday South Mountain ride, Arizona Gravel Riders' Tuesday Gravelcross nights at Papago |
 | PHX-02 | Gilbert: new group rides | East Valley Short Loop (EVSL), Tue and Thu 5:30 am | A | next | One ride. If the scout finds more Gilbert rides on loadable pages, they join (up to 6) |
 | PHX-03 | Mesa: new group rides | CPR Ride · BikeMesa third-Friday ride · Hawesaholics / Babes Ride On (MTB) | A | open | Mesa has no listed ride yet: its first hub page may appear (the build handles it) |
 | PHX-04 | Tempe: new group rides | ASU Cycling Friday Ride · TBL Major Taylor Phoenix Riders · BABES Ride · Venture West SoMo Thursday night ride | A | open | ASU's calendar was stale since 2023; Venture West's shop town to confirm |

@@ -17,7 +17,7 @@
     "discipline": [
       "gravel"
     ],
-    "schedule": "Every Monday morning. 6:30 am since Nov 2, 2026, when the club moved it back in step with the rest of the country leaving daylight saving time. Check the club's Strava page for the start time after daylight saving time comes back on Mar 14, 2027. The meeting spot is on the club's Strava event, not on a public page.",
+    "schedule": "Every Monday, 6:30 am since Nov 2, 2026. The club timed the change to the end of daylight saving time elsewhere in the US, which starts again on Mar 14, 2027. Check the club's Strava page for the time after that. Where the ride meets isn't on a public page.",
     "days": [
       "mon"
     ],
@@ -47,8 +47,8 @@
     "language": [
       "en"
     ],
-    "visitor_notes": "Join the Arizona Gravel Riders club on Strava to see where the ride meets and to RSVP. The start isn't on a public page. The club's own site says Strava is where it posts every ride. Distance, pace and whether it waits aren't posted.",
-    "description": "Arizona Gravel Riders runs this gravel ride in Phoenix on Monday mornings. Around the state, the club's rides take in canals, forest roads and back roads. The club says one of its goals is getting people onto gravel for the first time. The meeting spot and any change go up on the club's Strava page.",
+    "visitor_notes": "Where the ride meets isn't on a public page. The club's own site says Strava is where it posts every ride, and its Strava page shows upcoming events only to people signed in. Distance, pace and whether it waits aren't posted.",
+    "description": "Arizona Gravel Riders runs the ride. Around the state, the club's rides take in canals, forest roads and back roads. The club says one of its goals is getting people onto gravel for the first time. It posts its rides and any change on its Strava club.",
     "links": {
       "website": null,
       "instagram": null,
@@ -72,7 +72,7 @@
       "method": "strava-club",
       "watch_url": "https://www.strava.com/clubs/694852",
       "feed_url": null,
-      "notes": "The club page loads without a login and carries the club's dated announcements (time changes, cancellations) in its page data. The ride's own event page needs a login, so the start isn't public. The club's WordPress site points to Strava as its source of truth."
+      "notes": "The club page loads without a login and carries the club's dated announcements (time changes, cancellations) in its page data. Its upcoming event shows only to people signed in, so the start isn't public. The club's WordPress site points to Strava as its source of truth. Re-check the start time the week of Mar 14, 2027: the club tied 6:30 am to the end of daylight saving time elsewhere in the US."
     }
   }
 ]

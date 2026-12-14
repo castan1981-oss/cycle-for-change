@@ -1169,7 +1169,8 @@ for the pace. Every ride page now answers that, or says where the answer lives.
 - Weekly routes (TSR): `for_date` = the ride's date. After it passes the page says "The route from Sat, Oct 10.
   Routes change every week; this week's isn't in yet." Turns (`cues`) only in the host's words, with miles.
 - Pins: 485 of 1,423 rides have only a city-level pin (`geo_precision: "city"`). Route pages use the route's
-  first point for directions. Oct 9 fixed the three Gainey Village rides (pin was 0.6 mi south, by Hash Kitchen)
+  first point for directions. A city pin is not a start: a Nearby row says neither "same start" nor a distance when
+  either ride has one (Dec 13, 2026; `nearText()` in build-rides.js, lesson L15 in `scripts/check-pages.py`). Oct 9 fixed the three Gainey Village rides (pin was 0.6 mi south, by Hash Kitchen)
   and Yuma's Foothills ride, through `rides-apply.js` with `checked_on` = their old `verified_on` (a pin fix
   isn't a re-check). Batch: `research/rides/upkeep/2026-10-09-start-pins.json`. Oct 19 (Tier A batch 1, #190):
   24 more pins, 940 → 964; the part reports list what a person could check by hand. Learned: a `changed` entry flips a
@@ -1430,6 +1431,14 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   relaunch). Drafts one field note on the no-pledge model; Robert's voice pass decides.
 - `.github/workflows/cfc-ride-recap.yml` — **disabled** (Oct 6, 2026): it sent Strava data through
   Claude onto a public page. Ride write-ups are Robert's.
+- **Form entries never go to public issues** (Dec 13, 2026; Cadence's Ruling 010-B, Phase 0 of the form privacy
+  plan, https://claude.ai/artifact/4iBA3sGe6mu8AJeaKy4pAK). In `ride-reviews.yml` the three steps that turned
+  check-ins (`tools/checkins-pull.js`), routes (`tools/routes-pull.js`) and video OKs (`tools/cyclefor-pull.js`) into
+  public GitHub issues are `if: false`. They had never run: the repo has no `NETLIFY_API_TOKEN` / `NETLIFY_SITE_ID`
+  secrets, so every run skipped, and everything people sent is still private in Netlify Forms. **Don't add those two
+  secrets until PR #288 is merged** (it moves reviews to a private queue): before it, the reviews step would publish
+  old-form reviews with first names. Each of the three moves to the private dashboard queue in its own phase; turn a
+  step back on only by replacing it, never by flipping the `if`. `tools/test/form-issues-off.test.js` holds this.
 - `rides-watch.yml`, `rides-reverify.yml`, `rides-weekly-rebuild.yml`, `rides-check.yml` — §6.
 - Agents in `.claude/agents/` (see its README); commands `/rides`, `/town` in `.claude/commands/`.
 - Content loops never touch `scripts/build-home.js`, `cfc-site/index.html`, `cfc-site/home.js` or
@@ -1705,3 +1714,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
+- 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
