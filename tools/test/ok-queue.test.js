@@ -103,4 +103,8 @@ test("the hourly backstop: form entries in once, a dropped one never back, and n
   await O.drop(store, `nf${sub.id}`);
   assert.deepStrictEqual(await P.takeIn(store, [sub]), { added: 0, skipped: 0 });
   assert.ok(!/ana@example/.test([...store.m.values()].join(" ")));
+  // an entry sent from a deploy preview (a test) never reaches the live queue
+  const test = { id: "7a0b1c2d3e4f5061728394a6", data: { ...sub.data, name: "Test", referrer: "https://deploy-preview-292--cycleforchange.netlify.app/cyclefor/" } };
+  assert.deepStrictEqual(await P.takeIn(store, [test]), { added: 0, skipped: 1 });
+  assert.ok(!store.m.has(`o/nf${test.id}`));
 });

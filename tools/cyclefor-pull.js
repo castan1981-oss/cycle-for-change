@@ -34,6 +34,8 @@ async function takeIn(store, subs, now = Date.now()) {
     const sid = String(sub.id || "");
     if (!O.subId(sid) || (await store.getMetadata(`seen/${sid}`))) continue;
     const d = sub.data || {};
+    // an entry sent from a deploy preview (a test) belongs to the preview's queue, never the live one
+    if (O.storeForReferrer(d.referrer) !== "oks") { skipped++; await store.set(`seen/${sid}`, "1"); continue; }
     const a = O.accept(d, "form", O.okId(d.ok_id) ? d.ok_id : `nf${sid}`, now);
     if (a.ok && !a.bot) { await O.put(store, a.item); added++; } else skipped++;
     await store.set(`seen/${sid}`, "1");
@@ -55,7 +57,7 @@ async function main() {
   }
   const { getStore } = require("@netlify/blobs");
   const r = await takeIn(getStore({ name: "oks", siteID: SITE_ID, token: NT }), subs);
-  console.log(`cyclefor-pull: ${subs.length} OKs in the form, ${r.added} new into the private queue, ${r.skipped} incomplete or spam`);
+  console.log(`cyclefor-pull: ${subs.length} OKs in the form, ${r.added} new into the private queue, ${r.skipped} incomplete, spam or from a preview`);
 }
 
 if (require.main === module) main().catch((e) => { console.error(`cyclefor-pull: ${String(e.message).slice(0, 120)}`); process.exit(1); });
