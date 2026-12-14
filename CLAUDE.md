@@ -193,6 +193,20 @@ review category (`film_graphic`); a split-screen shot is prepared as two full-fr
 (`tools/clean-film.py candidates`); Robert's library is inventoried read only (`design/INTAKE.md`,
 `tools/media-intake.py`), and the inventory never goes in git. The Creative Director selects the media; Claude doesn't.
 
+**Creative Directive 011, preliminary ruling** (Cadence, Dec 13, 2026): a sitewide graphic language drawn from verified
+data, starting with five slots: R1 (ride page identity), R3 (week rhythm), R4 (pace and drop policy), R2 (ride share
+card) and H1 (hub identity and share card). The audit and placement map is `design/SITEWIDE-VISUAL-INVENTORY.md`.
+`scripts/graphics.js` is the system's data layer and rules: `rideFacts()` / `hubFacts()` hand a drawing only the
+record's own fields (a missing one is null and named), `lint()` holds the build rules (approved tokens only, the page's
+Overpass, no texture, named or hidden for screen readers, sized, no script, no loop, inside the ride page's 15 KB), and
+`render()` is the one way a drawing reaches a page. **`RENDERERS` is empty and no generator calls it**: Claude does not
+set a composition; a renderer is written only from Cadence's approved master at 390, 768 and 1440. The workbench is
+`/try/components/#d011` (`node scripts/build-components.js`): each slot empty at its real width, with the facts real
+rides would hand it. Existing tokens only; the mark sprite, the route engine and the terrain generators stay; How we
+ride is the base for educational animation and the Fruit Loop keeps its chalk. Unused and failing film exports live in
+`archive/film/` (not published; its README lists them and what still waits). The homepage, the private tools and
+production are untouched, and `/nov7/` is not retired until Robert says. Tests: `tools/test/graphics.test.js`.
+
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
 pass brings no new mark, palette or typeface. What he changed is written here; everything else stands.
@@ -1825,6 +1839,7 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
+- 2026-12-13 — Directive 011, preliminary ruling, on `creative/staging`: main merged in (staging's homepage kept as 002-E left it); `scripts/graphics.js` (the five slots' facts and build rules, no drawing) and the workbench on `/try/components/#d011`; six unused or failing film exports moved to `archive/film/`; the inventory in `design/SITEWIDE-VISUAL-INVENTORY.md`.
 - 2026-12-13 — `/review/`, the review page (Cadence's Directive 010 and Ruling 010-A; staged as PR #288, not live until Robert says): riders review group rides and races, four taps and a line, no name; the one review form for the site (ride pages and the check-in open it); reviews wait in a private queue Robert reads on `/dashboard/`, never a public issue; works without the page script; signed and anonymous reviews labelled.
 - 2026-12-13 — Video OKs go private (form privacy Phase 3; staged on top of #288): `/cyclefor/`'s OKs wait in a private queue Robert reads on `/dashboard/` (Cleared or Drop), never a public issue; `/api/ok`, `submission-created.js` and the hourly backstop all land on one entry; `/privacy/` says so, and that the check-in and route notes are switched off.
 - 2026-12-13 — #288 and #292 merged on Robert's go ("Good to go. Merge and get everything done"). Check-ins and routes go private (form privacy Phases 1 and 2): the private inbox (`lib/inbox.js`, `/api/inbox`, `submission-created.js`, the two hourly backstops), Check-ins and Routes on `/dashboard/`, `ride.js` v5 and `/rides/ride.js` v43; no hourly step opens an issue and the workflow lost `issues: write`; preview entries never reach a live queue (reviews too); ride-report notes lose emails and phone numbers before they're filed; `/privacy/` says all of it.

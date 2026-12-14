@@ -451,7 +451,10 @@ def selftest():
     tmp = tempfile.mkdtemp(prefix="clean-film-")
     orig = os.path.join(tmp, "originals"); os.makedirs(orig)
     for n in ("road-film-3.mp4", "home-b-hero-1.mp4", "home-film.mp4"):
-        os.symlink(os.path.join(film_dir, n), os.path.join(orig, n))
+        src = os.path.join(film_dir, n)
+        if not os.path.exists(src):                       # archived off the site (Directive 011, Dec 13, 2026)
+            src = os.path.join(root, "archive", "film", n)
+        os.symlink(src, os.path.join(orig, n))
     # Three shots, portrait 540x960, each a crop of a landscape original, with a caption burned across the middle.
     shots = [("road-film-3.mp4", 1.00, 1.5, 520, 60, 640), ("home-b-hero-1.mp4", 0.60, 1.2, 300, 0, 810), ("road-film-3.mp4", 5.20, 1.0, 860, 100, 600)]
     parts, truth = [], []

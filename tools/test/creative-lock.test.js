@@ -113,7 +113,8 @@ test("Ruling 002-D: a film that fails the clean-film standard can't be added to 
   const failed = Object.keys(TOKENS.film_standard).filter((k) => !k.startsWith("_"));
   assert.deepStrictEqual(failed.sort(), ["friends-2", "group-ride-1", "home-b-friends-1", "home-b-group-1", "shop-ride-7", "tsr-1"]);
   for (const k of Object.keys(TOKENS.film_graphic)) assert.ok(!failed.includes(k), k);
-  for (const k of failed) assert.ok(fs.existsSync(path.join(ROOT, "cfc-site/film", `${k}.mp4`)), `${k}.mp4 is in the repo`);
+  // Still in the repo: on the site, or archived off it (Directive 011, Dec 13, 2026: archive/film/ is not published).
+  for (const k of failed) assert.ok(["cfc-site/film", "archive/film"].some((d) => fs.existsSync(path.join(ROOT, d, `${k}.mp4`))), `${k}.mp4 is in the repo`);
 });
 
 test("it's a ratchet: today's count passes, one more fails, fewer asks for an update", () => {

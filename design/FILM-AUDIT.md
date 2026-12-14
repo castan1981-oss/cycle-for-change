@@ -150,3 +150,11 @@ number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/te
   002-D" (the canal film is done).
 - **The Creative Director:** shot 4 of the canal film (`friends-3a`, `friends-3b`, or the cut without it); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
   saw; whether a film waits on the page or comes off while its original is found (today: it waits, unchanged).
+
+## Archived off the site (Directive 011, preliminary ruling, Dec 13, 2026)
+
+Six exports that no staging page plays moved from `cfc-site/film/` to `archive/film/`, which Netlify does not publish:
+`home-b-friends-1`, `friends-2`, `home-b-group-1`, `hero-phone-12`, `home-film` and `road-film-2`. Nothing was deleted
+or re-encoded. `shop-ride-7`, `tsr-1` and `group-ride-1` fail the clean-film rule and are still on a page each; they stay
+where they are until their camera originals come (002-D) or the Creative Director rules otherwise. The list and the
+reasons are in `archive/film/README.md`.
