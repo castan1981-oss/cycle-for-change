@@ -1430,6 +1430,14 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   relaunch). Drafts one field note on the no-pledge model; Robert's voice pass decides.
 - `.github/workflows/cfc-ride-recap.yml` — **disabled** (Oct 6, 2026): it sent Strava data through
   Claude onto a public page. Ride write-ups are Robert's.
+- **Form entries never go to public issues** (Dec 13, 2026; Cadence's Ruling 010-B, Phase 0 of the form privacy
+  plan, https://claude.ai/artifact/4iBA3sGe6mu8AJeaKy4pAK). In `ride-reviews.yml` the three steps that turned
+  check-ins (`tools/checkins-pull.js`), routes (`tools/routes-pull.js`) and video OKs (`tools/cyclefor-pull.js`) into
+  public GitHub issues are `if: false`. They had never run: the repo has no `NETLIFY_API_TOKEN` / `NETLIFY_SITE_ID`
+  secrets, so every run skipped, and everything people sent is still private in Netlify Forms. **Don't add those two
+  secrets until PR #288 is merged** (it moves reviews to a private queue): before it, the reviews step would publish
+  old-form reviews with first names. Each of the three moves to the private dashboard queue in its own phase; turn a
+  step back on only by replacing it, never by flipping the `if`. `tools/test/form-issues-off.test.js` holds this.
 - `rides-watch.yml`, `rides-reverify.yml`, `rides-weekly-rebuild.yml`, `rides-check.yml` — §6.
 - Agents in `.claude/agents/` (see its README); commands `/rides`, `/town` in `.claude/commands/`.
 - Content loops never touch `scripts/build-home.js`, `cfc-site/index.html`, `cfc-site/home.js` or
