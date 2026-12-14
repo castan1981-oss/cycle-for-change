@@ -1,0 +1,39 @@
+name: Creative lock
+
+# Creative Directive 002: every change to the site, the design source or Homepage B's source is read against
+# design/CREATIVE-SPEC.md. Removed and retired colors and fonts, Google Fonts, decorative monospace, capital labels,
+# grain and the lines that are not to be published can only go down from today's counts (design/lock-baseline.json).
+# It reads files only; it builds nothing and deploys nothing.
+
+on:
+  pull_request:
+    paths:
+      - "cfc-site/**"
+      - "design/**"
+      - "tools/home-b/**"
+      - "scripts/**"
+  push:
+    branches: [main]
+    paths:
+      - "cfc-site/**"
+      - "design/**"
+      - "tools/home-b/**"
+      - "scripts/**"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Creative lock
+        run: node scripts/creative-lock.js
+      - name: Lock tests
+        run: node --test tools/test/creative-lock.test.js

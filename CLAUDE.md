@@ -11,7 +11,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   pledges, votes, signs a board or pays anything on the site. "Pledge" is never a verb for
   visitors. `/pledge/` 301s home (`netlify.toml`).
 - **The story:** cycling changed his life. He'd like to say he cycles for everyone else; he's
-  really cycling for himself. That honesty is the story. Recovery and queer identity can inform a
+  really cycling for himself. That honesty is the story. (Creative Ruling 002-A, Dec 13, 2026: the "for myself" line comes
+  out of proposed brand copy; his journal and write-ups stay as he wrote them; new autobiographical copy needs his OK.) Recovery and queer identity can inform a
   piece lightly. They never headline it and they are never a credential.
 - **The orgs he rides for:** one·n·ten (Phoenix), the Los Angeles LGBT Center, San Francisco AIDS
   Foundation. The money goes through their own rides, never through Robert or this site:
@@ -70,8 +71,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   they don't need to know): a landing page, "Ride with me in Phoenix" (Robert, Oct 16: "everything above the fold, buttons,
   less verbiage"): the photo, the sign (CYCLE FOR + "me"), four big buttons that all fit a phone's first screen down
   to 375×548 — Find a group ride (ink, → /rides/az/phoenix/), Ride with me in 2027 (→ /events/2027/riding/), Read the
-  blog (→ his newest write-up, now TSR's `#robert`), Follow on Instagram — then the friends film cut to 15 s (`/film/friends-2.*`, ends on
-  "Somebody always waits at the top"). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
+  blog (→ his newest write-up, now TSR's `#robert`), Follow on Instagram — then the friends film cut to 15 s (`/film/friends-2.*`, captions in the picture; on
+  `creative/staging` the clean rebuild `friends-3b` with its poster `friends-3b-2`, Rulings 002-D and 002-D.1). No sliding Ride with me bar there. noindex, not in the sitemap. Never 404 or redirect it; never point anything at it; never write "canceled" on it.
 
 ## 2. How the site is built
 
@@ -167,6 +168,49 @@ hand pages with no site chrome, so a change to the mark or the pink is made in t
   `gh api -X PUT …/pulls/N/merge`. Public-page PRs carry a Search Lab line (§7).
 
 ## 3. Brand and design — the mark, After Hours, Overpass
+
+**Creative Directive 002 (Dec 13, 2026): a creative specification is being written.** `design/CREATIVE-SPEC.md` (draft)
+will win over every aesthetic rule in this section once Robert approves it; until then this section stands. It never
+overrides safety, privacy, Strava, the never-list, people in pictures or the accessibility floor. The design source is
+`design/tokens.json`; the components as they render today are on `/try/components/` (`node scripts/build-components.js`,
+noindex; rebuild it after a chrome change). **The creative lock** (`node scripts/creative-lock.js`, on every PR by
+`.github/workflows/creative-lock.yml`) fails a change that adds a removed or retired color, font or token, Google Fonts,
+decorative monospace, capital labels outside buttons, grain, or a line kept out of copy; today's counts are in
+`design/lock-baseline.json` and may only go down (`--update` after they do). No independent redesign: creative work waits
+for the Creative Director's approved master compositions, built on `creative/staging`, merged by Robert. **Creative Ruling
+002-A (Dec 13, 2026)** approved that foundation and settled the first decisions; they are in the specification's
+"Rulings" section (the proposed homepage copy, no "three organizations" until the third is confirmed, `oct12-gravel-2` out
+of documentary photography, three graded video templates archived, #283 and the other open previews held). **Founder
+Approval 002-C** (Robert, the same day): Build-loop merges paused; "Watch it happen." is the shared closing statement;
+"Recovery and the bike changed my life." stands alone on homepage screen 2; "Learning to race." heads screen 5. The
+approved copy is `design/COPY-DECK.md`. **Creative Ruling 002-D** (the same day): website background and editorial films stay
+clean, with no embedded headline, caption, decorative type, logo, watermark, animated overlay, filter or effect. A
+failing film is rebuilt from its camera original (`tools/clean-film.py`), never by AI removal, a blur or a crop around
+the words; until the original comes it stays as it is. The audit and what's waiting is `design/FILM-AUDIT.md`; the
+failing films are `film_standard` in `design/tokens.json`, and the lock fails a page that adds one. **Creative Ruling 002-E** (the same
+day): failing films are off the next staging composition (production untouched); the drawn films are an illustrative
+review category (`film_graphic`); a split-screen shot is prepared as two full-frame candidates
+(`tools/clean-film.py candidates`); Robert's library is inventoried read only (`design/INTAKE.md`,
+`tools/media-intake.py`), and the inventory never goes in git. The Creative Director selects the media; Claude doesn't.
+**Creative Ruling 002-D.1** (the same day): the clean canal cut `friends-3b` is selected (staging only, `/nov7/`), `friends-3a`
+is archived off the repo and never published (`excluded_media`), and the film standard is permanent: camera originals over
+social exports, natural HDR-to-SDR, no AI, no added type, grade, transition or reframing, posters that stand alone as
+photographs; typography belongs to the page, not the footage. The method is `design/FILM-RECOVERY.md` (`tools/film-find.py`
+finds a film's clips in his Photos library, read only; `tools/clean-film.py` rebuilds and encodes).
+
+**Creative Directive 011, preliminary ruling** (Cadence, Dec 13, 2026): a sitewide graphic language drawn from verified
+data, starting with five slots: R1 (ride page identity), R3 (week rhythm), R4 (pace and drop policy), R2 (ride share
+card) and H1 (hub identity and share card). The audit and placement map is `design/SITEWIDE-VISUAL-INVENTORY.md`.
+`scripts/graphics.js` is the system's data layer and rules: `rideFacts()` / `hubFacts()` hand a drawing only the
+record's own fields (a missing one is null and named), `lint()` holds the build rules (approved tokens only, the page's
+Overpass, no texture, named or hidden for screen readers, sized, no script, no loop, inside the ride page's 15 KB), and
+`render()` is the one way a drawing reaches a page. **`RENDERERS` is empty and no generator calls it**: Claude does not
+set a composition; a renderer is written only from Cadence's approved master at 390, 768 and 1440. The workbench is
+`/try/components/#d011` (`node scripts/build-components.js`): each slot empty at its real width, with the facts real
+rides would hand it. Existing tokens only; the mark sprite, the route engine and the terrain generators stay; How we
+ride is the base for educational animation and the Fruit Loop keeps its chalk. Unused and failing film exports live in
+`archive/film/` (not published; its README lists them and what still waits). The homepage, the private tools and
+production are untouched, and `/nov7/` is not retired until Robert says. Tests: `tools/test/graphics.test.js`.
 
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design
@@ -1469,8 +1513,12 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   Pass 6 high-key grade lifted the blacks and pulled skin toward bone; the hero has been "clear, crisp, ungraded" since
   Oct 5) as `cfc-site/img/ph/<key>-2.jpg` + `.avif` + `.webp`, registered in `scripts/photos.js`. To bring the grade back
   it's one setting (`CLEAN` in `tools/grade.py`). Never the first thing on a phone on a rides hub.
-- **Off the site until Robert says** (studio pass 1): `crew` (the sunset stop: a second rider's face, no OK on record)
-  and `people` (the finish line: a second man's face and a crowd) — riders-camelback runs in their place;
+- **`crew` is cleared** (the sunset stop): Robert, Oct 26, 2026, said the second rider is someone he knows and that it's
+  fine (the redesign handoff that day); this line said "no OK on record" until Creative Ruling 002-A corrected it on Dec 13,
+  2026. The OK covers this photo only: `photos/crew.jpg`, `crew-2x.jpg` and Homepage B's `img/home-b/crew-1`. It is not
+  an OK for other pictures of that rider or for anyone else in them.
+- **Off the site until Robert says** (studio pass 1): `people` (the finish line: a second man's face and a crowd; Homepage B
+  shows it on his word, §3) — riders-camelback runs in its place;
   `south-mountain` whole (a rider's face, front on, maybe not him) — `south-mountain-view` runs; `pv-camelback-road` (a
   pale shape behind a wall that may be a parked car) — Scottsdale's hub shows camelback-sunrise. The old card files
   (`card-pv`, `card-south`, `card-journal` — a parked car) are replaced by registry crops.
@@ -1505,6 +1553,14 @@ volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `
   (the handoff's test footage) stays out: a parked truck at the overlook, traffic in its last second, glitch frames, and
   512 px slivers too small for either frame; the tan-jersey peace sign is left out too (it reads as shirtless at a glance
   on a phone; Robert's call to bring it back).
+- **Clean film** (Creative Ruling 002-D, Dec 13, 2026): no words, overlays, filters or effects in a website film. The
+  canal film (`home-b-friends-1`, and `friends-2` on `/nov7/`) is rejected; the same evening it was rebuilt from his
+  iPhone's own clips in Photos as `friends-3b` (Ruling 002-D.1 picked it over `friends-3a`, which is archived off the
+  repo; `/nov7/` on staging plays 3b; `home-b-friends-2` is a 540×960 copy on no page). `shop-ride-7`, `tsr-1`,
+  `home-b-group-1` and `group-ride-1` fail too and wait for their clips (`design/FILM-AUDIT.md`,
+  `design/ORIGINALS-NEEDED.md`). A clean cut takes the next number. An iPhone's HDR goes to standard range through
+  `tools/clean-film.py`'s chain (colors to BT.709 first, highlights rolled off, no push). The whole method:
+  `design/FILM-RECOVERY.md`.
 - **Strava:** the tally and the ride log on the site may read Strava. Nothing else: **no Strava API
   data through any AI step or onto public pages beyond the tally / ride log.** Ride write-ups are
   Robert's own words, never machine-written recaps of Strava data. Bots and agents don't call
@@ -1803,10 +1859,14 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-08 (later) — The loop hero came off the same day (Robert: "I just don't like it, and I've had some people give me some bad feedback"). The homepage hero is the film it was before: `hero-phone-8` / `hero-wide-9`, the mark and the caption over it (§3, the editorial homepage). Only `scripts/build-home.js` and `cfc-site/index.html` changed back; the `.hero--loop` rules in `/home.css`, the loop code in `/home.js`, `film/hero-phone-12.*` and `tools/hero-loop.py` stay in the repo unused, so `CSS_V` stays 76. The Dec 4 phone fixes to `#ride` and `#today` stay live.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
+- 2026-12-13 — The shared closing statement on `creative/staging` is "Watch it happen." (Founder Approval 002-C; Robert, Directive 011-A: "Resolve the retired closing statement"): the default line in `pledge()`, on 2,539 inner pages; an event he's riding keeps its own line; the homepage and production untouched.
+- 2026-12-13 — Directive 011, preliminary ruling, on `creative/staging`: main merged in (staging's homepage kept as 002-E left it); `scripts/graphics.js` (the five slots' facts and build rules, no drawing) and the workbench on `/try/components/#d011`; six unused or failing film exports moved to `archive/film/`; the inventory in `design/SITEWIDE-VISUAL-INVENTORY.md`.
 - 2026-12-13 — `/review/`, the review page (Cadence's Directive 010 and Ruling 010-A; staged as PR #288, not live until Robert says): riders review group rides and races, four taps and a line, no name; the one review form for the site (ride pages and the check-in open it); reviews wait in a private queue Robert reads on `/dashboard/`, never a public issue; works without the page script; signed and anonymous reviews labelled.
 - 2026-12-13 — Video OKs go private (form privacy Phase 3; staged on top of #288): `/cyclefor/`'s OKs wait in a private queue Robert reads on `/dashboard/` (Cleared or Drop), never a public issue; `/api/ok`, `submission-created.js` and the hourly backstop all land on one entry; `/privacy/` says so, and that the check-in and route notes are switched off.
 - 2026-12-13 — #288 and #292 merged on Robert's go ("Good to go. Merge and get everything done"). Check-ins and routes go private (form privacy Phases 1 and 2): the private inbox (`lib/inbox.js`, `/api/inbox`, `submission-created.js`, the two hourly backstops), Check-ins and Routes on `/dashboard/`, `ride.js` v5 and `/rides/ride.js` v43; no hourly step opens an issue and the workflow lost `issues: write`; preview entries never reach a live queue (reviews too); ride-report notes lose emails and phone numbers before they're filed; `/privacy/` says all of it.
 - 2026-12-13 — Posting a review needs no key (Robert: "You do what is best"): the hourly job reads the approved reviews from `/api/reviews/approved` and commits them with its own token; the dashboard says "within a day" and links Run workflow for sooner.
+- 2026-12-13 — The canal film rebuilt clean on `creative/staging` (Ruling 002-D): all ten shots from Robert's iPhone clips in Photos, `friends-3a` / `friends-3b` (shot 4's two candidates), `/nov7/` on staging plays 3b; `tools/clean-film.py` gains the natural HDR chain, whole-frame snapping, a fixed seed and two-pass encoding to the old film's weight.
+- 2026-12-13 — Ruling 002-D.1 on `creative/staging`: `friends-3b` selected with a new poster (`friends-3b-2`, shot 3 from the camera original), `friends-3a` archived off the repo (`excluded_media`), `home-b-friends-2` (540×960, on no page), the permanent film standard and `design/FILM-RECOVERY.md`; `tools/film-find.py` finds a film's clips in his Photos library, read only (tested).
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
 - 2026-12-13 — Rider tips, not ratings (Cadence's Ruling 010-B; Robert: "People who put on group rides might get angry"): a group ride's four questions are now pace as posted, regroup, good for a first group ride and group size (form v 3; welcome and go-back gone, not kept privately); ride pages show "Riders say" with counts and tips and the host's "If a tip is out of date, tell us"; no verdict shows anywhere, old reviews included; races keep their four; `/review/` is "Ride it. Pass it on."; the check-in, the dashboard and `/privacy/` follow. Robert approved the staging screens, slides and Story the same evening ("I approve these") and it went live; an old ride review is labelled "Group ride review", never a tip.

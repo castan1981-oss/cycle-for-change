@@ -1,0 +1,41 @@
+{
+ "_about": "Counts the creative lock allows today (scripts/creative-lock.js). A count may only go down.",
+ "rules": {
+  "color": {
+   "cfc-site/chrome.css": 2,
+   "cfc-site/try/2027-look/index.html": 22
+  },
+  "font": {
+   "cfc-site/chrome.css": 2,
+   "cfc-site/img/route-2027.svg": 7,
+   "cfc-site/try/2027-look/index.html": 4
+  },
+  "excluded-media": {},
+  "film": {
+   "cfc-site/field-notes/phoenix-group-ride/index.html": 2,
+   "cfc-site/rides/scottsdale-az-bicycle-haus-friday-shop-ride/index.html": 4,
+   "cfc-site/rides/scottsdale-az-scottsdale-cycling-saturday-ride/index.html": 2
+  },
+  "token": {
+   "cfc-site/chrome.css": 20,
+   "cfc-site/home.css": 14,
+   "cfc-site/try/2027-look/index.html": 11
+  },
+  "google-fonts": {},
+  "monospace": {
+   "cfc-site/chrome.css": 1,
+   "cfc-site/try/2027-look/index.html": 3
+  },
+  "caps": {
+   "cfc-site/chrome.css": 5,
+   "cfc-site/events/events.css": 1,
+   "cfc-site/home.css": 4,
+   "cfc-site/rides/rides.css": 1
+  },
+  "grain": {},
+  "copy": {
+   "cfc-site/index.html": 3,
+   "tools/home-b/page.html": 3
+  }
+ }
+}
