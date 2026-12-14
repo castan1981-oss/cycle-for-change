@@ -1,0 +1,125 @@
+[
+  {
+    "slug": "peoria-az-monday-night-meander",
+    "outcome": "changed",
+    "checked_on": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "evidence": "The group's Meetup feed and event pages (read Dec 14, 2026) list the Monday Night Meander on Dec 14 and Dec 21, 2026 at 6:00 pm from 8866 W Thunderbird Rd (Rio Vista park), 15 to 20 miles at 11 to 13 mph, and say it is not a beginners ride.",
+    "sources": [
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/ical/",
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/317574636/",
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/317666443/",
+      "https://www.meetup.com/west-valley-casual-bike-rides/"
+    ],
+    "promote_feed": "https://www.meetup.com/west-valley-casual-bike-rides/events/ical/",
+    "changes": {
+      "schedule": "Every Monday. 6:00 pm in December 2026: the group moves the start between 6 and 7 pm with the time of year and posts each ride on its Meetup page.",
+      "time_local": "6:00 pm",
+      "start_hhmm": "18:00",
+      "start_location": {
+        "name": "Rio Vista park, at the far end of the parking lot on the northeast corner, past the baseball fields",
+        "address": "8866 W Thunderbird Rd, Peoria, AZ"
+      },
+      "pace": "11 to 13 mph. The group says this isn't a beginners ride.",
+      "inclusive_focus": [
+        "no-drop"
+      ],
+      "visitor_notes": "Helmets, lights and what you need to fix a flat are required, and no earbuds. The group doesn't ride in rain, dust storms or lightning, and asks riders to check its Meetup page an hour before the start. Hosts change from week to week, so confirm the start when you RSVP.",
+      "description": "A Monday evening ride of 15 to 20 miles at 11 to 13 mph, from Rio Vista park in Peoria. The group's rule is that nobody gets left behind. The same group runs a Wednesday morning ride, a Thursday night ride on any bike and a True Beginner Ride.",
+      "refresh": {
+        "notes": "Each Monday is its own Meetup event. The group moves the start between 6 and 7 pm with the time of year (6:00 pm in December 2026), so the time needs a look when the season turns."
+      },
+      "links": {
+        "facebook": null
+      }
+    }
+  },
+  {
+    "slug": "peoria-az-west-valley-casual-thursday-any-bike-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "evidence": "The group's Meetup event for Thu Dec 17, 2026 (read Dec 14, 2026) lists the ride at 7:00 pm at Biscuits Cafe, 8877 W. Thunderbird Rd., Peoria, in a weekly series to Jan 28, 2027; its text says the group meets at Rio Vista and rides 10 to 18 miles at night on any kind of bike.",
+    "sources": [
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/ical/",
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/317797033/",
+      "https://www.meetup.com/west-valley-casual-bike-rides/"
+    ]
+  },
+  {
+    "slug": "peoria-az-southwest-bicycles-cycling-club-friday-show-and-go",
+    "outcome": "changed",
+    "checked_on": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "evidence": "The club's RideWithGPS calendar (read Dec 14, 2026) lists All Levels: Show & Go every Friday from Oct 16 to Dec 18, 2026 except Oct 30 (cancelled), starting at 7:00 am in October, 7:30 in November and 8:00 or 8:30 in December; the Dec 18 event puts it at SouthWest Bicycles, 19027 N 83rd Ave #2, Peoria, in the back lot, at 8:00 am.",
+    "sources": [
+      "https://ridewithgps.com/organizations/14-southwest-bicycles-cycling-club/calendar.ics",
+      "https://ridewithgps.com/events/517449-all-levels-show-go",
+      "https://ridewithgps.com/events/515703-all-levels-show-go",
+      "https://swbcc.clubexpress.com/"
+    ],
+    "changes": {
+      "schedule": "Every Friday from the SouthWest Bicycles back lot in Peoria. The start moves with the season: 7:00 am in October 2026, 7:30 in November, 8:00 or 8:30 in December. The club posts each week's time on its RideWithGPS calendar.",
+      "time_local": "8:00 am",
+      "start_hhmm": "08:00",
+      "visitor_notes": "The leader posts each Friday's start time and a few suggested routes on the club's RideWithGPS calendar, and the group picks where to go on the day.",
+      "description": "The SouthWest Bicycles Cycling Club's Friday morning road ride for every level, out of the shop's back lot in Peoria. There is no fixed route: the leader says you show up and the group works out where to go, and the posted routes are only a suggestion. The club calls its rides no-drop.",
+      "links": {
+        "other": [
+          "https://ridewithgps.com/organizations/14-southwest-bicycles-cycling-club",
+          "https://swbcc.clubexpress.com/",
+          "https://ridewithgps.com/events/517449-all-levels-show-go"
+        ],
+        "website": null
+      },
+      "refresh": {
+        "notes": "The feed shows each Friday's start time, which the club moves with the season (7:00 am in October 2026, 8:00 or 8:30 in December). It also lists the club's other rides."
+      },
+      "pace": "All levels. The leader says you show up and the group works out where to go."
+    }
+  },
+  {
+    "slug": "peoria-az-southwest-bicycles-cycling-club-sunday-c-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-14",
+    "last_seen": "2026-12-14",
+    "evidence": "The club's RideWithGPS calendar (read Dec 14, 2026) lists a C ride on nine weekends from Oct 10 to Dec 19, 2026, five on a Saturday and four on a Sunday, from changing starts; the Dec 6, Dec 12 and Dec 19 events give 26 to 27 miles at a C average of 14 to 16 mph with one rest stop.",
+    "sources": [
+      "https://ridewithgps.com/organizations/14-southwest-bicycles-cycling-club/calendar.ics",
+      "https://ridewithgps.com/events/514310-c-ride-surprise-park-scw",
+      "https://ridewithgps.com/events/515710-swb-c-ride-vistancia",
+      "https://ridewithgps.com/events/515027-swb-c-b-c-ride-sonoran-preserve",
+      "https://ridewithgps.com/events/513336-swb-c-ride-starbucks-bell-citrus-to-fest",
+      "https://swbcc.clubexpress.com/"
+    ],
+    "changes": {
+      "name": "SWB C Ride",
+      "schedule": "Most weekends, on a Saturday or a Sunday, posted ride by ride on the club's RideWithGPS calendar. The time and the start change from ride to ride: the SouthWest Bicycles back lot in Peoria, Surprise Community Park, or the Fry's at Jomax Rd and Norterra Pkwy in north Phoenix.",
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "frequency": "irregular",
+      "time_local": null,
+      "start_hhmm": null,
+      "start_location": {
+        "name": null,
+        "address": null
+      },
+      "pace": "C pace: an average of 14 to 16 mph, with one rest and water stop.",
+      "visitor_notes": "Each ride's start, time and route go up on the club's RideWithGPS calendar, and the leaders ask riders to check it the night before for changes. In December 2026 the rides start at 8:00 or 9:00 am.",
+      "description": "The SouthWest Bicycles Cycling Club's C-pace road ride: about 26 to 28 miles at an average of 14 to 16 mph, with one rest stop. It runs most weekends, on a Saturday or a Sunday, from a start that changes ride to ride around Peoria, Surprise and north Phoenix. Some rides end with coffee. The club calls its rides no-drop.",
+      "links": {
+        "other": [
+          "https://ridewithgps.com/organizations/14-southwest-bicycles-cycling-club",
+          "https://swbcc.clubexpress.com/",
+          "https://ridewithgps.com/events/515027-swb-c-b-c-ride-sonoran-preserve"
+        ],
+        "website": null
+      },
+      "refresh": {
+        "notes": "Since October 2026 the C ride has moved between Saturdays and Sundays (Oct 10 to Dec 19, 2026: five Saturdays, four Sundays), each with its own start and time on the club's RideWithGPS calendar. The feed carries B and all-levels rides on the same days."
+      }
+    }
+  }
+]
