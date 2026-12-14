@@ -44,8 +44,8 @@ animated overlays, filters or effects. The audit is `design/FILM-AUDIT.md`; the 
 each verdict.
 
 - **Rejected by name:** the canal film, `home-b-friends-1` (homepage), and the same cut as `friends-2` (`/nov7/`):
-  captions on every shot. Its clean original isn't in the repo, Descript or Drive, and the Mac was offline, so it is
-  flagged for Robert (`design/ORIGINALS-NEEDED.md`, item A). It stays as it is on staging until then: never painted
+  captions on every shot. Its clean original isn't in the repo, Descript, Drive or the CFC Stockpile (read Dec 13,
+  evening), so it is flagged for Robert (`design/ORIGINALS-NEEDED.md`, item A). It stays as it is on staging until then: never painted
   out, blurred or cropped around.
 - **Also fail:** `shop-ride-7` (title, transitions, black and white), `tsr-1` (a 1.6 s duotone opening),
   `home-b-group-1` and `group-ride-1` (a vignette and warm cast). Listed in `design/tokens.json` → `film_standard`; the

@@ -32,6 +32,8 @@ title and effects switched off works too.
   screen); (5) the rider in the orange jersey talking to the camera; (6) a rider alongside with a park behind;
   (7) a rider by a chain-link fence; (8) riders from behind on a palm-lined road; (9) a rider coming up through desert
   green; (10) a rider alongside at sunset.
+- **Checked Dec 13, 2026 (evening), with the Mac open:** `tools/clean-film.py match` against the eleven group-ride clips
+  in your CFC Stockpile from Aug 29 to Sep 26, 2026 found none of the ten shots. They are not in the stockpile.
 - **If only some turn up:** the canal clip first. A shot whose clip doesn't turn up can't be rebuilt; the Creative
   Director decides whether the cut goes up without it.
 
