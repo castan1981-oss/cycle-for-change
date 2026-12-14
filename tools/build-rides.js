@@ -2846,7 +2846,8 @@ function ridePage(r, all, hubFor, hubs) {
 
   // nearby: only rides that are on the lists; km outside the US
   const nearby = all.filter((o) => o.slug !== r.slug).map((o) => ({ o, d: miles(r, o) })).sort((a, b) => a.d - b.d).slice(0, 4);
-  const nearText = (d, o) => (d < 0.5 ? "same start" : isUS(r) ? `${Math.round(d)} mi` : `${Math.round(d * 1.609344)} km`);
+  // a city-level pin is not a start: no "same start" and no distance when either ride has one (Dec 13, 2026, lesson L15)
+  const nearText = (d, o) => (r.geo_precision === "city" || o.geo_precision === "city" ? "" : d < 0.5 ? "same start" : isUS(r) ? `${Math.round(d)} mi` : `${Math.round(d * 1.609344)} km`);
 
   const facts = [
     ["When", dp && tm ? `${dp}, ${tm}${isUS(r) ? "" : " local time"}` : r.schedule, onBreak(r) ? `On its seasonal break now.${back ? " " + back.long : ""}` : laterText && dp && tm ? [laterText, r.season_months ? `Season: ${r.season || "seasonal"}.` : null].filter(Boolean).join(" ") : r.season_months ? `Season: ${r.season || "seasonal"}` : r.season === "year-round" ? "Year-round" : (dp && tm && r.schedule && r.schedule !== `${dp}, ${tm}` ? r.schedule : null)],
@@ -3069,7 +3070,7 @@ ${BLOCKS.REPORT({ thing: "ride", name: r.name, kind: "changed", compact: true, i
 
   <nav class="related gr-related" id="nearby" aria-label="Nearby group rides">
     <h2>${listed ? "Nearby rides" : "Checked rides near here"}</h2>
-    ${nearby.map(({ o, d }) => `<a href="/rides/${o.slug}/">${esc(o.name)} <small>· ${esc(placeText(o))} · ${esc(kindLabel(o) || DISC_LABEL[o.discipline[0]] || o.discipline[0])} · ${nearText(d, o)}</small></a>`).join("\n    ")}
+    ${nearby.map(({ o, d }) => `<a href="/rides/${o.slug}/">${esc(o.name)} <small>· ${esc(placeText(o))} · ${esc(kindLabel(o) || DISC_LABEL[o.discipline[0]] || o.discipline[0])}${nearText(d, o) ? ` · ${nearText(d, o)}` : ""}</small></a>`).join("\n    ")}
     ${hub ? `<a href="${hub.path}">All rides near ${esc(hub.city)} →</a>` : ""}
     ${listed ? [...(hub ? [...tagsOf(r).map((t) => [TAG_SLUG[t], TAG_H1[t]]), ...r.discipline.map((d) => [DISC_SLUG[d], DISC_H1[d]])].filter(([s]) => s && LINKABLE.has(`${hub.path}${s}/`)).map(([s, h]) => `<a href="${hub.path}${s}/">${esc(h)} group rides in ${esc(hub.city)} →</a>`) : []), ...FACETS.filter((fc) => fc.pick(r) && LINKABLE.has(`${areaPath}${fc.slug}/`)).map((fc) => `<a href="${areaPath}${fc.slug}/">${esc(fc.h1)} in ${esc(areaText)} →</a>`)].join("\n    ") : ""}
     <a href="${areaPath}">All rides in ${esc(areaText)} →</a>
