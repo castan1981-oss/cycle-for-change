@@ -22,7 +22,7 @@ A page fails when it:
   5. carries its own Google Analytics snippet (the GA4 tag G-DWNR81WXS3 is added by Netlify snippet
      injection, CLAUDE.md §7: a second copy double-counts), or is a fact page that doesn't load
      /chrome.js (the cfcTrack key events). With --live, the served page must carry G-DWNR81WXS3;
-  6. repeats a mistake the site has already fixed once (LESSONS, L1 to L14, each with the date it was learned).
+  6. repeats a mistake the site has already fixed once (LESSONS, L1 to L15, each with the date it was learned).
 And the whole site fails when a sitemap lists a missing or redirected page, a file that must always exist is gone,
 or a release wording was edited (S1 to S3). Failures listed in loops/check-baseline.json are known and don't block;
 a new one does.
@@ -452,6 +452,7 @@ LESSONS = {
     "L12": "2026-11-19 · directory pages carry no second 'fix this' link: their own report form is the way (§5 Trust pages)",
     "L13": "2026-10-06 · a page that talks about suicide or is a /resources/ page carries 988 and the Trevor Project 1-866-488-7386; /resources/ never carries the Ride with me bar (§4, §1)",
     "L14": "2026-11-23 · the private pages stay noindex: /training/, /dashboard/, /map/, /nov7/, the Fruit Loop RSVP and tally (§1, §5, §8)",
+    "L15": "2026-12-13 · city pins: a ride pinned only to its city has no known start, so its Nearby rows say neither 'same start' nor a distance, and no other ride's row measures from it (§6 Routes, pins)",
 }
 PRIVATE = ("/training/", "/dashboard/", "/map/", "/nov7/", "/fruitloop/rsvp/", "/fruitloop/tally/")
 FEED_RE = re.compile(r"\.ics(\?|$)|calendar\.google\.com/calendar/(ical|embed)|[?&]ical=1\b|/ical/?(\?|$)|^webcal:", re.I)
@@ -570,7 +571,31 @@ def lessons(path, fam, html, nodes, by_tag, blob, noindex, today) -> list[str]:
     # L14 private pages
     if path.startswith(PRIVATE) and not noindex:
         fail("L14", "a private page without noindex")
+    # L15 no start measured from a city pin
+    if fam == "ride" and parts:
+        here = ride_pin(parts[1])
+        for a in anchors:
+            if not any(x.attrs.get("id") == "nearby" for x in a.ancestors()):
+                continue
+            m = re.match(r"^/rides/([a-z0-9-]+)/$", a.attrs.get("href") or "")
+            if not m:
+                continue
+            label = re.search(r"·\s*(same start|\d+\s*(?:mi|km))\s*$", a.get_text())
+            if label and "city" in (here, ride_pin(m.group(1))):
+                fail("L15", f"a Nearby row says '{label.group(1)}' from a city pin: {m.group(1)}")
     return out
+
+
+def ride_pin(slug: str) -> str | None:
+    """A ride's geo_precision ("start", "city", …) from rides.json."""
+    if "pin" not in _cache:
+        try:
+            data = json.load(open(os.path.join(SITE, "rides", "rides.json"), encoding="utf-8"))
+            rides = data["rides"] if isinstance(data, dict) else data
+            _cache["pin"] = {r["slug"]: r.get("geo_precision") for r in rides}
+        except (OSError, ValueError, KeyError):
+            _cache["pin"] = {}
+    return _cache["pin"].get(slug)
 
 
 def ridebar_guard() -> bool:

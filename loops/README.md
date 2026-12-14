@@ -92,9 +92,9 @@ builds again, commit. Data files (`rides.json`) merge as data: re-run the tool t
 
 Robert, Dec 13, 2026, sending "turn every bug we've ever fixed into a property test": `scripts/check-pages.py`
 carries each mistake the site has made and fixed once as a check with the date it was learned (`LESSONS`, L1 to
-L14: the msp.bike copying, Event markup on gone dates, the Nov 7 ride, pledge links, retired Instagram handles,
+L15: the msp.bike copying, Event markup on gone dates, the Nov 7 ride, pledge links, retired Instagram handles,
 Google Fonts, the stylesheet version, retired marks and fonts, addresses at a domain with no mail, the home shop,
-the Fruit Loop's words, a second fix link, crisis lines, private pages) and three site checks (S1 every sitemap URL
+the Fruit Loop's words, a second fix link, crisis lines, private pages, a start measured from a city pin) and three site checks (S1 every sitemap URL
 is a real page and not a redirect, S2 the files that must always exist, S3 release wordings never edited).
 
 - **When a mistake is fixed, its lesson is added the same day** (a Tier B change: scripts/), at the end, with its
