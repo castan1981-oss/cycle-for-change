@@ -15,9 +15,14 @@ a crop around them. This tool does that without anyone re-editing by eye:
 
   python3 tools/clean-film.py match  --film cfc-site/film/home-b-friends-1.mp4 --originals <folder> --plan plan.json
   python3 tools/clean-film.py render --plan plan.json --out cfc-site/film/home-b-friends-2 [--size 540x960] [--webm]
+  python3 tools/clean-film.py candidates --plan plan.json [--shot 4]   (a split screen: one plan per picture)
 
 A shot it can't match as one picture (a split screen, a collage, a still that isn't in the folder) is marked
 "needs a call" in the plan and stops the render until a person decides (drop it, or name the clip and time by hand).
+A split screen whose two pictures are both found keeps both as candidates (Creative Ruling 002-E): `candidates` writes
+one plan per picture, each showing that picture full frame in the split's place, so both can be rendered and the
+Creative Director picks one or neither. The framing is the largest crop of the original at the cut's shape, centred
+where the picture sat; nothing is stretched or filled in.
 Nothing it writes has words, a filter or a grade in it; the originals stay out of git. Tests: tools/test/clean-film.test.js
 (python3 tools/clean-film.py selftest).
 """
@@ -200,6 +205,46 @@ def coverage(pts, w, h):
     return float(area), bool(one_half)
 
 
+def half_candidate(r, half, film, s, e, mid, fps, W, H):
+    """One picture of a split screen, as a full-frame shot of its own (Creative Ruling 002-E). The same clip and moment,
+    framed to the cut's shape: the largest crop of the original that fits, centred where that half of the split looked.
+    Never stretched, never filled in: the frame is only what the camera recorded."""
+    c, k = r["clip"], r["clip"].k
+    M = r["M"].copy(); M[:, :] *= k                    # edit px -> native px of the original
+    cy = H * (0.25 if half == "top" else 0.75)
+    cx_n, cy_n = (M @ np.array([W / 2, cy, 1.0])).tolist()
+    nw, nh = c.info["w"], c.info["h"]
+    ch = min(nh, nw * H / W); cw = ch * W / H
+    x0 = min(max(cx_n - cw / 2, 0), nw - cw); y0 = min(max(cy_n - ch / 2, 0), nh - ch)
+    n = e - s
+    t0 = max(0.0, min(r["t"] - (mid - s) / fps, c.info["dur"] - n / fps))
+    return {"half": half, "clip": os.path.basename(c.path), "t0": round(t0, 4), "speed": 1,
+            "M": [[round(cw / W, 6), 0.0, round(x0, 2)], [0.0, round(ch / H, 6), round(y0, 2)]],
+            "scale": round(cw / W, 3), "hdr": c.info["hdr"]}
+
+
+def cmd_candidates(a):
+    """Write one plan per picture of each split-screen shot (or of --shot N): plan-<N>a.json, plan-<N>b.json. Each puts
+    that picture full frame in the split's place; the rest of the plan is unchanged. Render both and the Creative
+    Director picks one, or neither (then the shot is dropped)."""
+    plan = json.load(open(a.plan))
+    base = os.path.splitext(a.plan)[0]
+    made = []
+    for i, sh in enumerate(plan["shots"]):
+        if not sh.get("halves") or (a.shot and sh["shot"] != a.shot): continue
+        for letter, cand in zip("ab", sh["halves"]):
+            p = json.loads(json.dumps(plan))
+            x = p["shots"][i]
+            for key in ("drop", "black", "halves"): x.pop(key, None)
+            x.update({k: cand[k] for k in ("clip", "t0", "speed", "M", "scale", "hdr")}, ok=True,
+                     note=f"candidate {letter}: the {cand['half']} picture of the split, full frame (Creative Ruling 002-E)")
+            out = f"{base}-{sh['shot']}{letter}.json"
+            json.dump(p, open(out, "w"), indent=1); made.append(out)
+            print(f"shot {sh['shot']} candidate {letter}: {cand['clip']} @ {cand['t0']:.2f}s, the {cand['half']} picture -> {out}")
+    if not made: sys.exit("no split-screen shot with two matched pictures in this plan")
+    return 0
+
+
 def cmd_match(a):
     film, fps = read_film(a.film)
     H, W = film[0].shape[:2]
@@ -238,6 +283,11 @@ def cmd_match(a):
             split = bool(r2 and r2["inliers"] >= 25 and (r2["clip"] is not c or abs(r2["t"] - r["t"]) > 0.3
                                                         or np.abs(r2["M"][:, 2] - r["M"][:, 2]).max() > W * 0.1 / k))
             one_half = split
+            if split:                                  # Ruling 002-E: keep both pictures as candidates for a full-frame shot
+                top = ys.max() < H * 0.55
+                shot["halves"] = [half_candidate(r, "top" if top else "bottom", film, s, e, mid, fps, W, H),
+                                  half_candidate(r2, "bottom" if top else "top", film, s, e, mid, fps, W, H)]
+                shot["halves"].sort(key=lambda h: h["half"] != "top")   # candidate a is the top picture, b the bottom
         ok = r["inliers"] >= 25 and not one_half and abs(angle) < 2 and area > 0.12
         note = "matched"
         if one_half: note = "needs a call: only one half of the frame matches (a split screen or a collage)"
@@ -389,6 +439,32 @@ def selftest():
         raise AssertionError("rendered with a shot waiting for a call")
     except SystemExit:
         pass
+    halves = P["shots"][3].get("halves") or []
+    assert [h["clip"] for h in halves] == ["road-film-3.mp4", "home-b-hero-1.mp4"], halves
+    assert [h["half"] for h in halves] == ["top", "bottom"], halves
+    assert abs(halves[0]["t0"] - 4.0) <= 3 / 30 and abs(halves[1]["t0"] - 2.4) <= 3 / 30, [h["t0"] for h in halves]
+    # Both candidates render: candidate a shows the top picture's clip full frame in the split's place, b the bottom's.
+    assert cmd_candidates(ns(plan=plan, shot=4)) == 0
+    split_from = sum(s["frames"][1] - s["frames"][0] for s in P["shots"][:3])
+    def small(f): return cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (54, 96)).astype(np.float32)
+    def corr(x, y): x = x - x.mean(); y = y - y.mean(); return float((x * y).sum() / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-6))
+    for letter, (clip, t) in zip("ab", (("road-film-3.mp4", 4.0), ("home-b-hero-1.mp4", 2.4))):
+        cp = os.path.join(tmp, f"plan-4{letter}.json")
+        Q = json.load(open(cp))
+        for x in Q["shots"]: x.setdefault("ok", True)
+        cmd_render(ns(plan=cp, out=os.path.join(tmp, f"cand-{letter}"), size=None, crf=16, webm=False, originals=orig, force=False))
+        got_c, _ = read_film(os.path.join(tmp, f"cand-{letter}.mp4"))
+        f = got_c[split_from + 10]
+        info = probe(os.path.join(orig, clip))
+        x = Q["shots"][3]; M = np.array(x["M"])
+        nat = next(frames(os.path.join(orig, clip), info, "null", info["w"], info["h"], ss=x["t0"] + 10 / 30, t=0.1))
+        want_c = cv2.warpAffine(nat, M, (540, 960), flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR)
+        other = "home-b-hero-1.mp4" if letter == "a" else "road-film-3.mp4"
+        oi = probe(os.path.join(orig, other))
+        nat_o = next(frames(os.path.join(orig, other), oi, "null", oi["w"], oi["h"], ss=2.4 if letter == "a" else 4.0, t=0.1))
+        want_o = cv2.resize(nat_o[:, (oi["w"] - oi["h"] * 540 // 960) // 2:][:, :oi["h"] * 540 // 960], (540, 960))
+        assert corr(small(f), small(want_c)) > 0.9, (letter, corr(small(f), small(want_c)))
+        assert corr(small(f), small(want_c)) > corr(small(f), small(want_o)) + 0.1, letter
     P["shots"][3]["drop"] = True                       # the person's call: leave the split shot out
     json.dump(P, open(plan, "w"))
     for s, (n, t, d, x, y, h) in zip(P["shots"], shots):
@@ -406,7 +482,7 @@ def selftest():
         g, w_, p = (f[band].astype(np.float32) for f in (got[i], want[i], pub[i]))
         assert np.abs(g - w_).mean() < 9, f"frame {i} doesn't match the clean original ({np.abs(g - w_).mean():.1f})"
         assert np.abs(g - p).mean() > np.abs(g - w_).mean() + 4, f"frame {i} still looks like the captioned film"
-    print("selftest: a split screen stops for a call; 3 shots found in the right clips at the right moments and framing; the rebuilt film matches the clean originals and carries no caption.")
+    print("selftest: a split screen stops for a call and keeps both pictures as full-frame candidates; 3 shots found in the right clips at the right moments and framing; the rebuilt film matches the clean originals and carries no caption.")
 
 
 def main():
@@ -417,10 +493,12 @@ def main():
     r.add_argument("--originals", help="the folder the plan was matched against (default: beside the plan)")
     r.add_argument("--size", help="WxH (default: the published film's size)"); r.add_argument("--crf", type=int, default=26)
     r.add_argument("--webm", action="store_true"); r.add_argument("--force", action="store_true")
+    c = sub.add_parser("candidates"); c.add_argument("--plan", required=True); c.add_argument("--shot", type=int)
     sub.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "match": sys.exit(cmd_match(a))
     if a.cmd == "render": cmd_render(a)
+    if a.cmd == "candidates": sys.exit(cmd_candidates(a))
     if a.cmd == "selftest": selftest()
 
 

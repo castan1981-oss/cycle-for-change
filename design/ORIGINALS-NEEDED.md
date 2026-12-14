@@ -36,6 +36,10 @@ title and effects switched off works too.
   in your CFC Stockpile from Aug 29 to Sep 26, 2026 found none of the ten shots. They are not in the stockpile.
 - **If only some turn up:** the canal clip first. A shot whose clip doesn't turn up can't be rebuilt; the Creative
   Director decides whether the cut goes up without it.
+- **The split screen (shot 4), Ruling 002-E:** when its clips arrive, both pictures are prepared as full-frame
+  candidates, each from its own original, the group at the stone wall and the rider alongside
+  (`python3 tools/clean-film.py candidates --plan <plan.json>` writes one plan per picture). The Creative Director
+  picks one, or neither. Nothing is joined, filled or made up to rebuild the split.
 
 ### B. `shop-ride-7` (the Friday Shop Ride page)
 

@@ -6,6 +6,8 @@ Crop sizes are the largest crop each source allows at that shape, in pixels. As 
 
 Exact production wording is in `design/COPY-DECK.md`.
 
+**Ruling 002-E (Dec 13, 2026):** films that fail the clean-film audit (`design/FILM-AUDIT.md`) are not candidates until a clean cut exists: `home-b-group-1` came off screen 4's alternatives and `tsr-1` off screen 6's; `home-b-friends-1`, `shop-ride-7`, `group-ride-1` and `friends-2` were never listed. The two drawn films (`how-we-ride-3`, `fruit-loop-how-we-roll-2`) are illustrative, reviewed on their own, and never candidates for a documentary screen. Robert's own library, beyond what's here, comes through the read-only inventory (`design/INTAKE.md`), delivered to the Creative Director privately.
+
 ## Screen 1. A ride can be more than a ride.
 
 Where it is today: Screen 1 (hero).
@@ -110,7 +112,6 @@ Where it is today: Screen 4 (The orgs I ride for).
 |---|---|---|---|---|---|
 | riders-camelback.jpg  | 1800×2400 | 1800×2250 | 1800×1012 | Riders from behind, Camelback beyond. Not an org ride. | None at these sizes |
 | pv-morning-road.jpg  | 1800×2400 | 1800×2250 | 1800×1012 | Two riders ahead on a desert road. Not an org ride. | None at these sizes |
-| home-b-group-1.mp4 | 720×900 | 720×900 | 720×405 | A Phoenix group ride. Faces need OKs. | 16:9 crop is 720 wide: under 1440, soft as a full-width picture on a 1440 screen; 4:5 crop is 720 wide: under 780, soft full-width on a phone |
 
 **Resolution and rights limitations**
 
@@ -164,12 +165,12 @@ Where it is today: Screen 6 (the invitation).
 |---|---|---|---|---|---|
 | riders-camelback.jpg  | 1800×2400 | 1800×2250 | 1800×1012 | A few riders up the road, from behind. | None at these sizes |
 | pv-morning-road.jpg  | 1800×2400 | 1800×2250 | 1800×1012 | Two riders ahead, morning road. | None at these sizes |
-| tsr-1.mp4 | 864×1080 | 864×1080 | 864×486 | His first Saturday group ride: the group from behind, a selfie, the night road. | 16:9 crop is 864 wide: under 1440, soft as a full-width picture on a 1440 screen; 4:5 crop is 864 wide: fine at 2x, under 1170 for a 3x phone |
 
 **Resolution and rights limitations**
 
 - crew's OK covers this photo only, not other pictures of that rider.
-- home-b-group-1, home-b-friends-1, group-ride-1 and friends-2 show other riders' faces with no OKs on record.
+- home-b-group-1, home-b-friends-1, group-ride-1 and friends-2 show other riders' faces with no OKs on record, and fail 002-D as cut (002-E: not candidates).
+- tsr-1 fails 002-D as cut (a duotone and flash-cut effect in its first 1.6 s); its camera original is needed for a clean cut (`design/ORIGINALS-NEEDED.md`, item C).
 
 **Missing photography or film**
 

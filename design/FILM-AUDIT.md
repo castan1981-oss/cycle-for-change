@@ -88,8 +88,8 @@ Separate from this ruling and unchanged by it: shots 2–10 show other riders' f
 | `tsr-1` | TSR ride page | **Fails: effect** | The first 1.6 s are a teal duotone with flash cuts and one halftone frame; the rest is clean. Its poster (`tsr-1b`) is clean |
 | `group-ride-1` | `/field-notes/phoenix-group-ride/` (noindex) | **Fails: filter** | The same footage and look as `home-b-group-1` |
 | `about-bike-3` | `/about/` (noindex) | Clean | Cut from the clean part of the TSR footage |
-| `how-we-ride-3` | 1,306 ride pages, `/rides/about/` | **Drawn film: needs a ruling** | An explainer drawn in code; the words are the film, not something laid over footage. Left as is |
-| `fruit-loop-how-we-roll-2` | `/fruitloop/`, its ride page | **Drawn film: needs a ruling** | The same, in the Fruit Loop's chalk look |
+| `how-we-ride-3` | 1,306 ride pages, `/rides/about/` | **Illustrative (002-E)** | An explainer drawn in code; the words are the film, not something laid over footage. Its own review category; left as is |
+| `fruit-loop-how-we-roll-2` | `/fruitloop/`, its ride page | **Illustrative (002-E)** | The same, in the Fruit Loop's chalk look |
 
 No film carries a logo or watermark laid over it (the CapCut and editor marks were cropped or filled before they went
 up; a brand on a jersey or a cap is the real world, not an overlay). None has speech, so none has an accessibility
@@ -107,10 +107,20 @@ ring overlay, retired Dec 8), `road-film-2` (not car-free), `home-film` (the sam
 Today's references are its baseline: a page can lose one, never gain one. A clean replacement takes the next file
 number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/test/clean-film.test.js`.
 
+## Ruling 002-E (Dec 13, 2026)
+
+- **Off the next staging composition:** `home-b-friends-1` and `home-b-group-1` are gone from the staging homepage
+  (`tools/home-b/page.html`, rebuilt). Production is unchanged; so are the pages outside the homepage compositions
+  (`friends-2` on `/nov7/`, `shop-ride-7`, `tsr-1`, `group-ride-1`) until a clean cut or Robert's call.
+- **Illustrative films:** `how-we-ride-3` and `fruit-loop-how-we-roll-2` are a creative review category of their own
+  (`film_graphic` in `design/tokens.json`). They are not documentary footage and not failing films; they stay where
+  they are and are never candidates for a documentary screen.
+- **The split screen:** shot 4 of the canal film will come as two full-frame candidates from its originals
+  (`tools/clean-film.py candidates`), one per picture, for the Creative Director to pick.
+
 ## Waiting on
 
 - **Robert:** the camera clips listed in `design/ORIGINALS-NEEDED.md`, "Required by Ruling 002-D" (the canal film
   first).
-- **The Creative Director:** shot 4 of the canal film (one clip or none); whether the drawn films are under the rule;
-  whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
+- **The Creative Director:** shot 4 of the canal film (from its two candidates, or none); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
   saw; whether a film waits on the page or comes off while its original is found (today: it waits, unchanged).

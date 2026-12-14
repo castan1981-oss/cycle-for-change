@@ -182,7 +182,11 @@ approved copy is `design/COPY-DECK.md`. **Creative Ruling 002-D** (the same day)
 clean, with no embedded headline, caption, decorative type, logo, watermark, animated overlay, filter or effect. A
 failing film is rebuilt from its camera original (`tools/clean-film.py`), never by AI removal, a blur or a crop around
 the words; until the original comes it stays as it is. The audit and what's waiting is `design/FILM-AUDIT.md`; the
-failing films are `film_standard` in `design/tokens.json`, and the lock fails a page that adds one.
+failing films are `film_standard` in `design/tokens.json`, and the lock fails a page that adds one. **Creative Ruling 002-E** (the same
+day): failing films are off the next staging composition (production untouched); the drawn films are an illustrative
+review category (`film_graphic`); a split-screen shot is prepared as two full-frame candidates
+(`tools/clean-film.py candidates`); Robert's library is inventoried read only (`design/INTAKE.md`,
+`tools/media-intake.py`), and the inventory never goes in git. The Creative Director selects the media; Claude doesn't.
 
 The identity was frozen until Dec 1, 2027 (Oct 18, 2026). Robert has opened it twice himself: the homepage direction
 (Oct 26, below) and the mark and its pink (Nov 8–11, 2026, next). The freeze still holds for everyone else: a design

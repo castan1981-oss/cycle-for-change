@@ -2,8 +2,9 @@
 
 **Status: draft, foundation approved.** Creative Ruling 002-A (Dec 13, 2026) approved the foundation for continued
 staging development, and Founder Approval 002-C (Robert, the same day) settled four more decisions (§11). The approved
-copy is `design/COPY-DECK.md`. The 002-B media package is delivered; the Creative Director's master compositions
-(seven screens at 390, 768 and 1440) are next. Nothing in this file is live.
+copy is `design/COPY-DECK.md`. The 002-B media package is delivered. Ruling 002-E (§11) takes the failing films off the
+staging homepage and starts a read-only inventory of Robert's original media; the Creative Director selects from it and
+then makes the master compositions (seven screens at 390, 768 and 1440). Nothing in this file is live.
 Production follows `CLAUDE.md` until Robert approves this file.
 
 | | |
@@ -95,8 +96,10 @@ The full copy deck, line by line with its source, is in the Creative Director pa
 Fixed by Directive 002 and Ruling 002-A:
 
 - The rail-yard take stays the hero baseline (`hero-phone-8` / `hero-wide-9`).
-- Fewer autoplay films. Homepage B plays five today (the hero and four in the story: `home-b-alone`, `-road`,
-  `-group`, `-friends`). > _For the Creative Director: which stay, which become stills._
+- Fewer autoplay films. Homepage B plays five today in production (the hero and four in the story: `home-b-alone`,
+  `-road`, `-group`, `-friends`). On staging it plays three: Ruling 002-E took `home-b-group-1` and `home-b-friends-1`
+  off the next composition because they fail 002-D. > _For the Creative Director: which stay, which become stills._
+- The Creative Director selects the homepage's media; Claude does not (002-E).
 - No invented autobiography. A screen without Robert's words waits for them. Replacement autobiographical copy needs
   Robert's approval (002-A).
 - "Three organizations" is not said until the third is confirmed (002-A). The creative lock counts the phrase.
@@ -122,6 +125,14 @@ captions and playback controls stay. A failing film is replaced from its camera 
 framing and movement (`tools/clean-film.py`), never by AI removal, a blur or a crop around the words; if the original
 isn't found, Robert is asked for it and the film waits. The audit is `design/FILM-AUDIT.md`; the failing films are in
 `design/tokens.json` → `film_standard`, and the lock fails a page that adds one.
+
+Ruled (002-E): a failing film is not in the next staging composition (production keeps what it has until Robert says).
+The two drawn films (`how-we-ride-3`, `fruit-loop-how-we-roll-2`) are illustrative: a creative review category of their
+own (`design/tokens.json` → `film_graphic`), neither documentary footage nor failing. Where a failing film's shot is a
+split screen, both of its pictures are prepared as full-frame candidates from their originals
+(`tools/clean-film.py candidates`) and the Creative Director picks. Robert's own library is read through the read-only
+intake (`design/INTAKE.md`, `tools/media-intake.py`): nothing on his Mac is changed, and the inventory stays out of git.
+Nothing is generated, his appearance is never altered, and missing footage is never reconstructed.
 
 > _For the Creative Director: crop and framing rules, captions (Homepage B has none by Robert's direction; the rest of
 > the site captions place · month), how a film sits on a screen, what a still looks like on a phone._
@@ -172,6 +183,9 @@ Not resolved here. Each needs Robert's word (or the Creative Director's composit
 
 ## 10. Changes to this file
 
+- 2026-12-13 — Creative Ruling 002-E recorded (status, §4, §5, §11): failing films off the staging homepage, the
+  illustrative category, split-screen candidates in `tools/clean-film.py`, the read-only intake (`design/INTAKE.md`,
+  `tools/media-intake.py`).
 - 2026-12-13 — Creative Ruling 002-D recorded (§5, §11); the film audit, the `film` lock rule and `tools/clean-film.py`.
 
 - 2026-12-13 — Creative Ruling 002-B recorded (§11); the media register gains the 002-B fields.
@@ -263,3 +277,26 @@ Its clean clips weren't in the repo, Descript or Drive, and the Mac was offline:
 (`design/FILM-AUDIT.md`) also fails `shop-ride-7`, `tsr-1`, `home-b-group-1` and `group-ride-1`, leaves
 `home-b-alone-1` to confirm and the two drawn films to the Creative Director, and finds the rest clean. The rule is in
 the lock; `tools/clean-film.py` rebuilds a film from its clips once they come.
+
+### Creative Ruling 002-E (Dec 13, 2026): original media and master composition preparation
+
+From the Creative Director, through Robert. Production stays frozen; Robert keeps final production authority.
+
+- Record this ruling. Keep every approved token, line of copy and exclusion.
+- Take the failing films off the next staging composition. Don't change production.
+- Keep the illustrative films in a creative review category of their own.
+- Prepare both original shots of the canal film's split screen as candidates, when the clips are available.
+- Set up a read-only intake for Robert's Mac. Inventory the original photography and films without changing, deleting
+  or reorganizing his library. Numbered contact sheets with file names, dates, dimensions and where the original is.
+  Separate documentary photography, cycling films, personal history, community, racing and environmental imagery.
+  Flag duplicates, edited exports and unresolved usage rights.
+- Don't select final homepage media: the Creative Director selects. Don't generate replacement imagery, alter Robert's
+  appearance or reconstruct missing footage. Don't start another homepage redesign. The Creative Director makes the
+  seven master compositions at 390, 768 and 1440 after reviewing the media.
+
+*Done on staging, Dec 13:* `home-b-group-1` and `home-b-friends-1` are off the staging homepage (`tools/home-b/page.html`,
+rebuilt; the strip ends on the bike and the riders row at all three widths), and the lock's baseline went down by
+their four references. `film_graphic` is the illustrative category. `tools/clean-film.py match` now keeps both halves of
+a split screen, and `candidates` writes one plan per half, each a full frame of its own original; the self-test covers
+it. The intake is `design/INTAKE.md` and `tools/media-intake.py` (tested). The inventory itself is delivered to Robert
+privately, never committed: it describes his home, family and other people.
