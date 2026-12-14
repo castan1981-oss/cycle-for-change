@@ -100,3 +100,10 @@ textarea.d-field{resize:vertical}
 .d-rv .d-acts{margin:14px 0 0}
 .d-rv-go{margin-top:14px}
 .d-rv-state{font-size:16px;font-weight:800}
+.d-fold{margin:14px 16px 0}
+.d-fold>summary{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:800;cursor:pointer;list-style:none}
+.d-fold>summary::-webkit-details-marker{display:none}
+.d-fold>summary::after{content:"+";margin-left:auto;font-weight:700}
+.d-fold[open]>summary::after{content:"\2212"}
+.d-fold .d-rows{margin:0}
+.d-rv-ans a{color:var(--ink);text-underline-offset:3px}

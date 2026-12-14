@@ -87,7 +87,8 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
 - Functions in `netlify/functions/`: `strava` (behind `/api/strava`, the tally), `strava-webhook`,
   `strava-connect`, `strava-week`, `mileage`, `instagram`, `submission-created`, `deploy-succeeded` (IndexNow, §7), `rsvp`
   (behind `/api/rsvp`, the Fruit Loop RSVP, §5), `review-in` (behind `/api/review`, a rider review into the private
-  queue, §6), `review` (the review email's Post it / Drop it), `training`, `dash`. The retired
+  queue, §6), `ok-in` (behind `/api/ok`, a video OK into its private queue, §5), `review` (the review email's Post it /
+  Drop it), `training`, `dash`. The retired
   `votes` / `pledges` functions and the `/api/votes` redirect are being removed — don't call them,
   don't revive them, and never renew a Netlify token for them.
 
@@ -547,10 +548,17 @@ form is **the OK** that lets him use their clip in his reels, boosted posts and 
 - **The release wording is `data/releases/cyclefor-v2.md`** (Nov 19, 2026: the DM handle became @cyclefor_; v1 is what
   people agreed to before that and stays as it is). **Never edit either.** New wording = `cyclefor-v3.md` + the
   form's `release` value + the page text; the test (`tools/test/cyclefor.test.js`) keeps page and file identical.
-- Review: hourly, `tools/cyclefor-pull.js` (in `ride-reviews.yml`) opens one issue per complete OK, labelled
-  `release`: name, handle, answer, release version, time, a checklist. No email, no clip link (public repo); the
-  record and the clip stay in Netlify → Forms → cycle-for. Robert labels `cleared` to use it; closes to drop it.
-  Take-backs come by Instagram DM: within 7 days delete our posts with it, take it off the site, stop any boost.
+- **Review is private** (Dec 13, 2026; form privacy Phase 3 after Cadence's Ruling 010-B; until then each OK was meant
+  to become a public `release` issue, which never ran). An OK goes into a private queue (Netlify Blobs, store `oks`;
+  previews `oks-preview`; `netlify/functions/lib/ok-queue.js`) that Robert reads in **`/dashboard/` → Content approval →
+  Video OKs**: the name, the answer, the handle and post link, whether a clip came, the release version, the checklist,
+  **Cleared** or **Drop it** (Drop takes it off his list; the record stays in Netlify). Three ways in, one entry: the page
+  sends the words to `/api/ok` (`ok-in.js`) once Netlify takes the form, `submission-created.js` takes the same OK from the
+  form, both on the page's random `ok_id` (a hidden field in the form); `tools/cyclefor-pull.js` is the hourly backstop
+  for entries both missed (it needs the Netlify keys; counts-only log; never GitHub). Never the email, never the clip or
+  a link to it: the record and the clip stay in Netlify → Forms → cycle-for. Tests: `tools/test/ok-queue.test.js`,
+  `tools/test/cyclefor.test.js`. Take-backs come by Instagram DM: within 7 days delete our posts with it, take it off the
+  site, stop any boost.
 - Other people's faces in these clips are fine **with a cleared OK** (§10). Under 18: never.
 
 ### The Fruit Loop (`/fruitloop/`, Oct 23, 2026)
@@ -1755,4 +1763,5 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-12 — Homepage version B is live (Robert: "Merge lets see how it goes"): the story-led page (the drone film, It changed me, five films and four photos edge to edge, 10,000 miles, Learning to race, three orgs with the third to be determined, the invitation), written by `tools/home-b/build.js`; `scripts/build-home.js` stands down while `tools/home-b/LIVE` exists. Version A's generator, sheets and script are untouched, so going back is one file and one run.
 - 2026-12-13 — Version B's first screen is the rail-yard take again (Robert: "That the hero build it"): `hero-phone-8` / `hero-wide-9` in place of the drone loop, the words at the foot on phones with their own scrim, `tools/home-b/contrast.py` passes at nine sizes.
 - 2026-12-13 — `/review/`, the review page (Cadence's Directive 010 and Ruling 010-A; staged as PR #288, not live until Robert says): riders review group rides and races, four taps and a line, no name; the one review form for the site (ride pages and the check-in open it); reviews wait in a private queue Robert reads on `/dashboard/`, never a public issue; works without the page script; signed and anonymous reviews labelled.
+- 2026-12-13 — Video OKs go private (form privacy Phase 3; staged on top of #288): `/cyclefor/`'s OKs wait in a private queue Robert reads on `/dashboard/` (Cleared or Drop), never a public issue; `/api/ok`, `submission-created.js` and the hourly backstop all land on one entry; `/privacy/` says so, and that the check-in and route notes are switched off.
 - 2026-12-13 — The Build loop, set up as a pull request for Robert (not live until he merges): `loops/` (the map, the page rules, Tier A and B, the log), `content/QUEUE.md` and `content/hubs.json` (Phoenix metro, Tucson, the fundraising-ride towns, the 2027 events without a page), `scripts/check-pages.py` and `scripts/score-hubs.py`, `research/verify/`, `trust/`, two new reviewers (`source-credit`, `care-reviewer`) and loop sections for `editor` and `brand-ambassador`.
