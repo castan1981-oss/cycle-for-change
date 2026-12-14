@@ -49,25 +49,59 @@ The cut, shot by shot (the canal is shot 2):
 | 10 | 13.4–14.9 s | A rider alongside at sunset | Somebody always / waits at the top. |
 | 11 | 14.9–15.0 s | Two black frames | — |
 
-**Where the original was looked for (Dec 13):** the repo and its history (both films came in with the words; the first
-cut, `nov7-friends-1`, PR #134, had them too), Descript (no clip from this ride), Google Drive (no video since June),
-Robert's Mac through the desktop app (offline). **Not found, so it is flagged for Robert** (`design/ORIGINALS-NEEDED.md`,
-"Required by Ruling 002-D", item A).
+**Where the originals were looked for (Dec 13):** the repo and its history (both films came in with the words; the
+first cut, `nov7-friends-1`, PR #134, had them too), Descript (no clip from this ride), Google Drive (no video since
+June), then Robert's Mac. His two reels of the same cut saved to Photos on Oct 8 (`C4ONT-words-on-screen-no-voice`,
+`C4ONT-voiceover-a-touch-deeper`) carry words too, so neither is the clean version. The camera clips themselves are in
+his Photos library: every video from June 1 to Oct 8 (1,239) was compared with the cut's shots by its Photos preview
+frames, and each likely clip then checked frame by frame against the published film.
 
-**On staging until then:** both films stay exactly as they are. Nothing was blurred, covered, cropped or regenerated,
-and the layout around them didn't change. The creative lock now counts them, so no other page can add them.
+**Found on his Mac: seven of the ten shots, from the iPhone's own files.** Each is the whole camera frame (the cut
+didn't crop), at real speed, checked frame by frame (a match of 0.97 to 0.999 on every frame, the words left out):
 
-**When the originals arrive** (`tools/clean-film.py`, tested on a captioned cut built from repo footage):
+| Shot | Camera original | Date | From |
+|---|---|---|---|
+| 1 | IMG_9045 | Sep 19, 2026 | 0.20 s |
+| 2, **the canal** | IMG_9029 | Sep 19, 2026 | 2.80 s |
+| 3 | IMG_8327 | Sep 12, 2026 | 4.60 s |
+| 6 | IMG_8327 | Sep 12, 2026 | 0.90 s |
+| 7 | IMG_9046 | Sep 19, 2026 | 7.00 s |
+| 9 | IMG_7282 | Aug 29, 2026 | 5.47 s |
+| 10 | IMG_8327 | Sep 12, 2026 | 8.01 s |
 
-1. `python3 tools/clean-film.py match --film cfc-site/film/friends-2.mp4 --originals <his folder> --plan friends.json`
-   finds each shot in his clips (which clip, which second, what speed, exactly which part of the frame) from the
-   picture itself, with the words ignored, and writes a sheet of the published frame beside the clean one.
-2. Shot 4 (the split screen) stops for a call: the split is itself an effect. The clean choices are one of its two
-   clips on its own, or the shot left out; that's the Creative Director's or Robert's word, not the tool's.
-3. `render` plays every shot again from his original, same frame, same timing, real speed, no grade (an HDR phone
-   clip is tone-mapped to standard range the way every film on the site is), and writes `home-b-friends-2` (540×960,
-   mp4, jpg, webp) and `friends-3` (720×1280, mp4, webm, jpg), posters from the same moment as before.
-4. The two pages point at the new numbers. Their `aria-label`s change to describe the footage, since the words are no
+![The published frame beside the same frame from the camera original](film-audit/canal-film-originals.jpg)
+
+**Still to come, all iCloud-only (the Mac went to sleep before they downloaded):**
+
+- Shot 5, the rider in the orange jersey: IMG_9028 (Sep 19, 13:31, 33 s).
+- Shot 8, riders from behind: IMG_9555 (Sep 26, 13:44).
+- Shot 4, the split screen. Its top picture, the group at the stone wall, is IMG_3179 (Sep 26, 16:04), a clip that
+  came to him by Messages, so someone else filmed it; its bottom picture, a rider alongside, is IMG_8327 (Sep 12, here
+  already). Under Ruling 002-E each becomes a full-frame candidate from its own original, and the Creative Director
+  picks one or neither.
+
+The download is queued: their Photos IDs are in the stockpile's `_tools/icloud_ids.txt`, and `Fetch from iCloud` in
+the same folder pulls them into `_incoming/`. The plan with every shot found so far is `design/film-audit/friends-plan.json`.
+
+**On staging until then:** `home-b-friends-1` is off the staging homepage (Ruling 002-E) and `friends-2` stays on
+`/nov7/` as it is. Nothing was blurred, covered, cropped or regenerated. The creative lock counts both, so no page can
+add them. A cut with seven clean shots and three captioned ones would still fail the ruling, so nothing is swapped
+piecemeal.
+
+**When the last three arrive** (`tools/clean-film.py`, tested on a captioned cut built from repo footage):
+
+1. `python3 tools/clean-film.py match --film cfc-site/film/friends-2.mp4 --originals <the clips> --plan friends.json`
+   finds each shot (which clip, which second, what speed, which part of the frame) from the picture itself, with the
+   words ignored, and writes a sheet of the published frame beside the clean one. Shots 5 and 8 go into the plan;
+   `candidates --shot 4` writes the two plans for the split screen, rendered side by side for the Creative Director.
+2. `render` plays every shot again from its original, same frame, same timing, real speed, no grade, and writes
+   `home-b-friends-2` (540×960, mp4, jpg, webp, `--like cfc-site/film/home-b-friends-1.mp4`) and `friends-3`
+   (720×1280, mp4, webm, jpg), posters from the same moment as before. The iPhone's HDR is brought to standard range
+   with its colors moved to the web's first and only the brightest highlights rolled off: no saturation or contrast
+   push. Each file weighs what the one it replaces weighed (two-pass, the old film's bitrate), since camera footage
+   left to a quality setting came out five times heavier. A trial of the seven found shots looks right at full size.
+3. The pages point at the new numbers (`friends-3` on `/nov7/`; `home-b-friends-2` goes back on the homepage only if
+   the composition asks for it). Their `aria-label`s change to describe the footage, since the words are no
    longer on screen. The lock count for the old files drops (`node scripts/creative-lock.js --update`).
 
 Separate from this ruling and unchanged by it: shots 2–10 show other riders' faces, and no OKs are on record
@@ -120,7 +154,8 @@ number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/te
 
 ## Waiting on
 
-- **Robert:** the camera clips listed in `design/ORIGINALS-NEEDED.md`, "Required by Ruling 002-D" (the canal film
-  first).
+- **Robert:** for the canal film, only the three iCloud clips above (his Mac awake with Photos open is enough: the
+  download is queued); then the clips for the other films listed in `design/ORIGINALS-NEEDED.md`, "Required by
+  Ruling 002-D".
 - **The Creative Director:** shot 4 of the canal film (from its two candidates, or none); whether `home-b-group-1`'s look and `home-b-alone-1`'s fade count as filters once the originals show what the camera
   saw; whether a film waits on the page or comes off while its original is found (today: it waits, unchanged).

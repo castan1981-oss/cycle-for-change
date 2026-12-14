@@ -26,18 +26,15 @@ title and effects switched off works too.
 
 - **Current:** one 15 s cut with a caption on every shot ("Most mornings, I don't ride alone." …), made for the
   one·n·ten reel in early October 2026.
-- **Exact originals required:** the clips behind its ten shots, all from your group rides around Phoenix before
-  Oct 8, 2026: (1) riders ahead on a road at sunrise; (2) **the canal at sunrise, a rider coming along the canal path**;
-  (3) two riders past palms with a dog walker; (4) the group at the stone wall, and a rider alongside (the split
-  screen); (5) the rider in the orange jersey talking to the camera; (6) a rider alongside with a park behind;
-  (7) a rider by a chain-link fence; (8) riders from behind on a palm-lined road; (9) a rider coming up through desert
-  green; (10) a rider alongside at sunset.
-- **Checked Dec 13, 2026 (evening), with the Mac open:** `tools/clean-film.py match` against the eleven group-ride clips
-  in your CFC Stockpile from Aug 29 to Sep 26, 2026 found none of the ten shots. They are not in the stockpile.
-- **If only some turn up:** the canal clip first. A shot whose clip doesn't turn up can't be rebuilt; the Creative
-  Director decides whether the cut goes up without it.
-- **The split screen (shot 4), Ruling 002-E:** when its clips arrive, both pictures are prepared as full-frame
-  candidates, each from its own original, the group at the stone wall and the rider alongside
+- **Found on your Mac (Dec 13):** not in the CFC Stockpile (its eleven group-ride clips from Aug 29 to Sep 26 hold none
+  of the ten shots), but in Photos: seven of the ten shots come straight from your iPhone's files, IMG_9045, IMG_9029
+  (the canal) and IMG_9046 (Sep 19), IMG_8327 (Sep 12) and IMG_7282 (Aug 29). Nothing more needed for those.
+- **Still required, iCloud only:** IMG_9028 (Sep 19, 13:31, the rider in the orange jersey), IMG_9555 (Sep 26, 13:44,
+  riders from behind) and IMG_3179 (Sep 26, 16:04, the group at the stone wall; it came to you by Messages, so someone
+  else filmed it). The download is already queued in the stockpile's `_tools/icloud_ids.txt`: leave the Mac awake with
+  Photos open and it can be pulled in, or double-click `Fetch from iCloud` in that folder yourself.
+- **The split screen (shot 4), Ruling 002-E:** both pictures are prepared as full-frame candidates, each from its own
+  original: the group at the stone wall (IMG_3179) and the rider alongside (IMG_8327)
   (`python3 tools/clean-film.py candidates --plan <plan.json>` writes one plan per picture). The Creative Director
   picks one, or neither. Nothing is joined, filled or made up to rebuild the split.
 

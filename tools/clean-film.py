@@ -14,7 +14,7 @@ a crop around them. This tool does that without anyone re-editing by eye:
              film under its next number, with its poster from the same moment the old poster showed.
 
   python3 tools/clean-film.py match  --film cfc-site/film/home-b-friends-1.mp4 --originals <folder> --plan plan.json
-  python3 tools/clean-film.py render --plan plan.json --out cfc-site/film/home-b-friends-2 [--size 540x960] [--webm]
+  python3 tools/clean-film.py render --plan plan.json --out cfc-site/film/home-b-friends-2 [--size 540x960] [--like <old film>] [--webm]
   python3 tools/clean-film.py candidates --plan plan.json [--shot 4]   (a split screen: one plan per picture)
 
 A shot it can't match as one picture (a split screen, a collage, a still that isn't in the folder) is marked
@@ -35,8 +35,11 @@ MATCH_W = 480          # originals are searched at this width
 SEARCH_FPS = 10
 VIDEO_EXT = (".mov", ".mp4", ".m4v", ".mkv", ".webm")
 HDR = ("arib-std-b67", "smpte2084")
-# HDR to SDR, as the site's other films (no saturation or contrast push: natural color).
-TONEMAP = "zscale=t=linear:npl=100,format=gbrpf32le,tonemap=hable:desat=0.5,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p"
+# An iPhone's HDR (HLG) clip to standard range: the colors moved from BT.2020 to BT.709 first, then a soft roll-off
+# for the highlights only (mobius), no saturation or contrast push. Checked by eye against the clips on a phone
+# (Dec 13, 2026): hable at desat 0.5, the first choice here, washed the sky and the skin out.
+TONEMAP = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=mobius:param=0.3:desat=0,"
+           "zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
 def probe(path):
@@ -245,7 +248,18 @@ def cmd_candidates(a):
     return 0
 
 
+def snap_whole(M, scale, angle, W, H, cw, ch):
+    """A cut that showed the whole camera frame is set to exactly the whole frame. The fit lands a few pixels off
+    (sky and blur leave little to hold on to), and a few pixels past the edge would smear the border in."""
+    full = cw / W
+    if abs(ch / H - full) > full * 0.01: return M, False             # a different shape: it was cropped
+    if abs(scale / full - 1) > 0.025 or abs(angle) > 0.6: return M, False
+    if abs(M[0, 2]) > cw * 0.04 or abs(M[1, 2]) > ch * 0.04: return M, False
+    return np.array([[full, 0.0, 0.0], [0.0, full, 0.0]]), True
+
+
 def cmd_match(a):
+    cv2.setRNGSeed(0)                                  # the same footage gives the same plan every run
     film, fps = read_film(a.film)
     H, W = film[0].shape[:2]
     names = sorted(f for f in os.listdir(a.originals) if f.lower().endswith(VIDEO_EXT))
@@ -273,6 +287,8 @@ def cmd_match(a):
         M[:, :] *= k                                   # edit px -> native px of the original
         scale = float(np.hypot(*r["M"][0, :2]) * k)
         angle = float(np.degrees(np.arctan2(r["M"][1, 0], r["M"][0, 0])))
+        M, whole = snap_whole(M, scale, angle, W, H, c.info["w"], c.info["h"])
+        if whole: scale = float(M[0, 0])
         area, one_half = coverage(r["pts"], W, H)
         if one_half:                                   # a plain sky can leave half the frame bare: only a second
             other = gm.copy()                          # picture in the other half makes it a split screen
@@ -333,6 +349,13 @@ def poster_frame(path, film):
     return 0
 
 
+def rate(path):
+    """A film's video bitrate in kbit/s (its size over its length: these films carry no sound)."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                         capture_output=True, text=True, check=True)
+    return int(os.path.getsize(path) * 8 / float(out.stdout.strip()) / 1000)
+
+
 def cmd_render(a):
     plan = json.load(open(a.plan))
     bad = [s for s in plan["shots"] if not s["ok"] and not s.get("drop")]
@@ -344,10 +367,12 @@ def cmd_render(a):
     src_dir = a.originals or os.path.dirname(a.plan)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     mp4 = a.out + ".mp4"
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="clean-film-render-")
+    master = os.path.join(tmp, "master.mkv")               # lossless, so the web files are each encoded once
     enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
-                            "-r", f"{fps}", "-i", "-", "-an", "-c:v", "libx264", "-profile:v", "high", "-preset", "veryfast",
-                            "-crf", str(a.crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-map_metadata", "-1", mp4],
-                           stdin=subprocess.PIPE)
+                            "-r", f"{fps}", "-i", "-", "-an", "-c:v", "libx264", "-preset", "ultrafast", "-qp", "0",
+                            "-pix_fmt", "yuv420p", master], stdin=subprocess.PIPE)
     poster_at, written, still = plan.get("original", {}).get("poster_frame", 0), 0, None
     S = np.diag([W0 / W, H0 / H, 1.0])                 # output px -> plan's edit px
     for s in plan["shots"]:
@@ -378,9 +403,32 @@ def cmd_render(a):
             enc.stdin.write(out.tobytes()); got += 1; written += 1
     enc.stdin.close(); enc.wait()
     keep = plan.get("original", {}).get("files", ["mp4", "jpg", "webp"])
+    # The same weight as the film it replaces: camera footage carries more fine detail than a cut that went through
+    # an app, so a quality setting alone would make the clean film several times heavier on a phone.
+    like = getattr(a, "like", None) or plan.get("film")
+    kbps = a.kbps if getattr(a, "kbps", None) is not None else (rate(like) if like and os.path.exists(like) else 0)
+    x264 = ["-c:v", "libx264", "-profile:v", "high", "-preset", "medium", "-pix_fmt", "yuv420p"]
+    if kbps:
+        for n in (1, 2):
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", *x264, "-b:v", f"{kbps}k",
+                            "-pass", str(n), "-passlogfile", os.path.join(tmp, "x264")]
+                           + (["-f", "null", os.devnull] if n == 1 else ["-movflags", "+faststart", "-map_metadata", "-1", mp4]),
+                           check=True)
+    else:
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", *x264, "-crf", str(a.crf),
+                        "-movflags", "+faststart", "-map_metadata", "-1", mp4], check=True)
     if a.webm or "webm" in keep:
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", mp4, "-an", "-c:v", "libvpx-vp9", "-crf", "40", "-b:v", "0",
-                        "-row-mt", "1", "-deadline", "good", "-cpu-used", "4", "-map_metadata", "-1", a.out + ".webm"], check=True)
+        old_webm = os.path.splitext(like)[0] + ".webm" if like else ""
+        wk = rate(old_webm) if os.path.exists(old_webm) else kbps
+        vp9 = ["-c:v", "libvpx-vp9", "-row-mt", "1", "-deadline", "good", "-cpu-used", "4"]
+        if wk:
+            for n in (1, 2):
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", *vp9, "-b:v", f"{wk}k",
+                                "-pass", str(n), "-passlogfile", os.path.join(tmp, "vp9")]
+                               + (["-f", "null", os.devnull] if n == 1 else ["-map_metadata", "-1", a.out + ".webm"]), check=True)
+        else:
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", master, "-an", *vp9, "-crf", "40", "-b:v", "0",
+                            "-map_metadata", "-1", a.out + ".webm"], check=True)
     if still is not None:
         from PIL import Image
         im = Image.fromarray(cv2.cvtColor(still, cv2.COLOR_BGR2RGB))
@@ -389,7 +437,10 @@ def cmd_render(a):
         if "avif" in keep: im.save(a.out + ".avif", quality=52)
     else:
         print("no poster: the old poster's moment is in a shot that was dropped; pick a frame by hand", file=sys.stderr)
-    print(f"{os.path.basename(a.out)}: {written} frames, {written / fps:.2f} s, {W}x{H}, poster frame {poster_at}")
+    import shutil
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"{os.path.basename(a.out)}: {written} frames, {written / fps:.2f} s, {W}x{H}, poster frame {poster_at}, "
+          + (f"{kbps} kbit/s like {os.path.basename(like)}" if kbps else f"crf {a.crf}"))
 
 
 def selftest():
@@ -435,7 +486,7 @@ def selftest():
     assert len(P["shots"]) == 4, [s["seconds"] for s in P["shots"]]
     assert not P["shots"][3]["ok"] and "split" in P["shots"][3]["note"], P["shots"][3]
     try:
-        cmd_render(argparse.Namespace(plan=plan, out=os.path.join(tmp, "x"), size=None, crf=16, webm=False, originals=orig, force=False))
+        cmd_render(argparse.Namespace(plan=plan, out=os.path.join(tmp, "x"), size=None, crf=16, webm=False, originals=orig, force=False, like=None, kbps=0))
         raise AssertionError("rendered with a shot waiting for a call")
     except SystemExit:
         pass
@@ -472,7 +523,7 @@ def selftest():
         assert abs(s["t0"] - t) <= 1.5 / 30, (s["t0"], t)
         assert abs(s["M"][0][2] - x) <= 4 and abs(s["M"][1][2] - y) <= 4, (s["M"], x, y)
         assert abs(s["scale"] - h / 960) <= 0.02, (s["scale"], h / 960)
-    cmd_render(ns(plan=plan, out=os.path.join(tmp, "clean"), size=None, crf=16, webm=False, originals=orig, force=False))
+    cmd_render(ns(plan=plan, out=os.path.join(tmp, "clean"), size=None, crf=16, webm=False, originals=orig, force=False, like=None, kbps=0))
     got, _ = read_film(os.path.join(tmp, "clean.mp4"))
     want, _ = read_film(ref)
     pub, _ = read_film(edit)
@@ -494,6 +545,8 @@ def main():
     r.add_argument("--size", help="WxH (default: the published film's size)"); r.add_argument("--crf", type=int, default=26)
     r.add_argument("--webm", action="store_true"); r.add_argument("--force", action="store_true")
     c = sub.add_parser("candidates"); c.add_argument("--plan", required=True); c.add_argument("--shot", type=int)
+    r.add_argument("--like", help="encode to this film's bitrate (default: the published film the plan came from)")
+    r.add_argument("--kbps", type=int, help="encode to this bitrate instead; 0 uses --crf")
     sub.add_parser("selftest")
     a = ap.parse_args()
     if a.cmd == "match": sys.exit(cmd_match(a))

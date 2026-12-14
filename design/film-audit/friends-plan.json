@@ -1,0 +1,296 @@
+{
+ "film": "cfc-site/film/friends-2.mp4",
+ "size": [
+  720,
+  1280
+ ],
+ "fps": 30.0,
+ "frames": 450,
+ "shots": [
+  {
+   "shot": 1,
+   "frames": [
+    0,
+    48
+   ],
+   "seconds": [
+    0.0,
+    1.6
+   ],
+   "clip": "IMG_9045.MOV",
+   "t0": 0.2,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 2,
+   "frames": [
+    48,
+    90
+   ],
+   "seconds": [
+    1.6,
+    3.0
+   ],
+   "clip": "IMG_9029.MOV",
+   "t0": 2.8028,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 3,
+   "frames": [
+    90,
+    135
+   ],
+   "seconds": [
+    3.0,
+    4.5
+   ],
+   "clip": "IMG_8327.MOV",
+   "t0": 4.6046,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 4,
+   "frames": [
+    135,
+    171
+   ],
+   "seconds": [
+    4.5,
+    5.7
+   ],
+   "ok": false,
+   "note": "needs a call: a split screen. Top picture: the group at the stone wall (IMG_3179, Sep 26, sent by Messages; iCloud only). Bottom picture: the rider alongside (IMG_8327, Sep 12). Each becomes a full-frame candidate (candidates --shot 4, Ruling 002-E); the Creative Director picks one or neither."
+  },
+  {
+   "shot": 5,
+   "frames": [
+    171,
+    192
+   ],
+   "seconds": [
+    5.7,
+    6.4
+   ],
+   "ok": false,
+   "note": "waiting on its clip: IMG_9028 (Sep 19, 13:31, 33 s), iCloud only"
+  },
+  {
+   "shot": 6,
+   "frames": [
+    192,
+    234
+   ],
+   "seconds": [
+    6.4,
+    7.8
+   ],
+   "clip": "IMG_8327.MOV",
+   "t0": 0.9009,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 7,
+   "frames": [
+    234,
+    282
+   ],
+   "seconds": [
+    7.8,
+    9.4
+   ],
+   "clip": "IMG_9046.MOV",
+   "t0": 7.0,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 8,
+   "frames": [
+    282,
+    348
+   ],
+   "seconds": [
+    9.4,
+    11.6
+   ],
+   "ok": false,
+   "note": "waiting on its clip: IMG_9555 (Sep 26, 13:44, 4.7 s), iCloud only"
+  },
+  {
+   "shot": 9,
+   "frames": [
+    348,
+    402
+   ],
+   "seconds": [
+    11.6,
+    13.4
+   ],
+   "clip": "IMG_7282.MOV",
+   "t0": 5.4721,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 10,
+   "frames": [
+    402,
+    448
+   ],
+   "seconds": [
+    13.4,
+    14.933
+   ],
+   "clip": "IMG_8327.MOV",
+   "t0": 8.008,
+   "speed": 1.0,
+   "M": [
+    [
+     1.5,
+     0,
+     0
+    ],
+    [
+     0,
+     1.5,
+     0
+    ]
+   ],
+   "scale": 1.5,
+   "angle": 0.0,
+   "hdr": true,
+   "ok": true,
+   "note": "matched: the whole camera frame, real speed (checked frame by frame, Dec 13, 2026)"
+  },
+  {
+   "shot": 11,
+   "frames": [
+    448,
+    450
+   ],
+   "seconds": [
+    14.933,
+    15.0
+   ],
+   "black": true,
+   "ok": true,
+   "note": "black frames: rendered black"
+  }
+ ],
+ "sources": [
+  "IMG_7282.MOV",
+  "IMG_8327.MOV",
+  "IMG_9029.MOV",
+  "IMG_9045.MOV",
+  "IMG_9046.MOV"
+ ],
+ "original": {
+  "poster_frame": 0,
+  "files": [
+   "mp4",
+   "webm",
+   "jpg"
+  ]
+ }
+}
