@@ -5,9 +5,10 @@ request may merge itself (**Tier A**) or waits for Robert (**Tier B**). CLAUDE.m
 wherever it is stricter. When a page could be either tier, it is Tier B.
 
 **Runs merge on their own** (Robert, Dec 13, 2026, after the first batch waited on him twice: "I would want
-them to merge and do everything on their own"). That ended the Dec 13 merge pause (Founder Approval 002-C)
-for this loop. A Tier A batch merges itself when the gates below hold, and a run may fix and merge one
-build-script bug itself (**Loop fixes**, below). Tier B still waits for him.
+them to merge and do everything on their own"). By this file a Tier A batch merges itself when the gates below
+hold, and a run may fix and merge one build-script bug itself (**Loop fixes**, below). Tier B still waits for
+him. The scheduled task's own prompt has the last word on whether a run merges at all: it paused merging on
+Dec 13 (Founder Approval 002-C), and that pause holds until Robert changes that prompt.
 
 A batch is one tier. **One Tier B page makes the whole batch Tier B.**
 
