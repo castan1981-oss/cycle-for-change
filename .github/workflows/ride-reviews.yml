@@ -5,7 +5,8 @@ name: Ride reviews, check-ins and routes in
 # in a private queue (Netlify Blobs) that he reads on /dashboard/. This job does two quiet things: an entry from one of
 # the two old Netlify review forms goes into that queue, and a review he approved that the site couldn't post itself
 # goes into data/ride-reviews.json on main (tools/reviews-pull.js). Its log says counts only. No review issues.
-# Check-ins, routes and video OKs still open issues as before (each step below says what goes in them).
+# Video OKs go into their own private queue the same way (tools/cyclefor-pull.js). Check-ins and routes stay off until
+# they move too (CLAUDE.md §11).
 # Needs the NETLIFY_API_TOKEN and NETLIFY_SITE_ID secrets (the rides watch uses the same two).
 
 on:
@@ -67,11 +68,11 @@ jobs:
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/routes-pull.js
-      # Oct 12, 2026: video OKs from /cyclefor/ ("What do you cycle for?") → an issue labelled "release"; label "cleared" once the clip checks out
-      - name: New video OKs → issues
-        if: false   # Off since Dec 13, 2026 (Cadence's Ruling 010-B, Phase 0): this opens PUBLIC issues. CLAUDE.md §11.
+      # Video OKs from /cyclefor/ (Dec 13, 2026, form privacy Phase 3): a form entry the page (/api/ok) and
+      # submission-created.js both missed goes into the private queue Robert reads on /dashboard/. No issues; counts only.
+      - name: Video OKs — missed form entries into the private queue
+        if: always()
         env:
           NETLIFY_API_TOKEN: ${{ secrets.NETLIFY_API_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/cyclefor-pull.js
