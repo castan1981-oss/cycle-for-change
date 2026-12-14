@@ -5,6 +5,12 @@
 //   netlify/functions/dash.js        reviews-list, review-post, review-drop (Robert only)
 //   netlify/functions/review.js      the Post it / Drop it email links (when Resend is set up)
 //   tools/reviews-pull.js            hourly: old Netlify form entries in, approved reviews out to data/ride-reviews.json
+//   netlify/functions/reviews-approved.js  /api/reviews/approved: the reviews he already said post, for the hourly job
+//
+// Without a GITHUB_TOKEN in Netlify (Dec 13, 2026: none is set) a review he posts is marked "ok" and the hourly job puts
+// it up: it reads /api/reviews/approved (only reviews he approved, only what goes on the page anyway) and commits them
+// with the Action's own token, so no key is needed anywhere. GitHub runs that job two or three times a day, so "ok"
+// means "on the site within a day". Once a review is in data/ride-reviews.json on main, settle() takes it out of here.
 //
 // What's stored (Netlify Blobs, store "reviews"; deploy previews write to "reviews-preview", which nothing publishes):
 //   q/<id>             one review: { id, at, state, review, flags }. state "new" (unread) or "ok" (he said post, and
@@ -148,5 +154,31 @@ async function publish(rv) {
   return "GitHub was busy";
 }
 
+/* What's already on main: the ids in data/ride-reviews.json, read from the public repo (no key; the file is public).
+   null when GitHub can't be reached, so nothing is dropped on a guess. */
+async function postedIds(fetchFn = fetch) {
+  try {
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    const t = ctl ? setTimeout(() => ctl.abort(), 4000) : null;
+    const res = await fetchFn(`https://raw.githubusercontent.com/${REPO}/main/${FILE}`, { headers: { "user-agent": "cfc reviews" }, signal: ctl ? ctl.signal : undefined });
+    if (t) clearTimeout(t);
+    if (!res.ok) return null;
+    const list = await res.json();
+    return Array.isArray(list) ? new Set(list.map((r) => r && r.id).filter(Boolean)) : null;
+  } catch (_) { return null; }
+}
+/* The reviews he said post that aren't on main yet. One already there leaves the queue (it's done). */
+async function settle(store, posted) {
+  const out = [];
+  for (const it of await list(store)) {
+    if (it.state !== "ok" || !it.review) continue;
+    if (posted && posted.has(it.id)) { await drop(store, it.id); continue; }
+    out.push(it);
+  }
+  return out;
+}
+/* What the hourly job may read: an approved review, as it will go on the page. Never an unread one, never a flag. */
+const approvedView = (it) => { const rv = { ...it.review }; delete rv.said; return { id: it.id, okAt: it.okAt || null, review: rv }; };
+
 module.exports = { REPO, FILE, PER_HOUR, MAX_QUEUE, SLUG_OK, SETS, sha, idOk, newId, storeName, storeForReferrer, originOk, hourOf, rateKey, accept,
-  countRate, put, get, drop, keys, list, size, prune, pickSlug, publish };
+  countRate, put, get, drop, keys, list, size, prune, pickSlug, publish, postedIds, settle, approvedView };

@@ -106,6 +106,7 @@ exports.handler = async (event) => {
       const rq = blobs.store(Q.storeName(h));
       if (op === "reviews-list") {
         try { await Q.prune(rq, now); } catch (_) { /* next time */ }
+        try { await Q.settle(rq, await Q.postedIds()); } catch (_) { /* a posted one leaves next time */ }
         return json(200, { ok: true, items: await Q.list(rq), instant: !!process.env.GITHUB_TOKEN });
       }
       if (!Q.idOk(input.id)) return json(400, { ok: false, error: "id" });

@@ -276,7 +276,13 @@
       S.picks = m; return m;
     }).catch(function () { S.picks = { ride: {}, event: {} }; return S.picks; });
   }
-  var LATER = "Approved. It goes on the site once the site’s GitHub key is set (ask Claude).";
+  // Dec 13, 2026: with no GitHub key in Netlify, the site's own job puts approved reviews up (GitHub runs it two or
+  // three times a day). The job's page on GitHub has a Run workflow button for sooner.
+  var LATER = "Approved. It goes on the site within a day.";
+  var SOONER = "https://github.com/" + REPO + "/actions/workflows/ride-reviews.yml";
+  function later() {
+    return el("p", { class: "d-rv-state" }, [document.createTextNode(LATER + " "), el("a", { href: SOONER, target: "_blank", rel: "noopener", text: "Sooner: Run workflow on GitHub" })]);
+  }
   function reviewCard(it, names, instant) {
     var rv = it.review, kind = rv.kind === "event" ? "event" : "ride", li = el("li", { class: "d-rv" });
     var t = rv.slug ? (names[kind][rv.slug] || null) : null;
@@ -292,7 +298,7 @@
     li.appendChild(rv.words ? el("p", { class: "d-rv-words", text: "“" + rv.words + "”" }) : el("p", { class: "d-small", text: "No line, just the answers." }));
     li.appendChild(el("p", { class: "d-small", text: (rv.v === 2 ? "Anonymous" : "Named on the old form: " + (rv.name || "") + (rv.from ? ", " + rv.from : "")) + " · came in " + day(it.at) }));
     (it.flags || []).forEach(function (f) { li.appendChild(el("p", { class: "d-rv-flag", text: f })); });
-    if (it.state === "ok" && !instant) { li.appendChild(el("p", { class: "d-rv-state", text: LATER })); return li; }
+    if (it.state === "ok" && !instant) { li.appendChild(later()); return li; }
     if (it.state === "ok") li.appendChild(el("p", { class: "d-rv-state", text: "Approved, but GitHub didn’t take it. Tap Post it again." }));
     var slugIn = null;
     if (!rv.slug) {
@@ -310,7 +316,7 @@
         if (j.state !== "posted" && instant) { post.disabled = drop.disabled = false; tell("GitHub didn’t take it just now. Tap Post it again in a minute.", true); return; }
         S.reviews = Math.max(0, S.reviews - 1);
         tell(j.state === "posted" ? "Posted. It's on the page once the site finishes deploying." : LATER);
-        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: j.state === "posted" ? "Posted." : LATER })]));
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [j.state === "posted" ? el("p", { class: "d-rv-state", text: "Posted." }) : later()]));
       }).catch(function () { post.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
     });
     drop.addEventListener("click", function () {

@@ -295,6 +295,12 @@
   to = "/.netlify/functions/ok-in"
   status = 200
 
+# Dec 13, 2026: the reviews Robert already said post, for the hourly job to put on the site (no key needed)
+[[redirects]]
+  from = "/api/reviews/approved"
+  to = "/.netlify/functions/reviews-approved"
+  status = 200
+
 # Dec 13, 2026 (form privacy Phases 1 and 2): a check-in or a route's words into the private inbox (lib/inbox.js)
 [[redirects]]
   from = "/api/inbox"

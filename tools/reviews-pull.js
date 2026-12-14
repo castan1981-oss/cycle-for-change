@@ -14,6 +14,11 @@
      lists. .github/workflows/ride-reviews.yml commits that to main; the deploy puts them on the pages.
   3. --done: queue entries already in data/ride-reviews.json are cleared.
 
+  Without the Netlify keys (Dec 13, 2026: the repo has none), step 2 still runs: it reads the reviews he approved from
+  the site's own https://cycleforchange.org/api/reviews/approved (only approved ones, only what goes on the page) and
+  writes them the same way; the workflow commits with the Action's own token. Nothing else needs a key. The site clears
+  a review out of its queue once it's in the file on main (lib/review-queue.js settle()).
+
   The workflow's log is public, so this prints counts and nothing else: no words, no slugs, no ids.
 */
 "use strict";
@@ -27,6 +32,7 @@ const ROOT = path.join(__dirname, "..");
 const FILE = path.join(ROOT, "data", "ride-reviews.json");
 const NETLIFY = "https://api.netlify.com/api/v1";
 const { NETLIFY_API_TOKEN: NT, NETLIFY_SITE_ID: SITE_ID } = process.env;
+const APPROVED = process.env.REVIEWS_APPROVED_URL || "https://cycleforchange.org/api/reviews/approved";
 
 async function get(url) {
   const res = await fetch(url, { headers: { authorization: `Bearer ${NT}`, "user-agent": "cfc reviews", accept: "application/json" } });
@@ -56,13 +62,14 @@ async function takeIn(store, subs, now = Date.now()) {
 }
 
 // 2. approved → data/ride-reviews.json (the repo's own lists decide what can go up)
-async function publish(store, file = FILE, T = RT.load(ROOT)) {
+async function publish(store, file = FILE, T = RT.load(ROOT)) { return publishItems(await Q.list(store), file, T); }
+async function publishItems(items, file = FILE, T = RT.load(ROOT)) {
   const sets = { rides: T.rides, events: T.events };
   const list = JSON.parse(fs.readFileSync(file, "utf8"));
   const have = new Set(list.map((r) => r.id));
   let added = 0, held = 0;
-  for (const it of await Q.list(store)) {
-    if (it.state !== "ok" || have.has(it.id)) continue;
+  for (const it of items) {
+    if (!it || it.state !== "ok" || !Q.idOk(it.id) || have.has(it.id) || !it.review || it.review.id !== it.id) continue;
     const rv = RV.valid(it.review, sets);
     if (!rv) { held++; continue; }                     // a ride or race no longer listed: it waits for a person
     list.push({ ...rv, posted: new Date().toISOString().slice(0, 10) });
@@ -81,8 +88,22 @@ async function done(store, file = FILE) {
   return { cleared };
 }
 
+// 2, without keys: the approved reviews as the site lists them
+async function fromSite(fetchFn = fetch, file = FILE, T) {
+  const res = await fetchFn(APPROVED, { headers: { "user-agent": "cfc reviews", accept: "application/json" } });
+  if (!res.ok) throw new Error(`the site said ${res.status}`);
+  const j = await res.json();
+  const items = (Array.isArray(j && j.items) ? j.items : []).map((x) => ({ id: x && x.id, state: "ok", review: x && x.review }));
+  return publishItems(items, file, T);
+}
+
 async function main() {
-  if (!NT || !SITE_ID) { console.log("reviews-pull: skipped (no NETLIFY_API_TOKEN / NETLIFY_SITE_ID)"); return; }
+  if (!NT || !SITE_ID) {
+    if (process.argv.includes("--done")) { console.log("reviews-pull: no keys; the site clears posted reviews itself"); return; }
+    const p = await fromSite();
+    console.log(`reviews-pull: no Netlify keys, so old forms wait; ${p.added} approved going up (from the site's list), ${p.held} waiting on a person`);
+    return;
+  }
   const store = storeOf();
   if (process.argv.includes("--done")) { const d = await done(store); console.log(`reviews-pull: ${d.cleared} cleared from the queue`); return; }
 
@@ -102,4 +123,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(`reviews-pull: ${String(e.message).slice(0, 120)}`); process.exit(1); });
-module.exports = { takeIn, publish, done };
+module.exports = { takeIn, publish, publishItems, fromSite, done };

@@ -174,3 +174,48 @@ test("an old Netlify review form entry goes to the private queue, not an issue",
   assert.ok(store.m.has(`q/${payload.id}`) && store.m.has(`seen/${payload.id}`));
   assert.match(JSON.parse((await fn.handler({ body: JSON.stringify({ payload: { form_name: "contact" } }) })).body).note, /not a review/);
 });
+
+// Dec 13, 2026: no GitHub key in Netlify. A review he posts waits as "ok"; the hourly job reads /api/reviews/approved and
+// commits it with the Action's own token. That list carries approved reviews only, as they'll go on the page.
+test("/api/reviews/approved: only what he approved, as it goes on the page; posted ones leave the queue", async () => {
+  const store = memStore(), now = Date.parse("2026-12-13T22:00:00Z");
+  const ok = Q.accept(RIDE, now).item; ok.state = "ok"; ok.okAt = "2026-12-13T22:10:00.000Z"; ok.flags = ["a flag"]; await Q.put(store, ok);
+  const typed = Q.accept({ ...RIDE, ride: "", ride_said: "TSR" }, now + 1).item; typed.state = "ok"; typed.review.slug = RIDE.ride; await Q.put(store, typed);
+  const unread = Q.accept({ ...RIDE, words: "Not read yet." }, now + 2).item; await Q.put(store, unread);
+  const done = Q.accept(RIDE, now + 3).item; done.state = "ok"; await Q.put(store, done);
+  const realFetch = global.fetch;
+  global.fetch = async (url) => ({ ok: /raw\.githubusercontent\.com\/castan1981-oss\/cycle-for-change\/main\/data\/ride-reviews\.json$/.test(url),
+    json: async () => [{ id: done.id }] });
+  try {
+    const fn = load("reviews-approved", store);
+    const r = await fn.handler({ httpMethod: "GET", headers: { host: "cycleforchange.org" } });
+    assert.strictEqual(r.statusCode, 200);
+    const j = JSON.parse(r.body);
+    assert.deepStrictEqual(j.items.map((x) => x.id).sort(), [ok.id, typed.id].sort());
+    const body = JSON.stringify(j);
+    assert.ok(!body.includes("Not read yet.") && !body.includes("a flag") && !body.includes('"said"'));
+    assert.ok(!store.m.has(`q/${done.id}`));                                   // already on main: out of the queue
+    assert.ok(store.m.has(`q/${unread.id}`));                                  // unread stays, and private
+    assert.strictEqual((await fn.handler({ httpMethod: "POST", headers: {} })).statusCode, 405);
+    // GitHub can't be reached: nothing is dropped on a guess
+    global.fetch = async () => { throw new Error("offline"); };
+    assert.strictEqual(JSON.parse((await fn.handler({ httpMethod: "GET", headers: { host: "cycleforchange.org" } })).body).items.length, 2);
+  } finally { global.fetch = realFetch; }
+});
+
+test("the hourly job with no keys: approved reviews from the site's list into the file, re-checked, never twice", async () => {
+  const P = require("../reviews-pull.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rq-")), file = path.join(dir, "r.json");
+  fs.writeFileSync(file, "[]");
+  const now = Date.parse("2026-12-13T22:00:00Z");
+  const a = Q.accept(RIDE, now).item, b = Q.accept({ ...RIDE, ride: "not-a-listed-ride" }, now + 1).item;
+  const forged = { id: "rv" + "f".repeat(24), review: { ...a.review, id: "rv" + "e".repeat(24) } };   // ids that don't match
+  const site = { ok: true, items: [{ id: a.id, review: a.review }, { id: b.id, review: b.review }, forged] };
+  const fake = async () => ({ ok: true, json: async () => site });
+  const lists = { rides: new Set([RIDE.ride]), events: new Set() };
+  assert.deepStrictEqual(await P.fromSite(fake, file, lists), { added: 1, held: 1 });
+  const out = JSON.parse(fs.readFileSync(file, "utf8"));
+  assert.deepStrictEqual(out.map((r) => r.id), [a.id]);
+  assert.deepStrictEqual(await P.fromSite(fake, file, lists), { added: 0, held: 1 });
+  await assert.rejects(P.fromSite(async () => ({ ok: false, status: 503 }), file, lists), /503/);
+});
