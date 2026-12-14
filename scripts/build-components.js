@@ -136,7 +136,7 @@ const sections = [
   ["photo", "Photo", `${PH.figure("robert-boise", { eager: true })}${NOTE("Clean edge, no grade, the place · month caption under it (scripts/photos.js). Homepage B has no captions by Robert's direction.")}`],
   ["ending", "The ending", `
     <p>Every inner page ends on the closing block, then the footer (both below, as they render on every page).</p>
-    ${NOTE("Its headline today is \u201cI\u2019d like to say I ride for everyone else. I ride because it changed me.\u201d (<code>pledge()</code> in scripts/chrome.js), on about 2,500 pages. Whether it falls under the contested line Directive 002 takes out of proposed copy is Robert\u2019s call (design/CREATIVE-SPEC.md, open decisions).")}`],
+    ${NOTE("Its headline is \u201cWatch it happen.\u201d, the shared closing statement (Founder Approval 002-C; <code>pledge()</code> in scripts/chrome.js). On staging it replaces \u201cI\u2019d like to say I ride for everyone else. I ride because it changed me.\u201d, which production still shows until staging merges.")}`],
   ["homepage-b", "Homepage B", `
     <p>The live homepage has its own sheet and script (<code>tools/home-b/page.html</code>): its header, footer, pink buttons and
       films are not on this page. Screenshots at 390, 768 and 1440 are in the Creative Director package.</p>`],

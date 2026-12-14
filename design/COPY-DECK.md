@@ -68,7 +68,7 @@ They are not brand copy and nothing here edits them.
 | Text | Status |
 |---|---|
 | Watch it happen. | **Approved as the shared closing statement** (Founder Approval 002-C) |
-| I'd like to say I ride for everyone else. I ride because it changed me. | **Out** of proposed copy (002-C replaces it). Still live in `pledge()` in `scripts/chrome.js` on about 2,500 pages until the approved build |
+| I'd like to say I ride for everyone else. I ride because it changed me. | **Out** (002-C replaces it). Replaced in `pledge()` on `creative/staging`, Dec 13, 2026; production shows it until staging merges |
 | The miles, the rides, where I went. They go up on Instagram. @cyclefor_ | Live, carried |
 | If it's now: 988, call or text, any hour. Trevor Project 1-866-488-7386. | **Required.** Safety copy; never comes off |
 
