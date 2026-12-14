@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 1;
+const V = 2;   // Dec 13, 2026: rider reviews in Content approval
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

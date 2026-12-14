@@ -1,0 +1,132 @@
+/* /review/ — ride reviews (Dec 13, 2026; scripts/build-review.js writes the page). The carousel's look on a page: tar
+   ground, plaster type, big tight headings, numbered steps on a short rule, no cards, no heavy borders, no pills.
+   Cadence's Ruling 010-A: the pink in three places only — the headline plate, the picked answer, the send button.
+   A picked answer is underlined as well as pink, so it reads without color. Phones first (390). */
+@layer section{
+body.rv-page{background:var(--tar);color:var(--paper)}
+.rv-page .pledge{border-top:1px solid var(--line-d)}
+.rv{padding-bottom:0}
+.rv a{color:var(--paper)}
+
+/* the top */
+.rv-top{padding:var(--s3) 0 var(--s4)}
+.rv-label{margin:0;display:flex;align-items:center;gap:14px;font:800 .9375rem/1.2 var(--display);color:var(--dust)}
+.rv-label::before{content:"";flex:none;width:32px;height:3px;background:currentColor}
+.rv-h1{margin:var(--s3) 0 0;font-size:clamp(3.5rem,2.4rem + 7.6vw,8.5rem);font-weight:800;line-height:.92;letter-spacing:-.045em;color:var(--paper)}
+.rv-plate{display:inline-block;margin-top:.12em;padding:.05em .2em .02em .13em;background:var(--plate);color:var(--paper);font-weight:900;border-radius:.07em;transform:rotate(-2.5deg);transform-origin:0 100%}
+.rv-lede{margin:var(--s4) 0 0;max-width:24em;font:700 clamp(1.25rem,1.05rem + .9vw,1.75rem)/1.3 var(--display);letter-spacing:-.01em}
+.rv-promise{margin:var(--s3) 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font:700 .9375rem/1.4 var(--display);color:var(--dust)}
+
+/* the steps */
+.rv-form{max-width:46rem}
+.rv-step{padding:var(--s4) 0;border-top:1px solid var(--line-d)}
+.rv-n{margin:0;display:flex;align-items:baseline;gap:14px;font:800 clamp(1.75rem,1.4rem + 1.6vw,2.75rem)/1.05 var(--display);letter-spacing:-.03em;color:var(--paper)}
+.rv-n span{flex:none;display:inline-flex;align-items:center;gap:12px;font-size:.9375rem;letter-spacing:0;color:var(--dust);transform:translateY(-.35em)}
+.rv-n span::after{content:"";width:32px;height:3px;background:currentColor}
+.rv-recent .rv-n span{transform:none;font-size:.9375rem}
+.rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* a question and its answers: words to tap, the picked one in pink */
+.rv-ask{margin:var(--s4) 0 0;padding:0;border:0;min-width:0}
+.rv-ask legend{padding:0;margin:0 0 6px;font:800 clamp(1.375rem,1.2rem + .8vw,1.75rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--paper)}
+.rv-opts{display:flex;flex-wrap:wrap;gap:0 26px}
+.rv-opt{position:relative;display:inline-flex;align-items:center;min-height:48px;min-width:44px;cursor:pointer}
+.rv-opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.rv-opt span{font:700 clamp(1.25rem,1.1rem + .6vw,1.5rem)/1.2 var(--display);color:var(--bone-2);text-decoration:none;text-underline-offset:8px}
+.rv-opt input:checked+span{color:var(--creosote-lift);text-decoration:underline 3px var(--plate);text-underline-offset:8px}
+.rv-opt input:focus-visible+span{outline:2px solid var(--paper);outline-offset:4px}
+.rv-opt input:disabled+span{opacity:.4}
+@media (hover:hover){.rv-opt:hover span{color:var(--paper)}.rv-opt input:checked+span{color:var(--creosote-lift)}}
+.rv-kind{margin-top:var(--s3)}
+.rv-kind .rv-opt span{font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);font-weight:800}
+
+/* find the ride */
+.rv-find{margin:var(--s3) 0 0;position:relative}
+.rv-find-lab,.rv-line-lab{display:block;margin:0 0 6px;font:800 1rem/1.3 var(--display);color:var(--paper)}
+.rv-line-lab{margin-top:var(--s3);font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);letter-spacing:-.02em;line-height:1.15}
+.rv-line-lab small{font-size:1rem;letter-spacing:0;font-weight:600;color:var(--dust)}
+.rv-find-box,.rv-line{box-sizing:border-box;width:100%;border:0;border-bottom:2px solid var(--paper);border-radius:0;background:transparent;color:var(--paper);font:700 1.25rem/1.3 var(--display);padding:12px 0;-webkit-appearance:none;appearance:none}
+.rv-find-box{min-height:56px}
+.rv-find-box::placeholder,.rv-line::placeholder{color:var(--dust);opacity:1}
+.rv-find-box:focus-visible,.rv-line:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.rv-find-box::-webkit-search-cancel-button{filter:invert(1)}
+.rv-find-list{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line-d)}
+.rv-find-list li{margin:0;border-top:1px solid var(--line-d)}
+.rv-find-list button{display:block;width:100%;min-height:56px;padding:12px 4px;border:0;background:transparent;color:var(--paper);text-align:left;cursor:pointer;font:inherit}
+.rv-find-list b{display:block;font:800 1.0625rem/1.25 var(--display)}
+.rv-find-list span{display:block;margin-top:2px;font:600 .9375rem/1.3 var(--display);color:var(--dust)}
+.rv-find-list [aria-selected="true"] button,.rv-find-list button:focus-visible{background:var(--asphalt);outline:none}
+@media (hover:hover){.rv-find-list button:hover{background:var(--asphalt)}}
+.rv-find-none{padding:14px 4px;font:600 1rem/1.4 var(--display);color:var(--dust)}
+.rv-find-count{margin:10px 0 0;font:600 .9375rem/1.4 var(--display);color:var(--dust)}
+.rv-picked{margin:var(--s3) 0 0;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:end}
+.rv-picked-name{margin:0;grid-column:1;font:800 clamp(1.5rem,1.25rem + 1.1vw,2.25rem)/1.1 var(--display);letter-spacing:-.025em;color:var(--paper)}
+.rv-picked-place{margin:6px 0 0;grid-column:1;font:600 1rem/1.35 var(--display);color:var(--dust)}
+.rv-change{grid-column:2;grid-row:1/span 2;align-self:center;min-height:44px;padding:0 4px;border:0;background:transparent;color:var(--paper);font:700 1rem/1 var(--display);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.rv-change:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.rv-miss{margin:var(--s3) 0 0;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
+
+/* the line */
+.rv-line{display:block;min-height:96px;resize:vertical;border:1px solid var(--line-d);border-bottom:2px solid var(--paper);padding:12px}
+.rv-hint{margin:10px 0 0;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
+
+/* send */
+.rv-send{padding:var(--s4) 0 var(--s5);border-top:1px solid var(--line-d)}
+.rv-send .btn{min-width:12rem}
+.rv-note{margin:var(--s3) 0 0;max-width:30em;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
+.rv-err{margin:var(--s2) 0 0;padding-left:12px;border-left:3px solid var(--paper);font:800 1.0625rem/1.4 var(--display);color:var(--paper)}
+
+/* done */
+.rv-done{padding:var(--s4) 0 var(--s5);max-width:46rem}
+.rv-done:focus{outline:none}
+.rv-done h2{margin:0;font-size:clamp(3rem,2.2rem + 5vw,6.5rem);font-weight:800;line-height:.92;letter-spacing:-.045em}
+.rv-done>p{margin:var(--s4) 0 0;max-width:28em;font:700 1.25rem/1.4 var(--display)}
+.rv-done-go{margin:var(--s4) 0 0;display:flex;flex-wrap:wrap;gap:12px}
+.rv-share-ok{margin:var(--s2) 0 0;font:700 1rem/1.4 var(--display);color:var(--dust)}
+
+/* from riders */
+.rv-recent{padding:var(--s4) 0;border-top:1px solid var(--line-d);max-width:46rem}
+.rv-list{margin:0;padding:0;list-style:none}
+.rv-item{padding:var(--s3) 0;border-bottom:1px solid var(--line-d)}
+.rv-item:first-child{padding-top:var(--s3)}
+.rv-item-what{margin:0;font:800 1.25rem/1.25 var(--display)}
+.rv-item-what a{text-decoration:none}
+.rv-item-what a:hover{text-decoration:underline}
+.rv-item-what span{display:block;margin-top:2px;font:600 .9375rem/1.3 var(--display);color:var(--dust)}
+.rv-tags{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;font:700 .9375rem/1.4 var(--display);color:var(--bone-2)}
+.rv-words{margin:12px 0 0;padding:0}
+.rv-words p{margin:0;font:600 1.125rem/1.45 var(--display);color:var(--paper)}
+.rv-by{margin:10px 0 0;font:700 .9375rem/1.4 var(--display);color:var(--paper)}
+.rv-by span{margin-left:8px;font-weight:600;color:var(--dust)}
+.rv-none{margin:var(--s3) 0 0;font:600 1.0625rem/1.5 var(--display);color:var(--dust)}
+.rv-signed{margin:var(--s3) 0 0;max-width:32em;font:600 .9375rem/1.5 var(--display);color:var(--dust)}
+
+/* without the page script both question sets show, each with its line; the script shows one and hides these */
+.rv-set-h{margin:var(--s4) 0 0;font:800 1rem/1.3 var(--display);color:var(--dust)}
+.rv-set+.rv-set{margin-top:var(--s4);padding-top:var(--s2);border-top:1px solid var(--line-d)}
+.rv-js .rv-set-h{display:none}
+.rv-js .rv-set+.rv-set{margin-top:0;padding-top:0;border-top:0}
+
+/* how it works */
+.rv-how{margin:0 0 var(--s5);padding:var(--s3) 0;border-top:1px solid var(--line-d);max-width:46rem}
+.rv-how summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:800 1.125rem/1.3 var(--display);list-style:none}
+.rv-how summary::-webkit-details-marker{display:none}
+.rv-how summary::after{content:"+";margin-left:auto;font-weight:700}
+.rv-how[open] summary::after{content:"−"}
+.rv-how dl{margin:var(--s2) 0 0}
+.rv-how dt{margin:var(--s3) 0 0;font:800 1rem/1.3 var(--display)}
+.rv-how dd{margin:6px 0 0;font:500 1rem/1.55 var(--body);color:var(--bone-2)}
+
+@media (min-width:900px){
+  .rv-top{padding-top:var(--s5)}
+  .rv-step,.rv-send,.rv-recent,.rv-how{max-width:46rem}
+}
+}
+
+/* Ruling 010-A: on this page the send carries the pink (the lifted pink, the site's pink on a dark ground: tar type on
+   it is 9.7:1). Outside the layer on purpose: the frame's button rules are unlayered, and this is the one button on the
+   site they don't decide. Hover and press go to plaster, so no pink on hover or press. */
+.rv-page .rv-send .btn.rv-go{background:var(--creosote-lift);border-color:var(--creosote-lift);color:var(--tar)}
+.rv-page .rv-send .btn.rv-go:active{background:var(--paper);border-color:var(--paper);color:var(--tar)}
+@media (hover:hover){.rv-page .rv-send .btn.rv-go:hover{background:var(--paper);border-color:var(--paper);color:var(--tar)}}
+.rv-page .rv-send .btn.rv-go:disabled{border-style:dashed;border-color:var(--dust-deep);background:transparent;color:var(--dust)}

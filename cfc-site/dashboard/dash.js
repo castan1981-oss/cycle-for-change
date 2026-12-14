@@ -5,7 +5,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var view = $("dView"), say = $("dSay");
-  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, items: null, master: null, prs: null, files: {}, urls: [], tab: "fresh" };
+  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, reviews: 0, items: null, master: null, prs: null, picks: null, files: {}, urls: [], tab: "fresh" };
   var REPO = "castan1981-oss/cycle-for-change";
 
   function el(tag, attrs, kids) {
@@ -34,7 +34,7 @@
   function start() {
     return api({ op: "home" }).then(function (j) {
       if (!j.ok) { door(true); if (j.status === 403) signSay("This sign-in is for Training only."); return; }
-      S.blocks = j.blocks || []; S.made = j.made; S.masterAt = j.master && j.master.t;
+      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.masterAt = j.master && j.master.t;
       door(false); route();
     }).catch(function () { door(true); signSay("Couldn't reach the site. Try again."); });
   }
@@ -75,7 +75,7 @@
     S.blocks.forEach(function (b) {
       var n = null;
       if (b.view === "made") n = el("span", { class: "d-block-n" }, [String(S.made.fresh), el("small", { text: "not posted yet" })]);
-      else if (b.view === "approval") { var w = S.made.waiting + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
+      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
       else n = el("span", { class: "d-block-n" });
       grid.appendChild(el("a", { class: "d-block", href: "#/b/" + b.id }, [n, el("div", {}, [el("b", { text: b.name }), b.line ? el("span", { text: b.line }) : null])]));
     });
@@ -254,8 +254,92 @@
         return S.prs;
       }).catch(function () { return null; });
   }
+  // ---- rider reviews (Dec 13, 2026; Cadence's Ruling 010-A) ----
+  // The private queue: nothing a rider sends is public until he taps Post it here (or in the review email).
+  // The ride's name comes from the public list the review page uses; the review itself only from /api/dash.
+  var ANS = {
+    ride: [["pace", "Was the pace as advertised?", { right: "Yes", harder: "Faster", easier: "Slower", unposted: "Not posted" }],
+      ["regroup", "Did the group regroup?", { yes: "Yes", sometimes: "Sometimes", no: "No", na: "N/A" }],
+      ["welcome", "Did you feel welcome?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["again", "Would you go back?", { yes: "Yes", maybe: "Maybe", no: "No" }]],
+    event: [["course", "Was the course as described?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["run", "Was the event well organized?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["welcome", "Did you feel welcome?", { yes: "Yes", mostly: "Mostly", no: "No" }],
+      ["again", "Would you do it again?", { yes: "Yes", maybe: "Maybe", no: "No" }]]
+  };
+  function picks() {
+    if (S.picks) return Promise.resolve(S.picks);
+    return fetch("/review/picks.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      var m = { ride: {}, event: {} };
+      (j.rides || []).forEach(function (r) { m.ride[r[0]] = { name: r[1], place: r[2] || "", href: "/rides/" + r[0] + "/" }; });
+      (j.events || []).forEach(function (e) { m.event[e[0]] = { name: e[1], place: e[2] || "", href: e[4] || "/events/2027/all/" }; });
+      S.picks = m; return m;
+    }).catch(function () { S.picks = { ride: {}, event: {} }; return S.picks; });
+  }
+  function reviewCard(it, names) {
+    var rv = it.review, kind = rv.kind === "event" ? "event" : "ride", li = el("li", { class: "d-rv" });
+    var t = rv.slug ? (names[kind][rv.slug] || null) : null;
+    var what = t ? el("a", { href: t.href, target: "_blank", rel: "noopener", text: t.name }) : el("span", { text: rv.slug ? rv.slug : "Typed: “" + (rv.said || "") + "”" });
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event" : "Group ride", t && t.place].filter(Boolean).join(" · ") })]));
+    if (rv.v === 2) {
+      var dl = el("dl", { class: "d-rv-ans" });
+      ANS[kind].forEach(function (q) { dl.appendChild(el("div", {}, [el("dt", { text: q[1] }), el("dd", { text: q[2][rv[q[0]]] || "—" })])); });
+      li.appendChild(dl);
+    } else {
+      li.appendChild(el("p", { class: "d-small", text: (rv.again === "yes" ? "Would ride it again" : "Wouldn't ride it again") + (rv.pace ? " · pace " + rv.pace : "") }));
+    }
+    li.appendChild(rv.words ? el("p", { class: "d-rv-words", text: "“" + rv.words + "”" }) : el("p", { class: "d-small", text: "No line, just the answers." }));
+    li.appendChild(el("p", { class: "d-small", text: (rv.v === 2 ? "Anonymous" : "Named on the old form: " + (rv.name || "") + (rv.from ? ", " + rv.from : "")) + " · came in " + day(it.at) }));
+    (it.flags || []).forEach(function (f) { li.appendChild(el("p", { class: "d-rv-flag", text: f })); });
+    if (it.state === "ok") { li.appendChild(el("p", { class: "d-rv-state", text: "Posted. It goes up within the hour." })); return li; }
+    var slugIn = null;
+    if (!rv.slug) {
+      slugIn = el("input", { class: "d-field", id: "rvs-" + it.id, type: "url", inputmode: "url", placeholder: "Paste the " + (kind === "event" ? "race's" : "ride's") + " page address" });
+      li.appendChild(el("div", { class: "d-acts" }, [el("label", { class: "d-lab", for: "rvs-" + it.id, text: "Which " + (kind === "event" ? "race or event" : "ride") + " is it? Its page address" }), slugIn]));
+    }
+    var post = el("button", { type: "button", class: "d-btn d-btn--ink", text: "Post it" });
+    var drop = el("button", { type: "button", class: "d-btn", text: "Drop it" });
+    var armed = null;
+    post.addEventListener("click", function () {
+      if (slugIn && !slugIn.value.trim()) { tell("Paste the page address first.", true); slugIn.focus(); return; }
+      post.disabled = drop.disabled = true;
+      api({ op: "review-post", id: it.id, slug: slugIn ? slugIn.value : undefined }).then(function (j) {
+        if (!j.ok) { post.disabled = drop.disabled = false; tell(j.error === "slug" ? "That address isn't a ride or race page." : "That didn't post. Try again.", true); return; }
+        S.reviews = Math.max(0, S.reviews - 1);
+        tell(j.state === "posted" ? "Posted. It's on the page once the site finishes deploying." : "Posted. It goes up within the hour.");
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: j.state === "posted" ? "Posted." : "Posted. Goes up within the hour." })]));
+      }).catch(function () { post.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
+    });
+    drop.addEventListener("click", function () {
+      if (!armed) { drop.textContent = "Tap again to drop"; armed = setTimeout(function () { drop.textContent = "Drop it"; armed = null; }, 4000); return; }
+      clearTimeout(armed); armed = null;
+      post.disabled = drop.disabled = true;
+      api({ op: "review-drop", id: it.id }).then(function (j) {
+        if (!j.ok) { post.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("That didn't drop. Try again.", true); return; }
+        S.reviews = Math.max(0, S.reviews - 1);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: "Dropped. It won't go up." })]));
+      }).catch(function () { post.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("Couldn't reach the site. Try again.", true); });
+    });
+    li.appendChild(el("div", { class: "d-two d-rv-go" }, [post, drop]));
+    return li;
+  }
+  function reviews(box) {
+    box.appendChild(el("h2", { class: "d-group", text: "Rider reviews" }));
+    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "Only you see these. Nothing a rider sends shows anywhere until you post it." }));
+    Promise.all([api({ op: "reviews-list" }), picks()]).then(function (r) {
+      var j = r[0], names = r[1];
+      if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); return; }
+      S.reviews = j.items.filter(function (it) { return it.state !== "ok"; }).length;
+      if (!j.items.length) { box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." })); return; }
+      var ul = el("ul", { class: "d-rows d-rv-list" });
+      j.items.forEach(function (it) { ul.appendChild(reviewCard(it, names)); });
+      box.appendChild(ul);
+    }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); });
+  }
+
   function approval() {
-    var a = el("div"), b = el("div"); view.appendChild(a); view.appendChild(b);
+    var r = el("div"), a = el("div"), b = el("div"); view.appendChild(r); view.appendChild(a); view.appendChild(b);
+    reviews(r);
     a.appendChild(el("h2", { class: "d-group", text: "Things Claude made" }));
     loadItems(true).then(function (items) {
       var list = items.filter(function (it) { return it.ask && it.ok === null; });

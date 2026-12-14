@@ -9,10 +9,12 @@
   # Oct 21, 2026: the event pages and the 2027 calendar rebuild on deploy too (2.5 s), so an event whose date
   # has passed loses its "upcoming" Event markup the next day (El Tour, Nov 21) instead of waiting for a
   # hand rebuild. They read rides' live.json, so they run after the rides build.
+  # Dec 13, 2026: the review page runs last (scripts/build-review.js): its ride list is rides' live.json and the
+  # calendar, and its "From riders" list is data/ride-reviews.json, so a review posted this morning shows on deploy.
   # Nov 18, 2026: the opinion series runs first (scripts/build-opinion.js), so a piece marked ready goes live on its
   # publish date at the next morning's deploy, and the feed the rides build writes last already has it. A piece that
   # fails its checks is held back and logged; it never fails the deploy.
-  command = "npm install && node scripts/build-opinion.js && node tools/build-rides.js && node scripts/build-events.js && node scripts/build-calendar.js"
+  command = "npm install && node scripts/build-opinion.js && node tools/build-rides.js && node scripts/build-events.js && node scripts/build-calendar.js && node scripts/build-review.js"
 
 [dev]
   publish = "cfc-site"
@@ -277,6 +279,13 @@
 [[redirects]]
   from = "/api/dash"
   to = "/.netlify/functions/dash"
+  status = 200
+
+# Dec 13, 2026: a ride review sent from /review/ or the check-in (netlify/functions/review-in.js). It goes into the
+# private queue Robert reads on /dashboard/ (Cadence's Ruling 010-A), never into a Netlify form or a public issue.
+[[redirects]]
+  from = "/api/review"
+  to = "/.netlify/functions/review-in"
   status = 200
 
 # —— Live since 2026-09-18 ——
