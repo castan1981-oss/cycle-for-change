@@ -17,8 +17,9 @@ const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const PH = require("./photos.js");
 const T = JSON.parse(fs.readFileSync(path.join(ROOT, "design/tokens.json"), "utf8"));
+const G = require("./graphics.js");
 
-const V = 1;
+const V = 2;   // 2: the Directive 011 workbench (Dec 13, 2026)
 const OUT = path.join(ROOT, "cfc-site/try/components/index.html");
 const read = (rel) => fs.readFileSync(path.join(ROOT, "cfc-site", rel), "utf8");
 
@@ -141,14 +142,155 @@ const sections = [
       films are not on this page. Screenshots at 390, 768 and 1440 are in the Creative Director package.</p>`],
 ];
 
+
+// ── The Directive 011 workbench ─────────────────────────────────────────────────────────────────────────────────────
+// Cadence's preliminary ruling (Dec 13, 2026): "Return a single staging component workbench for creative review rather
+// than separate competing design directions." Five slots, in the ruling's order, each shown EMPTY at the three master
+// widths with the verified facts a drawing would be handed. No composition is proposed here: a slot fills only when a
+// renderer built from an approved master is added to scripts/graphics.js.
+const ALL = JSON.parse(fs.readFileSync(path.join(ROOT, "cfc-site/rides/rides.json"), "utf8"));
+const LISTED = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "cfc-site/rides/live.json"), "utf8")).map((r) => r.slug));
+const RIDES = ALL.filter((r) => LISTED.has(r.slug));
+const n = (x) => x.toLocaleString("en-US");
+
+// The slot's real width on its page at each master width, measured on staging (the Downtempo ride page's fact column
+// and the Arizona hub's heading column, Dec 13, 2026). Height is the master's to set.
+const SLOT_W = { ride: { 390: 357, 768: 704, 1440: 718 }, hub: { 390: 357, 768: 704, 1440: 1248 } };
+const NEEDS = { R1: ["name", "kinds", "week", "start", "place.start", "pace"], R3: ["week", "start"], R4: ["pace", "drop"], R2: ["name", "kinds", "week", "start"] };
+const FIELD = { name: "Name", kinds: "Kind of ride", week: "Days of the week", start: "Start time", "place.start": "Start place by name", pace: "Pace, host's words", drop: "Drop policy" };
+
+// One real ride per case a master has to answer. First match wins, Arizona first, so the page is steady between builds.
+const pool = RIDES.slice().sort((a, b) => (b.state === "AZ") - (a.state === "AZ") || a.slug.localeCompare(b.slug));
+const bySlug = (slug) => RIDES.find((r) => r.slug === slug);
+const first = (fn) => pool.find(fn);
+const CASES = [
+  ["The reference page: every field known", bySlug("phoenix-az-downtempo-ride") || first((r) => r.pace && r.drop_policy !== "unknown" && r.start_hhmm)],
+  ["Pace in words, no number", first((r) => r.pace && !/\d/.test(r.pace) && r.frequency === "weekly" && r.days && r.days.length === 1)],
+  ["Three or more days a week", first((r) => r.frequency === "weekly" && r.days && r.days.length >= 3 && r.start_hhmm)],
+  ["A week-of-the-month rule", first((r) => r.monthly_rule && r.monthly_rule.length)],
+  ["Every other week", first((r) => r.frequency === "biweekly")],
+  ["Posted date by date", first((r) => r.frequency === "irregular")],
+  ["The start time changes through the year", first((r) => r.start_times && r.start_times.length)],
+  ["No start time on record", first((r) => !r.start_hhmm && r.days && r.days.length)],
+  ["No pace and no drop policy on record", first((r) => !r.pace && r.drop_policy === "unknown")],
+  ["On a seasonal break", first((r) => r.status === "seasonal-break")],
+].filter(([, r]) => r).map(([label, r]) => ({ label, facts: G.rideFacts(r, today) }));
+
+const none = '<span class="cx-none">not on record</span>';
+const DAY_NAME = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" };
+const SHOW = {
+  name: (f) => esc(f.name),
+  kinds: (f) => (f.kinds ? esc(f.kinds.join(", ")) : none),
+  place: (f) => esc([f.place.start, f.place.neighborhood, f.place.city, f.place.region].filter(Boolean).join(" · ")) + (f.place.start ? "" : ` <span class="cx-none">(no start place by name)</span>`),
+  week: (f) => (f.week ? esc(G.DAYS.filter((d, i) => f.week[i]).map((d) => DAY_NAME[d]).join(" ")) : none),
+  frequency: (f) => esc(f.frequency || "") || none,
+  monthly: (f) => (f.monthly ? esc(f.monthly.map((m) => `${m.ord} ${DAY_NAME[m.day]}`).join(", ")) : "none"),
+  start: (f) => (f.start ? esc(f.start.text) : none),
+  starts: (f) => (f.starts ? esc(f.starts.map((x) => `${G.hhmmText(x.hhmm)} from ${x.from}`).join("; ")) : "none"),
+  pace: (f) => (f.pace ? `${esc(f.pace.words)}<span class="cx-small">${esc([f.pace.text, f.pace.bands && f.pace.bands.join(" / "), f.pace.speed ? `${f.pace.speed.lo}–${f.pace.speed.hi} ${f.pace.speed.unit}` : "no posted speed"].filter(Boolean).join(" · "))}</span>` : none),
+  drop: (f) => (f.drop ? esc(f.drop) : none),
+};
+const HEAD = { name: "Name", kinds: "Kind", place: "Place", week: "Days", frequency: "How often", monthly: "Month rule", start: "Start", starts: "Start changes", pace: "Pace", drop: "Drop policy" };
+
+function frames(id) {
+  const slot = G.SLOTS[id];
+  if (slot.card) {
+    return `<div class="cx-frames"><div class="cx-slot cx-slot--card" style="aspect-ratio:${slot.card.width}/${slot.card.height}">
+      <span><b>${id}</b> · ${slot.card.width} × ${slot.card.height} · awaiting master</span></div></div>
+    <div class="cx-grid2"><figure class="cx-tile"><img src="/og-cfc-2.png" alt="The card every page sends today: the mark on its ground." width="${slot.card.width}" height="${slot.card.height}" loading="lazy" style="width:100%;height:auto"><figcaption>What every page sends today</figcaption></figure></div>`;
+  }
+  const w = SLOT_W[slot.template];
+  return `<div class="cx-frames" tabindex="0" role="group" aria-label="${id}: the empty slot at the three master widths. Scrolls sideways.">${G.WIDTHS.map((vw) => `
+      <div class="cx-slot" style="width:${w[vw]}px"><span><b>${id}</b> at ${vw} · ${w[vw]} wide · height from the master · awaiting master</span></div>`).join("")}
+    </div>`;
+}
+
+function factsTable(id) {
+  const cols = G.SLOTS[id].reads;
+  return `<div class="cx-scroll" tabindex="0" role="group" aria-label="${id}: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th>${cols.map((c) => `<th scope="col">${esc(HEAD[c])}</th>`).join("")}</tr></thead>
+    <tbody>${CASES.map(({ label, facts }) => `<tr><th scope="row">${esc(label)}<span class="cx-small">${esc(facts.name)}</span></th>${cols.map((c) => `<td>${SHOW[c](facts)}</td>`).join("")}</tr>`).join("\n")}</tbody>
+  </table></div>`;
+}
+
+function reach(id) {
+  const c = G.coverage(RIDES, NEEDS[id]);
+  return `<ul class="cx-reach"><li><b>${n(c.every)}</b> of ${n(c.total)} listed rides have every field</li>${NEEDS[id].map((k) => `<li>${esc(FIELD[k])}: ${n(c.by[k])}</li>`).join("")}</ul>`;
+}
+
+// Hubs: four real ones of different sizes, from the listed rides.
+const states = {};
+for (const r of RIDES) if (r.country === "US" && r.state) (states[r.state] = states[r.state] || []).push(r);
+const small = Object.entries(states).sort((a, b) => a[1].length - b[1].length || a[0].localeCompare(b[0]))[0];
+const world = RIDES.filter((r) => r.country !== "US");
+const worldTop = Object.entries(world.reduce((m, r) => ((m[r.country] = m[r.country] || []).push(r), m), {})).sort((a, b) => b[1].length - a[1].length)[0];
+const HUBS = [
+  ["A big state", G.hubFacts({ name: "Arizona", region: "AZ", country: "US" }, states.AZ || [])],
+  small && ["The smallest state page", G.hubFacts({ name: small[1][0].region || small[0], region: small[0], country: "US" }, small[1])],
+  worldTop && ["A country page", G.hubFacts({ name: worldTop[1][0].region && worldTop[1].every((r) => r.region === worldTop[1][0].region) ? worldTop[1][0].region : worldTop[0], country: worldTop[0] }, worldTop[1])],
+  ["A kind-of-ride page", G.hubFacts({ name: "Gravel group rides" }, RIDES.filter((r) => (r.discipline || []).includes("gravel")))],
+].filter(Boolean);
+const hubTable = () => `<div class="cx-scroll" tabindex="0" role="group" aria-label="H1: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Place</th><th scope="col">Rides</th><th scope="col">Kinds</th><th scope="col">Rides by day, Mon to Sun</th></tr></thead>
+    <tbody>${HUBS.map(([label, f]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(f.place.name)}</td><td>${n(f.count)}</td><td>${f.kinds ? esc(f.kinds.map((k) => `${k.kind} ${k.n}`).join(", ")) : none}</td><td>${f.week ? esc(f.week.join(" · ")) : none}</td></tr>`).join("\n")}</tbody>
+  </table></div>`;
+
+const BENCH_NOTE = {
+  R1: "Sits at the top of the ride page, with the name. The page keeps its text rows whatever is drawn: a graphic never holds the only copy of a fact.",
+  R3: "A ride with a week-of-the-month rule, an every-other-week ride and a ride posted date by date each need their own answer in the master: seven days alone would say “every week”.",
+  R4: "Pace is the host's words on 87% of rides, and a posted speed on fewer. Drop policy is known on a little over half. The master needs a state for words only, and one for nothing on record.",
+  R2: "A file, not inline. How the cards get made (only when a ride's facts change, or on request with a long cache) is a build decision I bring once the card design exists; 1,400 cards are not rendered on every deploy.",
+  H1: "The heading of a hub page and its card. 913 pages: city, state, country and kind-of-ride hubs. A hub with one ride and a hub with a hundred use the same slot.",
+};
+const bench = G.ORDER.map((id) => {
+  const slot = G.SLOTS[id];
+  const tier = slot.tier.map((t) => ["0, a still drawing", "1, moves once then stays still"][t]).join(" or ");
+  return [`d011-${id.toLowerCase()}`, `${id} · ${slot.name}`, `
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>${esc(slot.now)}</dd></div>
+      <div><dt>Motion tier</dt><dd>${esc(tier)}</dd></div>
+      <div><dt>Size limit</dt><dd>${slot.inline ? `${n(slot.budget)} bytes inline, its share of the ride page's 15 KB` : `A ${slot.card.width} × ${slot.card.height} file; nothing added to the page`}</dd></div>
+    </dl>
+    ${frames(id)}
+    <h3 class="cx-h3">${id === "H1" ? "Hub pages it can fill" : "Rides it can fill today"}</h3>
+    ${id === "H1" ? `<ul class="cx-reach"><li><b>913</b> hub pages: 862 city, country and kind hubs and 51 states</li><li>Every hub has a place and a ride count</li></ul>` : reach(id)}
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    ${id === "H1" ? hubTable() : factsTable(id)}
+    ${NOTE(BENCH_NOTE[id])}`];
+});
+const benchIntro = `<section class="cx-sec cx-bench" id="d011" aria-labelledby="d011-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-h">Directive 011 workbench</h2>
+    <p>Five slots, in the order of the preliminary ruling: R1, R3, R4, R2, H1. Each is shown empty at its real width on
+      the page, with the verified facts a drawing would be handed for ${CASES.length} real rides. No composition is proposed.
+      A slot fills when a renderer built from an approved master is added to <code>scripts/graphics.js</code>; until then
+      every page keeps the text it has.</p>
+    <nav class="cx-jump" aria-label="The five slots">${bench.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join("")}</nav>
+    <h3 class="cx-h3">Rules every drawing has to pass</h3>
+    <ul class="cx-rules">
+      <li>Colors are the approved tokens or the ink it sits in. No new color, no value written by hand.</li>
+      <li>Type is the page's Overpass. No font named in a drawing, no texture, no filter, no grain.</li>
+      <li>Named for screen readers, or hidden from them when the same facts are in the text beside it.</li>
+      <li>A width, a height and a viewBox, so nothing shifts as the page loads.</li>
+      <li>Tier 0 first. Tier 1 moves once in CSS and stops; reduced motion shows the finished state. No script, no loop.</li>
+      <li>No request of its own. R1, R3 and R4 together stay inside 15 KB of a ride page.</li>
+    </ul>
+    ${NOTE("These are checked by <code>lint()</code> in scripts/graphics.js on every drawing before it reaches a page; the build stops on a failure. Tests: tools/test/graphics.test.js.")}
+  </div></section>
+${bench.map(([id, h, inner]) => `  <section class="cx-sec cx-bench" id="${id}" aria-labelledby="${id}-h"><div class="wrap">
+    <h2 class="cx-h2" id="${id}-h">${esc(h)}</h2>
+    ${inner}
+  </div></section>`).join("\n")}`;
+
 const body = `<main id="main" class="cx">
   <div class="wrap">
     <p class="cx-small">Reference only · noindex · built ${today}</p>
     <h1 class="cx-h1">Components</h1>
-    <p class="lede">What the site's parts look like today. A reference for the Creative Director, not a proposal. Nothing
-      here is new: the samples are cut from live pages.</p>
-    <nav class="cx-jump" aria-label="On this page">${sections.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join("")}</nav>
+    <p class="lede">The Directive 011 workbench, then what the site's parts look like today. A reference for the
+      Creative Director, not a proposal. Nothing here is a new design.</p>
+    <nav class="cx-jump" aria-label="On this page"><a href="#d011">Directive 011 workbench</a>${sections.map(([id, h]) => `<a href="#${id}">${esc(h)}</a>`).join("")}</nav>
   </div>
+${benchIntro}
 ${sections.map(([id, h, inner]) => `  <section class="cx-sec" id="${id}" aria-labelledby="${id}-h"><div class="wrap">
     <h2 class="cx-h2" id="${id}-h">${esc(h)}</h2>
     ${inner}
@@ -186,6 +328,24 @@ const css = `
 .cx-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s3);border:1px solid var(--line);margin-bottom:var(--s2)}
 .cx-row.cx-dark{border-color:var(--asphalt)}
 .cx-wrap{gap:var(--s1)}
+.cx-h3{font-size:var(--fs-h4);font-weight:800;margin:var(--s4) 0 var(--s2)}
+.cx-bench{background:var(--paper)}
+.cx-spec{margin:0 0 var(--s3);display:grid;gap:var(--s1)}
+.cx-spec div{display:grid;gap:2px;padding:var(--s1) 0;border-top:1px solid var(--line)}
+@media (min-width:760px){.cx-spec div{grid-template-columns:200px 1fr;gap:var(--s2)}}
+.cx-spec dt{font-size:13px;font-weight:700;color:var(--mute)}
+.cx-spec dd{margin:0}
+.cx-frames,.cx-scroll{overflow-x:auto;display:flex;gap:var(--s2);align-items:flex-start;padding-bottom:var(--s1)}
+.cx-slot{flex:none;min-height:120px;border:1px dashed var(--line-s);background:var(--bone);display:flex;align-items:center;justify-content:center;padding:var(--s2);font-size:13px;font-weight:700;color:var(--mute);text-align:center}
+.cx-slot--card{flex:1 1 auto;width:100%;max-width:600px;min-height:0}
+.cx-reach,.cx-rules{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.cx-reach{list-style:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.cx-reach li:first-child{grid-column:1/-1}
+.cx-table{border-collapse:collapse;min-width:720px;width:100%;font-size:var(--fs-small)}
+.cx-table th,.cx-table td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.cx-table thead th{font-size:13px;font-weight:700;color:var(--mute);border-top:0}
+.cx-table tbody th{font-weight:700;min-width:180px}
+.cx-none{color:var(--creosote-ink);font-weight:700}
 `;
 
 const page = `<!doctype html>
@@ -211,4 +371,4 @@ ${C.CHROME_JS}
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, page);
-console.log(`build-components: wrote ${path.relative(ROOT, OUT)} (v${V}, ${sections.length} sections)`);
+console.log(`build-components: wrote ${path.relative(ROOT, OUT)} (v${V}, ${bench.length} workbench slots, ${sections.length} reference sections)`);

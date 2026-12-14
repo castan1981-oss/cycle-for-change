@@ -58,6 +58,24 @@
 .cx-row{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;padding:var(--s3);border:1px solid var(--line);margin-bottom:var(--s2)}
 .cx-row.cx-dark{border-color:var(--asphalt)}
 .cx-wrap{gap:var(--s1)}
+.cx-h3{font-size:var(--fs-h4);font-weight:800;margin:var(--s4) 0 var(--s2)}
+.cx-bench{background:var(--paper)}
+.cx-spec{margin:0 0 var(--s3);display:grid;gap:var(--s1)}
+.cx-spec div{display:grid;gap:2px;padding:var(--s1) 0;border-top:1px solid var(--line)}
+@media (min-width:760px){.cx-spec div{grid-template-columns:200px 1fr;gap:var(--s2)}}
+.cx-spec dt{font-size:13px;font-weight:700;color:var(--mute)}
+.cx-spec dd{margin:0}
+.cx-frames,.cx-scroll{overflow-x:auto;display:flex;gap:var(--s2);align-items:flex-start;padding-bottom:var(--s1)}
+.cx-slot{flex:none;min-height:120px;border:1px dashed var(--line-s);background:var(--bone);display:flex;align-items:center;justify-content:center;padding:var(--s2);font-size:13px;font-weight:700;color:var(--mute);text-align:center}
+.cx-slot--card{flex:1 1 auto;width:100%;max-width:600px;min-height:0}
+.cx-reach,.cx-rules{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.cx-reach{list-style:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.cx-reach li:first-child{grid-column:1/-1}
+.cx-table{border-collapse:collapse;min-width:720px;width:100%;font-size:var(--fs-small)}
+.cx-table th,.cx-table td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.cx-table thead th{font-size:13px;font-weight:700;color:var(--mute);border-top:0}
+.cx-table tbody th{font-weight:700;min-width:180px}
+.cx-none{color:var(--creosote-ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -106,10 +124,178 @@
   <div class="wrap">
     <p class="cx-small">Reference only · noindex · built 2026-12-14</p>
     <h1 class="cx-h1">Components</h1>
-    <p class="lede">What the site's parts look like today. A reference for the Creative Director, not a proposal. Nothing
-      here is new: the samples are cut from live pages.</p>
-    <nav class="cx-jump" aria-label="On this page"><a href="#mark">The mark</a><a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons and links</a><a href="#picks">Picks</a><a href="#crumbs">Crumbs</a><a href="#doors">Doors</a><a href="#tiles">Tiles</a><a href="#rows">Rows</a><a href="#facts">Fact grid</a><a href="#fold">Fold</a><a href="#field">Field</a><a href="#photo">Photo</a><a href="#ending">The ending</a><a href="#homepage-b">Homepage B</a></nav>
+    <p class="lede">The Directive 011 workbench, then what the site's parts look like today. A reference for the
+      Creative Director, not a proposal. Nothing here is a new design.</p>
+    <nav class="cx-jump" aria-label="On this page"><a href="#d011">Directive 011 workbench</a><a href="#mark">The mark</a><a href="#color">Color</a><a href="#type">Type</a><a href="#buttons">Buttons and links</a><a href="#picks">Picks</a><a href="#crumbs">Crumbs</a><a href="#doors">Doors</a><a href="#tiles">Tiles</a><a href="#rows">Rows</a><a href="#facts">Fact grid</a><a href="#fold">Fold</a><a href="#field">Field</a><a href="#photo">Photo</a><a href="#ending">The ending</a><a href="#homepage-b">Homepage B</a></nav>
   </div>
+<section class="cx-sec cx-bench" id="d011" aria-labelledby="d011-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-h">Directive 011 workbench</h2>
+    <p>Five slots, in the order of the preliminary ruling: R1, R3, R4, R2, H1. Each is shown empty at its real width on
+      the page, with the verified facts a drawing would be handed for 10 real rides. No composition is proposed.
+      A slot fills when a renderer built from an approved master is added to <code>scripts/graphics.js</code>; until then
+      every page keeps the text it has.</p>
+    <nav class="cx-jump" aria-label="The five slots"><a href="#d011-r1">R1 · Page identity at the top</a><a href="#d011-r3">R3 · Week rhythm</a><a href="#d011-r4">R4 · Pace and drop policy</a><a href="#d011-r2">R2 · Ride share card</a><a href="#d011-h1">H1 · Hub identity and share card</a></nav>
+    <h3 class="cx-h3">Rules every drawing has to pass</h3>
+    <ul class="cx-rules">
+      <li>Colors are the approved tokens or the ink it sits in. No new color, no value written by hand.</li>
+      <li>Type is the page's Overpass. No font named in a drawing, no texture, no filter, no grain.</li>
+      <li>Named for screen readers, or hidden from them when the same facts are in the text beside it.</li>
+      <li>A width, a height and a viewBox, so nothing shifts as the page loads.</li>
+      <li>Tier 0 first. Tier 1 moves once in CSS and stops; reduced motion shows the finished state. No script, no loop.</li>
+      <li>No request of its own. R1, R3 and R4 together stay inside 15 KB of a ride page.</li>
+    </ul>
+    <p class="cx-note">These are checked by <code>lint()</code> in scripts/graphics.js on every drawing before it reaches a page; the build stops on a failure. Tests: tools/test/graphics.test.js.</p>
+  </div></section>
+  <section class="cx-sec cx-bench" id="d011-r1" aria-labelledby="d011-r1-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-r1-h">R1 · Page identity at the top</h2>
+    
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>The name and three fact rows. No picture on 1,429 of 1,431 ride pages.</dd></div>
+      <div><dt>Motion tier</dt><dd>0, a still drawing or 1, moves once then stays still</dd></div>
+      <div><dt>Size limit</dt><dd>7,000 bytes inline, its share of the ride page's 15 KB</dd></div>
+    </dl>
+    <div class="cx-frames" tabindex="0" role="group" aria-label="R1: the empty slot at the three master widths. Scrolls sideways.">
+      <div class="cx-slot" style="width:357px"><span><b>R1</b> at 390 · 357 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:704px"><span><b>R1</b> at 768 · 704 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:718px"><span><b>R1</b> at 1440 · 718 wide · height from the master · awaiting master</span></div>
+    </div>
+    <h3 class="cx-h3">Rides it can fill today</h3>
+    <ul class="cx-reach"><li><b>1,154</b> of 1,427 listed rides have every field</li><li>Name: 1,427</li><li>Kind of ride: 1,427</li><li>Days of the week: 1,416</li><li>Start time: 1,370</li><li>Start place by name: 1,352</li><li>Pace, host's words: 1,247</li></ul>
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    <div class="cx-scroll" tabindex="0" role="group" aria-label="R1: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Place</th><th scope="col">Days</th><th scope="col">Start</th><th scope="col">Pace</th></tr></thead>
+    <tbody><tr><th scope="row">The reference page: every field known<span class="cx-small">Phoenix Downtempo Ride</span></th><td>Phoenix Downtempo Ride</td><td>social</td><td>Civic Space Park · Downtown · Phoenix · AZ</td><td>Mon</td><td>8:00 pm</td><td>slow, around 8 mph<span class="cx-small">8 mph · easy · 8–8 mph</span></td></tr>
+<tr><th scope="row">Pace in words, no number<span class="cx-small">DFMBA Saturday Group Rides</span></th><td>DFMBA Saturday Group Rides</td><td>mtb</td><td>Rotating trailheads on the local trail network; see DFMBA's Facebook page · Cave Creek · AZ</td><td>Sat</td><td>6:30 am</td><td>Rides for all skill levels (the association's words).<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">Three or more days a week<span class="cx-small">Civano Cycling Club Morning Rides</span></th><td>Civano Cycling Club Morning Rides</td><td>road</td><td>Civano/Drexel traffic circle (the club's usual meeting place) · Civano · Tucson · AZ</td><td>Tue Thu Sun</td><td>7:00 am</td><td>Not stated. Each ride's route and distance are posted the evening before; the Oct 18 ride was about 21 miles with longer and shorter options.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">A week-of-the-month rule<span class="cx-small">Shift into the Weekend MTB Ride</span></th><td>Shift into the Weekend MTB Ride</td><td>mtb, gravel</td><td>San Tan Mountain Regional Park · San Tan Mountain Regional Park · Queen Creek · AZ</td><td>Sat</td><td>7:00 am</td><td>Solid pace with regroups; gravel crunch and dirt flow<span class="cx-small">Steady pace · steady · no posted speed</span></td></tr>
+<tr><th scope="row">Every other week<span class="cx-small">Bear Claw Ride</span></th><td>Bear Claw Ride</td><td>social</td><td>Rio Vista Community Park · Peoria · AZ</td><td>Sun</td><td>7:30 am</td><td>Average 10 to 13 mph. The host calls it a strictly social ride and very casual.<span class="cx-small">10–13 mph avg · easy · no posted speed</span></td></tr>
+<tr><th scope="row">Posted date by date<span class="cx-small">MMC Ladies Mountain Bike Ride</span></th><td>MMC Ladies Mountain Bike Ride</td><td>mtb</td><td>Four Peaks lot, McDowell Mountain Regional Park · Fountain Hills · AZ</td><td>Sat</td><td>7:30 am</td><td>Not stated.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">The start time changes through the year<span class="cx-small">Mike's Sunday Ride</span></th><td>Mike's Sunday Ride</td><td>road</td><td>Desert Breeze Park, north parking lot · Chandler · AZ</td><td>Sun</td><td>8:30 am</td><td>Paceline riding at about 18–20 mph<span class="cx-small">18–20 mph · fast · 18–20 mph</span></td></tr>
+<tr><th scope="row">No start time on record<span class="cx-small">Sunday Recovery Ride</span></th><td>Sunday Recovery Ride</td><td>road</td><td>Red Robin, Goodyear (all of the club's rides start here) · Goodyear · AZ</td><td>Sun</td><td><span class="cx-none">not on record</span></td><td>Recovery pace on a set 35-mile loop. Some riders push the second half and the group lets them go.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">No pace and no drop policy on record<span class="cx-small">Mormon Lake Lodge Out-and-Back</span></th><td>Mormon Lake Lodge Out-and-Back</td><td>road</td><td>Lake Mary Rd &amp; Forest Service Road 132 (Mormon Lake Lodge) · Mormon Lake (south of Flagstaff) · Flagstaff · AZ</td><td>Thu</td><td>10:00 am</td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">On a seasonal break<span class="cx-small">B.E.S.T. Beginner to Expert Saturday Training</span></th><td>B.E.S.T. Beginner to Expert Saturday Training</td><td>road</td><td>Global Bikes &amp; E-Bikes, North Chandler · North Chandler · Chandler · AZ</td><td>Sat</td><td>7:30 am</td><td>Beginner pace; distance builds from 10-15 miles in week one to 30 by the end<span class="cx-small">Easy pace · easy · no posted speed</span></td></tr></tbody>
+  </table></div>
+    <p class="cx-note">Sits at the top of the ride page, with the name. The page keeps its text rows whatever is drawn: a graphic never holds the only copy of a fact.</p>
+  </div></section>
+  <section class="cx-sec cx-bench" id="d011-r3" aria-labelledby="d011-r3-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-r3-h">R3 · Week rhythm</h2>
+    
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>Text: “Every Monday, 8:00 pm”.</dd></div>
+      <div><dt>Motion tier</dt><dd>0, a still drawing or 1, moves once then stays still</dd></div>
+      <div><dt>Size limit</dt><dd>4,000 bytes inline, its share of the ride page's 15 KB</dd></div>
+    </dl>
+    <div class="cx-frames" tabindex="0" role="group" aria-label="R3: the empty slot at the three master widths. Scrolls sideways.">
+      <div class="cx-slot" style="width:357px"><span><b>R3</b> at 390 · 357 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:704px"><span><b>R3</b> at 768 · 704 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:718px"><span><b>R3</b> at 1440 · 718 wide · height from the master · awaiting master</span></div>
+    </div>
+    <h3 class="cx-h3">Rides it can fill today</h3>
+    <ul class="cx-reach"><li><b>1,366</b> of 1,427 listed rides have every field</li><li>Days of the week: 1,416</li><li>Start time: 1,370</li></ul>
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    <div class="cx-scroll" tabindex="0" role="group" aria-label="R3: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Days</th><th scope="col">How often</th><th scope="col">Month rule</th><th scope="col">Start</th><th scope="col">Start changes</th></tr></thead>
+    <tbody><tr><th scope="row">The reference page: every field known<span class="cx-small">Phoenix Downtempo Ride</span></th><td>Mon</td><td>weekly</td><td>none</td><td>8:00 pm</td><td>none</td></tr>
+<tr><th scope="row">Pace in words, no number<span class="cx-small">DFMBA Saturday Group Rides</span></th><td>Sat</td><td>weekly</td><td>none</td><td>6:30 am</td><td>none</td></tr>
+<tr><th scope="row">Three or more days a week<span class="cx-small">Civano Cycling Club Morning Rides</span></th><td>Tue Thu Sun</td><td>weekly</td><td>none</td><td>7:00 am</td><td>none</td></tr>
+<tr><th scope="row">A week-of-the-month rule<span class="cx-small">Shift into the Weekend MTB Ride</span></th><td>Sat</td><td>monthly</td><td>3 Sat</td><td>7:00 am</td><td>6:00 am from 2026-09-19; 7:00 am from 2026-10-17; 8:00 am from 2026-12-19</td></tr>
+<tr><th scope="row">Every other week<span class="cx-small">Bear Claw Ride</span></th><td>Sun</td><td>biweekly</td><td>none</td><td>7:30 am</td><td>none</td></tr>
+<tr><th scope="row">Posted date by date<span class="cx-small">MMC Ladies Mountain Bike Ride</span></th><td>Sat</td><td>irregular</td><td>none</td><td>7:30 am</td><td>none</td></tr>
+<tr><th scope="row">The start time changes through the year<span class="cx-small">Mike's Sunday Ride</span></th><td>Sun</td><td>weekly</td><td>none</td><td>8:30 am</td><td>8:00 am from 2026-11-01; 8:30 am from 2026-12-01; 8:00 am from 2027-02-01; 7:30 am from 2027-03-01; 7:00 am from 2027-04-01</td></tr>
+<tr><th scope="row">No start time on record<span class="cx-small">Sunday Recovery Ride</span></th><td>Sun</td><td>weekly</td><td>none</td><td><span class="cx-none">not on record</span></td><td>none</td></tr>
+<tr><th scope="row">No pace and no drop policy on record<span class="cx-small">Mormon Lake Lodge Out-and-Back</span></th><td>Thu</td><td>weekly</td><td>none</td><td>10:00 am</td><td>none</td></tr>
+<tr><th scope="row">On a seasonal break<span class="cx-small">B.E.S.T. Beginner to Expert Saturday Training</span></th><td>Sat</td><td>weekly</td><td>none</td><td>7:30 am</td><td>none</td></tr></tbody>
+  </table></div>
+    <p class="cx-note">A ride with a week-of-the-month rule, an every-other-week ride and a ride posted date by date each need their own answer in the master: seven days alone would say “every week”.</p>
+  </div></section>
+  <section class="cx-sec cx-bench" id="d011-r4" aria-labelledby="d011-r4-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-r4-h">R4 · Pace and drop policy</h2>
+    
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>Two text rows.</dd></div>
+      <div><dt>Motion tier</dt><dd>0, a still drawing or 1, moves once then stays still</dd></div>
+      <div><dt>Size limit</dt><dd>4,000 bytes inline, its share of the ride page's 15 KB</dd></div>
+    </dl>
+    <div class="cx-frames" tabindex="0" role="group" aria-label="R4: the empty slot at the three master widths. Scrolls sideways.">
+      <div class="cx-slot" style="width:357px"><span><b>R4</b> at 390 · 357 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:704px"><span><b>R4</b> at 768 · 704 wide · height from the master · awaiting master</span></div>
+      <div class="cx-slot" style="width:718px"><span><b>R4</b> at 1440 · 718 wide · height from the master · awaiting master</span></div>
+    </div>
+    <h3 class="cx-h3">Rides it can fill today</h3>
+    <ul class="cx-reach"><li><b>796</b> of 1,427 listed rides have every field</li><li>Pace, host's words: 1,247</li><li>Drop policy: 820</li></ul>
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    <div class="cx-scroll" tabindex="0" role="group" aria-label="R4: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Pace</th><th scope="col">Drop policy</th></tr></thead>
+    <tbody><tr><th scope="row">The reference page: every field known<span class="cx-small">Phoenix Downtempo Ride</span></th><td>slow, around 8 mph<span class="cx-small">8 mph · easy · 8–8 mph</span></td><td>no-drop</td></tr>
+<tr><th scope="row">Pace in words, no number<span class="cx-small">DFMBA Saturday Group Rides</span></th><td>Rides for all skill levels (the association's words).<span class="cx-small">steady · no posted speed</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">Three or more days a week<span class="cx-small">Civano Cycling Club Morning Rides</span></th><td>Not stated. Each ride's route and distance are posted the evening before; the Oct 18 ride was about 21 miles with longer and shorter options.<span class="cx-small">steady · no posted speed</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">A week-of-the-month rule<span class="cx-small">Shift into the Weekend MTB Ride</span></th><td>Solid pace with regroups; gravel crunch and dirt flow<span class="cx-small">Steady pace · steady · no posted speed</span></td><td>no-drop</td></tr>
+<tr><th scope="row">Every other week<span class="cx-small">Bear Claw Ride</span></th><td>Average 10 to 13 mph. The host calls it a strictly social ride and very casual.<span class="cx-small">10–13 mph avg · easy · no posted speed</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">Posted date by date<span class="cx-small">MMC Ladies Mountain Bike Ride</span></th><td>Not stated.<span class="cx-small">steady · no posted speed</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">The start time changes through the year<span class="cx-small">Mike's Sunday Ride</span></th><td>Paceline riding at about 18–20 mph<span class="cx-small">18–20 mph · fast · 18–20 mph</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">No start time on record<span class="cx-small">Sunday Recovery Ride</span></th><td>Recovery pace on a set 35-mile loop. Some riders push the second half and the group lets them go.<span class="cx-small">steady · no posted speed</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">No pace and no drop policy on record<span class="cx-small">Mormon Lake Lodge Out-and-Back</span></th><td><span class="cx-none">not on record</span></td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">On a seasonal break<span class="cx-small">B.E.S.T. Beginner to Expert Saturday Training</span></th><td>Beginner pace; distance builds from 10-15 miles in week one to 30 by the end<span class="cx-small">Easy pace · easy · no posted speed</span></td><td>no-drop</td></tr></tbody>
+  </table></div>
+    <p class="cx-note">Pace is the host's words on 87% of rides, and a posted speed on fewer. Drop policy is known on a little over half. The master needs a state for words only, and one for nothing on record.</p>
+  </div></section>
+  <section class="cx-sec cx-bench" id="d011-r2" aria-labelledby="d011-r2-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-r2-h">R2 · Ride share card</h2>
+    
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>One card for the whole site (og-cfc-2.png).</dd></div>
+      <div><dt>Motion tier</dt><dd>0, a still drawing</dd></div>
+      <div><dt>Size limit</dt><dd>A 1200 × 630 file; nothing added to the page</dd></div>
+    </dl>
+    <div class="cx-frames"><div class="cx-slot cx-slot--card" style="aspect-ratio:1200/630">
+      <span><b>R2</b> · 1200 × 630 · awaiting master</span></div></div>
+    <div class="cx-grid2"><figure class="cx-tile"><img src="/og-cfc-2.png" alt="The card every page sends today: the mark on its ground." width="1200" height="630" loading="lazy" style="width:100%;height:auto"><figcaption>What every page sends today</figcaption></figure></div>
+    <h3 class="cx-h3">Rides it can fill today</h3>
+    <ul class="cx-reach"><li><b>1,366</b> of 1,427 listed rides have every field</li><li>Name: 1,427</li><li>Kind of ride: 1,427</li><li>Days of the week: 1,416</li><li>Start time: 1,370</li></ul>
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    <div class="cx-scroll" tabindex="0" role="group" aria-label="R2: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Place</th><th scope="col">Days</th><th scope="col">Start</th><th scope="col">Pace</th></tr></thead>
+    <tbody><tr><th scope="row">The reference page: every field known<span class="cx-small">Phoenix Downtempo Ride</span></th><td>Phoenix Downtempo Ride</td><td>social</td><td>Civic Space Park · Downtown · Phoenix · AZ</td><td>Mon</td><td>8:00 pm</td><td>slow, around 8 mph<span class="cx-small">8 mph · easy · 8–8 mph</span></td></tr>
+<tr><th scope="row">Pace in words, no number<span class="cx-small">DFMBA Saturday Group Rides</span></th><td>DFMBA Saturday Group Rides</td><td>mtb</td><td>Rotating trailheads on the local trail network; see DFMBA's Facebook page · Cave Creek · AZ</td><td>Sat</td><td>6:30 am</td><td>Rides for all skill levels (the association's words).<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">Three or more days a week<span class="cx-small">Civano Cycling Club Morning Rides</span></th><td>Civano Cycling Club Morning Rides</td><td>road</td><td>Civano/Drexel traffic circle (the club's usual meeting place) · Civano · Tucson · AZ</td><td>Tue Thu Sun</td><td>7:00 am</td><td>Not stated. Each ride's route and distance are posted the evening before; the Oct 18 ride was about 21 miles with longer and shorter options.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">A week-of-the-month rule<span class="cx-small">Shift into the Weekend MTB Ride</span></th><td>Shift into the Weekend MTB Ride</td><td>mtb, gravel</td><td>San Tan Mountain Regional Park · San Tan Mountain Regional Park · Queen Creek · AZ</td><td>Sat</td><td>7:00 am</td><td>Solid pace with regroups; gravel crunch and dirt flow<span class="cx-small">Steady pace · steady · no posted speed</span></td></tr>
+<tr><th scope="row">Every other week<span class="cx-small">Bear Claw Ride</span></th><td>Bear Claw Ride</td><td>social</td><td>Rio Vista Community Park · Peoria · AZ</td><td>Sun</td><td>7:30 am</td><td>Average 10 to 13 mph. The host calls it a strictly social ride and very casual.<span class="cx-small">10–13 mph avg · easy · no posted speed</span></td></tr>
+<tr><th scope="row">Posted date by date<span class="cx-small">MMC Ladies Mountain Bike Ride</span></th><td>MMC Ladies Mountain Bike Ride</td><td>mtb</td><td>Four Peaks lot, McDowell Mountain Regional Park · Fountain Hills · AZ</td><td>Sat</td><td>7:30 am</td><td>Not stated.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">The start time changes through the year<span class="cx-small">Mike's Sunday Ride</span></th><td>Mike's Sunday Ride</td><td>road</td><td>Desert Breeze Park, north parking lot · Chandler · AZ</td><td>Sun</td><td>8:30 am</td><td>Paceline riding at about 18–20 mph<span class="cx-small">18–20 mph · fast · 18–20 mph</span></td></tr>
+<tr><th scope="row">No start time on record<span class="cx-small">Sunday Recovery Ride</span></th><td>Sunday Recovery Ride</td><td>road</td><td>Red Robin, Goodyear (all of the club's rides start here) · Goodyear · AZ</td><td>Sun</td><td><span class="cx-none">not on record</span></td><td>Recovery pace on a set 35-mile loop. Some riders push the second half and the group lets them go.<span class="cx-small">steady · no posted speed</span></td></tr>
+<tr><th scope="row">No pace and no drop policy on record<span class="cx-small">Mormon Lake Lodge Out-and-Back</span></th><td>Mormon Lake Lodge Out-and-Back</td><td>road</td><td>Lake Mary Rd &amp; Forest Service Road 132 (Mormon Lake Lodge) · Mormon Lake (south of Flagstaff) · Flagstaff · AZ</td><td>Thu</td><td>10:00 am</td><td><span class="cx-none">not on record</span></td></tr>
+<tr><th scope="row">On a seasonal break<span class="cx-small">B.E.S.T. Beginner to Expert Saturday Training</span></th><td>B.E.S.T. Beginner to Expert Saturday Training</td><td>road</td><td>Global Bikes &amp; E-Bikes, North Chandler · North Chandler · Chandler · AZ</td><td>Sat</td><td>7:30 am</td><td>Beginner pace; distance builds from 10-15 miles in week one to 30 by the end<span class="cx-small">Easy pace · easy · no posted speed</span></td></tr></tbody>
+  </table></div>
+    <p class="cx-note">A file, not inline. How the cards get made (only when a ride's facts change, or on request with a long cache) is a build decision I bring once the card design exists; 1,400 cards are not rendered on every deploy.</p>
+  </div></section>
+  <section class="cx-sec cx-bench" id="d011-h1" aria-labelledby="d011-h1-h"><div class="wrap">
+    <h2 class="cx-h2" id="d011-h1-h">H1 · Hub identity and share card</h2>
+    
+    <dl class="cx-spec">
+      <div><dt>Status</dt><dd><b>Awaiting master.</b> Empty until Cadence supplies 390, 768 and 1440.</dd></div>
+      <div><dt>On the page today</dt><dd>A text heading and the same sitewide card.</dd></div>
+      <div><dt>Motion tier</dt><dd>0, a still drawing</dd></div>
+      <div><dt>Size limit</dt><dd>A 1200 × 630 file; nothing added to the page</dd></div>
+    </dl>
+    <div class="cx-frames"><div class="cx-slot cx-slot--card" style="aspect-ratio:1200/630">
+      <span><b>H1</b> · 1200 × 630 · awaiting master</span></div></div>
+    <div class="cx-grid2"><figure class="cx-tile"><img src="/og-cfc-2.png" alt="The card every page sends today: the mark on its ground." width="1200" height="630" loading="lazy" style="width:100%;height:auto"><figcaption>What every page sends today</figcaption></figure></div>
+    <h3 class="cx-h3">Hub pages it can fill</h3>
+    <ul class="cx-reach"><li><b>913</b> hub pages: 862 city, country and kind hubs and 51 states</li><li>Every hub has a place and a ride count</li></ul>
+    <h3 class="cx-h3">What a drawing is handed</h3>
+    <div class="cx-scroll" tabindex="0" role="group" aria-label="H1: the facts handed to a drawing, by case. Scrolls sideways."><table class="cx-table">
+    <thead><tr><th scope="col">Case</th><th scope="col">Place</th><th scope="col">Rides</th><th scope="col">Kinds</th><th scope="col">Rides by day, Mon to Sun</th></tr></thead>
+    <tbody><tr><th scope="row">A big state</th><td>Arizona</td><td>90</td><td>road 57, social 25, mtb 13, gravel 6, mixed 2, ebike 1, fixed 1</td><td>4 · 12 · 12 · 13 · 8 · 25 · 23</td></tr>
+<tr><th scope="row">The smallest state page</th><td>West Virginia</td><td>2</td><td>mtb 1, road 1</td><td>0 · 1 · 0 · 0 · 0 · 1 · 0</td></tr>
+<tr><th scope="row">A country page</th><td>GB</td><td>40</td><td>social 28, road 19, mixed 3, gravel 1, mtb 1</td><td>1 · 2 · 4 · 0 · 6 · 15 · 15</td></tr>
+<tr><th scope="row">A kind-of-ride page</th><td>Gravel group rides</td><td>76</td><td>gravel 76, road 14, mtb 12, mixed 9, social 4</td><td>6 · 15 · 11 · 13 · 4 · 17 · 12</td></tr></tbody>
+  </table></div>
+    <p class="cx-note">The heading of a hub page and its card. 913 pages: city, state, country and kind-of-ride hubs. A hub with one ride and a hub with a hundred use the same slot.</p>
+  </div></section>
   <section class="cx-sec" id="mark" aria-labelledby="mark-h"><div class="wrap">
     <h2 class="cx-h2" id="mark-h">The mark</h2>
     
