@@ -4,6 +4,9 @@
    - the OK form (Netlify form "cycle-for", release cyclefor-v2): checks it, shrinks a clip that's over what
      Netlify takes in one send (8 MB) by playing it once into a recorder at 720p, then posts it to Netlify.
      A clip that still won't fit gets a plain way out: post it and tag us; the OK covers it.
+   - Dec 13, 2026 (form privacy Phase 3): once Netlify takes the form, the OK's words (never the email or the clip) go to
+     /api/ok, the private queue Robert reads on /dashboard/, on a random id the form carries too (ok_id), so the
+     page's copy and Netlify's copy are one entry. If that send fails, the thanks still shows: Netlify has the OK.
    Nothing here stores anything in the browser. */
 (function () {
   "use strict";
@@ -208,6 +211,8 @@
     ["age_ok", "people_ok", "use_ok"].forEach(function (k) { fd.append(k, f[k].checked ? "yes" : ""); });
     fd.append("bot-field", f["bot-field"].value);
     fd.append("page", "/cyclefor/");
+    var okid = "ok" + Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+    fd.append("ok_id", okid);
 
     var ready;
     if (clip && clip.file.size <= MAX_BYTES) {
@@ -234,6 +239,12 @@
       throw null;
     }).then(function () {
       busy(false);
+      // the private queue's copy: the words only, never the email or the clip (a failure here changes nothing for them)
+      fetch("/api/ok", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({
+        ok_id: okid, cycle_for: f.cycle_for.value.trim(), name: f.name.value.trim(), instagram: handle(f.instagram.value),
+        post_link: f.post_link.value.trim(), release: f.release.value, agreed_at: f.agreed_at.value, has_clip: !!clip,
+        age_ok: f.age_ok.checked, people_ok: f.people_ok.checked, use_ok: f.use_ok.checked, "bot-field": f["bot-field"].value
+      }) }).catch(function () {});
       showDone(f.cycle_for.value.trim(), f.name.value.trim());
     }, function (x) {
       if (x === null) return;

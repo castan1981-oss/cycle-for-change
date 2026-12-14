@@ -5,7 +5,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var view = $("dView"), say = $("dSay");
-  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, reviews: 0, items: null, master: null, prs: null, picks: null, files: {}, urls: [], tab: "fresh" };
+  var S = { blocks: [], made: { total: 0, fresh: 0, waiting: 0 }, reviews: 0, oks: 0, items: null, master: null, prs: null, picks: null, files: {}, urls: [], tab: "fresh" };
   var REPO = "castan1981-oss/cycle-for-change";
 
   function el(tag, attrs, kids) {
@@ -34,7 +34,7 @@
   function start() {
     return api({ op: "home" }).then(function (j) {
       if (!j.ok) { door(true); if (j.status === 403) signSay("This sign-in is for Training only."); return; }
-      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.masterAt = j.master && j.master.t;
+      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.oks = j.oks || 0; S.masterAt = j.master && j.master.t;
       door(false); route();
     }).catch(function () { door(true); signSay("Couldn't reach the site. Try again."); });
   }
@@ -75,7 +75,7 @@
     S.blocks.forEach(function (b) {
       var n = null;
       if (b.view === "made") n = el("span", { class: "d-block-n" }, [String(S.made.fresh), el("small", { text: "not posted yet" })]);
-      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
+      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + S.oks + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
       else n = el("span", { class: "d-block-n" });
       grid.appendChild(el("a", { class: "d-block", href: "#/b/" + b.id }, [n, el("div", {}, [el("b", { text: b.name }), b.line ? el("span", { text: b.line }) : null])]));
     });
@@ -337,9 +337,66 @@
     }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the reviews." })); });
   }
 
+  // ---- video OKs from /cyclefor/ (Dec 13, 2026; form privacy Phase 3) ----
+  // The private queue: what he needs to match a clip to a person. The record and the clip stay in Netlify Forms.
+  function okCard(it, forms) {
+    var li = el("li", { class: "d-rv" });
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", { text: it.name + " cycles for " + it.answer }),
+      el("small", { text: ["Video OK", it.release, "came in " + day(it.at)].join(" · ") })]));
+    var facts = el("dl", { class: "d-rv-ans" });
+    var row = function (k, v) { facts.appendChild(el("div", {}, [el("dt", { text: k }), el("dd", {}, [v])])); };
+    row("Instagram", it.instagram ? el("a", { href: "https://www.instagram.com/" + encodeURIComponent(it.instagram) + "/", target: "_blank", rel: "noopener", text: "@" + it.instagram }) : document.createTextNode("Not given"));
+    row("Their post", it.post ? el("a", { href: it.post, target: "_blank", rel: "noopener", text: "Open it" }) : document.createTextNode("Not given"));
+    row("Clip", it.clip ? el("a", { href: forms, target: "_blank", rel: "noopener", text: "Sent. In Netlify Forms" }) : document.createTextNode("On their Instagram"));
+    row("The three boxes", document.createTextNode("All ticked"));
+    li.appendChild(facts);
+    li.appendChild(el("p", { class: "d-small", text: "Before you use it: the clip is theirs, everyone in it looks 18 or older, and nobody else you can recognize is in it unless they're fine with it. A take-back by DM: within 7 days, delete our posts with it, take it off the site, stop any boost." }));
+    if (it.state === "cleared") { li.appendChild(el("p", { class: "d-rv-state", text: "Cleared " + day(it.clearedAt) + "." })); return li; }
+    var clear = el("button", { type: "button", class: "d-btn d-btn--ink", text: "Cleared" });
+    var drop = el("button", { type: "button", class: "d-btn", text: "Drop it" });
+    var armed = null;
+    clear.addEventListener("click", function () {
+      clear.disabled = drop.disabled = true;
+      api({ op: "ok-clear", id: it.id }).then(function (j) {
+        if (!j.ok) { clear.disabled = drop.disabled = false; tell("That didn't save. Try again.", true); return; }
+        S.oks = Math.max(0, S.oks - 1);
+        li.replaceWith(okCard(j.item, forms));
+      }).catch(function () { clear.disabled = drop.disabled = false; tell("Couldn't reach the site. Try again.", true); });
+    });
+    drop.addEventListener("click", function () {
+      if (!armed) { drop.textContent = "Tap again to drop"; armed = setTimeout(function () { drop.textContent = "Drop it"; armed = null; }, 4000); return; }
+      clearTimeout(armed); armed = null;
+      clear.disabled = drop.disabled = true;
+      api({ op: "ok-drop", id: it.id }).then(function (j) {
+        if (!j.ok) { clear.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("That didn't drop. Try again.", true); return; }
+        S.oks = Math.max(0, S.oks - 1);
+        li.replaceWith(el("li", { class: "d-rv d-rv--done" }, [el("p", { class: "d-rv-state", text: "Dropped. Off your list; the record stays in Netlify." })]));
+      }).catch(function () { clear.disabled = drop.disabled = false; drop.textContent = "Drop it"; tell("Couldn't reach the site. Try again.", true); });
+    });
+    li.appendChild(el("div", { class: "d-two d-rv-go" }, [clear, drop]));
+    return li;
+  }
+  function oks(box) {
+    box.appendChild(el("h2", { class: "d-group", text: "Video OKs" }));
+    box.appendChild(el("p", { class: "d-small d-pad d-rv-note", text: "From What do you cycle for. Only you see these." }));
+    api({ op: "oks-list" }).then(function (j) {
+      if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the OKs." })); return; }
+      var open = j.items.filter(function (it) { return it.state === "new"; }), done = j.items.filter(function (it) { return it.state === "cleared"; });
+      S.oks = open.length;
+      if (!open.length) box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." }));
+      else { var ul = el("ul", { class: "d-rows d-rv-list" }); open.forEach(function (it) { ul.appendChild(okCard(it, j.forms)); }); box.appendChild(ul); }
+      if (done.length) {
+        var det = el("details", { class: "d-fold" }, [el("summary", { text: "Cleared (" + done.length + ")" })]);
+        var ul2 = el("ul", { class: "d-rows d-rv-list" }); done.slice().reverse().forEach(function (it) { ul2.appendChild(okCard(it, j.forms)); });
+        det.appendChild(ul2); box.appendChild(det);
+      }
+    }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the OKs." })); });
+  }
+
   function approval() {
-    var r = el("div"), a = el("div"), b = el("div"); view.appendChild(r); view.appendChild(a); view.appendChild(b);
+    var r = el("div"), o = el("div"), a = el("div"), b = el("div"); view.appendChild(r); view.appendChild(o); view.appendChild(a); view.appendChild(b);
     reviews(r);
+    oks(o);
     a.appendChild(el("h2", { class: "d-group", text: "Things Claude made" }));
     loadItems(true).then(function (items) {
       var list = items.filter(function (it) { return it.ask && it.ok === null; });

@@ -19,10 +19,13 @@
 //   reviews-list                       rider reviews waiting in the private queue (lib/review-queue.js)  (him)
 //   review-post { id, slug? }          post one (slug: the ride, for one typed by hand)              (him)
 //   review-drop { id }                 drop one: it never goes up                                    (him)
+//   oks-list                           video OKs from /cyclefor/ in the private queue (lib/ok-queue.js)  (him)
+//   ok-clear { id }  /  ok-drop { id } cleared to use / taken off the list (the record stays in Netlify)  (him)
 
 const L = require("./lib/dash");
 const T = require("./lib/training");
 const Q = require("./lib/review-queue");
+const O = require("./lib/ok-queue");
 const blobs = require("./lib/blobs");
 
 const HEAD = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Content-Type": "application/json; charset=utf-8" };
@@ -84,9 +87,10 @@ exports.handler = async (event) => {
       if (!me) return json(403, { ok: false, error: "signin" });
       const doc = await store.get("doc/master", { type: "json" });
       const blocks = await store.get("doc/blocks", { type: "json" });
-      let reviews = 0;
+      let reviews = 0, oks = 0;
       try { reviews = (await Q.list(blobs.store(Q.storeName(h)))).filter((it) => it.state !== "ok").length; } catch (_) { /* the block says so when opened */ }
-      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null, reviews,
+      try { oks = (await O.list(blobs.store(O.storeName(h)))).filter((it) => it.state === "new").length; } catch (_) { /* same */ }
+      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null, reviews, oks,
         blocks: Array.isArray(blocks) && blocks.length ? blocks : L.DEFAULT_BLOCKS });
     }
 
@@ -114,6 +118,23 @@ exports.handler = async (event) => {
       const r = await Q.publish(rv);
       if (r === "posted" || r === "already") { await Q.drop(rq, it.id); return json(200, { ok: true, state: "posted" }); }
       return json(200, { ok: true, state: "ok", note: r === "later" ? "" : r });   // approved; the hourly publish puts it up
+    }
+
+    // ---- video OKs from /cyclefor/ (Dec 13, 2026; form privacy Phase 3): the private queue, read and answered only here ----
+    if (op === "oks-list" || op === "ok-clear" || op === "ok-drop") {
+      if (!me) return json(403, { ok: false, error: "signin" });
+      const oq = blobs.store(O.storeName(h));
+      if (op === "oks-list") {
+        try { await Q.prune(oq, now); } catch (_) { /* next time */ }
+        return json(200, { ok: true, items: await O.list(oq), forms: O.FORMS_PAGE });
+      }
+      if (!O.idOk(input.id)) return json(400, { ok: false, error: "id" });
+      const it = await O.get(oq, input.id);
+      if (!it) return json(404, { ok: false, error: "none" });
+      if (op === "ok-drop") { await O.drop(oq, it.id); return json(200, { ok: true, state: "dropped" }); }
+      it.state = "cleared"; it.clearedAt = new Date(now).toISOString();
+      await oq.setJSON(`o/${it.id}`, it);
+      return json(200, { ok: true, state: "cleared", item: it });
     }
     if (op === "made-list") {
       const list = await readIndex(store);
