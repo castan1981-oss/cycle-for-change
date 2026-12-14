@@ -40,7 +40,7 @@ def dhash(path):
     try:
         from PIL import Image
         im = Image.open(path).convert("L").resize((9, 8))
-        px = list(im.getdata())
+        px = list(im.tobytes())
         return sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
     except Exception:
         return None
@@ -84,9 +84,12 @@ def items_from_manifest(manifest, files):
             seen.add(pid)
             want = [x for x in orig if (x[0].lower().endswith(VID) if kind == "film" else x[0].lower().endswith(IMG))] or orig
             it["original"] = "Original export here: " + ", ".join(f"_originals/{pid}/{f} ({mb(s)})" for f, s in want)
-            if kind == "photo" and any(f.lower().endswith(VID) for f, s in orig): it["original"] += "; a Live Photo (its short video is beside it)"
+            it["original_short"] = "Original here: " + ", ".join(f"{f} ({mb(s)})" for f, s in want)
+            if kind == "photo" and any(f.lower().endswith(VID) for f, s in orig):
+                it["original"] += "; a Live Photo (its short video is beside it)"; it["original_short"] += ", a Live Photo"
         else:
             it["original"] = f"In Photos only (ID {pid}); here, the web copy" if pid else "Only the web copy here"
+            it["original_short"] = f"Original in Photos (ID {pid[:8]}…)" if pid else "Only the web copy"
         if aae: it["flags"].append("edited in Photos: an edit file (.aae) sits beside the original")
         for f, s in orig:
             for key, what in EDIT_NAMES:
@@ -102,7 +105,7 @@ def items_from_manifest(manifest, files):
             kind = "film" if f.lower().endswith(VID) else "photo"
             it = {"file": f"_originals/{pid}/{f}", "kind": kind, "group": "_originals", "category": "unsorted", "date": "",
                   "place": "", "copy_size": "", "seconds": "", "photos_id": pid, "thumb": "", "flags": [],
-                  "original": f"This is the original export ({mb(s)}); no web copy", "copy_bytes": s}
+                  "original": f"This is the original export ({mb(s)}); no web copy", "original_short": f"This is the original ({mb(s)})", "copy_bytes": s}
             for key, what in EDIT_NAMES:
                 if key in f.lower(): it["flags"].append(f"edited export: {what}")
             items.append(it)
@@ -125,7 +128,7 @@ def items_from_folder(files):
         kind = "film" if big[0].lower().endswith(VID) else "photo"
         it = {"file": big[0], "kind": kind, "group": os.path.dirname(big[0]) or ".", "category": "unsorted", "date": "",
               "place": "", "copy_size": "", "seconds": "", "photos_id": "", "thumb": small[0], "flags": [],
-              "original": f"Full-size file here ({mb(big[1])})", "copy_bytes": big[1]}
+              "original": f"Full-size file here ({mb(big[1])})", "original_short": f"Full size here ({mb(big[1])})", "copy_bytes": big[1]}
         for key, what in EDIT_NAMES:
             if key in big[0].lower(): it["flags"].append(f"edited export: {what}")
         if len(fs) > 1: it["flags"].append("also here as " + ", ".join(f[0] for f in fs[1:]))
@@ -164,7 +167,7 @@ def cmd_inventory(a):
         it["flags"] += n.get("flags", [])
         if n.get("date") and not it["date"]: it["date"] = n["date"]
         if n.get("place") and not it["place"]: it["place"] = n["place"]
-        t = os.path.join(a.staged, it["thumb"]) if it["thumb"] else ""
+        t = os.path.abspath(os.path.join(a.staged, it["thumb"])) if it["thumb"] else ""
         it["thumb_path"] = t if t and os.path.exists(t) else ""
         it["print"] = dhash(it["thumb_path"]) if it["thumb_path"] else None
         if not it["copy_size"] and it["thumb_path"]:
@@ -183,7 +186,7 @@ def cmd_inventory(a):
         for y, hy in fp[i + 1:]:
             d = ham(hx, hy)
             if d <= 4:
-                y["flags"].append(f"duplicate: the same picture as {x['n']}"); x["flags"].append(f"duplicate: the same picture as {y['n']}")
+                y["flags"].append(f"duplicate: looks the same as {x['n']} (a copy or a burst twin)"); x["flags"].append(f"duplicate: looks the same as {y['n']} (a copy or a burst twin)")
             elif d <= 9 and x["kind"] == y["kind"] == "photo":
                 y["flags"].append(f"near copy of {x['n']} (same moment)"); x["flags"].append(f"near copy of {y['n']} (same moment)")
     site = site_prints() if not a.no_site else {}
@@ -208,11 +211,11 @@ def cmd_inventory(a):
 CSS = """@font-face{font-family:O;src:url(%(font)s) format('woff2');font-weight:100 900}
 *{box-sizing:border-box}body{margin:0;padding:48px 56px 64px;background:#EFEDEA;color:#1C1A22;font:15px/1.4 O,sans-serif}
 h1{font-size:32px;font-weight:800;margin:0 0 6px}.lede{color:#4A4E55;margin:0 0 26px;max-width:72em}
-.g{display:grid;grid-template-columns:repeat(6,1fr);gap:22px 18px;align-items:start}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px;align-items:start}
 .c img,.c .x{display:block;width:100%%;height:210px;object-fit:contain;background:#D7D5D0}
-.c .x{display:flex;align-items:center;justify-content:center;color:#4A4E55;font-size:13px;text-align:center;padding:8px}
+.c .x{display:flex;align-items:center;justify-content:center;color:#4A4E55;font-size:13px;text-align:center;padding:8px;height:56px}
 .n{font-weight:800;font-size:14px;margin-top:7px}.f{font-weight:700;font-size:12.5px;word-break:break-all}
-.m{font-size:12.5px;color:#4A4E55}.fl{font-size:12px;font-weight:700;color:#983359;margin-top:2px}"""
+.m{font-size:12.5px;color:#4A4E55;overflow-wrap:anywhere}.fl{font-size:12px;font-weight:700;color:#983359;margin-top:2px;overflow-wrap:anywhere}"""
 
 
 def cmd_sheets(a):
@@ -233,16 +236,16 @@ def cmd_sheets(a):
             short = [f for f in it["flags"] if not f.startswith("web copy")]
             cells.append(f'<div class="c">{pic}<div class="n">{it["n"]}</div><div class="f">{html.escape(os.path.basename(it["file"]))}</div>'
                          f'<div class="m">{html.escape(when)}</div><div class="m">{html.escape(dims or "size not read")}</div>'
-                         f'<div class="m">{html.escape(it["original"])}</div>'
+                         f'<div class="m">{html.escape(it.get("original_short") or it["original"])}</div>'
                          + "".join(f'<div class="fl">{html.escape(f)}</div>' for f in short) + "</div>")
         page = (f'<!doctype html><meta charset=utf-8><style>{CSS % {"font": font}}</style>'
                 f'<h1>{html.escape(title)} · {prefix}</h1><p class=lede>{html.escape(meta["name"])} · {len(rows)} items, read only from '
-                f'Robert\'s Mac. Number, file name, date and place, the size of the copy, and where the original is sit under each '
-                f'picture; nothing is written on a picture. Flags are in pink. Private: not for the repo or the site.</p>'
+                f'Robert\'s Mac. Under each picture: its number, file name, date and place, the size of the copy, and where the '
+                f'original is. Nothing is written on a picture. Flags are in pink. Private: not for the repo or the site.</p>'
                 f'<div class=g>{"".join(cells)}</div>')
-        hp = os.path.join(a.out, f"{prefix}-{key}.html")
+        hp = os.path.abspath(os.path.join(a.out, f"{prefix}-{key}.html"))
         open(hp, "w").write(page)
-        made.append((hp, os.path.join(a.out, f"{prefix}-{key}")))
+        made.append((hp, os.path.abspath(os.path.join(a.out, f"{prefix}-{key}"))))
     render(made)
     print(f"{len(made)} sheet(s) -> {a.out}")
     return 0
@@ -297,7 +300,7 @@ def selftest():
     assert by["a.jpg"]["original"].startswith("Original export here: _originals/AAA/IMG_1.HEIC"), by["a.jpg"]["original"]
     assert any(".aae" in f for f in by["a.jpg"]["flags"]), by["a.jpg"]["flags"]
     assert by["b.jpg"]["original"].startswith("In Photos only (ID BBB)"), by["b.jpg"]["original"]
-    assert any(f.startswith("duplicate: the same picture as") for f in by["b.jpg"]["flags"]), by["b.jpg"]["flags"]
+    assert any(f.startswith("duplicate: looks the same as") for f in by["b.jpg"]["flags"]), by["b.jpg"]["flags"]
     assert by["g.jpg"]["category"] == "racing" and by["g.jpg"]["n"] == "RACE 001", by["g.jpg"]
     assert any("other people" in f for f in by["g.jpg"]["flags"]) and "note: event day" in by["g.jpg"]["flags"]
     assert any("Facetune" in f for f in by["Facetune_01.heic"]["flags"])
