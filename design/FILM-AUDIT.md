@@ -135,8 +135,9 @@ number, so it never counts. Tests: `tools/test/creative-lock.test.js`, `tools/te
 ## Ruling 002-E (Dec 13, 2026)
 
 - **Off the next staging composition:** `home-b-friends-1` and `home-b-group-1` are gone from the staging homepage
-  (`tools/home-b/page.html`, rebuilt). Production is unchanged; so are the pages outside the homepage compositions
-  (`friends-2` on `/nov7/`, `shop-ride-7`, `tsr-1`, `group-ride-1`) until a clean cut or Robert's call.
+  (`tools/home-b/page.html`, rebuilt). Production is unchanged. Outside the homepage compositions, `/nov7/` on staging
+  plays the clean canal cut (`friends-3b`) in place of `friends-2`; `shop-ride-7`, `tsr-1` and `group-ride-1` stay
+  until a clean cut or Robert's call.
 - **Illustrative films:** `how-we-ride-3` and `fruit-loop-how-we-roll-2` are a creative review category of their own
   (`film_graphic` in `design/tokens.json`). They are not documentary footage and not failing films; they stay where
   they are and are never candidates for a documentary screen.
