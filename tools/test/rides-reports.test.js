@@ -144,3 +144,13 @@ test("a take-it-down ask is filed like a host update, whoever sent it", async ()
   assert.strictEqual(b.type, "host-update"); assert.match(b.said, /^remove \(not marked/);
   assert.ok(!JSON.stringify(h).includes("lead@saguaro.example"));
 });
+
+// Dec 13, 2026 (form privacy): the report files are public in the repo, so what a rider types never carries contact details
+test("a report's words lose emails and phone numbers before they're filed; links stay", () => {
+  const { scrub } = require("../rides-reports.js");
+  const s = scrub("Moved to 6:30. Call Dee 480-555-0100 or dee@example.com, see https://club.example/ride");
+  assert.ok(!/555-0100|dee@example\.com/.test(s));
+  assert.match(s, /\[phone in Netlify\].*\[email in Netlify\]/);
+  assert.match(s, /https:\/\/club\.example\/ride/);
+  assert.strictEqual(scrub("Rolls at 7:00, 25 miles, 18 mph"), "Rolls at 7:00, 25 miles, 18 mph");
+});

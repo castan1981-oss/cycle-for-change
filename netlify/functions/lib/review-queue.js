@@ -36,6 +36,12 @@ function storeName(h) {
   const host = String((h && (h["x-forwarded-host"] || h.host)) || "").toLowerCase().split(":")[0];
   return ctx === "production" || /^(www\.)?cycleforchange\.org$/.test(host) ? "reviews" : "reviews-preview";
 }
+// a Netlify form entry: the page it came from says live or preview
+function storeForReferrer(ref) {
+  let host = "";
+  try { host = new URL(String(ref || "")).hostname.toLowerCase(); } catch (_) { /* unknown: the live one */ }
+  return !host || /^(www\.)?cycleforchange\.org$/.test(host) ? "reviews" : "reviews-preview";
+}
 // a post from the site's own pages (a form post without the script sends a Referer; fetch sends an Origin)
 function originOk(h) {
   const src = (h && (h.origin || h.referer || h.referrer)) || "";
@@ -142,5 +148,5 @@ async function publish(rv) {
   return "GitHub was busy";
 }
 
-module.exports = { REPO, FILE, PER_HOUR, MAX_QUEUE, SLUG_OK, SETS, sha, idOk, newId, storeName, originOk, hourOf, rateKey, accept,
+module.exports = { REPO, FILE, PER_HOUR, MAX_QUEUE, SLUG_OK, SETS, sha, idOk, newId, storeName, storeForReferrer, originOk, hourOf, rateKey, accept,
   countRate, put, get, drop, keys, list, size, prune, pickSlug, publish };

@@ -155,8 +155,9 @@
   }
 
   /* Oct 9, 2026 — "Send us the route": for the people who run the ride. A file upload, so it posts as
-     multipart (Netlify Forms takes files that way). tools/routes-pull.js → an issue labelled "route";
-     nothing reaches the page until Robert has read it and built it (tools/route-build.py). */
+     multipart (Netlify Forms takes files that way). Dec 13, 2026 (form privacy Phase 2): once Netlify has it, the
+     words (never the file or the email) also go to the private inbox Robert reads on /dashboard/ (/api/inbox), on one
+     random id with the form's copy. Nothing reaches the page until he has read it and built it (tools/route-build.py). */
   var rsend = document.getElementById("send-route");
   var rform = rsend && rsend.querySelector("form[data-route-send]");
   function openRoute() {
@@ -178,9 +179,16 @@
       if (hasFile && file.files[0].size > 7.5 * 1024 * 1024) { say("That file is over 7.5 MB. Send a link to the route instead.", true); return; }
       rbtn.disabled = true;
       if (rok) rok.hidden = true;
-      fetch("/", { method: "POST", body: new FormData(rform) })
+      var rid = rform.querySelector("[name=route_id]"), id = "rt" + Array.prototype.map.call((window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(12)) : [0,0,0,0,0,0,0,0,0,0,0,0].map(function () { return Math.floor(Math.random() * 256); }), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+      if (rid) rid.value = id;
+      var fd = new FormData(rform), val = function (k) { var v = fd.get(k); return v == null || typeof v !== "string" ? "" : v; };
+      var copy = { kind: "route", id: id, ride: val("ride"), route_link: val("route_link"), pace_lo: val("pace_lo"), pace_hi: val("pace_hi"), drop: val("drop"),
+        regroup: val("regroup"), weekly: val("weekly"), name: val("name"), role: val("role"), "bot-field": val("bot-field"),
+        file: hasFile ? { name: file.files[0].name, size: file.files[0].size } : null };
+      fetch("/", { method: "POST", body: fd })
         .then(function (res) {
           if (!res.ok) throw new Error("bad status");
+          try { fetch("/api/inbox", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", keepalive: true, body: JSON.stringify(copy) }).catch(function () {}); } catch (_) { /* Netlify has it */ }
           rform.reset();
           say("Got it, thank you. Robert reads every route before it goes up.");
           rbtn.disabled = false;

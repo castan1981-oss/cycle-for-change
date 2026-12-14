@@ -2696,7 +2696,8 @@ function routeBlock(r, rt, listed) {
     </section>`;
 }
 // Oct 9, 2026: the people who run a ride send its route here (Netlify form "ride-route", a file upload).
-// tools/routes-pull.js turns each one into a GitHub issue labelled "route"; nothing shows until Robert has read it.
+// Dec 13, 2026 (form privacy Phase 2): each one goes into the private inbox Robert reads on /dashboard/ (lib/inbox.js),
+// never a public issue; the file and the sender's email stay in Netlify Forms. Nothing shows until he has read it.
 
 function routeSend(r, rt) {
   const id = (k) => `rt-${k}`; // one route form per page; stable ids, no build-order counter
@@ -2708,6 +2709,7 @@ function routeSend(r, rt) {
         <form class="gr-rev-form" name="ride-route" method="POST" action="/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" data-route-send>
           <input type="hidden" name="form-name" value="ride-route">
           <input type="hidden" name="ride" value="${attr(r.slug)}">
+          <input type="hidden" name="route_id" value="">
           <p class="gr-rev-hp" hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <p class="gr-rev-note">For the people who run ${esc(r.name)}. Drop in the file and a couple of numbers. Robert reads every route before it goes up, credits you on the page and links back.</p>
           <label class="gr-rev-lab" for="${id("file")}">Route file <small>GPX, FIT or TCX</small></label>
@@ -3062,7 +3064,7 @@ ${BLOCKS.REPORT({ thing: "ride", name: r.name, kind: "changed", compact: true, i
 ${CTA}
 </main>
 ` + foot(`
-<script src="/rides/ride.js?v=42" defer></script>${film || (listed && howFilmOf(r)) ? `
+<script src="/rides/ride.js?v=43" defer></script>${film || (listed && howFilmOf(r)) ? `
 <script src="/rides/film.js?v=1" defer></script>` : ""}${rt ? `
 <script src="/rides/route.js?v=1" defer></script>` : ""}`);
 }

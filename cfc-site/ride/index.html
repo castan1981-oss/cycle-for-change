@@ -233,11 +233,11 @@
 
 <!-- Netlify registers these at deploy. The page posts to them with fetch; they're never shown. -->
 <form name="ride-checkin" method="POST" action="/ride/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
-  <input name="ride"><input name="status"><input name="what"><input name="note"><input name="at"><input name="page">
+  <input name="ride"><input name="status"><input name="what"><input name="note"><input name="at"><input name="page"><input name="ci_id">
   <input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="video">
   <input name="bot-field">
 </form>
 
-<script src="/ride/ride.js?v=4"></script>
+<script src="/ride/ride.js?v=5"></script>
 </body>
 </html>

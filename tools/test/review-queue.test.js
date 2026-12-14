@@ -146,6 +146,10 @@ test("the hourly job: old form entries in once, what he posted out to the file, 
   assert.ok(!JSON.stringify(it).includes("dana@example.com"));                          // the email stays in Netlify
   await Q.drop(store, sub.id);
   assert.deepStrictEqual(await P.takeIn(store, [sub]), { added: 0, skipped: 0 });       // a dropped one never comes back
+  // an entry from the staging review form (a deploy preview) never reaches the live queue
+  const staging = { ...sub, id: "64f1a2b3c4d5e6f708192a3c", data: { ...sub.data, referrer: "https://deploy-preview-288--cycleforchange.netlify.app/review/" } };
+  assert.deepStrictEqual(await P.takeIn(store, [staging]), { added: 0, skipped: 1 });
+  assert.ok(!store.m.has(`q/${staging.id}`));
   // he posts one on the dashboard (state ok) → the file, checked against the repo's lists → cleared
   const ok = Q.accept(RIDE, Date.parse("2026-12-13T22:00:00Z")).item;
   ok.state = "ok"; await Q.put(store, ok);

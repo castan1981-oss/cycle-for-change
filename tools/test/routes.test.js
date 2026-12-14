@@ -1,12 +1,12 @@
 "use strict";
-// Oct 9, 2026: the route on a ride page (tools/lib/routes.js) and the "Send us the route" issues (tools/routes-pull.js)
+// Oct 9, 2026: the route on a ride page (tools/lib/routes.js). A sent route goes to the private inbox since Dec 13, 2026
+// (tools/test/inbox.test.js), never an issue.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const RT = require("../lib/routes.js");
-const { issueFor } = require("../routes-pull.js");
 
 const ENTRY = { gpx: "data/routes/x/2026-10-10.gpx", posted: "2026-10-08", from: "host", by: "TSR", for_date: "2026-10-10", pace_mph: [19, 21], drop: "regroup", regroup: "136th St" };
 const BUILT = { path: [[0, 0], [10, 10]], prof: [[0, 1300, 0, 0], [1, 1320, 10, 10]], mi: 1 };
@@ -53,20 +53,4 @@ test("with no route sent, the page points at where the host posts routes", () =>
   assert.equal(RT.whereRoutesLive({ links: { website: "https://club.org", other: ["https://ridewithgps.com/clubs/1/events"] } }).label, "Ride with GPS");
   assert.equal(RT.whereRoutesLive({ links: { strava: "https://www.strava.com/clubs/620243" } }).label, "the Strava club");
   assert.equal(RT.whereRoutesLive({ links: { website: "https://club.org" }, sources: [] }), null);
-});
-
-test("a sent route becomes an issue with no email and no file link; junk is skipped", () => {
-  const ride = { slug: "tsr", name: "The Saturday Ride (TSR)", city: "Scottsdale" };
-  const sub = { id: "abc123", created_at: "2026-10-10T15:00:00Z", data: { ride: "tsr", route_file: { filename: "og-bos.gpx", size: 40960, url: "https://netlify/secret" }, pace_lo: "19", pace_hi: "21", drop: "regroup", regroup: "Rio Verde", weekly: "once", name: "Dave dave@x.com", email: "dave@x.com" } };
-  const it = issueFor(sub, ride);
-  assert.match(it.title, /^Route: The Saturday Ride \(TSR\) — Dave$/);
-  assert.match(it.body, /og-bos\.gpx\*\* \(40 KB\)/);
-  assert.match(it.body, /19–21 mph/);
-  assert.match(it.body, /route-id: abc123/);
-  assert.doesNotMatch(it.body, /dave@x\.com|netlify\/secret/);
-  // a link only when it's a route site
-  assert.match(issueFor({ id: "1", data: { ride: "tsr", route_link: "https://ridewithgps.com/routes/123", name: "A" } }, ride).body, /ridewithgps\.com\/routes\/123/);
-  assert.doesNotMatch(issueFor({ id: "2", data: { ride: "tsr", route_link: "https://spam.example/x", name: "A" } }, ride).body, /spam\.example/);
-  assert.equal(issueFor({ id: "3", data: { ride: "tsr", name: "A" } }, ride), null);
-  assert.equal(issueFor({ id: "4", data: { ride: "tsr", route_link: "https://ridewithgps.com/routes/1", "bot-field": "x" } }, ride), null);
 });

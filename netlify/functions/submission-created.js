@@ -14,11 +14,17 @@
 // Video OKs from /cyclefor/ (form "cycle-for"; form privacy Phase 3): the OK's words go into the private OK queue Robert
 // reads on /dashboard/ (lib/ok-queue.js), on the page's own id when it sent one, so this copy and the page's land on one
 // entry. The record and the clip stay in Netlify Forms. Never an issue. If this can't reach the queue, the page's copy
-// (/api/ok) or the hourly tools/cyclefor-pull.js does. Other forms pass through untouched. Always answers 200 so
-// Netlify never retries.
+// (/api/ok) or the hourly tools/cyclefor-pull.js does.
+// Check-ins from /ride/ (form "ride-checkin") and routes from a ride page (form "ride-route"; form privacy Phases 1 and
+// 2): the entry's words go into the private inbox Robert reads on /dashboard/ (lib/inbox.js), on the page's own id when
+// it sent one, so this copy and the page's (/api/inbox) land on one entry. A plain "yes, it's rolling" isn't kept. The
+// record, the photos, the clip and the route file stay in Netlify Forms. Never an issue. If this can't reach the inbox,
+// the page's copy or the hourly tools/checkins-pull.js / routes-pull.js does. Other forms pass through untouched.
+// Always answers 200 so Netlify never retries.
 
 const Q = require("./lib/review-queue.js");
 const O = require("./lib/ok-queue.js");
+const I = require("./lib/inbox.js");
 const M = require("./lib/review-mail.js");
 const RV = require("../../tools/lib/reviews.js");
 const blobs = require("./lib/blobs");
@@ -28,6 +34,8 @@ exports.handler = async (event) => {
   let payload;
   try { payload = JSON.parse((event && event.body) || "{}").payload || {}; } catch (_) { return ok("no payload"); }
   if (payload.form_name === "cycle-for") return videoOk(event, payload, ok);
+  const kind = I.kindOfForm(payload.form_name);
+  if (kind) return inbox(event, kind, payload, ok);
   if (payload.form_name !== "ride-review" && payload.form_name !== "review") return ok("not a review");
 
   const c = RV.clean({ id: payload.id, created_at: payload.created_at, data: payload.data || {} }, Q.SETS);
@@ -35,7 +43,7 @@ exports.handler = async (event) => {
   let queued = false;
   try {
     blobs.connect(event);
-    const store = blobs.store("reviews");   // Netlify's form entries are the site's, preview or not; the hourly pull uses the same store
+    const store = blobs.store(Q.storeForReferrer(payload.data && payload.data.referrer));   // a preview's entry (a test) stays in the preview's queue
     if (!(await store.getMetadata(`seen/${c.review.id}`))) {
       await Q.put(store, { id: c.review.id, at: new Date().toISOString(), state: "new", review: c.review, flags: c.flags, from: payload.form_name });
       await store.set(`seen/${c.review.id}`, "1");
@@ -61,5 +69,24 @@ async function videoOk(event, payload, ok) {
     return ok("OK queued");
   } catch (_) {
     return ok("OK left for the page's copy or the hourly pull");
+  }
+}
+
+async function inbox(event, kind, payload, ok) {
+  const d = payload.data || {};
+  const sid = String(payload.id || "");
+  if (!I.subId(sid)) return ok(`not a ${kind}: id`);
+  try {
+    blobs.connect(event);
+    const store = blobs.store(I.storeForReferrer(kind, d.referrer));
+    // takeIn skips a preview's entry on the live store; here the store already follows the page it came from
+    const field = kind === "checkin" ? d.ci_id : d.route_id;
+    if (await store.getMetadata(`seen/${sid}`)) return ok(`${kind} already in`);
+    const a = I.accept(kind, d, "form", I.pageId(kind, field) ? field : `nf${sid}`, Date.now());
+    if (a.ok && a.item) await I.put(store, a.item);
+    await store.set(`seen/${sid}`, "1");
+    return ok(a.ok && a.item ? `${kind} queued` : `${kind} not kept: ${a.skip || a.reason}`);
+  } catch (_) {
+    return ok(`${kind} left for the page's copy or the hourly pull`);
   }
 }
