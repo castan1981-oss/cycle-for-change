@@ -1,6 +1,6 @@
 {
  "_readme": "Each subject as a hub: its hub page, the pages built and the pages planned. The Build loop moves a planned page to built when its pull request ships, and updates `checked` on refresh. python3 scripts/score-hubs.py scores each hub and writes content/HUBS.md. Rules: loops/README.md.",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "hubs": [
   {
    "id": "phoenix-rides",
@@ -87,7 +87,7 @@
     },
     {
      "path": "/rides/peoria-az-southwest-bicycles-cycling-club-sunday-c-ride/",
-     "title": "Sunday C Ride"
+     "title": "SWB C Ride"
     },
     {
      "path": "/rides/peoria-az-west-valley-casual-bike-rides-bear-claw-ride/",
@@ -277,7 +277,7 @@
      "queue": "PHX-02",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-east-valley.md, Tue and Thu 5:30 am"
+     "note": "lead: az-east-valley.md, Tue and Thu 5:30 am; Dec 14, 2026 run: the Strava page didn't load and its last post seen was Aug 2025; Facebook only, waits for Robert"
     },
     {
      "slug": null,
@@ -285,7 +285,7 @@
      "queue": "PHX-03",
      "tier": "A",
      "action": "new",
-     "note": "lead: btwphx (@cpr_ride_mesa)"
+     "note": "lead: btwphx (@cpr_ride_mesa); Dec 14, 2026 run: no page found, waits for Robert"
     },
     {
      "slug": null,
@@ -293,7 +293,7 @@
      "queue": "PHX-03",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; Dec 14, 2026 run: no page found, waits for Robert"
     },
     {
      "slug": null,
@@ -301,7 +301,7 @@
      "queue": "PHX-03",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; Dec 14, 2026 run: Facebook only, waits for Robert"
     },
     {
      "slug": null,
@@ -309,7 +309,7 @@
      "queue": "PHX-04",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md; calendar stale since 2023"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; calendar stale since 2023; Dec 14, 2026 run: probably The Friday Ride (strava.com/clubs/TheFR), which loads with no dated post or start; waits"
     },
     {
      "slug": null,
@@ -317,7 +317,7 @@
      "queue": "PHX-04",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; Dec 14, 2026 run: Facebook only, waits for Robert"
     },
     {
      "slug": null,
@@ -325,7 +325,7 @@
      "queue": "PHX-04",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; Dec 14, 2026 run: Facebook only, waits for Robert"
     },
     {
      "slug": null,
@@ -333,7 +333,7 @@
      "queue": "PHX-04",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-tempe-mesa-2026-10-16.md; the shop's town to confirm"
+     "note": "lead: az-tempe-mesa-2026-10-16.md; the shop's town to confirm; Dec 14, 2026 run: nothing found, waits for Robert"
     },
     {
      "slug": null,
@@ -341,7 +341,7 @@
      "queue": "PHX-05",
      "tier": "A",
      "action": "new",
-     "note": "lead: btwphx; the shop's town to confirm"
+     "note": "lead: btwphx; the shop's town to confirm; Dec 14, 2026 run: no page found, waits for Robert"
     },
     {
      "slug": null,
@@ -349,7 +349,7 @@
      "queue": "PHX-06",
      "tier": "A",
      "action": "new",
-     "note": "lead: az-phoenix-west-mtb-social.md; the host has one slot under the cap"
+     "note": "lead: az-phoenix-west-mtb-social.md; the host has one slot under the cap; Dec 14, 2026 run: no D ride on the club's calendar since Sept 27, 2026"
     },
     {
      "slug": null,

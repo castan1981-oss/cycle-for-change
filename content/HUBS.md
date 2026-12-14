@@ -1,6 +1,6 @@
 # Hub scores
 
-Written by `python3 scripts/score-hubs.py` on 2026-12-13 (Phoenix). Don't edit by hand.
+Written by `python3 scripts/score-hubs.py` on 2026-12-14 (Phoenix). Don't edit by hand.
 Score out of 100: 40 built (built ÷ built + new planned) · 30 passing the page check · 20 checked in the last 90 days · 10 linked from the hub. Weakest first.
 
 | Score | Hub | Hub page | Built | New planned | Refreshes | Passing | Fresh | Linked | Queue items |
