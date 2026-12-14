@@ -55,7 +55,7 @@ Where it is today: Screen 2 (It changed me).
 
 **Resolution and rights limitations**
 
-- why-1 is 1080×810: too small for a full-width picture at 1440 and a 4:5 phone crop is 648 wide. It looks like the same moment as the lookout shot in road-film-3; its original file is not recorded.
+- why-1 is 1080×810: too small for a full-width picture at 1440 and a 4:5 phone crop is 648 wide. It is a 4:3 crop of a frame from his Oct 28 drone reel (the lookout shot in road-film-3); the camera clip of that moment is needed.
 - robert-camelback and robert-boise were taken by someone else; the photographer is not on record.
 
 **Missing photography or film**

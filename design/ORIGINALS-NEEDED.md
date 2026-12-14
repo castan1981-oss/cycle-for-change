@@ -4,7 +4,9 @@ Cycle for Change · Ruling 002-B · Dec 13, 2026. The camera originals the maste
 
 **Rules for every file:** the camera original at native resolution (HEIC, JPEG or RAW for photos; MOV or MP4 at native resolution and frame rate for film). No screenshots, no exports from Instagram or a messaging app, no upscaling. Untouched: no filters, edits or crops.
 
-**How to send them:** put them in one folder on your Mac, then add that folder to this chat in the Claude desktop app, or attach them here. Photos from your stockpile can be found by the place and month given; the CFC Stockpile's `manifest.csv` on your Mac names each one's Photos ID (it couldn't be read for this list: the Mac was offline).
+**How to send them:** put them in one folder on your Mac, then add that folder to this chat in the Claude desktop app, or attach them here.
+
+**Checked against your CFC Stockpile (Dec 13, 2026, read-only):** the rail-yard clip and the Boise bridge photo were already there and are included in the 002-B package (`07-originals-needed/found-originals/`). Nine more photos are matched to their exact Photos IDs below. Three required originals are not in the stockpile (it was last updated Oct 6, 2026).
 
 ## Required by Ruling 002-D: clean film (Dec 13, 2026)
 
@@ -57,7 +59,7 @@ title and effects switched off works too.
 
 Already item 4 below. Its washed-out look is either a filter or how the camera recorded it; the original settles which.
 
-## Required now (4)
+## Required now (4: one found, three still needed)
 
 These are on the staging homepage today and their website copies are too small, or too edited, for the compositions.
 
@@ -68,7 +70,7 @@ These are on the staging homepage today and their website copies are too small, 
 - **Current size:** 608×1080 film (phone cut); 1620×960 film (wide composite)
 - **Intended use:** Screen 1, the hero, at 390, 768 and 1440 (the rail-yard baseline).
 - **Why the current copy isn't enough:** The phone cut is 608 wide: soft on a 3x phone, which wants about 1170. Any new crop for the master compositions needs more of the frame than the site encode has.
-- **Exact original required:** The rail-yard clip exactly as your camera recorded it: 1789929494081.mov, the file you sent in chat on Oct 27, 2026. Native resolution and frame rate, sound included.
+- **Exact original required:** FOUND on your Mac and included in the 002-B package (07-originals-needed/found-originals/): 1789929494081.mov, 1080×1920 HEVC, 30 fps, 6.4 s, with sound, recorded Sep 20, 2026 (Photos ID 780D444D-656C-4AAE-9318-B754C023EC91). From CFC Stockpile/_originals/. It is your 360 camera's exported clip; a phone cut can now use the full 1080 width. Nothing more needed.
 
 ### 2. hero-wide-9.mp4 (left panel)
 
@@ -77,7 +79,7 @@ These are on the staging homepage today and their website copies are too small, 
 - **Current size:** 1620×960 film; the left panel is about 1130×960
 - **Intended use:** Screen 1, the hero, on landscape screens.
 - **Why the current copy isn't enough:** The left panel is cut from crops of "CFC Reel Hit v3", an edited reel, not from camera files. A new layout needs the camera files.
-- **Exact original required:** The three camera clips that reel was cut from: the red-rock road with your shadow, the tunnel, and the palms shot that ends on the wheel on the road. The original MOV or MP4 files, not the reel export.
+- **Exact original required:** The three camera clips that reel was cut from: the red-rock road with your shadow, the tunnel, and the palms shot that ends on the wheel on the road. The original MOV or MP4 files, not the reel export. NOT in your stockpile: the other Sep 20 clip there (1789929793820.mov, Papago Park, same pink jersey) is a different ride path. Likely in Photos from late September or early October 2026, or still on the 360 camera.
 
 ### 3. why-1.jpg
 
@@ -86,7 +88,7 @@ These are on the staging homepage today and their website copies are too small, 
 - **Current size:** 1080×810 photo
 - **Intended use:** Screen 2, beside "Recovery and the bike changed my life."
 - **Why the current copy isn't enough:** Under 1440 wide, so soft as a full-width picture on desktop, and a 4:5 phone crop is only 648 wide. Where it came from is not recorded.
-- **Exact original required:** The original of you seated at the overlook after the climb, your bike beside you. If it's a photo: the HEIC or JPEG. If it's a frame from your drone reel (it matches the lookout moment in road-film-3): that reel's camera clip of the lookout, MOV or MP4.
+- **Exact original required:** CONFIRMED: why-1 is a 4:3 crop of a frame from your Oct 28, 2026 drone reel (the lookout shot at about 6.8 s of road-film-3; matched frame to frame). So the original is that reel's camera clip of the lookout: you seated at the overlook, the bike against the rail, the drone on the ledge. MOV or MP4 at native resolution. Not in your stockpile (it was last updated Oct 6). If the camera clip is gone, the 1920×1080 reel itself still beats the current copy.
 
 ### 4. home-b-alone-1.mp4
 
@@ -95,7 +97,7 @@ These are on the staging homepage today and their website copies are too small, 
 - **Current size:** 1280×720 film
 - **Intended use:** Screen 3 (the film strip), and a candidate for screens 1 and 7.
 - **Why the current copy isn't enough:** 1280 wide: under 1440 for full width, and a portrait crop would be about 405 wide. The source clip is not recorded.
-- **Exact original required:** The original clip of you riding alone up a dirt road through desert haze, filmed from behind. MOV or MP4 at native resolution and frame rate.
+- **Exact original required:** The original clip of you riding alone up a dirt road through desert haze, filmed from behind. MOV or MP4 at native resolution and frame rate. NOT in your stockpile: the Apr 5, 2026 follow clip there (Paradise Valley, 104 s) looks alike but does not match frame by frame. The hazy look may be in the source or added in an edit; the original will tell.
 
 ## Useful but not essential (12)
 
@@ -108,7 +110,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo
 - **Intended use:** Screen 3, full width behind the 10,000.
 - **Why the current copy isn't enough:** Fine at 1440 on a standard screen (a 16:9 crop is 1800 wide); soft on a 2x desktop screen and in print.
-- **Exact original required:** The original HEIC or JPEG: a cracked desert road topping out over the valley, a rider ahead, orange sky. Paradise Valley, Aug 2025.
+- **Exact original required:** The camera original in Photos: Aug 28, 2025, Photos ID 66FFBD48-F70B-4939-9714-5A0245C6BE86 (stockpile copy road-2025-08-28-paradise-valley-048.jpg, the same 1800×2400).
 
 ### 6. crew-2x.jpg (Homepage B's crew-1)
 
@@ -126,7 +128,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo
 - **Intended use:** A candidate for screen 2.
 - **Why the current copy isn't enough:** Enough for review. Someone else took it; their original also settles who owns it.
-- **Exact original required:** The original HEIC or JPEG: you with your bike on a desert overlook, yellow helmet. Paradise Valley, Apr 2026. From whoever took it.
+- **Exact original required:** The camera original in Photos: Apr 5, 2026, Photos ID 12F79E55-116B-4FDF-85C4-0486E8D300E0 (stockpile copy riding-2026-04-05-paradise-valley-069.jpg). Whoever took it can confirm they're fine with it being used.
 
 ### 8. robert-boise.jpg
 
@@ -135,7 +137,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo
 - **Intended use:** A candidate for screen 2.
 - **Why the current copy isn't enough:** As above.
-- **Exact original required:** The original HEIC or JPEG: you with your bike on a bridge. Boise, May 2025. From whoever took it.
+- **Exact original required:** FOUND and included in the 002-B package (07-originals-needed/found-originals/): IMG_8099.HEIC, May 6, 2025, Photos ID 3BEDAB36-0E74-4097-8185-AFD1750C850E, from CFC Stockpile/_originals/. Whoever took it can confirm they're fine with it being used.
 
 ### 9. pv-shadow.jpg
 
@@ -144,7 +146,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo
 - **Intended use:** A candidate for screen 2.
 - **Why the current copy isn't enough:** Enough for review; the original for a large crop or print.
-- **Exact original required:** The original HEIC or JPEG: your shadow with a peace sign, bars in front. Paradise Valley, Jul 2026.
+- **Exact original required:** The camera original in Photos: Jul 26, 2026, Photos ID 6CAEE7E3-FF02-474C-9BC6-44E1E5A00295 (stockpile copy road-2026-07-26-paradise-valley-027.jpg).
 
 ### 10. empty-road.jpg
 
@@ -153,7 +155,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo; its 2:1 band crop is 1380×690
 - **Intended use:** A candidate for screens 3 and 7.
 - **Why the current copy isn't enough:** The existing wide band crop is 1380 wide, under 1440.
-- **Exact original required:** The original HEIC or JPEG: a country road through dry grass, two riders far ahead. Temecula, Apr 2026.
+- **Exact original required:** The camera original in Photos: Apr 25, 2026, Photos ID 852C17E0-0165-430B-AA26-44F3723541FE (stockpile copy land-2026-04-25-temecula-026.jpg).
 
 ### 11. riders-camelback.jpg (Homepage B's riders-1)
 
@@ -162,7 +164,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photo
 - **Intended use:** Screen 3 strip today; a candidate for 4 and 6.
 - **Why the current copy isn't enough:** Enough for the screen; the original for print.
-- **Exact original required:** The original HEIC or JPEG: a few riders ahead, Camelback behind. Paradise Valley, Sep 2025.
+- **Exact original required:** The camera original in Photos: Sep 11, 2025, Photos ID C71943E4-4630-4C7C-9D66-88C0669EEB22 (stockpile copy road-2025-09-11-paradise-valley-043.jpg).
 
 ### 12. pv-sunrise-bars.jpg, gravel-pines.jpg, gravel-road.jpg
 
@@ -171,7 +173,7 @@ Candidates and current media whose copies work for review. Send them if you can;
 - **Current size:** 1800×2400 photos
 - **Intended use:** Candidates for screens 3, 5 and 7.
 - **Why the current copy isn't enough:** Enough for review; originals for full-width crops on 2x screens or print.
-- **Exact original required:** The three originals: sunrise past the bars at the top of a climb (Paradise Valley, Sep 2025); over the bars through ponderosa pines and on a rutted dirt road (Bellemont, Apr 2026).
+- **Exact original required:** The three camera originals in Photos: pv-sunrise-bars, Sep 11, 2025, Photos ID 4ECCB72F-4E2F-4AD2-8F5E-98D05729B430; gravel-pines, Apr 18, 2026, Photos ID 21015148-D3EE-4B53-A450-9F59299915EF; gravel-road, Apr 18, 2026, Photos ID 63FB1C3C-4F4E-4967-B14C-91F39C53D2C3.
 
 ### 13. home-b-road-1.mp4
 
