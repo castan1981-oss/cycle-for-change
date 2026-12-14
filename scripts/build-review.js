@@ -60,7 +60,7 @@ const recentItem = (rv) => {
   const t = RT.targetOf(rv, T);
   if (!t) return "";
   return `<li class="rv-item">
-        <p class="rv-item-what"><a href="${attr(t.href)}">${esc(t.name)}</a><span>${RV.isEvent(rv) ? "Race review" : "Group ride tip"} · ${esc(t.place)}</span></p>
+        <p class="rv-item-what"><a href="${attr(t.href)}">${esc(t.name)}</a><span>${RV.isEvent(rv) ? "Race review" : RV.isTip(rv) ? "Group ride tip" : "Group ride review"} · ${esc(t.place)}</span></p>
         ${RV.tagsOf(rv).length ? `<ul class="rv-tags">${RV.tagsOf(rv).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
         ${rv.words ? `<blockquote class="rv-words"><p>“${esc(rv.words)}”</p></blockquote>` : ""}
         <p class="rv-by">${RV.anon(rv) ? "A rider" : `${esc(rv.name)}${rv.from ? `, ${esc(rv.from)}` : ""}`} <span>${RV.anon(rv) ? "Anonymous" : "Signed"} · ${esc(monthOf(rv.date))}</span></p>

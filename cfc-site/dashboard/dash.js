@@ -292,7 +292,7 @@
     var rv = it.review, kind = rv.kind === "event" ? "event" : "ride", li = el("li", { class: "d-rv" });
     var t = rv.slug ? (names[kind][rv.slug] || null) : null;
     var what = t ? el("a", { href: t.href, target: "_blank", rel: "noopener", text: t.name }) : el("span", { text: rv.slug ? rv.slug : "Typed: “" + (rv.said || "") + "”" });
-    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event review" : "Group ride tip", t && t.place].filter(Boolean).join(" · ") })]));
+    li.appendChild(el("p", { class: "d-rv-what" }, [el("b", {}, [what]), el("small", { text: [kind === "event" ? "Race or event review" : String(rv.v) === "3" ? "Group ride tip" : "Group ride review", t && t.place].filter(Boolean).join(" · ") })]));
     if (rv.v === 2 || rv.v === 3) {
       var dl = el("dl", { class: "d-rv-ans" });
       (rv.v === 3 && kind === "ride" ? ANS3 : ANS[kind]).forEach(function (q) { dl.appendChild(el("div", {}, [el("dt", { text: q[1] }), el("dd", { text: q[2][rv[q[0]]] || "—" })])); });

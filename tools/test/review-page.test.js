@@ -109,6 +109,15 @@ test("signed (old form) and anonymous reviews say which they are wherever they s
   }
 });
 
+// Ruling 010-B: a review from before the tips is still called a review, never read as a tip
+test("an old group-ride review is labelled a review, a new one a tip, a race a race review", () => {
+  const page = fs.readFileSync(path.join(ROOT, "scripts", "build-review.js"), "utf8");
+  assert.ok(page.includes('RV.isEvent(rv) ? "Race review" : RV.isTip(rv) ? "Group ride tip" : "Group ride review"'));
+  const dash = fs.readFileSync(path.join(ROOT, "cfc-site", "dashboard", "dash.js"), "utf8");
+  assert.ok(dash.includes('String(rv.v) === "3" ? "Group ride tip" : "Group ride review"'));
+  if (html.includes("The Saturday Ride (TSR)")) assert.match(html, /The Saturday Ride \(TSR\)<\/a><span>Group ride review · /);
+});
+
 // Ruling 010-B on a ride page: "Riders say", how many riders it speaks for, the host's line to the correction form, and
 // no verdict anywhere
 test("a ride page says Riders say, links the host to the fix form, and shows no verdict", () => {
