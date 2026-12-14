@@ -1,10 +1,11 @@
 # Whatever You Feel Like Ride (West Valley Casual Bike Rides): research note
 
-- Page: /rides/peoria-az-west-valley-casual-thursday-any-bike-ride/ (re-check, confirmed)
+- Page: /rides/peoria-az-west-valley-casual-thursday-any-bike-ride/ (re-check, changed)
 - Queue item: PHX-07 · Tier A
 - Researched: 2026-12-14, 3:00–3:30 pm (America/Phoenix) by the Build loop run (ride-verifier desk)
 - Facts confirmed: 11 (a page needs 3 of its own)
-- Batch: `research/rides/upkeep/2026-12-14-phx-07-peoria.json`, applied through `tools/rides-apply.js` (outcome `confirmed`: nothing on the page changes but the check date, the evidence line and the sources)
+- Batch: `research/rides/upkeep/2026-12-14-phx-07-peoria.json`, applied through `tools/rides-apply.js` (outcome `changed`: only `season` changes, from "year-round" to null, because the run couldn't confirm it; everything else stands as listed, with a new check date, evidence line and sources)
+- Revised after round 1 of the reviews (editor, source-credit): "Year-round" comes off the page
 - How it was read: the Meetup group page, its iCal feed and the Dec 17 event page, fetched with curl; the event facts are the page's own data. No login.
 
 ## Facts
@@ -29,7 +30,7 @@
 Yes. The Dec 17, 2026 event is ACTIVE and in a weekly series to Jan 28, 2027; the iCal feed lists it (`DTSTART:20261217T190000`). `last_seen` 2026-12-14 (listed that day).
 
 ## Couldn't confirm
-- **"Year-round"** on the page (`season` from the September record). The group's About says it promotes "year-round activity", and the series runs to Jan 28, 2027; whether the Thursday ride itself runs every month isn't stated. Left as it was.
+- **"Year-round"** (`season` from the September record). The group's About says it promotes "year-round activity", and the series runs to Jan 28, 2027; whether the Thursday ride itself runs every month isn't stated. Taken off the page (`season` null): the When line now shows the schedule with the series' end.
 - **Route.** None posted.
 
 ## Left out on purpose
