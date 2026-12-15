@@ -440,6 +440,19 @@
   status = 301
   force = true
 
+# Dec 15, 2026 re-check: two hubs lost their rides (Sea Sports closed; TrainYAS Ladies discontinued)
+[[redirects]]
+  from = "/rides/ma/hyannis/*"
+  to = "/rides/ma/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rides/united-arab-emirates/abu-dhabi/*"
+  to = "/rides/united-arab-emirates/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/rides/ny/greenlawn/"
   to = "/rides/ny/old-bethpage/"

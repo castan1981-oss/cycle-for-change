@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "benbrook-tx-fwba-rusty-romp-benbrook-ymca",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "FWBA homepage (fetched Dec 15, 2026) lists 'CANCELED 37 degrees-Rusty Romp Tuesday Edition' for Dec 15 — a cold-weather cancellation of one date — and 'Rusty Romp Thursday Edition · Thu, December 17, 2026 9:00 AM · Benbrook YMCA' without a cancellation; the ride series is active.",
+    "sources": ["https://www.fwbaclub.org/"]
+  },
+  {
+    "slug": "brookfield-il-cycle-brookfield-first-friday-slow-roll",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-02",
+    "evidence": "Cycle Brookfield events page (fetched Dec 15, 2026) lists the 2026 schedule with five First Friday Slow Roll Social Ride dates: May 1, Jun 5, Aug 7, Sep 4 and Oct 2; the 'last ride' flag refers to a separate 'Last Ride of the Year 2026' event on Dec 26, not the First Friday series.",
+    "sources": ["http://cyclebrookfield.com/events/"]
+  },
+  {
+    "slug": "pittsburgh-pa-team-decaf-tuesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "WPaBC's Decaf page (wpabikeclub.com/decaf/) says roll-out 6:15 pm sharp, Tuesdays April to early October; the Dark Decaf page (wpabikeclub.com/dark-decaf/) confirms the same location, mid-October to early April, 6:15 pm; both pages load without login (fetched Dec 15, 2026).",
+    "sources": ["https://wpabikeclub.com/decaf/", "https://wpabikeclub.com/dark-decaf/", "https://wpabikeclub.com/"],
+    "changes": {
+      "name": "Decaf Tuesday Ride",
+      "schedule": "Every Tuesday, 6:15 pm roll-out (arrive around 6:00 pm). April to early October as Decaf; mid-October to early April as Dark Decaf. 15–30 miles in several pace groups from the Welcome Sculptures at Highland Park.",
+      "time_local": "6:15 pm",
+      "start_hhmm": "18:15",
+      "season": "year-round",
+      "links": {
+        "website": "https://wpabikeclub.com/decaf/"
+      },
+      "refresh": {
+        "method": "calendar-page",
+        "watch_url": "https://wpabikeclub.com/decaf/",
+        "feed_url": "https://calendar.google.com/calendar/ical/2064e4759421aae16a32c1ada1efcc8b37bf0b63f1007d2e32e72d9abf87af30%40group.calendar.google.com/public/basic.ics",
+        "notes": "The old /ride-groups/team-decaf/ URL is 404; the club moved to a new site. Dark Decaf (winter) is at wpabikeclub.com/dark-decaf/. The Google Calendar iCal link is on the club's calendar page."
+      }
+    }
+  },
+  {
+    "slug": "prescott-az-pmba-8-to-80-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "PMBA event page shows the Dec 13, 2026 ride was cancelled due to mud, at 10:30 am (not 8:00 am per record). No future 8-to-80 events appear in the PMBA calendar through April 2027; the ICS feed has no matching rides. Time may have changed from 8:00 am. Check prescottmtb.com/events/ directly or contact PMBA to confirm whether the Sunday rides resume in January 2027 and at what time."
+  },
+  {
+    "slug": "barre-vt-vermont-bicycle-shop-thursday-millstone-adventure-hour",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-28",
+    "evidence": "Vermont Bicycle Club group-rides blog (fetched Dec 15, 2026) shows the Oct 28 post is titled 'Last MTB Ride of the season and Nov. 3 Adventure Society Potluck', confirming the Millstone series is on its usual winter break; the 'cancelled' flag refers to a 'Pride Rides Presidential Cancelled' post from June 2026, a different ride.",
+    "sources": ["https://vermontbicycleclub.com/category/grouprides/"]
+  },
+  {
+    "slug": "grand-prairie-tx-fwba-joe-pool-lake-rusty-chain-gang",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "FWBA homepage (fetched Dec 15, 2026) lists 'Anna May Daulton Joe Pool Lake - Rusty Chain Gang · Sat, December 19, 2026 9:00 AM · Grand Prairie, Texas' without a cancellation; the 'CANCELED' on the same page applies to the Rusty Romp Tuesday Edition, not this Saturday ride.",
+    "sources": ["https://www.fwbaclub.org/"]
+  },
+  {
+    "slug": "cambridge-ma-crw-wednesday-wheelers",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "CRW Google Calendar ICS feed (fetched Dec 15, 2026) lists Wednesday Wheelers events on Dec 2, 9, 16, 23, 30, Jan 6, 13, 20, 27 and continuing through April 2027; the 'cancelled' flag refers to 'CANCELED- Speedy Croissant Women/NB Ride', a different CRW ride on the same calendar.",
+    "sources": ["https://calendar.google.com/calendar/ical/calendar%40crw.org/public/basic.ics", "https://crw.org/events"]
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-saturday-community-bike-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed watch URL (wisconsinbikefed.org/events/mke-rec-saturday-community-bike-rides-2/) is 404 since Nov 30. Milwaukee Recreation's own site (milwaukeerecreation.net) blocks crawlers. milwaukeebikerides.com still lists the ride as active but gives the season as 'Late June through mid August' — different from the Wisconsin Bike Fed's 'Apr 18–Oct 24'. To confirm 2027 dates and season, check milwaukeerecreation.net directly or the registration site at wimilwaukeeweb.myvscloud.com."
+  }
+]

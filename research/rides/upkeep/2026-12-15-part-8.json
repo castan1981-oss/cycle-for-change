@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "cincinnati-oh-biowheels-monday-night-tour-de-indian-hill",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "BioWheels' Local Rides & Clubs page lists the Monday Night Tour de Indian Hill with Start Time 6:00 pm from BioWheels, 6810 Miami Ave, Cincinnati, OH 45243 (fetched Dec 15, 2026). The schedule-text-changed flag was store hours in the nav, not the ride.",
+    "sources": ["https://www.biowheels.com/articles/local-rides-clubs-pg195.htm"]
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Bend Mag article has returned 403 since September 2026 (12 consecutive failed runs). No 2026 confirmation found through web search. The ride's only active public channel is Instagram @getccled."
+  },
+  {
+    "slug": "houston-tx-critical-mass-houston",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "criticalmasshouston.com (redesigned) states the ride gathers 6:30–7:30 pm and rolls at approximately 7:30 pm, last Friday of the month, from Guadalupe Plaza Park, 2311 Runnels St, Houston, TX 77003 (fetched Dec 15, 2026).",
+    "sources": ["https://criticalmasshouston.com/"],
+    "changes": {
+      "schedule": "Last Friday of every month. Arrive 6:30–7:30 pm, roll ~7:30 pm from Guadalupe Plaza Park",
+      "time_local": "7:30 pm",
+      "start_hhmm": "19:30"
+    }
+  },
+  {
+    "slug": "madison-wi-madison-queer-bike-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "ourliveswisconsin.com has returned 403 since October 2026 (11 runs). The GitHub secondary source says active: true but carries no dated evidence. No 2026 confirmation found. Check Instagram @madisonqueerbikeride."
+  },
+  {
+    "slug": "missoula-mt-thursday-night-mountain-bike-group",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "thursdaynightmtbr.org has a TLS certificate error (ERR_TLS_CERT_ALTNAME_INVALID) and is unreachable, 12 consecutive failed runs. Web search found TNR rides listed on Missoula Underground community calendar in May 2026 but host's own page is inaccessible. The ride appears seasonal (spring–fall). Check the Facebook group at facebook.com/group.php?gid=150671295989 or Missoula Underground calendar at missoulaunderground.com."
+  },
+  {
+    "slug": "philadelphia-pa-bcp-sunny-sunday-d-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "phillybikeclub.org is behind a Cloudflare bot wall (403) on every run since September 2026, 12 consecutive failures. No 2026 confirmation found through web search. Check phillybikeclub.org directly with a browser, or the BCP Strava club at strava.com/clubs/bicycle-club-of-philadelphia."
+  },
+  {
+    "slug": "portland-me-gear-hub-thursday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "portlandgearhub.org/events is accessible but shows \"No Upcoming events\" and a winter gear banner (XC skis and snowshoes). No Thursday group ride is listed for any upcoming date. Cannot confirm whether the ride is on a winter seasonal break or ended. Call Portland Gear Hub at (207) 761-7632 or email pghinfo@ketchaoutdoors.org."
+  },
+  {
+    "slug": "san-diego-ca-shewolves-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "sandiegomagazine.com has returned 403 since mid-November 2026 (5 runs). No 2026 confirmation found through web search. The only active host channel is Instagram @sd_shewolves."
+  }
+]

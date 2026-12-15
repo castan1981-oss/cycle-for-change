@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "milton-ma-southeast-ma-nemba-thursduro-blue-hills",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Landry's group rides page says 'Landry's Group Rides have ended for the season. Check back in early spring to see what we have planned for the 2027 season.' The ride no longer appears in NEMBA Southeast MA's events list (fetched Dec 15, 2026).",
+    "sources": ["https://www.landrys.com/pages/landrys-group-rides", "https://www.nemba.org/chapters/southeast-ma-nemba"],
+    "status_note": "Back in spring, Landry's says. Group rides ended for the season; check back in early spring for the 2027 season."
+  },
+  {
+    "slug": "milwaukee-wi-cream-city-cycle-club-wednesday-morning-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Cream City Cycle Club's weekday ride descriptions say 'Wednesday morning rides will typically start in mid-April and run through the end of October.' The December calendar shows no rides listed (fetched Dec 15, 2026).",
+    "sources": ["https://www.creamcitycycleclub.com/content.aspx?page_id=22&club_id=119379&module_id=395031"],
+    "status_note": "Back in mid-April, the club says. Wednesday rides run mid-April through the end of October."
+  },
+  {
+    "slug": "milwaukee-wi-cream-city-cycle-club-wow-womens-monday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Cream City Cycle Club's weekday ride descriptions say 'Women Only morning rides will typically start in mid-April and run through the end of October every other Monday.' The December calendar shows no WOW ride dates (fetched Dec 15, 2026).",
+    "sources": ["https://www.creamcitycycleclub.com/content.aspx?page_id=22&club_id=119379&module_id=395031"],
+    "status_note": "Back in mid-April, the club says. WOW rides run mid-April through the end of October."
+  },
+  {
+    "slug": "moraga-ca-grizzly-peak-cyclists-thirsty-thursday-mixty",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Grizzly Peak Cyclists' schedule lists Thirsty Thursday Mixty as a weekly ride on Thu Dec 17, Dec 24, Dec 31 2026 and Jan 7 2027, meet 5:30 pm, roll 5:35 pm at Canyon Club Brewery (fetched Dec 15, 2026).",
+    "sources": ["https://www.grizz.org/rides/index.php"],
+    "changes": {
+      "schedule": "Every Thursday, meet 5:30 pm, roll 5:35 pm, Canyon Club Brewery. About 17 miles of mixed terrain.",
+      "season": "year-round"
+    }
+  },
+  {
+    "slug": "mount-juliet-tn-veloteers-monday-community-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Veloteers' site says 'we offer a full ride calendar April-September, and weekend rides during the off-season.' The Monday Community Ride no longer appears in upcoming events (fetched Dec 15, 2026).",
+    "sources": ["https://veloteers.wildapricot.org/"],
+    "status_note": "Back in April, the club says. The Veloteers offer a full ride calendar April through September and weekend rides only in the off-season."
+  },
+  {
+    "slug": "naples-fl-naples-velo-monday-recovery-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Naples Velo's North Naples rides page lists the Monday Recovery Ride at 7am from the side lot of Naples Cyclery, 20 miles in Pelican Bay at 19-20 mph (four laps), year-round (fetched Dec 15, 2026).",
+    "sources": ["https://www.naplesvelo.com/north-naples.html"]
+  },
+  {
+    "slug": "nashua-nh-southern-nh-nemba-thursday-at-yudicky",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Southern NH NEMBA's chapter page lists Thursday at Yudicky for Thu Dec 17 2026, 5:30-7:30pm at Yudicky Park, Nashua (fetched Dec 15, 2026).",
+    "sources": ["https://www.nemba.org/chapters/southern-nh-nemba"],
+    "changes": {
+      "time_local": "5:30 pm",
+      "start_hhmm": "17:30",
+      "schedule": "Thursdays, 5:30-7:30 pm at Yudicky Park, Nashua. Skills, exercise and fun."
+    }
+  },
+  {
+    "slug": "nashua-nh-southern-nh-nemba-tuesday-at-mine-falls",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Southern NH NEMBA's chapter page shows only the Thursday at Yudicky ride in December; Tuesday at Mine Falls is not listed. No announcement of when or whether it returns. Check the SNH NEMBA page (nemba.org/chapters/southern-nh-nemba) or @southernnh on their Facebook/Instagram in spring."
+  }
+]

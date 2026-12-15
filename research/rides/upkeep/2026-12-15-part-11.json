@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "colorado-springs-co-the-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "bikecoloradosprings.org/calendar has returned 403 for three consecutive Monday runs; WebFetch also blocked. The bot-wall data from the last successful load (Nov 23, 2026) showed a Nov 4, 2026 Wednesday Ride listing at 5:30 pm, suggesting the season extends into November — the schedule's 'last ride Oct 28' may be an outdated 2025 date. Try the calendar in a browser or check @thewednesdayride on Instagram for current status and 2027 season dates."
+  },
+  {
+    "slug": "conroe-tx-race-ready-repair-thursday-night-ride",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "evidence": "Race Ready Repair's rides page (fetched Dec 15, 2026) shows only the Saturday Morning Ride; the Thursday Night Ride section has been removed entirely.",
+    "sources": ["https://racereadyrepair.com/shop-rides"],
+    "status_since": "2026-10-26",
+    "status_note": "The shop removed the Thursday Night Ride from their rides page by Oct 26, 2026; the page now lists only the Saturday ride. No Thursday ride evidence found elsewhere."
+  },
+  {
+    "slug": "eugene-or-gears-wtnb-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "GEARs now publishes its monthly schedule as a downloadable PDF linked from the ride-schedules page rather than embedding the table in HTML. The December 2026 PDF is not accessible as text. The October base text showed the WTNB Wednesday ride listed for Oct 14 at 6:00 pm from Alton Baker Park. Check eugenegears.org/ride-schedules/ for the December/January PDF, or look up the ride on Gatherist (the club's signup platform)."
+  },
+  {
+    "slug": "harrisburg-pa-hbc-owens-sunday-sociable",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Owen's Sunday Sociable does not appear on the HBC December 2026 calendar (fetched Dec 15, 2026); other Sunday rides continue. The ride was listed Oct 4, 11, 18 and 25, 2026. The club may suspend it over winter but has not stated a seasonal break. Check the HBC event calendar at harrisburgbicycleclub.org/content.aspx?page_id=4001&club_id=750678 in January 2027."
+  },
+  {
+    "slug": "hyannis-ma-sea-sports-wednesday-night-lights-mtb",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "evidence": "Sea Sports' group-rides page (fetched Dec 15, 2026) no longer lists the Wednesday Night Lights MTB; it was supposed to start Oct 28, 2026 but never appeared. The page now shows only the Saturday Coffee Cruise and refers readers to Cape Cod NEMBA for MTB rides on Wednesdays.",
+    "sources": ["https://www.capecodseasports.com/about/group-rides-clubs-and-community-pg85.htm"],
+    "status_note": "Sea Sports removed the Wednesday Night Lights MTB from their page (watcher flagged Nov 23, 2026); the ride never appeared for its stated Oct 28 start. The page now directs MTB riders to Cape Cod NEMBA instead."
+  },
+  {
+    "slug": "kigali-rw-city-of-kigali-car-free-day",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-09-13",
+    "evidence": "KT Press (Sept 13, 2026) confirms the twice-monthly Car Free Day ran in Kicukiro on Sept 13, 2026; the schedule-text flag is a comment-count increment on that same article, not a schedule change (fetched Dec 15, 2026).",
+    "sources": ["https://www.ktpress.rw/2026/09/when-thousands-leave-their-cars-behind-kigali-turns-streets-into-spaces-for-health/"]
+  },
+  {
+    "slug": "los-angeles-ca-la-grange-womens-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "La Grange's women's ride page (fetched Dec 15, 2026) states the ride rolls at 8:00 am on the 3rd Saturday of each month from rotating Westside locations; the only page change was the contact from 'Renée Fox' to 'La Grange', not the schedule.",
+    "sources": ["https://www.lagrange.org/womens-ride"]
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Bike Mart's group-rides page loads its ride schedule via a JavaScript events widget not visible in HTML. The schedule-text flag was a header change (holiday sale announcements), not a ride change. To confirm the McKinney Saturday rides, visit bikemart.com/pages/group-rides in a browser and use the Venue filter for McKinney, or call the McKinney Stonebridge store at 469-625-1700."
+  }
+]

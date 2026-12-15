@@ -102,7 +102,8 @@ test("world ride pages speak local time and link their country", () => {
 });
 test("live.json carries only listed rides, with a place label", () => {
   const live = JSON.parse(fs.readFileSync(path.join(out, "live.json"), "utf8"));
-  assert.ok(live.length === rides.length - 1);
+  const endedOrPaused = rides.filter((r) => r.status === "ended" || r.status === "paused").length;
+  assert.ok(live.length === rides.length - 1 - endedOrPaused);
   assert.ok(live.every((r) => r.place && r.slug));
 });
 

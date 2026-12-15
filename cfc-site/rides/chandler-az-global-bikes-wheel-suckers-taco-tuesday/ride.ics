@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:chandler-az-global-bikes-wheel-suckers-taco-tuesday@cycleforchange.or
+ g
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=America/Phoenix:20261215T180000
+DTEND;TZID=America/Phoenix:20261215T200000
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270514T235959Z
+SUMMARY:Taco Tuesday Ride (Wheel Suckers) — Chandler\, AZ
+LOCATION:Nando's Mexican Cafe\, 1890 W. Germann Road\, Chandler\, AZ 8528
+ 6
+DESCRIPTION:Pace: A group 20+ mph\, B group 18+ mph\, C group 16+ mph.\nS
+ chedule: Every Tuesday\, 6:00 pm from Nando's Mexican Cafe on Germann Ro
+ ad\, Chandler.\nConfirm with the host before you go.\nhttps://cycleforch
+ ange.org/rides/chandler-az-global-bikes-wheel-suckers-taco-tuesday/
+URL:https://cycleforchange.org/rides/chandler-az-global-bikes-wheel-sucke
+ rs-taco-tuesday/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,1002 @@
+[
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Bike Line's group rides page (thebikeline.com/about/group-rides-pg439.htm) returns 404 after a Shopify migration; the new site at thebikeline.com/pages/local-rides lists only RideWithGPS route collections with no group-ride schedule. Try @bikelineindiana on Instagram or call The Bike Line directly."
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "hawaiicyclingclub.com/weekly-rides.html returns 404; the club's main site is active (Time Trial Championship listed for Dec 19, 2026) but no weekly-ride schedule page was found anywhere on the site. Try the club's Facebook page or @hawaiicyclingclub on Instagram."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "touchgrassdc.com has had DNS failures since Oct 26, 2026; dcbikeparty.com exists but its SSL certificate is expired, preventing a read. Try @dcbikeparty on Instagram or facebook.com/DCBikeParty."
+  },
+  {
+    "slug": "madison-wi-motorless-motion-taco-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-06-03",
+    "evidence": "Wisconsin Bike Fed listed a Jun 3, 2026 instance stating the ride meets at Motorless Motion Bicycles every Wednesday from May through October; Motorless Motion Bicycles' own site is active; the ride is in its expected off-season (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.motorlessmotionbicycles.com/"
+    ],
+    "status_note": "Seasonal ride (May through October), off for winter. Expected back in May 2027."
+  },
+  {
+    "slug": "morristown-nj-morris-area-freewheelers-club-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "MAF's ride-schedule page lists rides for Wed Dec 16 (two rides) and Thu Dec 17, 2026, each with sign-up links and rider counts; a Liberty Corner Express ride on Dec 18 is individually cancelled but the club's other rides are on schedule (fetched Dec 15, 2026).",
+    "sources": [
+      "https://mafw.org/ride-schedule/"
+    ]
+  },
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "atlptn.com has had DNS failures since Nov 9, 2026; Atlanta Cycling's Shopify site at atlantacycling.com has no group-rides page. sadlebred.com (a third-party Atlanta ride directory) lists the ride from Atlanta Cycling Vinings but is not the host's own page. Try @theatlantapeloton on Instagram or call Atlanta Cycling Vinings."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Strava event was deleted (club page strava.com/clubs/470025 requires a login to see events); Freewheel Bike's event-calendar page is 404 on the new Shopify site; the Group Rides page lists no Monday Night Ride for Woodbury. Try Strava club 470025 with a login or call Freewheel Woodbury at 651-731-9458."
+  },
+  {
+    "slug": "barre-vt-vermont-bicycle-shop-pizza-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-01",
+    "evidence": "Vermont Bicycle Club's pizzaride page states the ride leaves at 4:00 pm sharp on the first Saturday of each month, April through October, from Vermont Bicycle Shop — matching the record; an Oct 1, 2026 blog post announces the October ride (fetched Dec 15, 2026).",
+    "sources": [
+      "https://vermontbicycleclub.com/pizzaride/"
+    ]
+  },
+  {
+    "slug": "benbrook-tx-fwba-rusty-romp-benbrook-ymca",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "FWBA homepage (fetched Dec 15, 2026) lists 'CANCELED 37 degrees-Rusty Romp Tuesday Edition' for Dec 15 — a cold-weather cancellation of one date — and 'Rusty Romp Thursday Edition · Thu, December 17, 2026 9:00 AM · Benbrook YMCA' without a cancellation; the ride series is active.",
+    "sources": [
+      "https://www.fwbaclub.org/"
+    ]
+  },
+  {
+    "slug": "brookfield-il-cycle-brookfield-first-friday-slow-roll",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-02",
+    "evidence": "Cycle Brookfield events page (fetched Dec 15, 2026) lists the 2026 schedule with five First Friday Slow Roll Social Ride dates: May 1, Jun 5, Aug 7, Sep 4 and Oct 2; the 'last ride' flag refers to a separate 'Last Ride of the Year 2026' event on Dec 26, not the First Friday series.",
+    "sources": [
+      "http://cyclebrookfield.com/events/"
+    ]
+  },
+  {
+    "slug": "pittsburgh-pa-team-decaf-tuesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "WPaBC's Decaf page (wpabikeclub.com/decaf/) says roll-out 6:15 pm sharp, Tuesdays April to early October; the Dark Decaf page (wpabikeclub.com/dark-decaf/) confirms the same location, mid-October to early April, 6:15 pm; both pages load without login (fetched Dec 15, 2026).",
+    "sources": [
+      "https://wpabikeclub.com/decaf/",
+      "https://wpabikeclub.com/dark-decaf/",
+      "https://wpabikeclub.com/"
+    ],
+    "changes": {
+      "name": "Decaf Tuesday Ride",
+      "schedule": "Every Tuesday, 6:15 pm roll-out (arrive around 6:00 pm). April to early October as Decaf; mid-October to early April as Dark Decaf. 15–30 miles in several pace groups from the Welcome Sculptures at Highland Park.",
+      "time_local": "6:15 pm",
+      "start_hhmm": "18:15",
+      "season": "year-round",
+      "links": {
+        "website": "https://wpabikeclub.com/decaf/"
+      },
+      "refresh": {
+        "method": "calendar-page",
+        "watch_url": "https://wpabikeclub.com/decaf/",
+        "feed_url": "https://calendar.google.com/calendar/ical/2064e4759421aae16a32c1ada1efcc8b37bf0b63f1007d2e32e72d9abf87af30%40group.calendar.google.com/public/basic.ics",
+        "notes": "The old /ride-groups/team-decaf/ URL is 404; the club moved to a new site. Dark Decaf (winter) is at wpabikeclub.com/dark-decaf/. The Google Calendar iCal link is on the club's calendar page."
+      }
+    }
+  },
+  {
+    "slug": "prescott-az-pmba-8-to-80-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "PMBA event page shows the Dec 13, 2026 ride was cancelled due to mud, at 10:30 am (not 8:00 am per record). No future 8-to-80 events appear in the PMBA calendar through April 2027; the ICS feed has no matching rides. Time may have changed from 8:00 am. Check prescottmtb.com/events/ directly or contact PMBA to confirm whether the Sunday rides resume in January 2027 and at what time."
+  },
+  {
+    "slug": "barre-vt-vermont-bicycle-shop-thursday-millstone-adventure-hour",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-28",
+    "evidence": "Vermont Bicycle Club group-rides blog (fetched Dec 15, 2026) shows the Oct 28 post is titled 'Last MTB Ride of the season and Nov. 3 Adventure Society Potluck', confirming the Millstone series is on its usual winter break; the 'cancelled' flag refers to a 'Pride Rides Presidential Cancelled' post from June 2026, a different ride.",
+    "sources": [
+      "https://vermontbicycleclub.com/category/grouprides/"
+    ]
+  },
+  {
+    "slug": "grand-prairie-tx-fwba-joe-pool-lake-rusty-chain-gang",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "FWBA homepage (fetched Dec 15, 2026) lists 'Anna May Daulton Joe Pool Lake - Rusty Chain Gang · Sat, December 19, 2026 9:00 AM · Grand Prairie, Texas' without a cancellation; the 'CANCELED' on the same page applies to the Rusty Romp Tuesday Edition, not this Saturday ride.",
+    "sources": [
+      "https://www.fwbaclub.org/"
+    ]
+  },
+  {
+    "slug": "cambridge-ma-crw-wednesday-wheelers",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "CRW Google Calendar ICS feed (fetched Dec 15, 2026) lists Wednesday Wheelers events on Dec 2, 9, 16, 23, 30, Jan 6, 13, 20, 27 and continuing through April 2027; the 'cancelled' flag refers to 'CANCELED- Speedy Croissant Women/NB Ride', a different CRW ride on the same calendar.",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/calendar%40crw.org/public/basic.ics",
+      "https://crw.org/events"
+    ]
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-saturday-community-bike-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed watch URL (wisconsinbikefed.org/events/mke-rec-saturday-community-bike-rides-2/) is 404 since Nov 30. Milwaukee Recreation's own site (milwaukeerecreation.net) blocks crawlers. milwaukeebikerides.com still lists the ride as active but gives the season as 'Late June through mid August' — different from the Wisconsin Bike Fed's 'Apr 18–Oct 24'. To confirm 2027 dates and season, check milwaukeerecreation.net directly or the registration site at wimilwaukeeweb.myvscloud.com."
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-thursday-night-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Nov 30, 2026; the page-gone flag is unresolved. Milwaukee Recreation's registration site (wimilwaukeeweb.myvscloud.com) returns 403. No 2027 schedule found anywhere. Person to check: search wimilwaukeeweb.myvscloud.com for 'Thursday Night Rides' in spring 2027, or watch for a new Wisconsin Bike Fed listing at wisconsinbikefed.org/events/."
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-tuesday-good-morning-hank",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Nov 30, 2026; the page-gone flag is unresolved. Milwaukee Recreation's registration site returns 403. No 2027 schedule found. Person to check: search wimilwaukeeweb.myvscloud.com for 'Good Morning Hank' in spring 2027, or watch for a new Wisconsin Bike Fed listing at wisconsinbikefed.org/events/."
+  },
+  {
+    "slug": "waukesha-wi-bay-view-bicycle-club-sunday-3-trails-west",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Dec 7, 2026; the page-gone flag is unresolved. The Bay View Bicycle Club website at bayviewbikeclub.org is active but its ride calendar page is empty. Person to check: bayviewbikeclub.org/ride-calendar/ in spring 2027, or email info@bayviewbikeclub.org."
+  },
+  {
+    "slug": "bethpage-ny-massapequa-park-bicycle-club-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Massapequa Park Bicycle Club ride calendar (fetched Dec 15, 2026) shows active December 2026 rides on Dec 1, 4–7, 9, 11–13, and 22 at typical times of 8:00–9:30 AM from Bethpage Library, Borella Field and other starts; the Dec 15 'Magic Holiday Lights Sleigh Ride' is marked 'Canceled' but is a one-off special event, not a regular club ride.",
+    "sources": [
+      "https://www.massparkbikeclub.org/ride-calendar/"
+    ]
+  },
+  {
+    "slug": "san-diego-ca-moment-bicycles-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Moment Bikes ride page at /events/moment-san-diego-bike-rides-pg369.htm answers 404 since Nov 30, 2026; page-gone flag is unresolved. The /about/ path with the same filename also 404s. No group rides page found anywhere on momentbikes.com. Person to check: call Moment Bicycles at (619) 523-BIKE, or check Instagram @momentbicycles."
+  },
+  {
+    "slug": "manchester-nh-qc-bike-sunday-morning-over-easy",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-25",
+    "status_note": "The 2026 season ran selected Sundays from May to October; QC Bike's group-rides page shows no 2027 dates yet.",
+    "evidence": "QC Bike's group-rides page (fetched Dec 15, 2026) confirms Sunday Morning Over Easy leaves at 10:00 AM from QC Bike, 803 Elm St; the last listed Sunday was Oct 25, 2026 and no 2027 dates are posted. The word 'cancelled' on the page refers to individual past rain cancellations, not the series.",
+    "sources": [
+      "https://qcbike.org/group-rides/"
+    ]
+  },
+  {
+    "slug": "washington-dc-fabulosity-bike-rides-third-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Meetup group meetup.com/fabulosity-bike-rides answers 'Group not found' (page-gone flag since Dec 7, 2026). The Meetup ICS feed also answers 404. The watcher's last feed read on Nov 30 showed a Dec 19 event, but the feed is now gone. No other web presence found. Person to check: search Instagram and Facebook for 'Fabulosity Bike Rides' DC, or search for a new Meetup group for this monthly third-Saturday DC ride."
+  },
+  {
+    "slug": "manchester-nh-qc-bike-friday-evening-spin",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-30",
+    "evidence": "QC Bike's group-rides page (fetched Dec 15, 2026) confirms Friday Evening Spin leaves at 5:30 PM from QC Bike, 803 Elm St; the last listed Friday was Oct 30, 2026 (the Halloween ride). The word 'cancelled' on the page refers to a May 29 rain cancellation, not the series.",
+    "sources": [
+      "https://qcbike.org/group-rides/"
+    ]
+  },
+  {
+    "slug": "chandler-az-global-bikes-wheel-suckers-taco-tuesday",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "wheelsuckers.org lists the Taco Tuesday as 'Every Tuesday, Wheels Down: 6:00PM' from Nando's Mexican Cafe, 1890 W. Germann Road, Chandler, AZ 85286 (fetched Dec 15, 2026).",
+    "sources": [
+      "https://wheelsuckers.org/"
+    ],
+    "changes": {
+      "schedule": "Every Tuesday, 6:00 pm from Nando's Mexican Cafe on Germann Road, Chandler.",
+      "time_local": "6:00 pm",
+      "start_hhmm": "18:00",
+      "start_location": {
+        "name": "Nando's Mexican Cafe",
+        "address": "1890 W. Germann Road, Chandler, AZ 85286"
+      }
+    }
+  },
+  {
+    "slug": "phoenix-az-global-bikes-ahwatukee-wednesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "wheelsuckers.org lists the Wheel Sucker Wednesday as 'Every Wednesday, Winter 6:00pm / Summer 7:00PM' from Philly's Sports Grill, 4855 E Warner Rd, Phoenix, AZ 85044 (fetched Dec 15, 2026).",
+    "sources": [
+      "https://wheelsuckers.org/"
+    ],
+    "changes": {
+      "schedule": "Every Wednesday evening: 6:00 pm in winter, 7:00 pm in summer, from Philly's Sports Grill in Ahwatukee. Each Meetup event gives that week's time.",
+      "time_local": "6:00 pm",
+      "start_hhmm": "18:00"
+    }
+  },
+  {
+    "slug": "prescott-valley-az-bike-prescott-saturday-casual-road-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Bike Prescott's Meetup ICS feed lists 'Saturday Road Ride - Tres Amigos' for Sat Dec 19, 2026 at 11:00 am; the club's weekly-ride-series page at bikeprescott.org confirms Casual Saturday Road Rides are still offered (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/bike-prescott-meetup/events/ical/",
+      "https://www.bikeprescott.org/weekly-ride-series"
+    ],
+    "changes": {
+      "schedule": "Every Saturday; time and start location posted on each Meetup event. The Dec 19, 2026 ride is at 11:00 am from Viewpoint Park, Prescott Valley.",
+      "time_local": "11:00 am",
+      "start_hhmm": "11:00"
+    }
+  },
+  {
+    "slug": "davidsonville-md-abrt-saturday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "ABRT's training-rides page now reads 'Saturday Group Ride Time: 9 am (fall/winter/spring), 8 am (summer: Memorial Day weekend – first weekend in October)'; the separate 10 am winter time is gone (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.abrtcycling.com/about/training-rides/"
+    ],
+    "changes": {
+      "schedule": "Saturdays from the Davidsonville Park and Ride: 9:00 am in fall, winter and spring, 8:00 am in summer (Memorial Day weekend through the first weekend in October)"
+    }
+  },
+  {
+    "slug": "easton-pa-launchpad-bikes-tgif-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Launchpad Bikes Meetup ICS feed shows only Sunday rides (Coffee Loop, Pedal in pursuit of Pizza) for Dec 20 and Dec 27; no TGIF Friday events are posted for Dec 2026 or beyond. Last confirmed Friday was Nov 27, 2026 from the feed. Meetup events page requires login."
+  },
+  {
+    "slug": "fort-collins-co-omba-singletrack-social",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-26",
+    "evidence": "OMBA's Google Calendar ICS shows the last 'Wed. Rides' entry on Oct 14, 2026; a 'Cancelled - Wed. Social Ride' also on Oct 14 is the final entry for the season. The club's schedule at yourgroupride.com confirms rides run April through October (fetched Dec 15, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/overlandmtbevents%40gmail.com/public/basic.ics",
+      "https://yourgroupride.com/ombc-wednesday-social-rides/"
+    ],
+    "status_note": "The ride runs April through October. The 2026 season ended in October; back in April 2027, per the club's posted schedule."
+  },
+  {
+    "slug": "fresno-ca-fresno-cycling-club-lost-lake-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Fresno Cycling Club's Google Calendar has no Lost Lake rides after May 14, 2026; the calendar is active (Dec 5 special ride posted) but no regular biweekly Thursday evening Lost Lake entries appear for October–December 2026. Check the ride calendar at fresnocycling.com or the club's Google Calendar feed directly."
+  },
+  {
+    "slug": "littleton-co-denver-outdoor-adventures-after-work-road-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Denver Outdoor Adventures Meetup ICS feed shows only ski, snowboard and holiday social events for Dec 2026 through Jan 2027; no Tuesday bike rides are posted. Last confirmed Tuesday ride was Nov 10, 2026. The group appears to run winter activities in place of bike rides; check the Meetup group (meetup.com/denver-outdoor-fun) in spring."
+  },
+  {
+    "slug": "london-gb-southwark-cyclists-healthy-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-12",
+    "evidence": "Southwark Cyclists' Healthy Rides page (fetched Dec 15, 2026) says 'mostly doing two Saturday morning rides each week' with '10am Saturday starts for most rides', lists the Dec 12 rides as past and Dec 19 Peckham to Spitalfields Market as next.",
+    "sources": [
+      "https://southwarkcyclists.org.uk/healthy-rides/"
+    ]
+  },
+  {
+    "slug": "long-beach-ca-sundazies-ftwnb-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Strava event page still shows Sep 27, 2026 (past). The club page (strava.com/clubs/1090056) requires login; no website, Instagram, or other public source found."
+  },
+  {
+    "slug": "oakland-ca-waffles-n-wheels-hills-n-sips",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Strava event page still shows Oct 1, 2026 (past). The club page (strava.com/clubs/1000022) requires login; no website, Instagram, or other public source found."
+  },
+  {
+    "slug": "sacramento-ca-saba-monthly-social-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-22",
+    "evidence": "SABA's Google Calendar feed lists a Social Ride on Nov 22, 2026 at 9:30 am from Blueprint Coffee Project, Sacramento; sacbike.org/social-rides/ (fetched Dec 15, 2026) confirms monthly social rides are ongoing — 'usually the third or last Sunday morning of the month'.",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/c_2d9b1356bbfc16a8ed5a0108f1b234701fdcb0b47679219637841c024d29179e%40group.calendar.google.com/public/basic.ics",
+      "https://sacbike.org/social-rides/"
+    ]
+  },
+  {
+    "slug": "sydney-au-balmain-bike-bus-wednesday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Bike Leichhardt Meetup events page shows 0 upcoming events and iCal feed has no Bike Bus dates — likely a December holiday break. Last confirmed via Meetup feed Nov 16, showing Nov 18 ride. Check meetup.com/bike-leichhardt/ in January."
+  },
+  {
+    "slug": "washington-dc-district-cycling-collective-anacostia-park-paceline",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "DCC Meetup only lists Monday rides into 2027; no Anacostia Park Paceline events posted after Nov 18, 2026. Check meetup.com/district-cycling-collective/ or @districtcyclingcollective on Instagram for a return date."
+  },
+  {
+    "slug": "brooklyn-ny-times-up-prospect-park-moon-and-magic-hour-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Times Up! iCal feed and calendar show no Moon & Magic Hour ride after Oct 31, 2026; no December date posted. Check times-up.org/calendar/ or @timesupnyc for the next date."
+  },
+  {
+    "slug": "highlands-ranch-co-hrcc-masters-thursday-coffee-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-10",
+    "evidence": "HRCC Masters Meetup page (fetched Dec 15, 2026) shows Thu Dec 10 at 10:00 am MST from Mike's Bikes of Highlands Ranch; the ride is still from the same location on the same day but the start time has moved from 8:30 am to 10:00 am.",
+    "sources": [
+      "https://www.meetup.com/hrcc-masters/"
+    ],
+    "changes": {
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "schedule": "Every Thursday, 10:00 am from Mike's Bikes of Highlands Ranch. The route changes each week and is posted on Meetup."
+    },
+    "promote_feed": "https://www.meetup.com/hrcc-masters/events/ical/"
+  },
+  {
+    "slug": "littleton-co-hrcc-masters-tuesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "HRCC Masters' Meetup page shows the Dec 15 ride at 10:00 AM from Mike's Bikes of Highlands Ranch (2030 E County Line Rd); past December events (Dec 10, 11) also met at Mike's Bikes at 10:00 AM, suggesting a consistent winter schedule shift from the fall's 8:30 am start at South Platte Reservoir (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/hrcc-masters/"
+    ],
+    "changes": {
+      "schedule": "Every Tuesday, currently 10:00 am from Mike's Bikes of Highlands Ranch (Highlands Ranch, CO); the start time and location shift seasonally toward later starts in cold weather (8:30 am from South Platte Reservoir in fall)",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "start_location": {
+        "name": "Mike's Bikes of Highlands Ranch",
+        "address": "2030 E County Line Rd, Highlands Ranch, CO"
+      }
+    }
+  },
+  {
+    "slug": "oakland-ca-air-cc-wxmns-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The AIR cc Strava event (3476390654283948268) still shows Apr 9, 2026 and has not updated to a future date. No newer WXMNS events are visible without a Strava login. The aircc.org group-rides page still describes the ride without specific dates. Last confirmed evidence is Apr 9, 2026, over eight months ago."
+  },
+  {
+    "slug": "pittsburgh-pa-pittsburgh-critical-mass-second-friday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Ike's Basement Bike Shop calendar (ike.bike/event/pgh-critical-mass-2/) lists Critical Mass dates only through May 8, 2026 and Open Streets for June and July; no Critical Mass dates appear for Aug through Dec 2026. The event description still says '2nd Friday of every month, rain or shine!' with the Friendship Park address, but the calendar has not been updated. No other source with current dates found."
+  },
+  {
+    "slug": "san-francisco-ca-hummingbird-fuels-all-watts-welcome-intervals",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Strava event page (3539467867329820304) still shows Oct 6, 2026 and has not rolled forward to a new Tuesday. The Hummingbird Fuels Strava club is active (posts as recent as Nov 13, 2026) but no group event for All Watts Welcome was found without a login. The hummingbirdfuels.com/rides page returns 404. No current evidence the weekly intervals series is continuing."
+  },
+  {
+    "slug": "trexlertown-pa-lvcc-friday-morning-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "LVCC's Meetup events page shows 0 upcoming events (fetched Dec 15, 2026). The ICS feed last matched a Friday ride on Nov 23 (next date Nov 27); the feed now has 10 events but none match this ride. LVCC's website says rides run 'weather permitting during the riding season,' which likely explains the December gap in Pennsylvania, but no return date is posted."
+  },
+  {
+    "slug": "trexlertown-pa-lvcc-wednesday-morning-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "LVCC's Meetup events page shows 0 upcoming events (fetched Dec 15, 2026). The ICS feed last matched a Wednesday ride on Nov 23 (next date Nov 25); the feed now has 10 events but none match this ride. LVCC's website says rides run 'weather permitting during the riding season,' but no return date is posted."
+  },
+  {
+    "slug": "cincinnati-oh-ride-pleasant-streets",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Queen City Bike calendar lists Ride Pleasant Streets 3rd Saturday Long Edition for Sat Dec 19 and 1st Saturday Short Edition for Sat Jan 2 from Community Happens Here, 6238 Montgomery Rd; the Dec 19 event page confirms gather 1:45 pm, safety talk 2:00 pm, rolling by 2:05 pm (fetched Dec 15, 2026).",
+    "sources": [
+      "https://events.queencity.bike/",
+      "https://events.queencity.bike/event/_8oo44gpo68pj0b9o8or32b9k6923eba16gq44b9l6p0jeg9o8ksk8h9m8c_20261219T190000Z"
+    ],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://events.queencity.bike/event/_8oo44gpo68pj0b9o8or32b9k6923eba16gq44b9l6p0jeg9o8ksk8h9m8c_20261219T190000Z"
+      }
+    }
+  },
+  {
+    "slug": "glasgow-gb-ctc-glasgow-saturday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-28",
+    "evidence": "CTC Glasgow's Meetup page shows an active club running rides in December (Dec 8 Eaglesham, Dec 10 Chatelherault, Dec 15 Stewarton loop); the most recent Saturday ride listed in past events was 'SATURDAY SPECIAL SOUTHSIDE, IN TANDEM' on Sat Nov 28 at 10:00 AM from Queens Park, with 6 attendees (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/ctc-glasgow-rides/"
+    ]
+  },
+  {
+    "slug": "cottonwood-az-vvcc-friday-social-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "VVCC Meetup event 317619035 shows 'Cottonwood Social Ride - 2 different rides' for Fri Dec 18, 2026 at 10:00 AM to 12:00 PM MST, 'Every week on Friday until January 1, 2027' from The Neighborhood Coffee Shop, 112 Clemenceau Plaza, Cottonwood, AZ (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/vvcc-road-bike-rides/events/317619035/"
+    ],
+    "changes": {
+      "schedule": "Every Friday, 10:00 am, from The Neighborhood Coffee Shop in Cottonwood. Two rides leave together: a regular ride of about 20 miles and 2 hours at 10 to 14 mph, and a casual ride of 8 to 10 miles at 8 to 10 mph for people new to group rides. The Meetup series runs to Jan 1, 2027.",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00"
+    }
+  },
+  {
+    "slug": "cottonwood-az-vvcc-wednesday-cottonwood-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "VVCC Meetup event 317594637 shows 'Cottonwood Ride' for Wed Dec 16, 2026 at 10:00 AM to 1:00 PM MST, 'Every week on Wednesday until December 30, 2026' from The Neighborhood Coffee Shop, 112 Clemenceau Plaza, Cottonwood, AZ (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/vvcc-road-bike-rides/events/317594637/"
+    ],
+    "changes": {
+      "schedule": "Every Wednesday, 10:00 am, from The Neighborhood Coffee Shop in Cottonwood. The current Meetup series runs through December 30, 2026.",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00"
+    }
+  },
+  {
+    "slug": "chandler-az-southeast-chandler-cycling-sunday-social-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Southeast Chandler Cycling Meetup event 317815019 shows 'Sunday Social Ride. 7:30 wheels down.' for Sun Dec 20, 2026 at 7:30 AM to 9:30 AM MST from Panera Bread, 2970 E Germann Rd, Chandler, AZ (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/southeast-chandler-cycling/events/317815019/"
+    ],
+    "changes": {
+      "schedule": "Every Sunday, wheels down 7:30 am, from the Panera Bread on Germann Rd. Time may change seasonally; check the Meetup event.",
+      "time_local": "7:30 am",
+      "start_hhmm": "07:30"
+    }
+  },
+  {
+    "slug": "el-paso-tx-saturday-road-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "El Paso Bicycle Club Meetup event 317628935 shows 'Saturday Road Ride' for Sat Dec 19, 2026 at 8:30 AM to 11:30 AM MST from Grace Gardens Event Center, 6701 Westside Dr, El Paso, TX; event description reads 'will meet at 8:30 at Grace Gardens, ride out at 8:45' and 'meeting time will be adjusted throughout the year as the seasons change' (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/ElPasoBicycleClub/events/317628935/"
+    ],
+    "changes": {
+      "schedule": "Every Saturday; meet 8:30 am, ride out 8:45 am (time adjusts with the season; check the host's Meetup calendar the night before)",
+      "time_local": "8:30 am",
+      "start_hhmm": "08:30"
+    }
+  },
+  {
+    "slug": "horsham-pa-scu-thursday-evening-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "No Thursday 5:30 pm events are posted by SCU beyond Oct 29, 2026. The SCU ICS feed shows only daytime rides in December. The original event listing reads 'as the season goes longer' and 'bring lights just in case', indicating this is an evening ride that runs only when daylight allows. SCU is active. Check the SCU Meetup group (meetup.com/suburban-cyclists-unlimited-meetup) in spring for new Thursday evening ride postings."
+  },
+  {
+    "slug": "las-vegas-nv-lvvbc-sunday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "LVVBC Meetup event 316659537 shows 'LVVBC Sunday - 9:00 AM - TBD' for Sun Dec 20, 2026 at 9:00 AM to 12:00 PM PST, 'Every week on Sunday until January 3, 2027' from Einstein Bagels, 8300 W. Cheyenne Ave., Las Vegas, NV (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/las-vegas-valley-bicycle-club/events/316659537/"
+    ],
+    "changes": {
+      "schedule": "Every Sunday, 9:00 am, from the Einstein Bagel Shop on W. Cheyenne at Soaring Gulls Drive (near Durango). Route is posted on each Meetup event.",
+      "time_local": "9:00 am",
+      "start_hhmm": "09:00"
+    }
+  },
+  {
+    "slug": "medford-nj-outdoor-club-of-south-jersey-fran-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "No December events posted for Fran's Friday ride as of Dec 15, 2026; the last Meetup event was Nov 20, 2026 at 10:00 am. The OCSJ ICS feed has three upcoming events, none of which are this ride. The ride is posted individually by Fran H. about a week ahead. Check the OCSJ Meetup page (meetup.com/outdoor-club-of-south-jersey) for new postings."
+  },
+  {
+    "slug": "peoria-az-west-valley-casual-bike-rides-stadium-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "West Valley Casual Bike Rides Meetup event 317788975 shows 'Stadium Ride' for Sun Dec 20, 2026 at 8:30 AM to 11:30 AM MST, 'Every 2 weeks on Sunday until January 2, 2027' from Rio Vista Community Park, 8866 W Thunderbird Rd, Peoria, AZ (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/west-valley-casual-bike-rides/events/317788975/"
+    ],
+    "changes": {
+      "schedule": "Every other Sunday, 8:30 am, from Rio Vista Community Park. About 10 miles to a Carl's Jr for breakfast, then 10 back. Alternates Sundays with the Bear Claw Ride.",
+      "time_local": "8:30 am",
+      "start_hhmm": "08:30"
+    }
+  },
+  {
+    "slug": "cincinnati-oh-biowheels-monday-night-tour-de-indian-hill",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "BioWheels' Local Rides & Clubs page lists the Monday Night Tour de Indian Hill with Start Time 6:00 pm from BioWheels, 6810 Miami Ave, Cincinnati, OH 45243 (fetched Dec 15, 2026). The schedule-text-changed flag was store hours in the nav, not the ride.",
+    "sources": [
+      "https://www.biowheels.com/articles/local-rides-clubs-pg195.htm"
+    ]
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Bend Mag article has returned 403 since September 2026 (12 consecutive failed runs). No 2026 confirmation found through web search. The ride's only active public channel is Instagram @getccled."
+  },
+  {
+    "slug": "houston-tx-critical-mass-houston",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "criticalmasshouston.com (redesigned) states the ride gathers 6:30–7:30 pm and rolls at approximately 7:30 pm, last Friday of the month, from Guadalupe Plaza Park, 2311 Runnels St, Houston, TX 77003 (fetched Dec 15, 2026).",
+    "sources": [
+      "https://criticalmasshouston.com/"
+    ],
+    "changes": {
+      "schedule": "Last Friday of every month. Arrive 6:30–7:30 pm, roll ~7:30 pm from Guadalupe Plaza Park",
+      "time_local": "7:30 pm",
+      "start_hhmm": "19:30"
+    }
+  },
+  {
+    "slug": "madison-wi-madison-queer-bike-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "ourliveswisconsin.com has returned 403 since October 2026 (11 runs). The GitHub secondary source says active: true but carries no dated evidence. No 2026 confirmation found. Check Instagram @madisonqueerbikeride."
+  },
+  {
+    "slug": "missoula-mt-thursday-night-mountain-bike-group",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "thursdaynightmtbr.org has a TLS certificate error (ERR_TLS_CERT_ALTNAME_INVALID) and is unreachable, 12 consecutive failed runs. Web search found TNR rides listed on Missoula Underground community calendar in May 2026 but host's own page is inaccessible. The ride appears seasonal (spring–fall). Check the Facebook group at facebook.com/group.php?gid=150671295989 or Missoula Underground calendar at missoulaunderground.com."
+  },
+  {
+    "slug": "philadelphia-pa-bcp-sunny-sunday-d-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "phillybikeclub.org is behind a Cloudflare bot wall (403) on every run since September 2026, 12 consecutive failures. No 2026 confirmation found through web search. Check phillybikeclub.org directly with a browser, or the BCP Strava club at strava.com/clubs/bicycle-club-of-philadelphia."
+  },
+  {
+    "slug": "portland-me-gear-hub-thursday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "portlandgearhub.org/events is accessible but shows \"No Upcoming events\" and a winter gear banner (XC skis and snowshoes). No Thursday group ride is listed for any upcoming date. Cannot confirm whether the ride is on a winter seasonal break or ended. Call Portland Gear Hub at (207) 761-7632 or email pghinfo@ketchaoutdoors.org."
+  },
+  {
+    "slug": "san-diego-ca-shewolves-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "sandiegomagazine.com has returned 403 since mid-November 2026 (5 runs). No 2026 confirmation found through web search. The only active host channel is Instagram @sd_shewolves."
+  },
+  {
+    "slug": "columbia-sc-cola-wtfnb-cyclists-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Cola Town Bikes homepage (colatownbikes.com) has no ride schedule — the front page shows recent news and programs but no events. The City of Columbia calendar page (columbiasc.gov) shows only a past May 6, 2026 National Bike Month listing for this ride, marked as passed. The ride's main update channel is Instagram @Cola_WTFNB_Cyclist, which requires login. Cola Town Bike Collective phone: 803.216.5106."
+  },
+  {
+    "slug": "costa-mesa-ca-lillordag-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The CMABS events page (cmabs.org/events) shows the last Lillördag Wednesday Night Ride listed on May 21, 2025 — no Lillördag events in the 19 months since. CMABS itself is still active (a Dec 5, 2026 Holiday Bike Ride is listed). No Lillördag-specific website or public calendar found. Check CMABS Instagram @cmbetterstreets or Lillördag's own social media for a current 2026–27 schedule."
+  },
+  {
+    "slug": "emporia-ks-babes-on-bikes-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "visitemporia.com/place/community-group-rides/ has returned 403 (bot wall) for 11 consecutive watcher runs; WebFetch also returns 403. The last cached text from that page (Sept 30, 2026) directed riders to follow the Babes on Bikes Facebook page for updates. Check Facebook @BabesOnBikesEmporia or call a local bike shop (High Gear Cyclery, Gravel City Adventure & Supply Company, or Eclectic Bikes)."
+  },
+  {
+    "slug": "lawrence-ks-velas-thursday-womens-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Sunflower Outdoor & Bike events page (sunfloweroutdoorandbike.com/articles/upcoming-events-pg197.htm) no longer lists the Velas Thursday Women's Ride — current events are craft nights, a run club and the Sunday Chug gravel ride, with no Velas entry. The Velas website (wearevelas.com) shows only a brief intro paragraph and no schedule. The Sunflower Google Calendar ICS feed has 28 events but none match this ride. Check Instagram @wearevelas or call Sunflower Outdoor & Bike at 785-843-5000."
+  },
+  {
+    "slug": "nashville-tn-music-city-dope-pedalers-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Nashville Scene article (the watch URL) confirms the group is active — it won 'Best Group to Ride With' in the 2025 Writers' Choice — and says riders meet weekly at Frankie Pierce Park, but gives no Friday or 6 pm schedule. A 2026 training series site (mcdp25miletraining.netlify.app) confirms the group is active at Frankie Pierce Park for Saturday Tour de Nash prep rides (Apr–May 2026, all past). No host-owned schedule page found. The only current channel is Instagram @musiccitydopepedalers."
+  },
+  {
+    "slug": "nashville-tn-shelby-ave-bicycle-tuesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MATO (ma.to/venue/shelbybicycle) now reads 'No dates announced right now' and shows only one past event: Tuesday, May 19, 2026. The Green Fleet Bikes / Shelby Ave shop page (greenfleetbikes.com/pages/shelby-ave-bicycle-co) has no ride schedule. Strava club https://www.strava.com/clubs/464369 requires login. Check Instagram @shelbybicycle or contact the shop directly."
+  },
+  {
+    "slug": "north-logan-ut-joyride-thursday-night-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "evidence": "Joy Ride Bicycles' ride schedule page (joyridebikes.com/articles/ride-schedule-pg195.htm) now reads 'Group rides return in the spring. Follow us on Instagram for updates.' — the Thursday Night MTB schedule is gone (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.joyridebikes.com/articles/ride-schedule-pg195.htm"
+    ],
+    "status_note": "The shop's own ride schedule page says group rides return in the spring. The Thursday Night MTB ride runs spring and summer only. Follow Joy Ride Bicycles on Instagram (@joyridebikesut) for the restart date."
+  },
+  {
+    "slug": "abu-dhabi-ae-yas-marina-circuit-trainyas-ladies",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "last_seen": "2025-10-07",
+    "evidence": "Yas Marina Circuit's TrainYAS Ladies page showed a schedule only through November 2025 with no later sessions listed (last loaded Nov 30, 2026); the page returns 403 as of Dec 15, 2026.",
+    "sources": [
+      "https://www.yasmarinacircuit.com/en/healthandfitness/trainyas-ladies"
+    ],
+    "status_note": "Removed per safety rules: AE (United Arab Emirates) is on the LGBTQ listing never-list, and this ride carries women/trans/femme/nonbinary (wtf) inclusive focus. The host's page also showed no sessions past November 2025."
+  },
+  {
+    "slug": "albany-ny-mhcc-sunday-morning-wake-up-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MHCC's public schedule shows only December 15 Tuesday rides; no Sunday rides are listed. The original schedule noted '8:00 am start for the rest of the riding season,' suggesting the ride does not run through winter. No Sunday or 8:00 am slot appears anywhere on the page."
+  },
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MHCC's public schedule shows only December 15 Tuesday rides; no Women on Wheels (WOW) rides are listed and no 9:30 am slot appears. The ride is posted one at a time and nothing is posted for any upcoming weekend."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Trek Auburn's December events page does not list the Super Sunday Ride (CAMP). CAMP's own website (camp-sorba.org) lists Tuesday Night Ride, Thursday Night Dirtbags, and Ladies Rides through January 2027 but no Super Sunday Ride. Last confirmed listing was October 2026 at Trek Auburn."
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "peelcompton.org returns 403 Forbidden for all requests including the event pages, the main events listing, and the REST API. The last confirmed ride was December 8, 2026 (the final date in the original series). No 2027 dates can be confirmed."
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "CORP Trails' events page shows the last CamRock Group Ride on September 24, 2026. After that, Thursday group rides shifted to New Glarus Woods (October through December). No CamRock rides are listed for October, November, or December. The ICS for the linked event confirms it was a single-instance entry dated September 10, not a recurring series entry."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "BFF Bikes' events calendar shows only indoor training (interval sessions, endurance trainer rides) through January 2027 and a shop closure December 21 through January 4. No outdoor Beginner/Intermediate ride is listed. Chicago winter program appears to be indoor training only."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "BFF Bikes' events calendar shows only indoor training (interval sessions, running club) through January 2027 and a shop closure December 21 through January 4. No Thursday WTF Social Ride or outdoor Thursday ride is listed for winter."
+  },
+  {
+    "slug": "colorado-springs-co-buffalo-lodge-saturday-group-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-07",
+    "evidence": "Buffalo Lodge Bicycle Resort's Bike With Us page states the Saturday Lodge Ride is year-round, meeting in front of the Lodge at 10:00 am in winters and 8:30 am in summers (fetched Dec 15, 2026). The previous watch URL (bikecoloradosprings.org/calendar/) now returns 404.",
+    "sources": [
+      "https://www.bicycleresort.com/bike-with-us"
+    ],
+    "changes": {
+      "schedule": "Every Saturday, sign-in 9:45 am, rolls at 10:00 am in winter, 8:30 am in summer, from Buffalo Lodge Bicycle Resort. First Saturdays go to Glen Eyrie Castle.",
+      "refresh": {
+        "watch_url": "https://www.bicycleresort.com/bike-with-us",
+        "notes": "Static 'Bike With Us' page on the lodge's own site states the year-round Saturday schedule. The bikecoloradosprings.org/calendar/ URL is now 404."
+      }
+    }
+  },
+  {
+    "slug": "colorado-springs-co-the-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "bikecoloradosprings.org/calendar has returned 403 for three consecutive Monday runs; WebFetch also blocked. The bot-wall data from the last successful load (Nov 23, 2026) showed a Nov 4, 2026 Wednesday Ride listing at 5:30 pm, suggesting the season extends into November — the schedule's 'last ride Oct 28' may be an outdated 2025 date. Try the calendar in a browser or check @thewednesdayride on Instagram for current status and 2027 season dates."
+  },
+  {
+    "slug": "conroe-tx-race-ready-repair-thursday-night-ride",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "evidence": "Race Ready Repair's rides page (fetched Dec 15, 2026) shows only the Saturday Morning Ride; the Thursday Night Ride section has been removed entirely.",
+    "sources": [
+      "https://racereadyrepair.com/shop-rides"
+    ],
+    "status_since": "2026-10-26",
+    "status_note": "The shop removed the Thursday Night Ride from their rides page by Oct 26, 2026; the page now lists only the Saturday ride. No Thursday ride evidence found elsewhere."
+  },
+  {
+    "slug": "eugene-or-gears-wtnb-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "GEARs now publishes its monthly schedule as a downloadable PDF linked from the ride-schedules page rather than embedding the table in HTML. The December 2026 PDF is not accessible as text. The October base text showed the WTNB Wednesday ride listed for Oct 14 at 6:00 pm from Alton Baker Park. Check eugenegears.org/ride-schedules/ for the December/January PDF, or look up the ride on Gatherist (the club's signup platform)."
+  },
+  {
+    "slug": "harrisburg-pa-hbc-owens-sunday-sociable",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Owen's Sunday Sociable does not appear on the HBC December 2026 calendar (fetched Dec 15, 2026); other Sunday rides continue. The ride was listed Oct 4, 11, 18 and 25, 2026. The club may suspend it over winter but has not stated a seasonal break. Check the HBC event calendar at harrisburgbicycleclub.org/content.aspx?page_id=4001&club_id=750678 in January 2027."
+  },
+  {
+    "slug": "hyannis-ma-sea-sports-wednesday-night-lights-mtb",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "evidence": "Sea Sports' group-rides page (fetched Dec 15, 2026) no longer lists the Wednesday Night Lights MTB; it was supposed to start Oct 28, 2026 but never appeared. The page now shows only the Saturday Coffee Cruise and refers readers to Cape Cod NEMBA for MTB rides on Wednesdays.",
+    "sources": [
+      "https://www.capecodseasports.com/about/group-rides-clubs-and-community-pg85.htm"
+    ],
+    "status_note": "Sea Sports removed the Wednesday Night Lights MTB from their page (watcher flagged Nov 23, 2026); the ride never appeared for its stated Oct 28 start. The page now directs MTB riders to Cape Cod NEMBA instead."
+  },
+  {
+    "slug": "kigali-rw-city-of-kigali-car-free-day",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-09-13",
+    "evidence": "KT Press (Sept 13, 2026) confirms the twice-monthly Car Free Day ran in Kicukiro on Sept 13, 2026; the schedule-text flag is a comment-count increment on that same article, not a schedule change (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.ktpress.rw/2026/09/when-thousands-leave-their-cars-behind-kigali-turns-streets-into-spaces-for-health/"
+    ]
+  },
+  {
+    "slug": "los-angeles-ca-la-grange-womens-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "La Grange's women's ride page (fetched Dec 15, 2026) states the ride rolls at 8:00 am on the 3rd Saturday of each month from rotating Westside locations; the only page change was the contact from 'Renée Fox' to 'La Grange', not the schedule.",
+    "sources": [
+      "https://www.lagrange.org/womens-ride"
+    ]
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Bike Mart's group-rides page loads its ride schedule via a JavaScript events widget not visible in HTML. The schedule-text flag was a header change (holiday sale announcements), not a ride change. To confirm the McKinney Saturday rides, visit bikemart.com/pages/group-rides in a browser and use the Venue filter for McKinney, or call the McKinney Stonebridge store at 469-625-1700."
+  },
+  {
+    "slug": "mexico-city-mx-chirimixquics-bike-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "La Silla Rota watch URL (lasillarota.com/temas/movilizaciones-cdmx-48751.html) returns 403 (bot wall since Oct 19, 2026; 9 consecutive failures). No host website or social links were listed on the record. Web search and N+/NMAS daily agenda found no recent mention of Chirimixquic's Bike. Last confirmed evidence was a La Silla Rota article dated Sept 25, 2026. To re-check: try the N+/NMAS daily SSC agenda (nmas.com.mx) on a Friday and search 'Chirimixquic'; or look for the collective on Instagram."
+  },
+  {
+    "slug": "mexico-city-mx-libertad-en-bici-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "La Silla Rota watch URL returns 403 (bot wall since Oct 19, 2026; 9 consecutive failures). The N+/NMAS Aug 2, 2026 daily agenda listed Libertad en Bici departing from Eje 5 Sur y 10 de Agosto at 06:45 (Sunday morning), a different day and time from the Wednesday 8:15 pm record — likely a separate weekend outing by the same collective, not the Wednesday ride. No December 2026 Wednesday evening evidence found. To re-check: try the N+/NMAS daily agenda on a Wednesday and search 'Libertad en Bici'; or look for the collective on Instagram."
+  },
+  {
+    "slug": "mexico-city-mx-people-for-bikes-coyoacan-tuesday-los-dinamos",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "La Silla Rota watch URL returns 403 (bot wall since Oct 19, 2026; 9 consecutive failures). No People for Bikes website with a ride calendar was found. No December 2026 evidence of the Coyoacán Tuesday ride. The N+/NMAS agenda confirmed a People for Bikes Polanco ride on Sept 1, 2026, but nothing for the Coyoacán store. To re-check: check People for Bikes' Instagram or website for a current ride schedule; or try the N+/NMAS daily SSC agenda on a Tuesday and search 'People for Bikes'."
+  },
+  {
+    "slug": "mexico-city-mx-people-for-bikes-polanco-tuesday-la-venta",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "La Silla Rota watch URL returns 403 (bot wall since Oct 19, 2026; 9 consecutive failures). The N+/NMAS agenda for Sept 1, 2026 confirmed the ride (6:00 am from Goldsmith 53, Polanco III Sección to La Venta on the México–Toluca road), but that date was already in the original evidence. No December 2026 evidence found. To re-check: check People for Bikes' Instagram or website for a current ride schedule; or try the N+/NMAS daily SSC agenda on a Tuesday and search 'People for Bikes Polanco'."
+  },
+  {
+    "slug": "middleton-wi-capital-brewery-bike-club-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "capitalbikeclub.org loads fine. The page still describes Tuesday and Thursday road rides at the Capital Brewery Beer Garden and says 'Join Us For Our 17th Season!', confirming the club is active. The schedule-text-changed flag today (Dec 15) reflects a navigation menu reordering, not a schedule change — the ride description is unchanged. No upcoming 2026–27 ride dates are posted; December in Wisconsin is outside the club's late-May–mid-September season. To confirm for 2027: check capitalbikeclub.org in spring for the season-start announcement."
+  },
+  {
+    "slug": "middleton-wi-corp-trails-tuesday-capital-brewery-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "corptrails.org/events loads fine. The last Capital Brewery–Middleton–Blackhawk Tuesday ride listed on the CORP calendar was Sept 29, 2026; no October–December dates appear. CORP's other rides (New Glarus Woods, CamRock) continue through December, confirming the organization is active. The Tuesday Capital Brewery ride appears to follow a warm-weather season but the host does not post a return date. To confirm for 2027: check corptrails.org/events in spring for new Tuesday ride listings."
+  },
+  {
+    "slug": "mill-valley-ca-tam-velo-sunday-recovery-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Tam Velo Club's weekly rides page (fetched Dec 15, 2026) lists the Sunday recovery ride: meet 9:30 am, roll 9:35 am, from Equator Coffees at Proof Lab, 244 Shoreline Hwy, Mill Valley; about 25–35 miles at a moderate pace, weather permitting. The schedule-text-changed flag reflects a navigation menu reordering, not a schedule change.",
+    "sources": [
+      "https://www.tamveloclub.com/weeklyrides.html"
+    ]
+  },
+  {
+    "slug": "millsboro-de-sussex-cyclists-cupola-park-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "sussexcyclists.org/Upcoming-Events loads and shows 20+ active rides from Dec 15, 2026 through late January 2027, but no Cupola Park Thursday rides appear anywhere in that window. The last Cupola Park listing was Oct 1, 2026. No Thursday rides of any kind appear in the December–January calendar. The club is clearly active. To re-check: watch sussexcyclists.org/Upcoming-Events for Cupola Park Thursday ride listings in 2027."
+  },
+  {
+    "slug": "milton-ma-southeast-ma-nemba-thursduro-blue-hills",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Landry's group rides page says 'Landry's Group Rides have ended for the season. Check back in early spring to see what we have planned for the 2027 season.' The ride no longer appears in NEMBA Southeast MA's events list (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.landrys.com/pages/landrys-group-rides",
+      "https://www.nemba.org/chapters/southeast-ma-nemba"
+    ],
+    "status_note": "Back in spring, Landry's says. Group rides ended for the season; check back in early spring for the 2027 season."
+  },
+  {
+    "slug": "milwaukee-wi-cream-city-cycle-club-wednesday-morning-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Cream City Cycle Club's weekday ride descriptions say 'Wednesday morning rides will typically start in mid-April and run through the end of October.' The December calendar shows no rides listed (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.creamcitycycleclub.com/content.aspx?page_id=22&club_id=119379&module_id=395031"
+    ],
+    "status_note": "Back in mid-April, the club says. Wednesday rides run mid-April through the end of October."
+  },
+  {
+    "slug": "milwaukee-wi-cream-city-cycle-club-wow-womens-monday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Cream City Cycle Club's weekday ride descriptions say 'Women Only morning rides will typically start in mid-April and run through the end of October every other Monday.' The December calendar shows no WOW ride dates (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.creamcitycycleclub.com/content.aspx?page_id=22&club_id=119379&module_id=395031"
+    ],
+    "status_note": "Back in mid-April, the club says. WOW rides run mid-April through the end of October."
+  },
+  {
+    "slug": "moraga-ca-grizzly-peak-cyclists-thirsty-thursday-mixty",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Grizzly Peak Cyclists' schedule lists Thirsty Thursday Mixty as a weekly ride on Thu Dec 17, Dec 24, Dec 31 2026 and Jan 7 2027, meet 5:30 pm, roll 5:35 pm at Canyon Club Brewery (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.grizz.org/rides/index.php"
+    ],
+    "changes": {
+      "schedule": "Every Thursday, meet 5:30 pm, roll 5:35 pm, Canyon Club Brewery. About 17 miles of mixed terrain.",
+      "season": "year-round"
+    }
+  },
+  {
+    "slug": "mount-juliet-tn-veloteers-monday-community-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Veloteers' site says 'we offer a full ride calendar April-September, and weekend rides during the off-season.' The Monday Community Ride no longer appears in upcoming events (fetched Dec 15, 2026).",
+    "sources": [
+      "https://veloteers.wildapricot.org/"
+    ],
+    "status_note": "Back in April, the club says. The Veloteers offer a full ride calendar April through September and weekend rides only in the off-season."
+  },
+  {
+    "slug": "naples-fl-naples-velo-monday-recovery-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Naples Velo's North Naples rides page lists the Monday Recovery Ride at 7am from the side lot of Naples Cyclery, 20 miles in Pelican Bay at 19-20 mph (four laps), year-round (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.naplesvelo.com/north-naples.html"
+    ]
+  },
+  {
+    "slug": "nashua-nh-southern-nh-nemba-thursday-at-yudicky",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Southern NH NEMBA's chapter page lists Thursday at Yudicky for Thu Dec 17 2026, 5:30-7:30pm at Yudicky Park, Nashua (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.nemba.org/chapters/southern-nh-nemba"
+    ],
+    "changes": {
+      "time_local": "5:30 pm",
+      "start_hhmm": "17:30",
+      "schedule": "Thursdays, 5:30-7:30 pm at Yudicky Park, Nashua. Skills, exercise and fun."
+    }
+  },
+  {
+    "slug": "nashua-nh-southern-nh-nemba-tuesday-at-mine-falls",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Southern NH NEMBA's chapter page shows only the Thursday at Yudicky ride in December; Tuesday at Mine Falls is not listed. No announcement of when or whether it returns. Check the SNH NEMBA page (nemba.org/chapters/southern-nh-nemba) or @southernnh on their Facebook/Instagram in spring."
+  },
+  {
+    "slug": "nashua-nh-southern-nh-nemba-wednesday-at-yudicky",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Southern NH NEMBA's chapter page lists the ride as 'SNH NEMBA Group Ride - Thursday at Yudicky' for Thu Dec 17, 2026, 5:30–7:30 pm, Yudicky Park, Nashua — the ride has moved from Wednesday to Thursday and the start shifted from 6:00 pm to 5:30 pm (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.nemba.org/chapters/southern-nh-nemba"
+    ],
+    "changes": {
+      "name": "SNH NEMBA Thursday at Yudicky",
+      "days": [
+        "thu"
+      ],
+      "time_local": "5:30 pm",
+      "start_hhmm": "17:30",
+      "schedule": "Thursdays, 5:30–7:30 pm at Yudicky Park, Nashua. Casual ride for people getting into the sport."
+    }
+  },
+  {
+    "slug": "new-york-ny-intandem-central-park-tandem-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "InTandem's Ride With InTandem page states captains and stokers ride weekly at Central Park, year-round, weather-permitting, with the same program description unchanged; a 2027 NYC Half fundraising banner added in November shows the site is current (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.intandembike.org/join-us/"
+    ]
+  },
+  {
+    "slug": "new-york-ny-nycc-weekday-dawn-laps-central-park",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "NYCC's public ride app lists Central Park Laps for Tue Dec 15 through Thu Dec 17, 2026 and continuing through January 2027, with multiple pace groups starting 5:40 to 6:25 am on Monday through Thursday (fetched Dec 15, 2026).",
+    "sources": [
+      "https://app.nycc.org/rides"
+    ]
+  },
+  {
+    "slug": "new-york-ny-nycc-womens-wednesday-central-park",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The specific ride URL (https://app.nycc.org/rides/YVePyJ) returns 404. Three pages of upcoming NYCC rides through February 2027 show no Women's Wednesday or WTFNB-only Central Park Laps. Wednesday rides listed are general A-level 'Mid Week Shuffle' rides, not women/trans/nonbinary-only. A person could log into the NYCC ride app as a member to search for WTFNB rides, or email NYCC at nycc.org to ask whether the Women's Wednesday program continues."
+  },
+  {
+    "slug": "newport-gb-newport-social-cycling-monthly-cake-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-13",
+    "evidence": "Newport Social Cycling's Let's Ride page shows the October Cake Ride ran Oct 4, 2026 at 9:00am from NP19 4RB, weekly Sunday rides continuing through Dec 13, 2026, and 'Santa Rides Again' listed for Dec 20, 2026, confirming the group is active (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.letsride.co.uk/groups/newport-social-cycling"
+    ]
+  },
+  {
+    "slug": "newport-ri-bike-newport-full-moon-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-26",
+    "evidence": "Bike Newport's Full Moon Rides page (now under 'Events-past') shows the 2026 season complete with the Oct 26 Harvest Moon as the final ride, and lists 2027 dates starting April 1 (Pink Moon: gather 6:10 pm, start 6:40 pm) through September 26, 2027 (fetched Dec 15, 2026).",
+    "sources": [
+      "https://bikenewportri.org/full-moon-rides/"
+    ],
+    "status_note": "The 2026 season ended Oct 26 (Harvest Moon). The 2027 season runs April through October; the first 2027 date is April 1, confirmed on the Bike Newport page."
+  }
+]

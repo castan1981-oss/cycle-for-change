@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "albany-ny-mhcc-sunday-morning-wake-up-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MHCC's public schedule shows only December 15 Tuesday rides; no Sunday rides are listed. The original schedule noted '8:00 am start for the rest of the riding season,' suggesting the ride does not run through winter. No Sunday or 8:00 am slot appears anywhere on the page."
+  },
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MHCC's public schedule shows only December 15 Tuesday rides; no Women on Wheels (WOW) rides are listed and no 9:30 am slot appears. The ride is posted one at a time and nothing is posted for any upcoming weekend."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Trek Auburn's December events page does not list the Super Sunday Ride (CAMP). CAMP's own website (camp-sorba.org) lists Tuesday Night Ride, Thursday Night Dirtbags, and Ladies Rides through January 2027 but no Super Sunday Ride. Last confirmed listing was October 2026 at Trek Auburn."
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "peelcompton.org returns 403 Forbidden for all requests including the event pages, the main events listing, and the REST API. The last confirmed ride was December 8, 2026 (the final date in the original series). No 2027 dates can be confirmed."
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "CORP Trails' events page shows the last CamRock Group Ride on September 24, 2026. After that, Thursday group rides shifted to New Glarus Woods (October through December). No CamRock rides are listed for October, November, or December. The ICS for the linked event confirms it was a single-instance entry dated September 10, not a recurring series entry."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "BFF Bikes' events calendar shows only indoor training (interval sessions, endurance trainer rides) through January 2027 and a shop closure December 21 through January 4. No outdoor Beginner/Intermediate ride is listed. Chicago winter program appears to be indoor training only."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "BFF Bikes' events calendar shows only indoor training (interval sessions, running club) through January 2027 and a shop closure December 21 through January 4. No Thursday WTF Social Ride or outdoor Thursday ride is listed for winter."
+  },
+  {
+    "slug": "colorado-springs-co-buffalo-lodge-saturday-group-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-07",
+    "evidence": "Buffalo Lodge Bicycle Resort's Bike With Us page states the Saturday Lodge Ride is year-round, meeting in front of the Lodge at 10:00 am in winters and 8:30 am in summers (fetched Dec 15, 2026). The previous watch URL (bikecoloradosprings.org/calendar/) now returns 404.",
+    "sources": ["https://www.bicycleresort.com/bike-with-us"],
+    "changes": {
+      "schedule": "Every Saturday, sign-in 9:45 am, rolls at 10:00 am in winter, 8:30 am in summer, from Buffalo Lodge Bicycle Resort. First Saturdays go to Glen Eyrie Castle.",
+      "refresh": {
+        "watch_url": "https://www.bicycleresort.com/bike-with-us",
+        "notes": "Static 'Bike With Us' page on the lodge's own site states the year-round Saturday schedule. The bikecoloradosprings.org/calendar/ URL is now 404."
+      }
+    }
+  }
+]
