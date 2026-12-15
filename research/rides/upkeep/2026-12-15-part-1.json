@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Bike Line's group rides page (thebikeline.com/about/group-rides-pg439.htm) returns 404 after a Shopify migration; the new site at thebikeline.com/pages/local-rides lists only RideWithGPS route collections with no group-ride schedule. Try @bikelineindiana on Instagram or call The Bike Line directly."
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "hawaiicyclingclub.com/weekly-rides.html returns 404; the club's main site is active (Time Trial Championship listed for Dec 19, 2026) but no weekly-ride schedule page was found anywhere on the site. Try the club's Facebook page or @hawaiicyclingclub on Instagram."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "touchgrassdc.com has had DNS failures since Oct 26, 2026; dcbikeparty.com exists but its SSL certificate is expired, preventing a read. Try @dcbikeparty on Instagram or facebook.com/DCBikeParty."
+  },
+  {
+    "slug": "madison-wi-motorless-motion-taco-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-06-03",
+    "evidence": "Wisconsin Bike Fed listed a Jun 3, 2026 instance stating the ride meets at Motorless Motion Bicycles every Wednesday from May through October; Motorless Motion Bicycles' own site is active; the ride is in its expected off-season (fetched Dec 15, 2026).",
+    "sources": ["https://www.motorlessmotionbicycles.com/"],
+    "status_note": "Seasonal ride (May through October), off for winter. Expected back in May 2027."
+  },
+  {
+    "slug": "morristown-nj-morris-area-freewheelers-club-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "MAF's ride-schedule page lists rides for Wed Dec 16 (two rides) and Thu Dec 17, 2026, each with sign-up links and rider counts; a Liberty Corner Express ride on Dec 18 is individually cancelled but the club's other rides are on schedule (fetched Dec 15, 2026).",
+    "sources": ["https://mafw.org/ride-schedule/"]
+  },
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "atlptn.com has had DNS failures since Nov 9, 2026; Atlanta Cycling's Shopify site at atlantacycling.com has no group-rides page. sadlebred.com (a third-party Atlanta ride directory) lists the ride from Atlanta Cycling Vinings but is not the host's own page. Try @theatlantapeloton on Instagram or call Atlanta Cycling Vinings."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Strava event was deleted (club page strava.com/clubs/470025 requires a login to see events); Freewheel Bike's event-calendar page is 404 on the new Shopify site; the Group Rides page lists no Monday Night Ride for Woodbury. Try Strava club 470025 with a login or call Freewheel Woodbury at 651-731-9458."
+  },
+  {
+    "slug": "barre-vt-vermont-bicycle-shop-pizza-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-01",
+    "evidence": "Vermont Bicycle Club's pizzaride page states the ride leaves at 4:00 pm sharp on the first Saturday of each month, April through October, from Vermont Bicycle Shop — matching the record; an Oct 1, 2026 blog post announces the October ride (fetched Dec 15, 2026).",
+    "sources": ["https://vermontbicycleclub.com/pizzaride/"]
+  }
+]

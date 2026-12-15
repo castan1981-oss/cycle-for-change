@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "chandler-az-global-bikes-wheel-suckers-taco-tuesday",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "wheelsuckers.org lists the Taco Tuesday as 'Every Tuesday, Wheels Down: 6:00PM' from Nando's Mexican Cafe, 1890 W. Germann Road, Chandler, AZ 85286 (fetched Dec 15, 2026).",
+    "sources": ["https://wheelsuckers.org/"],
+    "changes": {
+      "schedule": "Every Tuesday, 6:00 pm from Nando's Mexican Cafe on Germann Road, Chandler.",
+      "time_local": "6:00 pm",
+      "start_hhmm": "18:00",
+      "start_location": {
+        "name": "Nando's Mexican Cafe",
+        "address": "1890 W. Germann Road, Chandler, AZ 85286"
+      }
+    }
+  },
+  {
+    "slug": "phoenix-az-global-bikes-ahwatukee-wednesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "wheelsuckers.org lists the Wheel Sucker Wednesday as 'Every Wednesday, Winter 6:00pm / Summer 7:00PM' from Philly's Sports Grill, 4855 E Warner Rd, Phoenix, AZ 85044 (fetched Dec 15, 2026).",
+    "sources": ["https://wheelsuckers.org/"],
+    "changes": {
+      "schedule": "Every Wednesday evening: 6:00 pm in winter, 7:00 pm in summer, from Philly's Sports Grill in Ahwatukee. Each Meetup event gives that week's time.",
+      "time_local": "6:00 pm",
+      "start_hhmm": "18:00"
+    }
+  },
+  {
+    "slug": "prescott-valley-az-bike-prescott-saturday-casual-road-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Bike Prescott's Meetup ICS feed lists 'Saturday Road Ride - Tres Amigos' for Sat Dec 19, 2026 at 11:00 am; the club's weekly-ride-series page at bikeprescott.org confirms Casual Saturday Road Rides are still offered (fetched Dec 15, 2026).",
+    "sources": [
+      "https://www.meetup.com/bike-prescott-meetup/events/ical/",
+      "https://www.bikeprescott.org/weekly-ride-series"
+    ],
+    "changes": {
+      "schedule": "Every Saturday; time and start location posted on each Meetup event. The Dec 19, 2026 ride is at 11:00 am from Viewpoint Park, Prescott Valley.",
+      "time_local": "11:00 am",
+      "start_hhmm": "11:00"
+    }
+  },
+  {
+    "slug": "davidsonville-md-abrt-saturday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "ABRT's training-rides page now reads 'Saturday Group Ride Time: 9 am (fall/winter/spring), 8 am (summer: Memorial Day weekend – first weekend in October)'; the separate 10 am winter time is gone (fetched Dec 15, 2026).",
+    "sources": ["https://www.abrtcycling.com/about/training-rides/"],
+    "changes": {
+      "schedule": "Saturdays from the Davidsonville Park and Ride: 9:00 am in fall, winter and spring, 8:00 am in summer (Memorial Day weekend through the first weekend in October)"
+    }
+  },
+  {
+    "slug": "easton-pa-launchpad-bikes-tgif-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Launchpad Bikes Meetup ICS feed shows only Sunday rides (Coffee Loop, Pedal in pursuit of Pizza) for Dec 20 and Dec 27; no TGIF Friday events are posted for Dec 2026 or beyond. Last confirmed Friday was Nov 27, 2026 from the feed. Meetup events page requires login."
+  },
+  {
+    "slug": "fort-collins-co-omba-singletrack-social",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-26",
+    "evidence": "OMBA's Google Calendar ICS shows the last 'Wed. Rides' entry on Oct 14, 2026; a 'Cancelled - Wed. Social Ride' also on Oct 14 is the final entry for the season. The club's schedule at yourgroupride.com confirms rides run April through October (fetched Dec 15, 2026).",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/overlandmtbevents%40gmail.com/public/basic.ics",
+      "https://yourgroupride.com/ombc-wednesday-social-rides/"
+    ],
+    "status_note": "The ride runs April through October. The 2026 season ended in October; back in April 2027, per the club's posted schedule."
+  },
+  {
+    "slug": "fresno-ca-fresno-cycling-club-lost-lake-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Fresno Cycling Club's Google Calendar has no Lost Lake rides after May 14, 2026; the calendar is active (Dec 5 special ride posted) but no regular biweekly Thursday evening Lost Lake entries appear for October–December 2026. Check the ride calendar at fresnocycling.com or the club's Google Calendar feed directly."
+  },
+  {
+    "slug": "littleton-co-denver-outdoor-adventures-after-work-road-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Denver Outdoor Adventures Meetup ICS feed shows only ski, snowboard and holiday social events for Dec 2026 through Jan 2027; no Tuesday bike rides are posted. Last confirmed Tuesday ride was Nov 10, 2026. The group appears to run winter activities in place of bike rides; check the Meetup group (meetup.com/denver-outdoor-fun) in spring."
+  }
+]

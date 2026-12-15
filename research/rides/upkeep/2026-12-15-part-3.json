@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "milwaukee-wi-mke-rec-thursday-night-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Nov 30, 2026; the page-gone flag is unresolved. Milwaukee Recreation's registration site (wimilwaukeeweb.myvscloud.com) returns 403. No 2027 schedule found anywhere. Person to check: search wimilwaukeeweb.myvscloud.com for 'Thursday Night Rides' in spring 2027, or watch for a new Wisconsin Bike Fed listing at wisconsinbikefed.org/events/."
+  },
+  {
+    "slug": "milwaukee-wi-mke-rec-tuesday-good-morning-hank",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Nov 30, 2026; the page-gone flag is unresolved. Milwaukee Recreation's registration site returns 403. No 2027 schedule found. Person to check: search wimilwaukeeweb.myvscloud.com for 'Good Morning Hank' in spring 2027, or watch for a new Wisconsin Bike Fed listing at wisconsinbikefed.org/events/."
+  },
+  {
+    "slug": "waukesha-wi-bay-view-bicycle-club-sunday-3-trails-west",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Wisconsin Bike Fed event page (the watch_url) answers 404 since Dec 7, 2026; the page-gone flag is unresolved. The Bay View Bicycle Club website at bayviewbikeclub.org is active but its ride calendar page is empty. Person to check: bayviewbikeclub.org/ride-calendar/ in spring 2027, or email info@bayviewbikeclub.org."
+  },
+  {
+    "slug": "bethpage-ny-massapequa-park-bicycle-club-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Massapequa Park Bicycle Club ride calendar (fetched Dec 15, 2026) shows active December 2026 rides on Dec 1, 4–7, 9, 11–13, and 22 at typical times of 8:00–9:30 AM from Bethpage Library, Borella Field and other starts; the Dec 15 'Magic Holiday Lights Sleigh Ride' is marked 'Canceled' but is a one-off special event, not a regular club ride.",
+    "sources": ["https://www.massparkbikeclub.org/ride-calendar/"]
+  },
+  {
+    "slug": "san-diego-ca-moment-bicycles-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Moment Bikes ride page at /events/moment-san-diego-bike-rides-pg369.htm answers 404 since Nov 30, 2026; page-gone flag is unresolved. The /about/ path with the same filename also 404s. No group rides page found anywhere on momentbikes.com. Person to check: call Moment Bicycles at (619) 523-BIKE, or check Instagram @momentbicycles."
+  },
+  {
+    "slug": "manchester-nh-qc-bike-sunday-morning-over-easy",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-25",
+    "status_note": "The 2026 season ran selected Sundays from May to October; QC Bike's group-rides page shows no 2027 dates yet.",
+    "evidence": "QC Bike's group-rides page (fetched Dec 15, 2026) confirms Sunday Morning Over Easy leaves at 10:00 AM from QC Bike, 803 Elm St; the last listed Sunday was Oct 25, 2026 and no 2027 dates are posted. The word 'cancelled' on the page refers to individual past rain cancellations, not the series.",
+    "sources": ["https://qcbike.org/group-rides/"]
+  },
+  {
+    "slug": "washington-dc-fabulosity-bike-rides-third-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Meetup group meetup.com/fabulosity-bike-rides answers 'Group not found' (page-gone flag since Dec 7, 2026). The Meetup ICS feed also answers 404. The watcher's last feed read on Nov 30 showed a Dec 19 event, but the feed is now gone. No other web presence found. Person to check: search Instagram and Facebook for 'Fabulosity Bike Rides' DC, or search for a new Meetup group for this monthly third-Saturday DC ride."
+  },
+  {
+    "slug": "manchester-nh-qc-bike-friday-evening-spin",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-30",
+    "evidence": "QC Bike's group-rides page (fetched Dec 15, 2026) confirms Friday Evening Spin leaves at 5:30 PM from QC Bike, 803 Elm St; the last listed Friday was Oct 30, 2026 (the Halloween ride). The word 'cancelled' on the page refers to a May 29 rain cancellation, not the series.",
+    "sources": ["https://qcbike.org/group-rides/"]
+  }
+]

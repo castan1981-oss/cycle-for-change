@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "littleton-co-hrcc-masters-tuesday-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "HRCC Masters' Meetup page shows the Dec 15 ride at 10:00 AM from Mike's Bikes of Highlands Ranch (2030 E County Line Rd); past December events (Dec 10, 11) also met at Mike's Bikes at 10:00 AM, suggesting a consistent winter schedule shift from the fall's 8:30 am start at South Platte Reservoir (fetched Dec 15, 2026).",
+    "sources": ["https://www.meetup.com/hrcc-masters/"],
+    "changes": {
+      "schedule": "Every Tuesday, currently 10:00 am from Mike's Bikes of Highlands Ranch (Highlands Ranch, CO); the start time and location shift seasonally toward later starts in cold weather (8:30 am from South Platte Reservoir in fall)",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "start_location": {
+        "name": "Mike's Bikes of Highlands Ranch",
+        "address": "2030 E County Line Rd, Highlands Ranch, CO"
+      }
+    }
+  },
+  {
+    "slug": "oakland-ca-air-cc-wxmns-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The AIR cc Strava event (3476390654283948268) still shows Apr 9, 2026 and has not updated to a future date. No newer WXMNS events are visible without a Strava login. The aircc.org group-rides page still describes the ride without specific dates. Last confirmed evidence is Apr 9, 2026, over eight months ago."
+  },
+  {
+    "slug": "pittsburgh-pa-pittsburgh-critical-mass-second-friday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Ike's Basement Bike Shop calendar (ike.bike/event/pgh-critical-mass-2/) lists Critical Mass dates only through May 8, 2026 and Open Streets for June and July; no Critical Mass dates appear for Aug through Dec 2026. The event description still says '2nd Friday of every month, rain or shine!' with the Friendship Park address, but the calendar has not been updated. No other source with current dates found."
+  },
+  {
+    "slug": "san-francisco-ca-hummingbird-fuels-all-watts-welcome-intervals",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Strava event page (3539467867329820304) still shows Oct 6, 2026 and has not rolled forward to a new Tuesday. The Hummingbird Fuels Strava club is active (posts as recent as Nov 13, 2026) but no group event for All Watts Welcome was found without a login. The hummingbirdfuels.com/rides page returns 404. No current evidence the weekly intervals series is continuing."
+  },
+  {
+    "slug": "trexlertown-pa-lvcc-friday-morning-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "LVCC's Meetup events page shows 0 upcoming events (fetched Dec 15, 2026). The ICS feed last matched a Friday ride on Nov 23 (next date Nov 27); the feed now has 10 events but none match this ride. LVCC's website says rides run 'weather permitting during the riding season,' which likely explains the December gap in Pennsylvania, but no return date is posted."
+  },
+  {
+    "slug": "trexlertown-pa-lvcc-wednesday-morning-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "LVCC's Meetup events page shows 0 upcoming events (fetched Dec 15, 2026). The ICS feed last matched a Wednesday ride on Nov 23 (next date Nov 25); the feed now has 10 events but none match this ride. LVCC's website says rides run 'weather permitting during the riding season,' but no return date is posted."
+  },
+  {
+    "slug": "cincinnati-oh-ride-pleasant-streets",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Queen City Bike calendar lists Ride Pleasant Streets 3rd Saturday Long Edition for Sat Dec 19 and 1st Saturday Short Edition for Sat Jan 2 from Community Happens Here, 6238 Montgomery Rd; the Dec 19 event page confirms gather 1:45 pm, safety talk 2:00 pm, rolling by 2:05 pm (fetched Dec 15, 2026).",
+    "sources": [
+      "https://events.queencity.bike/",
+      "https://events.queencity.bike/event/_8oo44gpo68pj0b9o8or32b9k6923eba16gq44b9l6p0jeg9o8ksk8h9m8c_20261219T190000Z"
+    ],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://events.queencity.bike/event/_8oo44gpo68pj0b9o8or32b9k6923eba16gq44b9l6p0jeg9o8ksk8h9m8c_20261219T190000Z"
+      }
+    }
+  },
+  {
+    "slug": "glasgow-gb-ctc-glasgow-saturday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-28",
+    "evidence": "CTC Glasgow's Meetup page shows an active club running rides in December (Dec 8 Eaglesham, Dec 10 Chatelherault, Dec 15 Stewarton loop); the most recent Saturday ride listed in past events was 'SATURDAY SPECIAL SOUTHSIDE, IN TANDEM' on Sat Nov 28 at 10:00 AM from Queens Park, with 6 attendees (fetched Dec 15, 2026).",
+    "sources": ["https://www.meetup.com/ctc-glasgow-rides/"]
+  }
+]

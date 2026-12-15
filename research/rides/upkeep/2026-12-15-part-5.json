@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "london-gb-southwark-cyclists-healthy-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-12",
+    "evidence": "Southwark Cyclists' Healthy Rides page (fetched Dec 15, 2026) says 'mostly doing two Saturday morning rides each week' with '10am Saturday starts for most rides', lists the Dec 12 rides as past and Dec 19 Peckham to Spitalfields Market as next.",
+    "sources": ["https://southwarkcyclists.org.uk/healthy-rides/"]
+  },
+  {
+    "slug": "long-beach-ca-sundazies-ftwnb-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Strava event page still shows Sep 27, 2026 (past). The club page (strava.com/clubs/1090056) requires login; no website, Instagram, or other public source found."
+  },
+  {
+    "slug": "oakland-ca-waffles-n-wheels-hills-n-sips",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Strava event page still shows Oct 1, 2026 (past). The club page (strava.com/clubs/1000022) requires login; no website, Instagram, or other public source found."
+  },
+  {
+    "slug": "sacramento-ca-saba-monthly-social-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-11-22",
+    "evidence": "SABA's Google Calendar feed lists a Social Ride on Nov 22, 2026 at 9:30 am from Blueprint Coffee Project, Sacramento; sacbike.org/social-rides/ (fetched Dec 15, 2026) confirms monthly social rides are ongoing — 'usually the third or last Sunday morning of the month'.",
+    "sources": [
+      "https://calendar.google.com/calendar/ical/c_2d9b1356bbfc16a8ed5a0108f1b234701fdcb0b47679219637841c024d29179e%40group.calendar.google.com/public/basic.ics",
+      "https://sacbike.org/social-rides/"
+    ]
+  },
+  {
+    "slug": "sydney-au-balmain-bike-bus-wednesday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Bike Leichhardt Meetup events page shows 0 upcoming events and iCal feed has no Bike Bus dates — likely a December holiday break. Last confirmed via Meetup feed Nov 16, showing Nov 18 ride. Check meetup.com/bike-leichhardt/ in January."
+  },
+  {
+    "slug": "washington-dc-district-cycling-collective-anacostia-park-paceline",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "DCC Meetup only lists Monday rides into 2027; no Anacostia Park Paceline events posted after Nov 18, 2026. Check meetup.com/district-cycling-collective/ or @districtcyclingcollective on Instagram for a return date."
+  },
+  {
+    "slug": "brooklyn-ny-times-up-prospect-park-moon-and-magic-hour-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Times Up! iCal feed and calendar show no Moon & Magic Hour ride after Oct 31, 2026; no December date posted. Check times-up.org/calendar/ or @timesupnyc for the next date."
+  },
+  {
+    "slug": "highlands-ranch-co-hrcc-masters-thursday-coffee-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-10",
+    "evidence": "HRCC Masters Meetup page (fetched Dec 15, 2026) shows Thu Dec 10 at 10:00 am MST from Mike's Bikes of Highlands Ranch; the ride is still from the same location on the same day but the start time has moved from 8:30 am to 10:00 am.",
+    "sources": ["https://www.meetup.com/hrcc-masters/"],
+    "changes": {
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "schedule": "Every Thursday, 10:00 am from Mike's Bikes of Highlands Ranch. The route changes each week and is posted on Meetup."
+    },
+    "promote_feed": "https://www.meetup.com/hrcc-masters/events/ical/"
+  }
+]

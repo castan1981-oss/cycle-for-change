@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:pittsburgh-pa-team-decaf-tuesday-ride@cycleforchange.org
+DTSTAMP:20261215T000000Z
+DTSTART;TZID=America/New_York:20261215T181500
+DTEND;TZID=America/New_York:20261215T201500
+RRULE:FREQ=WEEKLY;BYDAY=TU;UNTIL=20270514T235959Z
+SUMMARY:Decaf Tuesday Ride — Pittsburgh\, PA
+LOCATION:Highland Park entrance (welcome sculptures)\, top of N Highland 
+ Ave at Reservoir Dr\, N Highland Ave & Reservoir Dr\, Pittsburgh\, PA 15
+ 206
+DESCRIPTION:Pace: slower and faster groups.\nSchedule: Every Tuesday\, 6:
+ 15 pm roll-out (arrive around 6:00 pm). April to early October as Decaf;
+  mid-October to early April as Dark Decaf. 15–30 miles in several pace
+  groups from the Welcome Sculptures at Highland Park.\nConfirm with the 
+ host before you go.\nhttps://cycleforchange.org/rides/pittsburgh-pa-team
+ -decaf-tuesday-ride/
+URL:https://cycleforchange.org/rides/pittsburgh-pa-team-decaf-tuesday-rid
+ e/
+END:VEVENT
+END:VCALENDAR

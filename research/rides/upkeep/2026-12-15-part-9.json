@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "columbia-sc-cola-wtfnb-cyclists-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "Cola Town Bikes homepage (colatownbikes.com) has no ride schedule — the front page shows recent news and programs but no events. The City of Columbia calendar page (columbiasc.gov) shows only a past May 6, 2026 National Bike Month listing for this ride, marked as passed. The ride's main update channel is Instagram @Cola_WTFNB_Cyclist, which requires login. Cola Town Bike Collective phone: 803.216.5106."
+  },
+  {
+    "slug": "costa-mesa-ca-lillordag-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The CMABS events page (cmabs.org/events) shows the last Lillördag Wednesday Night Ride listed on May 21, 2025 — no Lillördag events in the 19 months since. CMABS itself is still active (a Dec 5, 2026 Holiday Bike Ride is listed). No Lillördag-specific website or public calendar found. Check CMABS Instagram @cmbetterstreets or Lillördag's own social media for a current 2026–27 schedule."
+  },
+  {
+    "slug": "emporia-ks-babes-on-bikes-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "visitemporia.com/place/community-group-rides/ has returned 403 (bot wall) for 11 consecutive watcher runs; WebFetch also returns 403. The last cached text from that page (Sept 30, 2026) directed riders to follow the Babes on Bikes Facebook page for updates. Check Facebook @BabesOnBikesEmporia or call a local bike shop (High Gear Cyclery, Gravel City Adventure & Supply Company, or Eclectic Bikes)."
+  },
+  {
+    "slug": "lawrence-ks-velas-thursday-womens-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Sunflower Outdoor & Bike events page (sunfloweroutdoorandbike.com/articles/upcoming-events-pg197.htm) no longer lists the Velas Thursday Women's Ride — current events are craft nights, a run club and the Sunday Chug gravel ride, with no Velas entry. The Velas website (wearevelas.com) shows only a brief intro paragraph and no schedule. The Sunflower Google Calendar ICS feed has 28 events but none match this ride. Check Instagram @wearevelas or call Sunflower Outdoor & Bike at 785-843-5000."
+  },
+  {
+    "slug": "nashville-tn-music-city-dope-pedalers-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The Nashville Scene article (the watch URL) confirms the group is active — it won 'Best Group to Ride With' in the 2025 Writers' Choice — and says riders meet weekly at Frankie Pierce Park, but gives no Friday or 6 pm schedule. A 2026 training series site (mcdp25miletraining.netlify.app) confirms the group is active at Frankie Pierce Park for Saturday Tour de Nash prep rides (Apr–May 2026, all past). No host-owned schedule page found. The only current channel is Instagram @musiccitydopepedalers."
+  },
+  {
+    "slug": "nashville-tn-shelby-ave-bicycle-tuesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "MATO (ma.to/venue/shelbybicycle) now reads 'No dates announced right now' and shows only one past event: Tuesday, May 19, 2026. The Green Fleet Bikes / Shelby Ave shop page (greenfleetbikes.com/pages/shelby-ave-bicycle-co) has no ride schedule. Strava club https://www.strava.com/clubs/464369 requires login. Check Instagram @shelbybicycle or contact the shop directly."
+  },
+  {
+    "slug": "north-logan-ut-joyride-thursday-night-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "evidence": "Joy Ride Bicycles' ride schedule page (joyridebikes.com/articles/ride-schedule-pg195.htm) now reads 'Group rides return in the spring. Follow us on Instagram for updates.' — the Thursday Night MTB schedule is gone (fetched Dec 15, 2026).",
+    "sources": ["https://www.joyridebikes.com/articles/ride-schedule-pg195.htm"],
+    "status_note": "The shop's own ride schedule page says group rides return in the spring. The Thursday Night MTB ride runs spring and summer only. Follow Joy Ride Bicycles on Instagram (@joyridebikesut) for the restart date."
+  },
+  {
+    "slug": "abu-dhabi-ae-yas-marina-circuit-trainyas-ladies",
+    "outcome": "ended",
+    "checked_on": "2026-12-15",
+    "last_seen": "2025-10-07",
+    "evidence": "Yas Marina Circuit's TrainYAS Ladies page showed a schedule only through November 2025 with no later sessions listed (last loaded Nov 30, 2026); the page returns 403 as of Dec 15, 2026.",
+    "sources": ["https://www.yasmarinacircuit.com/en/healthandfitness/trainyas-ladies"],
+    "status_note": "Removed per safety rules: AE (United Arab Emirates) is on the LGBTQ listing never-list, and this ride carries women/trans/femme/nonbinary (wtf) inclusive focus. The host's page also showed no sessions past November 2025."
+  }
+]

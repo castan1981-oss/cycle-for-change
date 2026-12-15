@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "nashua-nh-southern-nh-nemba-wednesday-at-yudicky",
+    "outcome": "changed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "Southern NH NEMBA's chapter page lists the ride as 'SNH NEMBA Group Ride - Thursday at Yudicky' for Thu Dec 17, 2026, 5:30–7:30 pm, Yudicky Park, Nashua — the ride has moved from Wednesday to Thursday and the start shifted from 6:00 pm to 5:30 pm (fetched Dec 15, 2026).",
+    "sources": ["https://www.nemba.org/chapters/southern-nh-nemba"],
+    "changes": {
+      "name": "SNH NEMBA Thursday at Yudicky",
+      "days": ["thu"],
+      "time_local": "5:30 pm",
+      "start_hhmm": "17:30",
+      "schedule": "Thursdays, 5:30–7:30 pm at Yudicky Park, Nashua. Casual ride for people getting into the sport."
+    }
+  },
+  {
+    "slug": "new-york-ny-intandem-central-park-tandem-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "InTandem's Ride With InTandem page states captains and stokers ride weekly at Central Park, year-round, weather-permitting, with the same program description unchanged; a 2027 NYC Half fundraising banner added in November shows the site is current (fetched Dec 15, 2026).",
+    "sources": ["https://www.intandembike.org/join-us/"]
+  },
+  {
+    "slug": "new-york-ny-nycc-weekday-dawn-laps-central-park",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-15",
+    "evidence": "NYCC's public ride app lists Central Park Laps for Tue Dec 15 through Thu Dec 17, 2026 and continuing through January 2027, with multiple pace groups starting 5:40 to 6:25 am on Monday through Thursday (fetched Dec 15, 2026).",
+    "sources": ["https://app.nycc.org/rides"]
+  },
+  {
+    "slug": "new-york-ny-nycc-womens-wednesday-central-park",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-15",
+    "note": "The specific ride URL (https://app.nycc.org/rides/YVePyJ) returns 404. Three pages of upcoming NYCC rides through February 2027 show no Women's Wednesday or WTFNB-only Central Park Laps. Wednesday rides listed are general A-level 'Mid Week Shuffle' rides, not women/trans/nonbinary-only. A person could log into the NYCC ride app as a member to search for WTFNB rides, or email NYCC at nycc.org to ask whether the Women's Wednesday program continues."
+  },
+  {
+    "slug": "newport-gb-newport-social-cycling-monthly-cake-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-12-13",
+    "evidence": "Newport Social Cycling's Let's Ride page shows the October Cake Ride ran Oct 4, 2026 at 9:00am from NP19 4RB, weekly Sunday rides continuing through Dec 13, 2026, and 'Santa Rides Again' listed for Dec 20, 2026, confirming the group is active (fetched Dec 15, 2026).",
+    "sources": ["https://www.letsride.co.uk/groups/newport-social-cycling"]
+  },
+  {
+    "slug": "newport-ri-bike-newport-full-moon-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-15",
+    "last_seen": "2026-10-26",
+    "evidence": "Bike Newport's Full Moon Rides page (now under 'Events-past') shows the 2026 season complete with the Oct 26 Harvest Moon as the final ride, and lists 2027 dates starting April 1 (Pink Moon: gather 6:10 pm, start 6:40 pm) through September 26, 2027 (fetched Dec 15, 2026).",
+    "sources": ["https://bikenewportri.org/full-moon-rides/"],
+    "status_note": "The 2026 season ended Oct 26 (Harvest Moon). The 2027 season runs April through October; the first 2027 date is April 1, confirmed on the Bike Newport page."
+  }
+]
