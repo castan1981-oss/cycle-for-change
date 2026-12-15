@@ -127,10 +127,11 @@ All in GitHub, repo **castan1981-oss/cycle-for-change** → **Settings**.
      **Site ID**.
    - Back in GitHub → Settings → Secrets and variables → Actions → New repository secret, twice:
      `NETLIFY_API_TOKEN` = the token, `NETLIFY_SITE_ID` = the site ID.
-4. **Merge the Monday PR on its own (optional).** Settings → Secrets and variables → Actions →
-   **Variables** tab → New repository variable → Name `RIDES_AUTOMERGE`, Value `true`. The PR is
-   then merged only after the validator, the tests and a full build pass on it. Leave it off if you
-   want to read every PR first.
+4. **The Monday PR merges on its own** (since Dec 15, 2026). It is merged only after the validator,
+   the tests and a full build pass on it, and only when no city page disappeared without a
+   redirect; if one did, the run goes red and a person adds the redirect. To read every PR first
+   again: Settings → Secrets and variables → Actions → **Variables** tab → New repository variable
+   → Name `RIDES_AUTOMERGE`, Value `false`.
 
 To see it work without waiting for Monday: Actions → "Rides watch" → Run workflow. Then
 "Rides re-check" → Run workflow (count 10 is a good first try).

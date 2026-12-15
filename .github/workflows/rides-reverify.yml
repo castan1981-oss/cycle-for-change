@@ -7,7 +7,8 @@ name: Rides re-check
 # or to `discover` rides in a new area with @ride-scout.
 #
 # No ANTHROPIC_API_KEY secret = a notice and a green run, nothing else.
-# Repo variable RIDES_AUTOMERGE = "true": the PR is merged once validate + tests + build pass.
+# The PR is merged once validate + tests + build pass and no hub vanished without a redirect
+# (repo variable RIDES_AUTOMERGE = "false" turns that off).
 # Plain words: tools/RIDES-UPKEEP.md.
 
 on:
@@ -163,8 +164,10 @@ jobs:
           fi
           echo "PR open for $BRANCH."
 
-      - name: Merge when the checks pass (repo variable RIDES_AUTOMERGE = "true")
-        if: steps.key.outputs.ok == 'true' && vars.RIDES_AUTOMERGE == 'true'
+      # Dec 15, 2026 (Robert: "I don't wanna have to merge. You can do it"): on by default.
+      # Set the repo variable RIDES_AUTOMERGE to "false" to go back to a person merging.
+      - name: Merge when the checks pass (off with repo variable RIDES_AUTOMERGE = "false")
+        if: steps.key.outputs.ok == 'true' && vars.RIDES_AUTOMERGE != 'false'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: ${{ steps.b.outputs.branch }}
@@ -174,5 +177,15 @@ jobs:
           node tools/validate-rides.js
           node --test tools/test/*.test.js
           node tools/build-rides.js
+          # A hub that lost its rides needs a 301 (CLAUDE.md, Hubs and redirects). Without one, a person merges.
+          git fetch origin main
+          git show origin/main:cfc-site/rides/hubs.json > /tmp/hubs-main.json
+          missing=$(node -e '
+            const fs = require("fs");
+            const urls = (f) => { const j = JSON.parse(fs.readFileSync(f, "utf8")); return (Array.isArray(j) ? j : j.hubs || Object.values(j)).map((h) => h.url).filter(Boolean); };
+            const now = new Set(urls("cfc-site/rides/hubs.json")), toml = fs.readFileSync("netlify.toml", "utf8");
+            console.log(urls("/tmp/hubs-main.json").filter((u) => !now.has(u) && !toml.includes(`from = "${u}`)).join(" "));
+          ')
+          if [ -n "$missing" ]; then echo "::error title=Hub pages gone with no redirect::$missing. Add a 301 for each in netlify.toml, then merge."; exit 1; fi
           if [ "$(gh pr view "$BRANCH" --json isDraft --jq .isDraft)" = "true" ]; then echo "The PR is a draft; leaving it for a person."; exit 0; fi
           gh pr merge "$BRANCH" --squash --delete-branch
