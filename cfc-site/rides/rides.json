@@ -7613,7 +7613,7 @@
  },
  {
   "slug": "scottsdale-az-scottsdale-cycling-gainey-thursday",
-  "name": "Gainey Thursday",
+  "name": "Gainey Thursday (Hidden Hills)",
   "name_en": null,
   "kind": "group-ride",
   "status": "active",
@@ -7631,7 +7631,7 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Every Thursday, 5:30 am, year-round, from the southeast corner of Scottsdale Road and Doubletree Ranch Road (Gainey Village). Rain usually cancels it.",
+  "schedule": "Every Thursday, 5:30 am, from the southeast corner of Scottsdale Road and Doubletree Ranch Road (Gainey Village). Rain usually cancels it.",
   "days": [
    "thu"
   ],
@@ -7639,30 +7639,30 @@
   "start_hhmm": "05:30",
   "frequency": "weekly",
   "monthly_rule": null,
-  "season": "year-round",
+  "season": null,
   "season_months": null,
   "start_location": {
    "name": "Gainey Village, Scottsdale Rd and Doubletree Ranch Rd (southeast corner)",
    "address": "8977 N Scottsdale Rd, Scottsdale, AZ 85253"
   },
   "distance_km": null,
-  "distance_miles": "~29",
+  "distance_miles": null,
   "duration": null,
   "duration_min": null,
-  "pace": "Advanced and hilly, in the club's own rating",
-  "drop_policy": "unknown",
+  "pace": "Fast. The club rates it Advanced and hilly. One steady hard effort, then a solid 30-minute effort over five hills; a B group skips the first hill.",
+  "drop_policy": "groups",
   "host": {
    "name": "Scottsdale Cycling (Strava club)",
    "type": "club"
   },
   "founded_year": null,
   "founded_note": null,
-  "cost": "free",
+  "cost": null,
   "language": [
    "en"
   ],
-  "visitor_notes": "The Strava club is invite-only to keep spam out; request to join to see the route and any changes. Starts in the dark much of the year, so bring lights. If it's raining, it's likely cancelled.",
-  "description": "Scottsdale's big Thursday-morning road ride, rolling out of Gainey Village before sunrise. The club rates it advanced and hilly. The long-standing route runs about 29 miles with roughly 1,100 feet of climbing. Same corner as the club's Saturday ride.",
+  "visitor_notes": "The Strava club is invite-only to keep spam out; ask to join to see the route and any changes. Bring front and rear red lights: most of the year the ride starts in the dark. The club asks everyone to obey traffic laws, stop signs and lights. The regroup is at the top of N 124th St. On the last Thursday of each month the club adds Adero to the second hill and regroups at the top for a neutral descent. If it's raining, it's likely canceled.",
+  "description": "Scottsdale Cycling's fast Thursday-morning road ride, out of north Scottsdale before sunrise most of the year. After one steady hard effort up to the light at Shea Blvd, the group does five hills in Hidden Hills, about a 30-minute effort. A B group skips the first hill. The club rates it Advanced and hilly.",
   "links": {
    "website": null,
    "instagram": null,
@@ -7670,8 +7670,7 @@
    "strava": "https://www.strava.com/clubs/620243",
    "meetup": null,
    "other": [
-    "https://www.strava.com/clubs/620243/group_events/815123",
-    "https://ridewithgps.com/routes/29074769"
+    "https://www.strava.com/clubs/620243/group_events/815123"
    ]
   },
   "inclusive_focus": [],
@@ -7680,9 +7679,9 @@
    "https://www.strava.com/clubs/620243",
    "https://ridewithgps.com/routes/29074769"
   ],
-  "verified_on": "2026-09-30",
-  "last_seen": null,
-  "evidence": "Scottsdale Cycling's Strava event page lists the next ride for Thu Oct 1, 2026 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly (fetched Sept 30, 2026). Start pin moved Oct 9, 2026 to the southeast corner of Scottsdale Rd and Doubletree Ranch Rd (OpenStreetMap street data puts the intersection at 33.5674, -111.9261); the old pin, geocoded from the street address, sat about 0.6 mi south, by Hash Kitchen.",
+  "verified_on": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "evidence": "Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Thursday (Hidden Hills) for Thu Dec 17 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly; its text describes one steady hard effort up to the light at Shea Blvd and then five hills in Hidden Hills, with a B group that skips the first hill.",
   "confidence": "high",
   "refresh": {
    "method": "strava-club",
@@ -7719,18 +7718,18 @@
   "start_hhmm": "05:30",
   "frequency": "weekly",
   "monthly_rule": null,
-  "season": "year-round",
+  "season": null,
   "season_months": null,
   "start_location": {
    "name": "Gainey Village, Scottsdale Rd and Doubletree Ranch Rd",
-   "address": "8977 N Scottsdale Rd, Scottsdale, AZ 85253"
+   "address": "8989 N Scottsdale Rd, Scottsdale, AZ 85253"
   },
   "distance_km": null,
   "distance_miles": null,
   "duration": null,
   "duration_min": null,
   "pace": "Fast. Rated Advanced / Flat by the club. A few crit-style sections with fast cornering, three main efforts, a KOM point and a sprint point.",
-  "drop_policy": "groups",
+  "drop_policy": "unknown",
   "host": {
    "name": "Scottsdale Cycling (Strava club)",
    "type": "club"
@@ -7742,7 +7741,7 @@
    "en"
   ],
   "visitor_notes": "Request to join the Strava club to see the route and any changes. Bring front and rear red lights: most of the year the ride starts in the dark. The club asks everyone to obey traffic laws, stop signs and lights. Two regroup points in Paradise Valley (Hummingbird Ln at Mockingbird Ln, then Desert Jewel Dr at N 54th St). If it's raining, it's likely cancelled.",
-  "description": "Scottsdale Cycling's Tuesday-morning road ride, rolling out of Gainey Village before sunrise. The club rates it advanced and flat. It loops quiet Paradise Valley roads at a fast pace, with a few crit-style sections and three main efforts. Same corner as the club's Thursday and Saturday rides.",
+  "description": "Scottsdale Cycling's Tuesday-morning road ride, out of north Scottsdale before sunrise most of the year. The club rates it Advanced and flat. It loops quiet Paradise Valley roads at a fast pace, with a few crit-style sections and three main efforts.",
   "links": {
    "website": null,
    "instagram": null,
@@ -7758,9 +7757,9 @@
    "https://www.strava.com/clubs/620243/group_events/814572",
    "https://www.strava.com/clubs/620243"
   ],
-  "verified_on": "2026-09-30",
-  "last_seen": null,
-  "evidence": "Scottsdale Cycling's Strava event page lists the next ride for Tue Oct 6, 2026 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Flat (fetched Sept 30, 2026). Start pin moved Oct 9, 2026 to the southeast corner of Scottsdale Rd and Doubletree Ranch Rd (OpenStreetMap street data puts the intersection at 33.5674, -111.9261); the old pin, geocoded from the street address, sat about 0.6 mi south, by Hash Kitchen.",
+  "verified_on": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "evidence": "Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Tuesday (Flat Route) for Tue Dec 22 at 5:30 am from 8989 N Scottsdale Rd, rated Advanced / Flat, with a KOM point, a sprint point and two regroup points.",
   "confidence": "high",
   "refresh": {
    "method": "strava-club",
@@ -8102,12 +8101,12 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Every Saturday from Village Tavern. The start time follows the season and is set week by week on the club's 2026 Saturday calendar: 6:30 am in October, 7:00 am in November (7:30 on Nov 28), 7:30 am December to February, 7:00 am in March, about 6:00 am April to mid-June and in September, 5:30 am from June 20 to August 29.",
+  "schedule": "Every Saturday from Village Tavern, at 7:30 am in December 2026. The start time follows the season and the club sets it week by week on its Saturday calendar. The posted calendar runs through Dec 26, 2026, and no 2027 dates are up yet. In 2026 it was 7:30 am in January and February, 7:00 am in March, about 6:00 am April to mid-June and in September, 5:30 am from June 20 to August 29, 6:30 am in October and 7:00 am in November (7:30 on Nov 28).",
   "days": [
    "sat"
   ],
-  "time_local": "6:30 am",
-  "start_hhmm": "06:30",
+  "time_local": "7:30 am",
+  "start_hhmm": "07:30",
   "frequency": "weekly",
   "monthly_rule": null,
   "season": "year-round",
@@ -8132,7 +8131,7 @@
   "language": [
    "en"
   ],
-  "visitor_notes": "The club's page says 'or just show up'; its waiver is on the club's site. The start time changes with the season, so check the Saturday calendar the week you come. The calendar names the route for each Saturday (Towers, Los Gatos - Toms Thumb, 9 mile, or a 'special'). Early starts: bring lights in the darker months.",
+  "visitor_notes": "The club's page says 'or just show up'; its waiver is on the club's site. The start time changes with the season, so check the Saturday calendar the week you come. The calendar names the route for each Saturday (Towers, Los Gatos - Toms Thumb, 9 mile, or a 'special'). Its posted dates end on Dec 26, 2026; check with the club for 2027.",
   "description": "TriScottsdale's Saturday road ride from the Village Tavern on Scottsdale Road. It splits into two groups: A averages 19 mph, B 15 to 17. The club's calendar posts the route and the start time for each week. Rides run about 50 to 60 miles.",
   "links": {
    "website": "https://triscottsdale.com/group-workouts",
@@ -8150,15 +8149,15 @@
    "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/edit?usp=sharing",
    "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/export?format=csv"
   ],
-  "verified_on": "2026-09-30",
-  "last_seen": null,
-  "evidence": "TriScottsdale's 2026 Saturday ride calendar (a Google Sheet linked from its group workouts page) lists Sat Oct 3 and Sat Oct 10, 2026 at 6:30 am; the page puts the Saturday start at Village Tavern, 8787 N. Scottsdale (fetched Sept 30, 2026).",
+  "verified_on": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "evidence": "TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 AM and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
    "watch_url": "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/edit?usp=sharing",
    "feed_url": "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/export?format=csv",
-   "notes": "The sheet is public. The CSV export (feed_url) lists every 2026 Saturday with date, conflicts, route and start time. The calendar covers 2026 only; look for a 2027 tab or a new sheet in December."
+   "notes": "The sheet is public. The CSV export (feed_url) lists every 2026 Saturday with date, conflicts, route and start time; the same file has a 2025 tab and a routes tab, and no 2027 tab as of Dec 17, 2026. The posted dates run through Dec 26, 2026: look for a 2027 tab or a new sheet."
   }
  },
  {
