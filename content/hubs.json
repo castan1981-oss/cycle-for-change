@@ -1,6 +1,6 @@
 {
  "_readme": "Each subject as a hub: its hub page, the pages built and the pages planned. The Build loop moves a planned page to built when its pull request ships, and updates `checked` on refresh. python3 scripts/score-hubs.py scores each hub and writes content/HUBS.md. Rules: loops/README.md.",
- "updated": "2026-12-14",
+ "updated": "2026-12-17",
  "hubs": [
   {
    "id": "phoenix-rides",
