@@ -1,10 +1,10 @@
-# Gainey Thursday (Hidden Hills) (Scottsdale Cycling): research note
+# Gainey Thursday (Scottsdale Cycling): research note
 
-- Page: /rides/scottsdale-az-scottsdale-cycling-gainey-thursday/ (re-check, changed)
+- Page: /rides/scottsdale-az-scottsdale-cycling-gainey-thursday/ (re-read, NOT applied: the page is unchanged and not stamped)
 - Queue item: PHX-07 · Tier A
 - Researched: 2026-12-17, 3:10–3:35 am (America/Phoenix) by the Build loop run (ride-verifier desk)
-- Facts confirmed: 11 (a page needs 3 of its own)
-- Batch: `research/rides/upkeep/2026-12-17-phx-07-scottsdale.json`, applied through `tools/rides-apply.js` (outcome `changed`)
+- Facts confirmed at the source: 11 (a page needs 3 of its own). None reached the page; see below.
+- Batch: `research/rides/upkeep/2026-12-17-phx-07-scottsdale.json`, outcome `unreachable` (nothing changes but the changelog; see "Why it wasn't applied")
 - How it was read: the club's Strava event page, fetched with curl; the facts are the page's own embedded event data (`occurrences[]`: date, title, skill level, terrain, address, description) and the club's description. No login. Nothing from Strava's API.
 
 ## Facts
@@ -22,13 +22,17 @@
 | The club is invite-only | ask to join to see the route and any changes | Scottsdale Cycling · the club's description (in the event page's data) | https://www.strava.com/clubs/620243/group_events/815123 | "*** INVITE YOURSELF TO THE CLUB." · "It's set as invite-only so we don't get "spam" riders!" |
 | Rain | likely canceled | same | same | "And yes, if it's raining the ride is likely CANCELLED." |
 
-## What changed on the page
+## Why it wasn't applied
+Round 1 of the reviews (trust/editor, trust/source-credit, 2026-12-17) found that a re-stamp of this record would leave a stale source on a page that says "Confirmed on the host's own page". The record's `sources` holds a 2018 Ride with GPS route from a private rider's account (https://ridewithgps.com/routes/29074769, 29.2 mi). `tools/lib/routes.js` `whereRoutesLive()` reads `sources`, so the page prints "The host posts routes on Ride with GPS." with a button to that route, and the Checked box lists it. `tools/rides-apply.js` can only add to `sources` (it isn't in CHANGEABLE), so a re-check can't remove it. A loop fix (`whereRoutesLive` reading only `links`) would also change the route block on 12 other pages whose RideWithGPS source is the host's own organization page, so it wasn't made. The record stays as listed (`verified_on` 2026-09-30) and ages on the 90-day clock. It needs a person: either retire the source, or hand over the club's event as the new record. The replacement wording the reviewers asked for is below, ready for that.
+
+## What would change on the page (not applied)
 - Name "Gainey Thursday" → "Gainey Thursday (Hidden Hills)", the host's own title.
 - Description and pace rewritten from the event's text (five hills, the 30-minute effort, the B group). The old "about 29 miles with roughly 1,100 feet" and "same corner as the club's Saturday ride" are gone (see below).
 - `drop_policy` unknown → groups: the host names a B group. (The page now says "splits into pace groups".)
 - Visitor notes add the regroup and the last-Thursday change.
 - "Year-round" and "free" come off (the event doesn't say either).
-- The links keep only the Strava event; the 2018 route page comes off.
+- The links keep only the Strava event; the 2018 route page comes off (the `sources` entry can't be removed by a re-check).
+- Reviewers' round 1 wording, for whoever applies it: start `schedule` "Every Thursday, 5:30 am, from 8977 N Scottsdale Rd, the address on the club's event. Rain usually cancels it." and `start_location` `{name: null, address: "8977 N Scottsdale Rd, Scottsdale, AZ 85253"}` (the club gives no corner and no Gainey Village); a description and pace in our own words ("a hard, steady effort to Shea Blvd, then about 30 minutes over five hills, with the B group leaving out the first hill"); `drop_policy` may be `unknown`, since "B group skips the first hill" is about the route.
 
 ## Still running?
 Yes. The event lists the next ride for Thu Dec 17, 2026 at 5:30 am. `last_seen` 2026-12-17.

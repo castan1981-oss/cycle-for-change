@@ -18805,29 +18805,15 @@
  {
   "date": "2026-12-17",
   "slug": "scottsdale-az-scottsdale-cycling-gainey-thursday",
-  "outcome": "changed",
-  "summary": "name; schedule; season; distance_miles; cost; drop_policy; pace; visitor_notes; description; links — Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Thursday (Hidden Hills) for Thu Dec 17 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly; its text describes one steady hard effort up to the light at Shea Blvd and then five hills in Hidden Hills, with a B group th…",
-  "fields": [
-   "verified_on",
-   "last_seen",
-   "evidence",
-   "name",
-   "schedule",
-   "season",
-   "distance_miles",
-   "cost",
-   "drop_policy",
-   "pace",
-   "visitor_notes",
-   "description",
-   "links"
-  ]
+  "outcome": "unreachable",
+  "summary": "couldn't confirm: Not applied. Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists this ride for Thu Dec 17 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly, now called Gainey Thursday (Hidden Hills), with five hills and a B group that skips the first. The listed record is built on a 2018 Ride with GPS route from a private rider (29.2 mi), and a re-check can't retire that…",
+  "fields": []
  },
  {
   "date": "2026-12-17",
   "slug": "scottsdale-az-scottsdale-cycling-gainey-tuesday",
   "outcome": "changed",
-  "summary": "season; drop_policy; start_location; description — Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Tuesday (Flat Route) for Tue Dec 22 at 5:30 am from 8989 N Scottsdale Rd, rated Advanced / Flat, with a KOM point, a sprint point and two regroup points.",
+  "summary": "season; drop_policy; start_location; description; schedule; visitor_notes — Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Tuesday (Flat Route) [Dead Ride] for Tue Dec 22 at 5:30 am from 8989 N Scottsdale Rd, rated Advanced / Flat, with a KOM point, a sprint point and two regroup points; the event doesn't say what \"[Dead Ride]\" means.",
   "fields": [
    "verified_on",
    "last_seen",
@@ -18835,14 +18821,16 @@
    "season",
    "drop_policy",
    "start_location",
-   "description"
+   "description",
+   "schedule",
+   "visitor_notes"
   ]
  },
  {
   "date": "2026-12-17",
   "slug": "scottsdale-az-triscottsdale-saturday-group-ride",
   "outcome": "changed",
-  "summary": "schedule; time_local 6:30 am → 7:30 am; start_hhmm 06:30 → 07:30; visitor_notes; refresh — TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 AM and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
+  "summary": "schedule; time_local 6:30 am → 7:30 am; start_hhmm 06:30 → 07:30; visitor_notes; refresh — TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 am and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
   "fields": [
    "verified_on",
    "last_seen",

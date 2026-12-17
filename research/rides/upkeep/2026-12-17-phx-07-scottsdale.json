@@ -7,37 +7,16 @@
   },
   {
     "slug": "scottsdale-az-scottsdale-cycling-gainey-thursday",
-    "outcome": "changed",
+    "outcome": "unreachable",
     "checked_on": "2026-12-17",
-    "last_seen": "2026-12-17",
-    "evidence": "Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Thursday (Hidden Hills) for Thu Dec 17 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly; its text describes one steady hard effort up to the light at Shea Blvd and then five hills in Hidden Hills, with a B group that skips the first hill.",
-    "sources": [
-      "https://www.strava.com/clubs/620243/group_events/815123",
-      "https://www.strava.com/clubs/620243"
-    ],
-    "changes": {
-      "name": "Gainey Thursday (Hidden Hills)",
-      "schedule": "Every Thursday, 5:30 am, from the southeast corner of Scottsdale Road and Doubletree Ranch Road (Gainey Village). Rain usually cancels it.",
-      "season": null,
-      "distance_miles": null,
-      "cost": null,
-      "drop_policy": "groups",
-      "pace": "Fast. The club rates it Advanced and hilly. One steady hard effort, then a solid 30-minute effort over five hills; a B group skips the first hill.",
-      "visitor_notes": "The Strava club is invite-only to keep spam out; ask to join to see the route and any changes. Bring front and rear red lights: most of the year the ride starts in the dark. The club asks everyone to obey traffic laws, stop signs and lights. The regroup is at the top of N 124th St. On the last Thursday of each month the club adds Adero to the second hill and regroups at the top for a neutral descent. If it's raining, it's likely canceled.",
-      "description": "Scottsdale Cycling's fast Thursday-morning road ride, out of north Scottsdale before sunrise most of the year. After one steady hard effort up to the light at Shea Blvd, the group does five hills in Hidden Hills, about a 30-minute effort. A B group skips the first hill. The club rates it Advanced and hilly.",
-      "links": {
-        "other": [
-          "https://www.strava.com/clubs/620243/group_events/815123"
-        ]
-      }
-    }
+    "note": "Not applied. Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists this ride for Thu Dec 17 at 5:30 am from 8977 N Scottsdale Rd, rated Advanced / Hilly, now called Gainey Thursday (Hidden Hills), with five hills and a B group that skips the first. The listed record is built on a 2018 Ride with GPS route from a private rider (29.2 mi), and a re-check can't retire that source, so a re-stamp would leave the page pointing riders at it as the host's route. The record is left as listed and waits for a person; the details are in research/verify/2026-12-17-scottsdale-az-scottsdale-cycling-gainey-thursday.md."
   },
   {
     "slug": "scottsdale-az-scottsdale-cycling-gainey-tuesday",
     "outcome": "changed",
     "checked_on": "2026-12-17",
     "last_seen": "2026-12-17",
-    "evidence": "Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Tuesday (Flat Route) for Tue Dec 22 at 5:30 am from 8989 N Scottsdale Rd, rated Advanced / Flat, with a KOM point, a sprint point and two regroup points.",
+    "evidence": "Scottsdale Cycling's Strava event page (read Dec 17, 2026) lists Gainey Tuesday (Flat Route) [Dead Ride] for Tue Dec 22 at 5:30 am from 8989 N Scottsdale Rd, rated Advanced / Flat, with a KOM point, a sprint point and two regroup points; the event doesn't say what \"[Dead Ride]\" means.",
     "sources": [
       "https://www.strava.com/clubs/620243/group_events/814572",
       "https://www.strava.com/clubs/620243"
@@ -46,9 +25,12 @@
       "season": null,
       "drop_policy": "unknown",
       "start_location": {
+        "name": null,
         "address": "8989 N Scottsdale Rd, Scottsdale, AZ 85253"
       },
-      "description": "Scottsdale Cycling's Tuesday-morning road ride, out of north Scottsdale before sunrise most of the year. The club rates it Advanced and flat. It loops quiet Paradise Valley roads at a fast pace, with a few crit-style sections and three main efforts."
+      "description": "Scottsdale Cycling's Tuesday-morning road ride, out of north Scottsdale before sunrise most of the year. The club rates it Advanced and flat. It loops quiet Paradise Valley roads at a fast pace, with a few crit-style sections and three main efforts.",
+      "schedule": "Every Tuesday, 5:30 am, from 8989 N Scottsdale Rd, the address on the club's event. Rain usually cancels it.",
+      "visitor_notes": "Ask to join the Strava club to see the route and any changes. The club's event for this ride is titled \"Gainey Tuesday (Flat Route) [Dead Ride]\". The event doesn't say what the tag means, so check the Strava club before you go. Bring front and rear red lights: most of the year the ride starts in the dark. The club asks everyone to obey traffic laws, stop signs and lights. Two regroup points in Paradise Valley (Hummingbird Ln at Mockingbird Ln, then Desert Jewel Dr at N 54th St). If it's raining, it's likely canceled."
     }
   },
   {
@@ -56,7 +38,7 @@
     "outcome": "changed",
     "checked_on": "2026-12-17",
     "last_seen": "2026-12-17",
-    "evidence": "TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 AM and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
+    "evidence": "TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 am and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
     "sources": [
       "https://triscottsdale.com/group-workouts",
       "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/export?format=csv"

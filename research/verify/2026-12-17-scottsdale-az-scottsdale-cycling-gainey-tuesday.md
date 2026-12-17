@@ -23,6 +23,9 @@
 
 ## What changed on the page
 - Start address 8977 → 8989 N Scottsdale Rd (the event's current address). The pin stays.
+- Start text now says only what the event does: "from 8989 N Scottsdale Rd, the address on the club's event"; the start's name ("Gainey Village …", carried over from the old record) comes off (round 1, source-credit).
+- The club's own event title, "Gainey Tuesday (Flat Route) [Dead Ride]", is in the visitor notes and the evidence line, with "the event doesn't say what the tag means, so check the Strava club before you go" (round 1, editor and source-credit). No meaning is guessed.
+- "Request to join" → "Ask to join"; "cancelled" → "canceled" (US spelling; round 1, voice).
 - Description loses "Same corner as the club's Thursday and Saturday rides" (the Saturday ride wasn't read this run; the Thursday event gives 8977).
 - `drop_policy` groups → unknown: the event names regroup points but no groups.
 - "Year-round" comes off the record (`season` null); the event lists weekly dates, the club doesn't say every month.
@@ -31,8 +34,8 @@
 Yes. The event lists the next ride for Tue Dec 22, 2026 at 5:30 am. `last_seen` 2026-12-17.
 
 ## Couldn't confirm
-- **"[Dead Ride]".** The event's title now ends in "[Dead Ride]" (the watcher saw it on Dec 15 too). The page doesn't say what the tag means, so it isn't on our page. The listed date and text are unchanged. A person who rides with the club could say.
-- **The start's name.** "Gainey Village, Scottsdale Rd and Doubletree Ranch Rd" is carried over from the record. The Shops at Gainey Village say they are "Located at Scottsdale & Doubletree" (https://www.experiencescottsdale.com/listing/the-shops-gainey-village/21231/, opened this run, with its address as 8787 N Scottsdale Rd), so the name is a fair place for a start near 8989, but the club's event doesn't use it.
+- **"[Dead Ride]".** The event's title now ends in "[Dead Ride]" (the watcher saw it on Dec 15 too). The event doesn't say what the tag means, so the page quotes the title as the club wrote it, says the tag isn't explained and tells riders to check the Strava club. Nothing is guessed. If it means the ride is over, the date should come down. A person who rides with the club could say.
+- **The start's name.** "Gainey Village, Scottsdale Rd and Doubletree Ranch Rd" came from the old record and is off the page now. The Shops at Gainey Village say they are "Located at Scottsdale & Doubletree" (https://www.experiencescottsdale.com/listing/the-shops-gainey-village/21231/, opened this run, with its address as 8787 N Scottsdale Rd), so the name is a fair place for a start near 8989, but the club's event doesn't use it.
 - **Route and distance.** The route needs a login; no distance is posted.
 
 ## Left out on purpose
