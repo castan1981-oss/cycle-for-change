@@ -102,6 +102,19 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 21, 2026: /offbike/, the private apparel page (one password and a first name; netlify/functions/apparel.js).
+# The artwork in /offbike/art/ is locked and opens in the browser with the password.
+[[headers]]
+  for = "/offbike/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+[[headers]]
+  for = "/offbike/art/*"
+  [headers.values]
+    Cache-Control = "private, max-age=604800"
+    Content-Type = "application/octet-stream"
+
 # Dec 1, 2026: /map/, "the whole map": one page locked with a password of its own (tools/map-lock.js). The file is
 # ciphertext; the browser decrypts it. Not for search engines.
 [[headers]]
@@ -286,6 +299,12 @@
 [[redirects]]
   from = "/api/dash"
   to = "/.netlify/functions/dash"
+  status = 200
+
+# Dec 21, 2026: /offbike/ (netlify/functions/apparel.js). Each invited person's Pass, Maybe or Keep, and Robert's tally.
+[[redirects]]
+  from = "/api/apparel"
+  to = "/.netlify/functions/apparel"
   status = 200
 
 # Dec 13, 2026: a ride review sent from /review/ or the check-in (netlify/functions/review-in.js). It goes into the
