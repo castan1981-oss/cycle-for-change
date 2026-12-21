@@ -89,7 +89,7 @@ Where an older doc, comment or agent file disagrees with this one, this one wins
   `strava-connect`, `strava-week`, `mileage`, `instagram`, `submission-created`, `deploy-succeeded` (IndexNow, §7), `rsvp`
   (behind `/api/rsvp`, the Fruit Loop RSVP, §5), `review-in` (behind `/api/review`, a rider review into the private
   queue, §6), `ok-in` (behind `/api/ok`, a video OK into its private queue, §5), `inbox-in` (behind `/api/inbox`, a
-  check-in or a route into the private inbox, §6), `reviews-approved` (behind `/api/reviews/approved`, the reviews Robert
+  check-in or a route into the private inbox, §6), `apparel` (behind `/api/apparel`, the off-bike page, §8), `reviews-approved` (behind `/api/reviews/approved`, the reviews Robert
   already said post, for the hourly job, §6), `review` (the review email's Post it /
   Drop it), `training`, `dash`. The retired
   `votes` / `pledges` functions and the `/api/votes` redirect are being removed — don't call them,
@@ -1489,6 +1489,34 @@ give Steve but this is all he can see."
 - Its counts are a snapshot read from this repo on Dec 1, 2026 (the page says so). It leaves out the mile count (§10),
   canceled rides and anything private.
 
+### Off-bike 2027 (`/offbike/`, Dec 21, 2026)
+Robert, Dec 21, 2026, on the apparel concepts Cadence drew (218 of them, from the first mockups to the pop-up
+candidates): "This should be on the site … I just wanna password … I would love to share this so that I can get it
+figured out before the first of the year." The people he invites go through every piece one at a time, Pass, Maybe or
+Keep; the tally is his alone. **Not a store**: no prices, sizes, ordering or checkout, and nothing on it is approved to
+be made.
+- **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
+  `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
+  sitemap, the nav or llms.txt.
+- **One password for everyone, and a first name** (his call, over an email sign-in). The first name keeps each person's
+  answers and place their own. It runs on trust: anyone with the password can answer, and a second name is a second
+  person. **This is the one private page that doesn't use `/training/`'s sign-in**, because its readers aren't him; its
+  **Results tab does**: it shows only when he is signed in on `/dashboard/`, never with the password.
+- **The artwork is locked in the repo** (the repo is public): `tools/offbike/pack.js` seals the catalog and the source
+  sheets into `cfc-site/offbike/art/*.bin` (AES-256-GCM) with a key made from the password (PBKDF2, 600,000 rounds);
+  the page opens them in the browser. Half of that key is the pass the page shows `/api/apparel`; only its SHA-256 is in
+  `netlify/functions/lib/offbike-gate.json`. **The password, the readable sheets and `catalog.json` are never in the
+  repo, a PR, an issue or a log**: the password is in Robert's hands and the claude.ai chat that made it. A new
+  password or new artwork: `OFFBIKE_PASS='…' node tools/offbike/pack.js <folder>`, then the build, commit both.
+- Storage: Netlify Blobs, store `apparel` (previews: `apparel-preview`): `v/<name key>` = the name as typed, the
+  answers and notes, when saved. Nothing else. Rules in `netlify/functions/lib/apparel.js`; tests
+  `tools/test/offbike.test.js` (they fail if a readable sheet or the catalog's words reach the page).
+- **Its words are his approved screens** (Dec 21): "Vote", "Help pick the pop-up." Those are about shirts on this page
+  only; §4's never-list still holds everywhere else (nobody votes or picks anything about the miles or the orgs).
+- The HAÜS pieces are concepts drawn at his ask; §5's rule stands on the public site (a credit, never a co-brand).
+  Pieces carrying "It changed me." are flagged "Copy to be replaced"; archive pieces say they'd be redrawn.
+- `/privacy/#offbike` says what's kept; keep the two in step.
+
 ## 9. Kit
 
 **Locked Oct 19, 2026 (Colorway A):** `kit-handoff/KIT-LOCK.md` is the kit spec and wins on kit. The kit follows Lane Paint (After Hours palette, Overpass, the stencil family).
@@ -1876,3 +1904,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — Nearby rows stop measuring from city pins (Robert approved it on #289): `nearText()` prints no "same start" or distance when either ride has only a city pin (about 720 "same start" rows were wrong); lesson L15 in `scripts/check-pages.py` keeps it that way.
 - 2026-12-13 — Rider tips, not ratings (Cadence's Ruling 010-B; Robert: "People who put on group rides might get angry"): a group ride's four questions are now pace as posted, regroup, good for a first group ride and group size (form v 3; welcome and go-back gone, not kept privately); ride pages show "Riders say" with counts and tips and the host's "If a tip is out of date, tell us"; no verdict shows anywhere, old reviews included; races keep their four; `/review/` is "Ride it. Pass it on."; the check-in, the dashboard and `/privacy/` follow. Robert approved the staging screens, slides and Story the same evening ("I approve these") and it went live; an old ride review is labelled "Group ride review", never a tip.
 - 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).
+- 2026-12-21 — Off-bike 2027 (`/offbike/`; Robert: "This should be on the site … I just wanna password"): the 218 apparel concepts as a private page, one at a time, Pass, Maybe or Keep; one password and a first name; the artwork locked in the repo and opened in the browser; the tally behind his own sign-in. Live the same day on his "Yes"; `/privacy/#offbike` says what it keeps.
