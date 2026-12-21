@@ -1545,8 +1545,12 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
   it by the quarter inch. Every number is inches laid flat: width, the art's top below the collar seam, off center in
   the wearer's left and right. It warns on a soft file (under 150 dots an inch at that width), a width outside the
   usual range, art on a hoodie pocket or near a side seam. "The same look on every size" scales the width with the chest.
-- **What comes out**: the placement card (1080 × 1350, the picture and every number), the art at true size as a PNG that
-  carries its own size (`withDpi()` writes pHYs; 300 dots an inch unless the phone can't hold it), mirrored on ask, and
+- **What comes out**: the placement card (1080 × 1350, the picture and every number), the art at true size in three
+  files (Robert, Dec 21, 2026: "I just need a vector file for each graphic. SVG, PNG, PDF"): an **SVG** and a **PDF**
+  that stay vector when the art is (the mark, or an SVG he added: `pieceSvg()`; the PDF is made in the browser by the
+  site's own copies of jsPDF and svg2pdf.js in `studio/vendor/`, loaded only on that tap), and a **PNG** that
+  carries its own size (`withDpi()` writes pHYs; 300 dots an inch unless the phone can't hold it). A PNG or photo he
+  added rides inside the SVG and PDF as a picture, and the page says so. All three mirrored on ask, and
   print sheets at true size on Letter, A4, Tabloid or A3 with a 1 inch check (`pack()`; a piece too big says so).
 - **Nothing is uploaded**: no fetch, no form (`tools/test/offbike-studio.test.js` fails on either). A file is read in
   the browser and kept in IndexedDB, the layout in localStorage. `/privacy/#studio` says so; keep the two in step.
@@ -1554,6 +1558,9 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
   the garments are flat drawings. Heat, time and pressure are never given: they come from the transfer's maker.
 - The mark's paths reach the page from `scripts/mark-2027.js` through the build (`window.CFC_MARK`); after a change to
   the mark, rebuild this page too. The look is `/offbike/`'s own tokens, nothing new (Directive 011).
+- **A finished pop-up piece is a vector master** (the same ask): redrawn as an SVG with its lettering turned into
+  outlines (Overpass set by HarfBuzz, never live text, so a printer needs no font), added to the studio as that SVG.
+  Every other format comes out of the studio from it.
 - Not built: sleeves, socks and bike kit panels, pulling a picked off-bike design straight in, gang sheets for a
   transfer printer's roll. Each waits for Robert's word.
 
@@ -1948,4 +1955,5 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Off-bike 2027 opens with a code, 2027, and asks for no name (Robert: "Early leaks don't matter, and I don't want people to have to use their name"): each browser keeps a random id for its own answers; Results lists Person 1, 2, 3; `/privacy/#offbike` follows.
 - 2026-12-21 — Off-bike 2027 asks about the newest 36 pieces only (Robert: "too complicated"); the other 182 are a view-only Archive tab on the same page.
 - 2026-12-21 — The off-bike studio (`/offbike/studio/`; Robert: a program for sizing the iron-on transfers, "one that we can use ourselves", on the site): art on a tee, sweatshirt, hoodie, bottle or cap in real inches, a placement card, the art at true size, print sheets. Nothing uploaded; `/privacy/#studio` says so.
+- 2026-12-21 — The studio saves each piece as SVG, PDF and PNG (Robert: "I just need a vector file for each graphic"): vector when the art is vector, at the size set, mirrored on ask; the PDF is made in the browser.
 - 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.

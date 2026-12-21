@@ -362,6 +362,8 @@
       b.addEventListener("click", function () { state.sel = x.id; state.side = x.side; render(); }); li.appendChild(b); list.appendChild(li);
     });
     $("sOut").hidden = mine().length === 0;
+    var ep = p || mine()[0];
+    if (ep && artOf(ep.art)) $("sFmtSay").textContent = "These save the " + (ep.label || "piece").toLowerCase() + (mine().length > 1 ? " (tap another piece to save that one)" : "") + ". " + (isVector(ep) ? "SVG and PDF are vector: clean at any size. PNG is 300 dots an inch at the size you set." : "This art came in as a picture, so the SVG and PDF carry the picture. For true vector, add the art as an SVG file.");
     chips($("sPaper"), Object.keys(PAPERS).map(function (k) { return [k, PAPERS[k].name]; }), state.paper, function (k) { state.paper = k; render(); });
     $("sMirror").checked = !!state.mirror;
     fit(); paint(); save();
@@ -429,8 +431,8 @@
   function trim(src) {
     var w = src.width, h = src.height, data = src.getContext("2d").getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
     for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    if (x1 < 0) return src;
-    var out = document.createElement("canvas"); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1; out.getContext("2d").drawImage(src, -x0, -y0); return out;
+    if (x1 < 0) { src.box = [0, 0, w, h]; return src; }
+    var out = document.createElement("canvas"); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1; out.getContext("2d").drawImage(src, -x0, -y0); out.box = [x0, y0, out.width, out.height]; return out;
   }
   function readArt(blob, name, key) {
     return new Promise(function (res) {
@@ -438,7 +440,8 @@
       im.onload = function () {
         var w = im.naturalWidth || 1200, h = im.naturalHeight || 1200, vec = /svg/.test(blob.type), k = vec ? 3000 / w : Math.min(1, 4096 / Math.max(w, h));
         var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        var t = trim(c); imgs[key] = { name: name, cv: t, w: t.width, h: t.height }; res(key);
+        var t = trim(c); imgs[key] = { name: name, cv: t, w: t.width, h: t.height, box: t.box, full: [c.width, c.height] };
+        if (vec && blob.text) blob.text().then(function (txt) { imgs[key].svg = txt; res(key); }, function () { res(key); }); else res(key);
       };
       im.onerror = function () { URL.revokeObjectURL(url); res(null); };
       im.src = url;
@@ -472,6 +475,48 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     if (say) $("sOutSay").textContent = say;
   }
+  /* The piece as an SVG at its real size. The mark and an SVG he added stay shapes; a photo or PNG rides inside as a picture. */
+  function isVector(p) { var a = artOf(p.art); return !!a && (!a.cv || !!a.svg); }
+  function pieceSvg(p, mirror) {
+    var a = artOf(p.art), NS = "http://www.w3.org/2000/svg", wIn = q(p.w, 0.125), hIn = Math.round(wIn * a.h / a.w * 1000) / 1000, vb, inner;
+    if (!a.cv) {
+      var ink = inkFor(p), path = function (d, f) { return '<path fill="' + f + '" d="' + d + '"/>'; }, down = p.art === "stack" ? ' transform="translate(-261.7 112)"' : "";
+      vb = [0, 0, a.w, a.h];
+      inner = MARK.cycle.map(function (d) { return path(d, ink); }).join("") + "<g" + down + ">" + MARK.for.map(function (d) { return path(d, ink); }).join("") + path(MARK.plate, PINK) + "</g>";
+    } else if (a.svg) {
+      var doc = new DOMParser().parseFromString(a.svg, "image/svg+xml"), root = doc.documentElement;
+      if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 " + (parseFloat(root.getAttribute("width")) || a.full[0]) + " " + (parseFloat(root.getAttribute("height")) || a.full[1]));
+      root.setAttribute("x", 0); root.setAttribute("y", 0); root.setAttribute("width", a.full[0]); root.setAttribute("height", a.full[1]);
+      [].forEach.call(root.querySelectorAll("script, foreignObject"), function (n) { n.parentNode.removeChild(n); });
+      vb = a.box; inner = new XMLSerializer().serializeToString(root);
+    } else {
+      vb = [0, 0, a.w, a.h]; inner = '<image width="' + a.w + '" height="' + a.h + '" href="' + a.cv.toDataURL("image/png") + '"/>';
+    }
+    if (mirror) inner = '<g transform="translate(' + (2 * vb[0] + vb[2]) + ' 0) scale(-1 1)">' + inner + "</g>";
+    return { text: '<svg xmlns="' + NS + '" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + wIn + 'in" height="' + hIn + 'in" viewBox="' + vb.join(" ") + '">' + inner + "</svg>", w: wIn, h: hIn };
+  }
+  function fileName(p, ext) { return "cfc-" + slug(p.label) + "-" + slug((artOf(p.art) || {}).name || "art") + "-" + String(q(p.w, 0.125)).replace(".", "_") + "in" + (state.mirror ? "-mirrored" : "") + "." + ext; }
+  $("sArtSvg").addEventListener("click", function () {
+    var p = sel() || mine()[0]; if (!p || !artOf(p.art)) return; var s = pieceSvg(p, state.mirror);
+    hand(new Blob([s.text], { type: "image/svg+xml" }), fileName(p, "svg"), "Saved the " + p.label.toLowerCase() + " as an SVG, " + inch(s.w) + " wide." + (isVector(p) ? "" : " This art is a picture, so the SVG carries the picture, not shapes."));
+  });
+  var libs = null;
+  function pdfLibs() {
+    return libs || (libs = ["jspdf.umd.min.js", "svg2pdf.umd.min.js"].reduce(function (chain, f) {
+      return chain.then(function () { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/offbike/studio/vendor/" + f; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); });
+    }, Promise.resolve()));
+  }
+  $("sArtPdf").addEventListener("click", function () {
+    var p = sel() || mine()[0]; if (!p || !artOf(p.art)) return; var s = pieceSvg(p, state.mirror);
+    $("sOutSay").textContent = "Making the PDF…";
+    pdfLibs().then(function () {
+      var holder = document.createElement("div"); holder.style.cssText = "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden"; holder.innerHTML = s.text; document.body.appendChild(holder);
+      var doc = new root.jspdf.jsPDF({ unit: "in", format: [s.w, s.h], orientation: s.w > s.h ? "landscape" : "portrait", compress: true });
+      return doc.svg(holder.firstChild, { x: 0, y: 0, width: s.w, height: s.h }).then(function () {
+        holder.remove(); hand(doc.output("blob"), fileName(p, "pdf"), "Saved the " + p.label.toLowerCase() + " as a PDF, " + inch(s.w) + " wide." + (isVector(p) ? "" : " This art is a picture, so the PDF carries the picture, not shapes."));
+      });
+    }).catch(function () { $("sOutSay").textContent = "The PDF didn’t come out. The SVG has the same shapes; send that one."; });
+  });
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
   $("sArtPng").addEventListener("click", function () {
     var p = sel() || mine()[0]; if (!p) return; var dpi = bestDpi(p);

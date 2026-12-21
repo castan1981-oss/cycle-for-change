@@ -71,3 +71,11 @@ test("the page sends nothing anywhere, and its mark is the mark", () => {
   assert.ok(M.CYCLE_PATHS.includes(mark.cycle[0]) && M.FOR_PATHS.includes(mark.for[0]));
   assert.ok(/noindex/.test(html));
 });
+
+test("every piece saves as SVG, PDF and PNG, and the PDF tools are the site's own copies", () => {
+  const js = fs.readFileSync(path.join(dir, "studio.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  for (const id of ["sArtSvg", "sArtPdf", "sArtPng"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  for (const f of ["jspdf.umd.min.js", "svg2pdf.umd.min.js"]) { assert.ok(fs.statSync(path.join(dir, "vendor", f)).size > 50000, f); assert.ok(js.includes(f)); }
+  assert.ok(!/https?:\/\/[^"']*\.js/.test(js), "no script from another host");
+  assert.match(js, /querySelectorAll\("script, foreignObject"\)/, "an added SVG's scripts never go into a saved file");
+});

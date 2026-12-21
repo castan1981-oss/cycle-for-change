@@ -86,6 +86,8 @@ details.s-fold>div{padding:0 0 16px}
 
 .s-btn{display:block;width:100%;margin-top:12px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;min-height:52px;padding:4px 16px 0;border:2px solid var(--paper)}
 .s-btn--fill{background:var(--paper);color:var(--asphalt)}
+.s-three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s-three .s-btn{width:100%;margin-right:0}
 .s-check{display:flex;gap:12px;align-items:flex-start;margin-top:16px;font-size:15px;min-height:44px}
 .s-check input{width:24px;height:24px;margin-top:1px;accent-color:var(--plate);flex:none}
 .s-h3{font-weight:800;font-size:17px;margin-top:26px}
