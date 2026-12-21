@@ -1498,6 +1498,11 @@ be made.
 - **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
   `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
   sitemap, the nav or llms.txt.
+- **32 to answer, the rest an archive** (Robert, Dec 21, 2026: "That page is too complicated … I wanna have 32 to pick
+  from. Will leave all the rest in the archive"; his pick of the set: Pop-up 8, Minimal 8, CFC 6, Retro 10). `LIVE` in
+  `offbike.js` names those four collections: Vote and "All 32" carry only them, and Results counts only them. The other
+  186 are the Archive tab: to look at, no Pass / Maybe / Keep, no note. No collection or status filter rows. A
+  different 32 is a change to `LIVE` (and `V` in the build script); the catalog and the locked files stay as they are.
 - **One code for everyone, no name** (Robert, Dec 21, 2026, a few hours after launch: "Early leaks don't matter, and I
   don't want people to have to use their name, just a simple 2027 is the code"). The code is 2027 and can be said out
   loud; it is a courtesy lock, not a secret (four digits against a public repo can be guessed). Each browser makes
@@ -1908,3 +1913,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).
 - 2026-12-21 — Off-bike 2027 (`/offbike/`; Robert: "This should be on the site … I just wanna password"): the 218 apparel concepts as a private page, one at a time, Pass, Maybe or Keep; one password and a first name; the artwork locked in the repo and opened in the browser; the tally behind his own sign-in. Live the same day on his "Yes"; `/privacy/#offbike` says what it keeps.
 - 2026-12-21 — Off-bike 2027 opens with a code, 2027, and asks for no name (Robert: "Early leaks don't matter, and I don't want people to have to use their name"): each browser keeps a random id for its own answers; Results lists Person 1, 2, 3; `/privacy/#offbike` follows.
+- 2026-12-21 — Off-bike 2027 is 32 pieces to answer (Pop-up, Minimal, CFC, Retro; Robert: "too complicated … 32 to pick from"); the other 186 sit in an Archive tab to look at only; the filter rows are gone.
