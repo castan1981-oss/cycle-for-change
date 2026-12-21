@@ -7,11 +7,11 @@
   var $ = function (id) { return document.getElementById(id); };
   var KEEP = "cfc-offbike-1", DOC = "cfc-offbike-doc-1";
   var VN = { k: "Keep", m: "Maybe", p: "Pass" };
-  var COLLS = [["pop", "Pop-up", "The eight nearest to real. Each has a front and a back."], ["min", "Minimal", "Small marks. Four CFC, four HAÜS."], ["exp", "Experimental", "Big shapes and bike parts. Twelve CFC, eight HAÜS."], ["cfc", "CFC", "cycle for only."], ["haus", "HAÜS", "The shop name only."], ["collab", "Collab", "Both names, on purpose, two pieces."], ["retro", "Retro", "Pixel collectibles. Six CFC, four HAÜS."], ["orig", "Originals", "The first thirty, 01 to 30, with the shop name."], ["pre", "Pre-HAÜS", "The same thirty before the shop name went on. E01 to E30."], ["first", "First mockups", "The first eight garments."], ["study", "Graphic studies", "Thirty graphics with no garment under them."], ["early", "Earliest", "Sixty from the very first rounds. Lots of near twins."]];
+  var COLLS = [["joint", "CFC × HAÜS", "Both names, drawn as one graphic. Twelve pieces."], ["pop", "Pop-up", "The eight nearest to real. Each has a front and a back."], ["min", "Minimal", "Small marks. Four CFC, four HAÜS."], ["exp", "Experimental", "Big shapes and bike parts. Twelve CFC, eight HAÜS."], ["cfc", "CFC", "cycle for only."], ["haus", "HAÜS", "The shop name only."], ["collab", "Collab", "Both names, on purpose, two pieces."], ["retro", "Retro", "Pixel collectibles. Six CFC, four HAÜS."], ["orig", "Originals", "The first thirty, 01 to 30, with the shop name."], ["pre", "Pre-HAÜS", "The same thirty before the shop name went on. E01 to E30."], ["first", "First mockups", "The first eight garments."], ["study", "Graphic studies", "Thirty graphics with no garment under them."], ["early", "Earliest", "Sixty from the very first rounds. Lots of near twins."]];
   var CN = {}; COLLS.forEach(function (c) { CN[c[0]] = c[1]; });
   /* Dec 21, 2026 (Robert: "too complicated … leave all the rest in the archive"): the page asks about the newest three
      sets only. Everything earlier is the Archive: looked through, never asked about. DROP takes a piece out by id. */
-  var NEWSETS = { pop: 1, min: 1, exp: 1 }, DROP = {};
+  var NEWSETS = { joint: 1, pop: 1, min: 1, exp: 1 }, DROP = {};
   var isNew = function (d) { return NEWSETS[d[1]] === 1 && !DROP[d[0]]; };
   var D = [], B = [], ID = {}, N = 0, NN = 0;
   var aes = null, tok = "", name = "", owner = false;
@@ -76,10 +76,10 @@
       try { localStorage.setItem(KEEP, JSON.stringify({ bits: hex(bits) })); } catch (e) { /* private mode */ }
       var mine = local(); me = clean(mine); dirty = !!(mine && mine.dirty);
       $("oGate").hidden = true; $("oApp").hidden = false; $("oOut").hidden = false; $("oPw").value = "";
-      ["P01", "L03", "S06"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
+      ["J01", "J05", "J09"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
       paint($("oApp"), true);
       $("oCount").textContent = "2027 · " + NN + " pieces";
-      $("oIntro").textContent = "The " + NN + " newest pieces. One at a time: Pass, Maybe or Keep. Everything earlier is in the Archive, to look through.";
+      $("oIntro").textContent = "The " + NN + " newest pieces, starting with the twelve CFC × HAÜS ones. One at a time: Pass, Maybe or Keep. Everything earlier is in the Archive, to look through.";
       draw(); status();
       return api("in").then(function (r) {
         if (r && r.ok) {
