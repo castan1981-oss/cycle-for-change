@@ -3,8 +3,9 @@
 // here is for sale or approved to be made. The rules live here so netlify/functions/apparel.js stays a thin door and
 // tools/test/offbike.test.js can hold them.
 //
-// Who gets in: anyone with the one password Robert hands out, plus a first name so each person's answers stay their own.
-// It runs on trust (his call: a small invited group). The repo is public, so the password is never here: the browser
+// Who gets in: anyone with the one code Robert hands out ("2027" since Dec 21, 2026, his call: "Early leaks don't matter,
+// and I don't want people to have to use their name"). No name is asked: the browser keeps a random id so each person's
+// answers stay their own on that phone. A four-digit code is a courtesy lock, not a secret: it runs on trust. The repo is public, so the password is never here: the browser
 // turns it into a key (PBKDF2, the salt and count in offbike-gate.json), half of which opens the artwork and half of
 // which is the pass it shows this function. Only that half's SHA-256 is in offbike-gate.json.
 // The artwork is in cfc-site/offbike/art/ locked with the other half (AES-GCM), so nothing in the repo or on the site
@@ -13,8 +14,8 @@
 // The tallies are Robert's alone: they open with the /training/ sign-in (the dashboard's), never with the password.
 //
 // What's stored (Netlify Blobs, store "apparel"; deploy previews write to "apparel-preview"):
-//   v/<name key>    one person's answers: the name as typed, { v: { id: k|m|p }, n: { id: note } }, when it was saved.
-// Nothing else: no email, no phone, no address, nothing about the device.
+//   v/<random id>   one browser's answers: { v: { id: k|m|p }, n: { id: note } }, when it was saved.
+// Nothing else: no name, no email, no phone, no address, nothing about the device.
 
 "use strict";
 const crypto = require("crypto");
@@ -36,11 +37,9 @@ function passOk(tok) {
   if (typeof tok !== "string" || !/^[0-9a-f]{64}$/.test(tok) || !/^[0-9a-f]{64}$/.test(GATE.check || "")) return false;
   return crypto.timingSafeEqual(Buffer.from(sha(tok), "hex"), Buffer.from(GATE.check, "hex"));
 }
-// "Robert C." and "robert c" are one person; a name with nothing to key on is no name
+// the random id a browser made for itself: 24 hex characters, nothing about the person or the phone
 function person(raw) {
-  const name = strip(raw, 40);
-  const key = name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-  return key.length >= 2 ? { name, key } : null;
+  return typeof raw === "string" && /^[0-9a-f]{24}$/.test(raw) ? { key: raw } : null;
 }
 function cleanDoc(x) {
   const out = { v: {}, n: {} };

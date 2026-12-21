@@ -1498,18 +1498,20 @@ be made.
 - **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
   `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
   sitemap, the nav or llms.txt.
-- **One password for everyone, and a first name** (his call, over an email sign-in). The first name keeps each person's
-  answers and place their own. It runs on trust: anyone with the password can answer, and a second name is a second
-  person. **This is the one private page that doesn't use `/training/`'s sign-in**, because its readers aren't him; its
-  **Results tab does**: it shows only when he is signed in on `/dashboard/`, never with the password.
+- **One code for everyone, no name** (Robert, Dec 21, 2026, a few hours after launch: "Early leaks don't matter, and I
+  don't want people to have to use their name, just a simple 2027 is the code"). The code is 2027 and can be said out
+  loud; it is a courtesy lock, not a secret (four digits against a public repo can be guessed). Each browser makes
+  itself a random id and its answers are kept under that, so a person's place is saved on that phone only; Results
+  lists them as Person 1, 2, 3. It runs on trust. **This is the one private page that doesn't use `/training/`'s
+  sign-in**, because its readers aren't him; its **Results tab does**: it shows only when he is signed in on
+  `/dashboard/`, never with the code.
 - **The artwork is locked in the repo** (the repo is public): `tools/offbike/pack.js` seals the catalog and the source
   sheets into `cfc-site/offbike/art/*.bin` (AES-256-GCM) with a key made from the password (PBKDF2, 600,000 rounds);
   the page opens them in the browser. Half of that key is the pass the page shows `/api/apparel`; only its SHA-256 is in
-  `netlify/functions/lib/offbike-gate.json`. **The password, the readable sheets and `catalog.json` are never in the
-  repo, a PR, an issue or a log**: the password is in Robert's hands and the claude.ai chat that made it. A new
-  password or new artwork: `OFFBIKE_PASS='…' node tools/offbike/pack.js <folder>`, then the build, commit both.
-- Storage: Netlify Blobs, store `apparel` (previews: `apparel-preview`): `v/<name key>` = the name as typed, the
-  answers and notes, when saved. Nothing else. Rules in `netlify/functions/lib/apparel.js`; tests
+  `netlify/functions/lib/offbike-gate.json`. **The readable sheets and `catalog.json` are never in the repo, a PR, an issue
+  or a log.** A new code or new artwork: `OFFBIKE_PASS='…' node tools/offbike/pack.js <folder>`, then the build, commit both.
+- Storage: Netlify Blobs, store `apparel` (previews: `apparel-preview`): `v/<random id>` = the answers and notes, when
+  saved; no name. Nothing else. Rules in `netlify/functions/lib/apparel.js`; tests
   `tools/test/offbike.test.js` (they fail if a readable sheet or the catalog's words reach the page).
 - **Its words are his approved screens** (Dec 21): "Vote", "Help pick the pop-up." Those are about shirts on this page
   only; §4's never-list still holds everywhere else (nobody votes or picks anything about the miles or the orgs).
@@ -1905,3 +1907,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-13 — Rider tips, not ratings (Cadence's Ruling 010-B; Robert: "People who put on group rides might get angry"): a group ride's four questions are now pace as posted, regroup, good for a first group ride and group size (form v 3; welcome and go-back gone, not kept privately); ride pages show "Riders say" with counts and tips and the host's "If a tip is out of date, tell us"; no verdict shows anywhere, old reviews included; races keep their four; `/review/` is "Ride it. Pass it on."; the check-in, the dashboard and `/privacy/` follow. Robert approved the staging screens, slides and Story the same evening ("I approve these") and it went live; an old ride review is labelled "Group ride review", never a tip.
 - 2026-12-13 — The Build loop's rules for running on its own (Robert: "I would want them to merge and do everything on their own"): by `loops/APPROVAL.md` a Tier A batch merges itself, and a run may make and merge one loop fix, a small build-script bug its reviewers found, with its lesson ("Loop fixes"). It takes effect when Robert changes the scheduled task's prompt, which still pauses merging. First batch live the same day: PHX-01, Arizona Gravel Riders' Monday Morning Ride (#289).
 - 2026-12-21 — Off-bike 2027 (`/offbike/`; Robert: "This should be on the site … I just wanna password"): the 218 apparel concepts as a private page, one at a time, Pass, Maybe or Keep; one password and a first name; the artwork locked in the repo and opened in the browser; the tally behind his own sign-in. Live the same day on his "Yes"; `/privacy/#offbike` says what it keeps.
+- 2026-12-21 — Off-bike 2027 opens with a code, 2027, and asks for no name (Robert: "Early leaks don't matter, and I don't want people to have to use their name"): each browser keeps a random id for its own answers; Results lists Person 1, 2, 3; `/privacy/#offbike` follows.
