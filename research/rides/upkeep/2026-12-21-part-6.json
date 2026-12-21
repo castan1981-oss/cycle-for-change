@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "trexlertown-pa-lvcc-friday-morning-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-11-27",
+    "evidence": "LVCC's Meetup feed shows only virtual rides (Rouvy) for December 2026 and January 2027; the last in-person Friday Morning Ride listed was Nov 27, 2026 at 9:00 am (fetched Dec 21, 2026).",
+    "sources": ["https://www.meetup.com/lehigh-valley-cycling-club/events/ical/"],
+    "status_note": "The club switched to virtual Rouvy rides for winter; in-person rides resume in spring when Pennsylvania weather allows, as the schedule's 'weather permitting during the riding season' note indicates."
+  },
+  {
+    "slug": "trexlertown-pa-lvcc-wednesday-morning-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-11-25",
+    "evidence": "LVCC's Meetup feed shows only virtual rides (Rouvy) for December 2026 and January 2027; the last in-person Wednesday Morning Ride listed was Nov 25, 2026 at 9:00 am (fetched Dec 21, 2026).",
+    "sources": ["https://www.meetup.com/lehigh-valley-cycling-club/events/ical/"],
+    "status_note": "The club switched to virtual Rouvy rides for winter; in-person rides resume in spring when Pennsylvania weather allows, as the schedule's 'weather permitting during the riding season' note indicates."
+  },
+  {
+    "slug": "austin-tx-queer-ride-wednesday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "queerride.org still has an SSL error (TLSv1 alert); do512's listing shows 'Past (Aug 28, 2019)' with no current event date; no 2026 confirmation found anywhere online. Try @queerride on Instagram or search the Austin Chronicle Qmmunity calendar for a current schedule."
+  },
+  {
+    "slug": "horsham-pa-scu-thursday-evening-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The Thursday 5:30 pm no-drop evening ride no longer appears in SCU's Meetup feed after Dec 3, 2026; Thursday slots in December and January show 10:00 am daytime rides at 10.5–11.5 mph, described as 'fall/winter riding.' Check the Suburban Cyclists Unlimited Meetup group for the Thursday evening ride schedule in spring."
+  },
+  {
+    "slug": "medford-nj-outdoor-club-of-south-jersey-fran-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "No Friday cycling events appear on the Outdoor Club of South Jersey Meetup feed or events page for December 2026 or January 2027; the last confirmed date was Dec 4, 2026 via the feed. Check the OCSJ Meetup group after the holiday period for Fran's Friday schedule."
+  },
+  {
+    "slug": "reno-nv-mwf-ride-dolce-caffe",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Reno Wheelmen's Dec 21, 2026 event page lists the MWF Ride at 12:00 pm with a Nov 24, 2026 Strava update: 'MWF rides start at noon for the entire winter. Meet at Dolce Caffe at Mayberry Landing (Mayberry and McCarran)' (fetched Dec 21, 2026).",
+    "sources": [
+      "https://renowheelmen.org/event/mwf-ride/2026-12-21/",
+      "https://renowheelmen.org/events/?ical=1"
+    ],
+    "changes": {
+      "schedule": "Mondays, Wednesdays and Fridays; 12:00 pm in winter (9:00 am in summer). Start times vary through the year — check the group's Strava club for the current time. Meet at Dolce Caffe, 3886 Mayberry Dr.",
+      "time_local": "12:00 pm",
+      "start_hhmm": "12:00",
+      "refresh": {
+        "watch_url": "https://renowheelmen.org/events/"
+      }
+    }
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "thebendmag.com returns 403 for all watcher runs; WebFetch loaded a 2022 article only with no 2026 confirmation; no current evidence found online. Check @getccled on Instagram for current schedule."
+  },
+  {
+    "slug": "iowa-city-ia-gatos-en-ronda-friday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "bikeiowacity.com has socket errors; WebFetch of the event calendar page shows no Gatos en Ronda rides listed in December 2026 or January 2027; no web evidence found for this ride in 2026. Check the Iowa City Bike Library event calendar directly at bikeiowacity.com/event-calendar/."
+  }
+]

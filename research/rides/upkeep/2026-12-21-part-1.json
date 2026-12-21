@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "grand-rapids-mi-wednesday-evening-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "ExperienceGR event page returned 410 (explicitly gone). The only remaining source is the WERGR Facebook group (facebook.com/groups/WERGR/), which requires a login. No current listing found elsewhere."
+  },
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The Bike Line's group rides page (/about/group-rides-pg439.htm) has returned 404 since Sept 30 — 83 days. The shop's homepage (Shopify) loads but shows no group rides information. No current listing found. Check @bikelineindiana on Instagram or call The Bike Line directly."
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "hawaiicyclingclub.com/weekly-rides.html has returned 404 since Nov 16 and no replacement page exists on the site. The HCC Facebook group (facebook.com/groups/hawaiicyclingclub) requires a login. No current listing found."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "touchgrassdc.com has failed DNS lookup on 9 consecutive Mondays since Oct 26 — domain is gone. dcbikeparty.com returned empty content. Facebook and Instagram require a login to view posts. Check @dcbikeparty on Instagram or DCBikeParty on Facebook."
+  },
+  {
+    "slug": "cleveland-tn-scotts-tuesday-night-mountain-bike-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Scott's Bikes' current group rides page lists the Tuesday Night Mountain Bike Ride, Tuesdays at 6:00 p.m., with advanced and intermediate riders now meeting at White Oak Mountain Trail System (Biology Trails) in Collegedale; beginners still at Johnston Woods, Cleveland (fetched Dec 21, 2026).",
+    "sources": ["https://www.scottsbikes.com/articles/group-rides-pg254.htm"],
+    "changes": {
+      "start_location": {
+        "name": "White Oak Mountain Trail System (Biology Trails), Collegedale; beginners at Johnston Woods, Cleveland"
+      },
+      "description": "A weekly mountain bike ride split by skill. Advanced and intermediate groups, plus the Velo Vixens, meet at the White Oak Mountain Trail System (Biology Trails) in Collegedale. Beginners ride Johnston Woods in Cleveland.",
+      "links": {
+        "website": "https://www.scottsbikes.com/articles/group-rides-pg254.htm"
+      },
+      "refresh": {
+        "watch_url": "https://www.scottsbikes.com/articles/group-rides-pg254.htm",
+        "notes": "Shop's group rides page lists all current rides. The specific Tuesday Night MTB article (pg193) is 404."
+      }
+    }
+  },
+  {
+    "slug": "south-bend-in-bikes-and-brews",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "connect574.com/bikes-and-brews/ has returned 404 since Dec 21; the Connect 574 homepage loads but no Bikes and Brews page is accessible. The ride runs May–Aug only and is currently off-season. Check connect574.com before May 2027 for a new URL."
+  },
+  {
+    "slug": "sugar-land-tx-motherland-cycling-sugar-land-morning-rides",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Motherland Cycling's homepage states the Sugar Land Tuesday and Thursday morning rides run every week at 6:30 am from 18725 University Blvd, Sugar Land; a 'New Riders Clinic · Starts December 12' on the same page confirms recent activity (fetched Dec 21, 2026).",
+    "sources": ["https://motherlandcycling.org/"],
+    "changes": {
+      "links": {
+        "website": "https://motherlandcycling.org/"
+      },
+      "refresh": {
+        "watch_url": "https://motherlandcycling.org/",
+        "notes": "The specific event pages (mcc-sugar-land-tuesday-morning-ride and mcc-sugar-land-thursday-morning-ride) are both 404 after a site redesign. The main homepage states both rides' days, times and location."
+      }
+    }
+  },
+  {
+    "slug": "toronto-ca-friends-for-life-bike-rally-training-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "bikerally.org/training states outdoor training rides begin in April; the events calendar shows the 2027 program is live with team selection opening Jan 7, 2027. The flagged 'cancelled' end-word is a virtual Support Circle on Dec 20, not an outdoor training ride (fetched Dec 21, 2026).",
+    "sources": ["https://bikerally.org/training", "https://bikerally.org/events"]
+  }
+]

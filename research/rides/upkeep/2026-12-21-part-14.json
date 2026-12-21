@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "philadelphia-pa-philly-gravel-club-apres-gravel",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Trellis Philly's current calendar page lists 'Philly Gravel Club Apres | No-drop gravel. 6pm.' under recurring Monday rides (fetched Dec 21, 2026).",
+    "sources": ["https://www.thetrellisphilly.com/calendar/"]
+  },
+  {
+    "slug": "pittsburgh-pa-pgh-babes-on-bikes-frigid-witch-training-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "pghbabesonbikes.com returns 403 for automated fetch; accessible via browser. The events page shows the 2026 Frigid Witch series ran Jan 4–Feb 8, 2026 but no 2027 dates have been posted yet. Check pghbabesonbikes.com/events after Jan 1, 2027 for the 2027 series announcement."
+  },
+  {
+    "slug": "port-st-lucie-fl-tcca-saturday-cyclewerks-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "TCCA's homepage lists the B/C+ Ride - Cyclewerks for Sat Dec 26, 2026 at 7:30 AM from Treasure Coast Cycle Werks, 8611 S US Hwy 1 S, Port St. Lucie, FL 34952 (fetched Dec 21, 2026).",
+    "sources": ["https://www.treasurecoastcycling.org/"]
+  },
+  {
+    "slug": "portland-me-gorham-bike-friday-morning-coffee-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Gorham Bike & Ski's group rides page lists the Friday Morning Coffee Shop Road Ride at 8:00 am, first Friday in May through last Friday in November, with a note it may run through winter when conditions allow (fetched Dec 21, 2026).",
+    "sources": ["https://www.gorhambike.com/articles/group-rides-pg1358.htm"]
+  },
+  {
+    "slug": "portland-or-pbc-friday-morning-meander",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Portland Bicycling Club's December 2026 calendar lists Friday Morning Meander from St Matthews Church on Dec 4, 11 and 18 at 10:00 am; the ride page confirms 13–15 mph, 20–30 miles from 11100 NE Skidmore St (fetched Dec 21, 2026).",
+    "sources": ["https://portlandbicyclingclub.com/scheduled_rides/"]
+  },
+  {
+    "slug": "portland-or-pbc-slow-poke-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Portland Bicycling Club's December 2026 calendar lists Slow Poke Ride from St Matthews Church on Dec 3, 10 and 17 at 10:00 am; the ride page confirms 10–12 mph, 20 flat miles from 11100 NE Skidmore St (fetched Dec 21, 2026).",
+    "sources": ["https://portlandbicyclingclub.com/scheduled_rides/"]
+  }
+]
