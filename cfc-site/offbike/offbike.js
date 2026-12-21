@@ -170,8 +170,13 @@
     if (view === "vote") { if (at < 0 || !inColl(D[at]) || (me.v[D[at][0]] && !trail.length)) first(); else showVote(); return; }
     if (view === "gal" || view === "arc") {
       var html = "", n = 0;
-      COLLS.forEach(function (c) {
-        var list = []; D.forEach(function (d, i) { if (d[1] === c[0] && inColl(d) && (stf === "all" || (stf === "o" ? !me.v[d[0]] : me.v[d[0]] === stf))) list.push(i); });
+      /* Robert, Dec 21, 2026: the experimental ones sit under CFC and HAÜS, not in one mixed row */
+      var groups = []; COLLS.forEach(function (c) {
+        if (view === "gal" && c[0] === "exp") { groups.push(["exp", "Experimental · CFC", "Big shapes and bike parts. cycle for only.", "CFC"]); groups.push(["exp", "Experimental · HAÜS", "Big shapes and bike parts. The shop name.", "HAÜS"]); }
+        else groups.push(c);
+      });
+      groups.forEach(function (c) {
+        var list = []; D.forEach(function (d, i) { if (d[1] === c[0] && (!c[3] || d[2] === c[3]) && inColl(d) && (stf === "all" || (stf === "o" ? !me.v[d[0]] : me.v[d[0]] === stf))) list.push(i); });
         if (!list.length) return;
         html += '<section class="o-rail ' + (n++ % 2 ? "l" : "") + '"><h2>' + c[1] + '<b></b></h2><p class="sub">' + c[2] + '</p><div class="o-rack">' + list.map(card).join("") + "</div></section>";
       });
