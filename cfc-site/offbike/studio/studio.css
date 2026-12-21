@@ -42,6 +42,8 @@ ul{list-style:none;padding:0}
 .s-chip--add::before{content:"+ ";font-weight:900}
 .s-sw{width:44px;height:44px;border:1px solid var(--paper);background:var(--sw);position:relative}
 .s-sw[aria-pressed="true"]{outline:3px solid var(--plate);outline-offset:2px}
+.s-any{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:10px;font-weight:700;font-size:15px;cursor:pointer}
+.s-any input{width:44px;height:44px;padding:0;border:1px solid var(--paper);background:none}
 .s-filebtn{display:inline-flex;align-items:center;min-height:44px;padding:3px 14px 0;border:1px dashed var(--paper);font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}
 .s-filebtn input{position:absolute;width:1px;height:1px;opacity:0}
 .s-filebtn:focus-within{outline:3px solid var(--paper);outline-offset:2px}

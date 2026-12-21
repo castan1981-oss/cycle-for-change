@@ -315,6 +315,7 @@
     chips($("sProd"), Object.keys(PRODUCTS).map(function (k) { return [k, PRODUCTS[k].name]; }), state.prod, function (k) { state.prod = k; state.sel = null; render(); });
     chips($("sSize"), P.sizes.map(function (s) { return [s, s]; }), state.size[state.prod], function (s) { state.size[state.prod] = s; delete state.over[state.prod]; render(); });
     chips($("sColor"), COLORS.map(function (c) { return [c[1], c[0], c[1]]; }), state.color[state.prod], function (c) { state.color[state.prod] = c; render(); }, "s-sw");
+    $("sAny").value = state.color[state.prod];
     $("sSizeRow").hidden = P.sizes.length < 2;
     $("sSide").hidden = P.sides.length < 2;
     chips($("sSide"), P.sides.map(function (s) { return [s, s === "front" ? "Front" : "Back"]; }), state.side, function (s) { state.side = s; render(); });
@@ -390,6 +391,7 @@
   ["sA", "sB"].forEach(function (id, i) {
     $(id).addEventListener("change", function () { var v = parseFloat($(id).value); if (!(v > 0)) return; var o = state.over[state.prod] || (state.over[state.prod] = {}); o[i ? "b" : "a"] = clamp(v, 1, 60); render(); });
   });
+  $("sAny").addEventListener("input", function () { state.color[state.prod] = $("sAny").value; render(); });
   $("sMirror").addEventListener("change", function () { state.mirror = $("sMirror").checked; save(); });
 
   /* drag with one finger, pinch with two, the corner to resize. The page still scrolls everywhere else. */
