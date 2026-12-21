@@ -1524,6 +1524,31 @@ be made.
   Pieces carrying "It changed me." are flagged "Copy to be replaced"; archive pieces say they'd be redrawn.
 - `/privacy/#offbike` says what's kept; keep the two in step.
 
+### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
+Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
+… design one that we can use ourselves … hosted on the website, just like we did the pop-up logo design page."
+- **A private tool, not a page of the site**: `node scripts/build-offbike-studio.js` → `cfc-site/offbike/studio/index.html`
+  (its own `studio.css` / `studio.js`, no site chrome; `V` in the build script). noindex by meta and by `/offbike/*`'s
+  header, never in a sitemap, the nav or llms.txt. **No code to get in**: it holds nothing private (the mark, and
+  whatever file he adds, which stays on his phone). The off-bike artwork stays locked on `/offbike/`; never unlock it here.
+- **What it does**: pick a tee, sweatshirt, hoodie, bottle or cap, a size and a color (or type the two measurements);
+  drop the mark (one line or stacked) or his own file on a usual spot (left chest, center chest, full front, hem tag,
+  back neck, full back; one side, both sides or all the way around a bottle; a cap's front panel); drag, pinch or step
+  it by the quarter inch. Every number is inches laid flat: width, the art's top below the collar seam, off center in
+  the wearer's left and right. It warns on a soft file (under 150 dots an inch at that width), a width outside the
+  usual range, art on a hoodie pocket or near a side seam. "The same look on every size" scales the width with the chest.
+- **What comes out**: the placement card (1080 × 1350, the picture and every number), the art at true size as a PNG that
+  carries its own size (`withDpi()` writes pHYs; 300 dots an inch unless the phone can't hold it), mirrored on ask, and
+  print sheets at true size on Letter, A4, Tabloid or A3 with a 1 inch check (`pack()`; a piece too big says so).
+- **Nothing is uploaded**: no fetch, no form (`tools/test/offbike-studio.test.js` fails on either). A file is read in
+  the browser and kept in IndexedDB, the layout in localStorage. `/privacy/#studio` says so; keep the two in step.
+- The sizes are typical unisex blanks and the spots are common shop starting points, both said as such on the page;
+  the garments are flat drawings. Heat, time and pressure are never given: they come from the transfer's maker.
+- The mark's paths reach the page from `scripts/mark-2027.js` through the build (`window.CFC_MARK`); after a change to
+  the mark, rebuild this page too. The look is `/offbike/`'s own tokens, nothing new (Directive 011).
+- Not built: sleeves, socks and bike kit panels, pulling a picked off-bike design straight in, gang sheets for a
+  transfer printer's roll. Each waits for Robert's word.
+
 ## 9. Kit
 
 **Locked Oct 19, 2026 (Colorway A):** `kit-handoff/KIT-LOCK.md` is the kit spec and wins on kit. The kit follows Lane Paint (After Hours palette, Overpass, the stencil family).
@@ -1914,3 +1939,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Off-bike 2027 (`/offbike/`; Robert: "This should be on the site … I just wanna password"): the 218 apparel concepts as a private page, one at a time, Pass, Maybe or Keep; one password and a first name; the artwork locked in the repo and opened in the browser; the tally behind his own sign-in. Live the same day on his "Yes"; `/privacy/#offbike` says what it keeps.
 - 2026-12-21 — Off-bike 2027 opens with a code, 2027, and asks for no name (Robert: "Early leaks don't matter, and I don't want people to have to use their name"): each browser keeps a random id for its own answers; Results lists Person 1, 2, 3; `/privacy/#offbike` follows.
 - 2026-12-21 — Off-bike 2027 asks about the newest 36 pieces only (Robert: "too complicated"); the other 182 are a view-only Archive tab on the same page.
+- 2026-12-21 — The off-bike studio (`/offbike/studio/`; Robert: a program for sizing the iron-on transfers, "one that we can use ourselves", on the site): art on a tee, sweatshirt, hoodie, bottle or cap in real inches, a placement card, the art at true size, print sheets. Nothing uploaded; `/privacy/#studio` says so.
