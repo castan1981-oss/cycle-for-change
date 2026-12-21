@@ -1500,6 +1500,8 @@ be made.
   want a new page"). Vote and "All 36" carry the pop-up, minimal and experimental sets (`NEWSETS` in `offbike.js`;
   `DROP` takes one out by id). The other 182 are the **Archive** tab: looked through by set, no Pass, Maybe or Keep,
   no note. Results rank the 36 only. No status filters.
+  In "All 36" the experimental set is two rows, Experimental · CFC (12) and Experimental · HAÜS (8) (Robert, the same
+  day: "I want the experimental ones to haus and cfc in the designs").
 - **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
   `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
   sitemap, the nav or llms.txt.
