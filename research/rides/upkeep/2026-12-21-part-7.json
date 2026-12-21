@@ -1,0 +1,60 @@
+[
+  {
+    "slug": "madison-wi-madison-queer-bike-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "ourliveswisconsin.com returns 403 on all endpoints since October 2026; no dated 2026 signal found from any accessible source. Instagram @madisonqueerbikeride is the only active channel — check that for the current schedule."
+  },
+  {
+    "slug": "missoula-mt-thursday-night-mountain-bike-group",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-10-01",
+    "evidence": "Missoula Underground lists 'TNR / Thursday Night MTB Ride Missoula – Deer Creek Sneak' on October 1, 2026 at 6:00 pm, matching the record's Thursday 6:00 pm; thursdaynightmtbr.org has an SSL certificate error (cert issued for *.user.fm, not the domain) and cannot be fetched (fetched Dec 21, 2026).",
+    "sources": ["https://missoulaunderground.com/mugevent/tnr-thursday-night-mtb-ride-missoula-deer-creek-sneak/"],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://missoulaunderground.com/mugevents/category/cycling/bicycle-club-rides/",
+        "notes": "thursdaynightmtbr.org has an invalid SSL certificate (cert for *.user.fm); Missoula Underground bicycle-club-rides category lists the ride. No events found after October 1, 2026 — ride appears to run May through October."
+      }
+    }
+  },
+  {
+    "slug": "philadelphia-pa-bcp-sunny-sunday-d-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "phillybikeclub.org returns 403 on all endpoints; BCP is still active (Scenic Schuylkill Century, September 2026) but the weekly ride calendar is behind the wall. Load phillybikeclub.org/bcpdo/ride/calendarweekly directly in a browser to confirm the Sunday D ride and its current schedule."
+  },
+  {
+    "slug": "portland-me-gear-hub-thursday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "portlandgearhub.org/events shows 'No Upcoming events'; the shop is in winter mode (XC Ski Rental listed, holiday hours posted). No 2026 Thursday ride dates confirmed from any source. Call (207) 761-7632 or email pghinfo@ketchaoutdoors.org in spring to confirm when the Thursday ride resumes."
+  },
+  {
+    "slug": "san-diego-ca-shewolves-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "sandiegomagazine.com now returns 403; @sd_shewolves on Instagram is the only remaining source but requires a login. No 2026 schedule found through web search. Check Instagram @sd_shewolves for the current schedule."
+  },
+  {
+    "slug": "brooklyn-ny-east-brooklyn-bike-club-wednesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "evidence": "Citi Bike's Weekly Ride Series FAQ at citibikenyc.com/explore/events/faqs names EastBKBikeClub as the ride leader for Brownsville and states rides 'will begin the first week of June and end mid/late September' (fetched Dec 21, 2026).",
+    "sources": ["https://citibikenyc.com/explore/events/faqs"],
+    "status_note": "Citi Bike's Weekly Rides run early June through mid/late September each year; EastBKBikeClub leads the Brownsville rides. Back in June."
+  },
+  {
+    "slug": "columbia-sc-cola-wtfnb-cyclists-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "colatownbikes.com no longer mentions the WTFNB ride; columbiasc.gov shows only a past May 6 National Bike Month event, not a recurring monthly listing. Instagram @Cola_WTFNB_Cyclist is the best remaining lead for the current schedule."
+  },
+  {
+    "slug": "costa-mesa-ca-lillordag-wednesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "CMABS events page last listed a Lillördag event on May 21, 2025 (over seven months ago); no 2026 events found on CMABS or anywhere else. No Lillördag website or social media found. Try @cmbetterstreets (CMABS on Instagram) to ask if Lillördag still uses their calendar."
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "MHCC's public ride schedule page loads fine and shows a January 9, 2027 ride, but no WOW (Women on Wheels) rides are currently listed. The schedule is irregular, posted about two weeks ahead. No WOW dates appear for January 2027. Check mohawkhudsoncyclingclub.org/rides/public in mid-January to see if WOW rides are posted."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "Trek Bicycle Auburn's events page (trekbicycleauburn.com/events) and CAMP's own site (camp-sorba.org/events/) both show December 2026 and January 2027 events (Tuesday Night Ride, Ladies Ride, Thursday Night Dirtbags) but no Super Sunday Ride. The ride appears to run in warmer months only. Check both sites in spring 2027 to see if Super Sunday Ride returns."
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "peelcompton.org has returned 403 for 12 watcher runs and again today on both curl and WebFetch. The original evidence said the ride ran through December 8, 2026 (the last listed date). Cannot confirm if 2027 dates have been posted. Try fetching peelcompton.org/events/ directly when the bot-wall clears, or search for the ride on Peel Compton's social media."
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "CORP Trails' events page (corptrails.org/events) loads fine and shows upcoming 2027 events (Jan 10 workday, May 2027 group rides), but the last CamRock Group Ride listed was September 24, 2026. No future CamRock Thursday rides are posted through May 2027. The ride description says 'year-round' but Wisconsin winters may pause trail riding. Check corptrails.org/events in spring 2027 for resumption of CamRock Thursday rides."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "BFF Bikes' events page (bffbikes.com/events) loads and shows January 2027 events, but all are indoor: Endurance Ride with a Movie (Jan 10, 17, 31) and Interval Training sessions (Mon/Thu evenings). No outdoor Beginner/Intermediate rides are listed. The shop runs indoor sessions in winter. Check bffbikes.com/events in March or April 2027 when outdoor rides typically resume in Chicago."
+  },
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "BFF Bikes' events page (bffbikes.com/events) shows only indoor events through January 2027. No Thursday WTF Social Rides are listed. The original schedule noted the ride is 'in season,' consistent with an outdoor seasonal ride. Check bffbikes.com/events in spring 2027, or the shop's Instagram @bffbikes, when outdoor rides resume."
+  },
+  {
+    "slug": "colorado-springs-co-the-wednesday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-11-23",
+    "evidence": "Old Town Bike Shop's clubs and group rides page (fetched Dec 21, 2026) confirms The Wednesday Ride runs every Wednesday evening from March through late October annually; the ride's watch URL (bikecoloradosprings.org/calendar/) now returns 403.",
+    "sources": ["https://www.oldtownbikeshop.com/articles/clubs-group-rides-pg1140.htm"],
+    "status_note": "On seasonal break until spring. The Old Town Bike Shop lists the ride as running March through late October. The watch URL (bikecoloradosprings.org/calendar/) returns 403 and needs to be updated when the season resumes; oldtownbikeshop.com/articles/clubs-group-rides-pg1140.htm still confirms the ride."
+  },
+  {
+    "slug": "denver-co-outspokin-lgbtq-club-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-10-10",
+    "evidence": "OUTspokin's ride schedule page (fetched Dec 21, 2026) says 'We offer rides at all levels from May through September!'; the last 2026 calendar entry was an October 10 season finale ride.",
+    "sources": ["https://www.outspokin.org/ridewithus/outspokin-ride-schedule/"],
+    "status_note": "Off for the season until May. OUTspokin's own ride schedule page says rides run from May through September, with the season finale in early October."
+  }
+]

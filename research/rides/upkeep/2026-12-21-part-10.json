@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "eugene-or-gears-wtnb-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "GEARs now publishes its monthly schedule as a PDF linked from eugenegears.org/ride-schedules/ — the rides are no longer in the page HTML. The PDF is image-based and couldn't be read as text. A Google Groups email for the week of Dec 6, 2026 listed only Monday, Tuesday and Thursday rides with no Wednesday WTNB ride. The 6:00 pm time is gone from the page. Check the December PDF at eugenegears.org/ride-schedules/ in a browser, or the GEARs mailing list (groups.google.com/g/Greater-Eugene-Area-Riders)."
+  },
+  {
+    "slug": "harrisburg-pa-hbc-owens-sunday-sociable",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The HBC ClubExpress calendar for December 2026 and early January 2027 shows no Owen's Sunday Sociable. The ride appeared on Oct 4, 11, 18 and 25 and then dropped from the calendar; December fills with virtual cycling and Flex rides instead. The ride may be seasonal. Check harrisburgbicycleclub.org calendar in spring."
+  },
+  {
+    "slug": "issaquah-wa-cascade-issaquah-social",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "Cascade posts rides about one week ahead and the Issaquah Social isn't in the current listings (Dec 21 through Jan 2, 2027). The only Issaquah event on the calendar now is the Dec 24 \"A Nightmare before Christmas\" at 9:00 am (a different ride). No cancellation or end-of-series was found. Check cascade.org/rides-events/ride-event-search for a specific upcoming Thursday Issaquah Social date."
+  },
+  {
+    "slug": "london-gb-dulwich-paragon-monthly-introductory-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Dulwich Paragon's monthly introductory ride page (fetched Dec 21, 2026 via WebFetch) states \"The next intro ride will be 9th January\", confirming a January 2027 Saturday start at the usual 9:00 am from Herne Hill Velodrome.",
+    "sources": ["https://www.dulwichparagon.com/monthly-introductory-ride/"]
+  },
+  {
+    "slug": "los-gatos-ca-los-gatos-bicycle-racing-club-sunday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The LGBRC Events Calendar shows \"There are no upcoming events\" for all of December 2026; the last past events were September 19–20, 2026. The ICS feed returned empty. No October–December events were posted. Possible seasonal break. Check losgatosbicycleracing.org/events/month/ in January or email the webmaster."
+  },
+  {
+    "slug": "maui-hi-maui-bicycling-league-monthly-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "mauibike.org has had socket errors for three consecutive watcher runs. When the page loaded via WebFetch, the most recent upcoming ride listed was September 12, 2026 (now past); no later rides are posted. Check mauibike.org when accessible or Instagram @mblridealoha."
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The Bike Mart group rides page (bikemart.com/pages/group-rides) loads ride data through an Elfsight JavaScript event-calendar widget that isn't readable by curl or WebFetch. The schedule-text-changed flag reflects nav and banner text changes only. Visit the page in a browser or call the McKinney Stonebridge store (9040 Falcon View Dr, McKinney) to confirm the Saturday 8:00 am ride."
+  },
+  {
+    "slug": "mexico-city-mx-chirimixquics-bike-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The watch page lasillarota.com/temas/movilizaciones-cdmx-48751.html has returned a 403 bot wall for ten consecutive runs. This ride has no first-party page — it was always a secondary news-aggregator source. Last dated evidence is September 25, 2026. Search lasillarota.com or nmas.com.mx for recent Chirimixquic's Bike mentions, or check the SSC CDMX (Ciudad Segura) daily mobility agenda."
+  }
+]

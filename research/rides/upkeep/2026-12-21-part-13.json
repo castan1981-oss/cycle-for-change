@@ -1,0 +1,84 @@
+[
+  {
+    "slug": "palm-springs-ca-big-wheel-bikes-community-group-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Big Wheel Bikes CV's events page lists Community Group Rides, Demo Days, Clinics and Social Bike Nights for the Nov\u2013Apr season; events announced on social media. The page title changed to 'Cycling Events & Group Rides' in a redesign but the schedule information is unchanged (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.bigwheelbikescv.com/events/"
+    ]
+  },
+  {
+    "slug": "palo-alto-ca-alto-velo-womens-wtfnb-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-10-25",
+    "evidence": "Alto Velo's Women's/WTFNB Ride page lists the ride as Saturdays at 9:00 am from various locations around the Bay, with a post from Oct 23, 2026 announcing a Gravel-ish Peninsula Loop for Oct 25, 2026 (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.altovelo.org/womens-ride"
+    ]
+  },
+  {
+    "slug": "park-city-ut-slcmtb-tuesday-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "SLCMTB's Meetup page shows no upcoming Tuesday social rides; the last one listed was Oct 27, 2026. The ICS feed matched zero events. The group is active (fat bike rides Dec 13 and Dec 20) but no Tuesday social rides are scheduled. A person could check the Meetup events page (https://www.meetup.com/salt-lake-city-mountain-biking/) in spring, or the club's site (https://mountainadventures.us/slcmtb) for when the Tuesday weekly ride resumes."
+  },
+  {
+    "slug": "park-ridge-il-park-ridge-cycling-saturday-c-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-11-05",
+    "evidence": "Park Ridge Cycling's homepage has a Nov 5, 2026 post: 'Group rides are moving to 8:00\u20138:30 am starts during the colder months.' The C ride runs last in the schedule (summer A/B/C at 7:00/7:15/7:30), so winter C starts at approximately 8:30 am. The 7:30 am time no longer appears on the site. Exact times are still emailed each Thursday (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.parkridgecycling.org/"
+    ],
+    "changes": {
+      "schedule": "Saturdays, about 7:30 am in spring and summer (8:30 am during the colder months) from the Pickwick Marquee. Exact time emailed each Thursday.",
+      "time_local": "8:30 am",
+      "start_hhmm": "08:30"
+    }
+  },
+  {
+    "slug": "pasadena-ca-paa-cycling-club-supported-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-12",
+    "evidence": "PAA's Club Supported Rides page lists all 2026 monthly dates, with the December 12 CSR (Griffith Park & Hollywood Sign) as the last 2026 ride. The event calendar confirms Dec 12, 2026 at 8:00 AM. The nav changes flagged by the watcher are cosmetic. The ride program continues monthly (fetched Dec 21, 2026).",
+    "sources": [
+      "https://paacycling.net/content.aspx?page_id=22&club_id=45054&module_id=327432",
+      "https://paacycling.net/content.aspx?page_id=4002&club_id=45054"
+    ]
+  },
+  {
+    "slug": "pasadena-ca-paa-women-on-wheels-monthly-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-11-29",
+    "evidence": "The PAA event calendar shows the Nov 29, 2026 WoW Monthly Ride (La Tuna/Verdugo, 8:00 AM to 1:00 PM) and the Dec 27, 2026 WoW Monthly Ride (Neighborhood Ride, 8:00 AM) listed as upcoming \u2014 confirming the last-Sunday-of-the-month schedule is continuing. The watcher flag was cosmetic nav changes (fetched Dec 21, 2026).",
+    "sources": [
+      "https://paacycling.net/content.aspx?page_id=4002&club_id=45054"
+    ]
+  },
+  {
+    "slug": "pearland-tx-pearland-bicycles-night-shop-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Pearland Bicycles' rides page now clearly shows the full schedule: 'Tues/Thurs: 6 PM (March 11th \u2013 Oct 28th)' with C/B/A pace groups at 16\u201318/19\u201320/22+ mph. The page was redesigned, which triggered the watcher flag; the schedule matches the record. The night shop ride is currently in its seasonal off-period, resuming March 2027 (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.pearlandbicycles.com/articles/local-rides-events-pg272.htm"
+    ]
+  },
+  {
+    "slug": "philadelphia-pa-laurel-hill-fridays",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "The Trellis Philly community calendar lists 'Laurel Hill Fridays | Social, women-led, WTF-friendly. 6:45am.' under the Friday recurring rides section. The watcher flag was due to the calendar page rolling forward with December event listings (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.thetrellisphilly.com/calendar/"
+    ]
+  }
+]

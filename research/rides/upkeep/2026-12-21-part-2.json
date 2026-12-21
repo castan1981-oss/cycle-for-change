@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "atlptn.com has not resolved for 7 consecutive weekly watch runs (DNS failure since Nov 9, last loaded Nov 2). No new URL found on a web search for ATLPTN or Atlanta Peloton. The ride is not listed on sadlebred.com or the Atlanta Cycling store's own group rides page. The host's Instagram @theatlantapeloton may have current status but requires a login to read."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The Strava club event page (strava.com/clubs/470025/group_events/3480957573192654492) was deleted as of Oct 5 and now redirects to the club page. Freewheel Bike's group rides page (freewheelbike.com/events/group-rides-pg1040.htm) says only 'Find our rides on Strava' with no specific Monday Night Ride schedule listed. Strava club event listings require a login. To confirm: log into Strava and check strava.com/clubs/470025 for a current Monday Night Ride group event, or call the Woodbury store."
+  },
+  {
+    "slug": "sugar-land-tx-motherland-cycling-sunday-recovery-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-20",
+    "evidence": "Motherland Cycling's events calendar listed the Sunday Blockhouse Coffee Recovery Ride on Dec 20 and Dec 27, 2026 at 7:30 am from Jersey Mike's Subs, Sugar Land (fetched Dec 15, 2026); the events calendar URL motherlandcycling.org/events/ now returns 404 (fetched Dec 21, 2026); the specific ride page at motherlandcycling.org/event/blockhouse-coffee-recovery-ride/ still shows the Sunday 7:30 AM Prompt rollout schedule.",
+    "sources": [
+      "https://motherlandcycling.org/event/blockhouse-coffee-recovery-ride/"
+    ],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://motherlandcycling.org/event/blockhouse-coffee-recovery-ride/",
+        "notes": "The events calendar (motherlandcycling.org/events/) returned 404 on Dec 21, 2026. The specific ride page still shows the schedule; check for upcoming dates on the main events calendar if it comes back."
+      }
+    }
+  },
+  {
+    "slug": "seattle-wa-cascade-lumps-wednesday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Cascade Bicycle Club's ride search lists LUMPS: Redmond Eastside Pie Ride (Moderate, 11:10 am) and LUMPs Matthews Beach - Bakery Ride to Bothell (Steady, 11:30 am) for Wed Dec 23 and the Redmond ride again for Dec 30, all 'Registration Now Open'; the 'Last Ride!!! 2026 Edition' end-words flag is for a separate Dec 31 brisk ride, not LUMPS (fetched Dec 21, 2026).",
+    "sources": [
+      "https://cascade.org/rides-events/ride-event-search"
+    ]
+  },
+  {
+    "slug": "bellevue-wa-cascade-eastside-tours-evening-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "No Eastside Tours Tuesday Evening Ride appears on Cascade's ride search through Jan 2, 2027 (pages 1 and 2 checked). The specific event page (cascade.org/rides-events/eastside-tours/90669) shows Oct 1, 2026 as the most recent listed event. The ride may be on a winter break but Cascade has not posted an upcoming date. To confirm: log into the Cascade site (cascade.org) and search for the Eastside Tours series for January 2027 dates, or email ride leader Eric A Gunnerson whose contact was listed on the Oct 1 event page."
+  },
+  {
+    "slug": "cleveland-tn-scotts-thursday-night-road-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "The specific ride page (scottsbikes.com/news/thursday-night-road-bike-ride-pg196.htm) returned 404 as of Dec 21, 2026 (last loaded Dec 15). The main rides-and-events page (scottsbikes.com/articles/rides-and-events-pg37.htm) still lists 'Every Thursday evening 6:00 PM Thursday Night Road Rides' with no seasonal break note. The ride was explicitly paused for winter darkness on Oct 26, 2026. Current seasonal status is unclear. To confirm: call Scott's Bicycle Centre at (423) 472-9881 or check their Facebook page (facebook.com/scottsbicyclecentre/)."
+  },
+  {
+    "slug": "san-francisco-ca-different-spokes-jersey-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-12",
+    "evidence": "DSSF's ClubExpress calendar shows 'DSSF Jersey Rides' on Dec 12, 2026 (second Saturday); the 'CANCELLED DUE TO FORECAST' end-words flag is for 'Climb Every Mountain - as in Mt. Tam!' on Dec 20, a different ride; the Jersey Ride page confirms second Saturday monthly, 8:45 am from Jane Warner Plaza (Castro and Market), roll 9:00 am (fetched Dec 21, 2026).",
+    "sources": [
+      "https://dssf.org/content.aspx?page_id=4001&club_id=17789",
+      "https://dssf.org/content.aspx?page_id=22&club_id=17789&module_id=336753"
+    ]
+  },
+  {
+    "slug": "keizer-or-keizer-family-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-17",
+    "evidence": "Salem Bicycle Club's calendar shows the Thursday Night Lights Ride at 6:00 pm on Dec 3, Dec 10, and Dec 17; Dec 24 and Dec 31 are explicitly skipped ('Christmas Eve. No Thursday Night Lights ride.' and 'New Years Eve. No Thursday Night Lights ride.'); the 'CANCELLED' entries near the ride name are for Saturday morning rides (Silverton Coolidge Park, Stayton/Sublimity) on Dec 19–20, not the Thursday ride (fetched Dec 21, 2026).",
+    "sources": [
+      "https://www.salembicycleclub.org/content.aspx?page_id=4001&club_id=189926"
+    ]
+  }
+]

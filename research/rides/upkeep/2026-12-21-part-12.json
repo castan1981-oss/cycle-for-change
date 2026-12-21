@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "north-liberty-ia-sugar-bottom-bikes-wednesday-night-gravel",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-10-14",
+    "evidence": "Sugar Bottom Bikes' rides page lists Wednesday Gravel Rides every Wednesday April 22–October 14, meet 5:50 pm, roll 6:10 pm, A and B groups; the C group is on permanent hold (fetched Dec 21, 2026).",
+    "sources": ["https://www.sugarbottombikes.com/rides"],
+    "changes": {
+      "pace": "A and B pace groups",
+      "description": "A weekly gravel ride from the shop in two pace groups: A (threshold, 17.5 mph average) and B (tempo, 15 mph average). The C beginner group has been discontinued due to low participation. Rides end at Field Day Brewing. The shop also runs occasional Wednesday Urban Adventure rides in fall and occasional Saturday rides year-round, all announced via their Strava club.",
+      "refresh": {
+        "watch_url": "https://www.sugarbottombikes.com/rides",
+        "notes": "The shop's own rides page. Season April 22–October 14. The community calendar bikeiowacity.com has been intermittently unreachable."
+      }
+    }
+  },
+  {
+    "slug": "northridge-ca-sfvbc-saturday-club-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "SFVBC homepage lists upcoming Saturday rides including Santa Clarita Dec 12, Moorpark Dec 19 and Fernwood Dec 26, all 8:00 AM sharp from CSUN Lot B1; fetched Dec 21, 2026."
+  },
+  {
+    "slug": "omaha-ne-opbc-saturday-morning-easy-trail-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Omaha Pedalers' home page (fetched Dec 21, 2026) lists the Saturday Morning Easy Trail Ride as 'Contact Ride Leader if you Wish to Ride' with updated time: meet at 10:00 AM at Stinson Park restrooms.",
+    "sources": ["https://opbc.clubexpress.com/"],
+    "changes": {
+      "schedule": "Every Saturday, 10:00 am at Stinson Park (contact ride leader; signature rides take priority some Saturdays)",
+      "time_local": "10:00 am",
+      "start_hhmm": "10:00",
+      "visitor_notes": "Contact the ride leader before attending. Some Saturdays are club signature rides instead."
+    }
+  },
+  {
+    "slug": "omaha-ne-opbc-thursday-rusty-spokes-easy-trail-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-12-21",
+    "evidence": "Omaha Pedalers' home page (fetched Dec 21, 2026) lists the Thursday Morning 'Rusty Spokes' Easy Trail Ride, 10:00 AM at Karen Park, with no 'Finished for the Season' label.",
+    "sources": ["https://opbc.clubexpress.com/"]
+  },
+  {
+    "slug": "orono-me-rose-bike-tuesday-beginner-mtb-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "evidence": "Rose Bike's events page (fetched Dec 21, 2026) lists the Tuesday 5:45 pm Beginner MTB ride as 'FINISHED—Back in the Spring'.",
+    "sources": ["https://www.rosebike.com/events/"],
+    "status_note": "Back in the spring, per the shop's events page (fetched Dec 21, 2026)."
+  },
+  {
+    "slug": "orono-me-rose-bike-womens-mtb-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "evidence": "Rose Bike's events page (fetched Dec 21, 2026) lists the Wednesday 5 pm Women's MTB Ride as 'FINISHED—Back in the Spring'.",
+    "sources": ["https://www.rosebike.com/events/"],
+    "status_note": "Back in the spring, per the shop's events page (fetched Dec 21, 2026)."
+  },
+  {
+    "slug": "osaka-jp-ys-road-osaka-honkan-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-21",
+    "note": "Cloudflare 403 on both the watch page and the RSS feed for 2 consecutive checks. Last successfully read Dec 7, 2026. Try @ysroad.osaka on Instagram or the store's main blog at ysroad.co.jp/osaka/."
+  },
+  {
+    "slug": "ottawa-ca-obc-sunday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-21",
+    "last_seen": "2026-10-25",
+    "evidence": "OBC's events calendar (fetched Dec 21, 2026) shows no Sunday rides upcoming; the last Sunday Ride listed in the 2026 season was Oct 25. The club's road-rides page confirms Sunday rides still run when the season is active.",
+    "sources": ["https://obcrides.ca/upcoming", "https://ottawabicycleclub.ca/road-rides/"],
+    "status_note": "The 2026 season ended Oct 25; no 2027 Sunday ride dates are posted as of Dec 21, 2026."
+  }
+]
