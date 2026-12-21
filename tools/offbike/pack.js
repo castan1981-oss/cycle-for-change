@@ -18,7 +18,11 @@ if (!src || !fs.existsSync(path.join(src, "catalog.json"))) { console.error("usa
 // Robert, Dec 21, 2026: a short code ("2027") is his call: "Early leaks don't matter." A short code is a courtesy lock only.
 if (pass.length < 4) { console.error("OFFBIKE_PASS must be 4 characters or more."); process.exit(1); }
 
-const salt = crypto.randomBytes(16);
+// The salt is kept from the last pack when there is one (OFFBIKE_NEW_SALT=1 for a fresh one), so adding artwork under
+// the same code doesn't send everyone back to the door. Every file still gets its own new iv.
+const gatePath = path.join(root, "netlify", "functions", "lib", "offbike-gate.json");
+let old = null; try { old = JSON.parse(fs.readFileSync(gatePath, "utf8")); } catch (_) { /* first pack */ }
+const salt = old && /^[0-9a-f]{32}$/.test(old.salt || "") && !process.env.OFFBIKE_NEW_SALT ? Buffer.from(old.salt, "hex") : crypto.randomBytes(16);
 const bits = crypto.pbkdf2Sync(pass, salt, ITER, 64, "sha256");
 const key = bits.subarray(0, 32), tok = bits.subarray(32).toString("hex");
 const seal = (buf) => { const iv = crypto.randomBytes(12); const c = crypto.createCipheriv("aes-256-gcm", key, iv); return Buffer.concat([iv, c.update(buf), c.final(), c.getAuthTag()]); };

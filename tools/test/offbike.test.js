@@ -75,7 +75,7 @@ test("the door: no password, no answers; a voter never gets the tally", async ()
 });
 test("the page asks about the newest sets only; the rest is a view-only archive", () => {
   const js = fs.readFileSync(path.join(root, "cfc-site", "offbike", "offbike.js"), "utf8");
-  assert.match(js, /NEWSETS = \{ pop: 1, min: 1, exp: 1 \}/);
+  assert.match(js, /NEWSETS = \{ joint: 1, pop: 1, min: 1, exp: 1 \}/);
   assert.match(js, /\$\("oPacts"\)\.hidden = !isNew\(d\)/, "an archive piece shows no Pass, Maybe or Keep");
   assert.match(js, /\["arc", "Archive"/);
 });

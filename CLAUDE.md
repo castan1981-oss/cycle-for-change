@@ -1502,6 +1502,12 @@ be made.
   no note. Results rank the 36 only. No status filters.
   In "All 36" the experimental set is two rows, Experimental · CFC (12) and Experimental · HAÜS (8) (Robert, the same
   day: "I want the experimental ones to haus and cfc in the designs").
+- **The collaboration set comes first** (Robert, Dec 21, 2026, sending Cadence's twelve CFC × HAÜS pieces, J01 to J12:
+  "this is what it loads", for the two people at the shop he is sending it to). The catalog is 230; the set is `joint`
+  ("CFC × HAÜS"), first in the catalog so Vote and "All 48" open on it; the page asks about 48 (12 + 36) and the
+  Archive is still 182. The two earlier both-name pieces (X01, X02) stay in the Archive. These are concepts: using the
+  shop's mark on anything sold needs the shop's yes first. `pack.js` keeps the salt between packs, so adding artwork
+  under the same code leaves people signed in.
 - **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
   `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
   sitemap, the nav or llms.txt.
@@ -1942,3 +1948,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Off-bike 2027 opens with a code, 2027, and asks for no name (Robert: "Early leaks don't matter, and I don't want people to have to use their name"): each browser keeps a random id for its own answers; Results lists Person 1, 2, 3; `/privacy/#offbike` follows.
 - 2026-12-21 — Off-bike 2027 asks about the newest 36 pieces only (Robert: "too complicated"); the other 182 are a view-only Archive tab on the same page.
 - 2026-12-21 — The off-bike studio (`/offbike/studio/`; Robert: a program for sizing the iron-on transfers, "one that we can use ourselves", on the site): art on a tee, sweatshirt, hoodie, bottle or cap in real inches, a placement card, the art at true size, print sheets. Nothing uploaded; `/privacy/#studio` says so.
+- 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.
