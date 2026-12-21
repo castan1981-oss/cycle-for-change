@@ -10,7 +10,7 @@ const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 2;
+const V = 3;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html>
     <div class="o-tick" aria-hidden="true"><div>${TICK.repeat(4)}</div></div>
     <div class="o-door">
       <h1 id="oGateH">Help pick the pop-up.</h1>
-      <p class="o-lede">Every piece we’ve drawn. Pass, Maybe or Keep. Robert sent you the code.</p>
+      <p class="o-lede">Thirty-two pieces. Pass, Maybe or Keep. Robert sent you the code.</p>
       <form id="oForm">
         <label class="o-lab" for="oPw">Code</label>
         <input class="o-field" id="oPw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="200" required>
@@ -79,7 +79,7 @@ const html = `<!DOCTYPE html>
         <div class="o-acts" id="oActs"><button type="button" data-v="p">Pass</button><button type="button" data-v="m">Maybe</button><button type="button" data-v="k">Keep</button></div>
         <div class="o-sm"><button type="button" id="oUndo">← Back to the last one</button><button type="button" id="oSkip">Skip for now →</button></div>
       </div>
-      <div class="o-done" id="oDone" hidden><b>That’s the lot.</b><p id="oDoneP"></p><button type="button" class="o-btn o-btn--line" id="oDoneGal">Look through the gallery</button></div>
+      <div class="o-done" id="oDone" hidden><b>That’s the lot.</b><p id="oDoneP"></p><button type="button" class="o-btn o-btn--line" id="oDoneGal">See them all</button></div>
     </section>
     <section id="oRails" hidden></section>
     <p class="o-none" id="oNone" hidden>Nothing here yet.</p>

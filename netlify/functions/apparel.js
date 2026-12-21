@@ -42,7 +42,7 @@ exports.handler = async (event) => {
     if (body.op === "results") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
       const people = await everyone(store);
-      return json(200, { ok: true, people: people.sort((a, b) => a.at - b.at).map((p) => ({ at: p.at, answered: Object.keys(p.v).length, notes: p.n })), rows: L.tally(people) });
+      return json(200, { ok: true, people: people.sort((a, b) => a.at - b.at).map((p) => ({ at: p.at, answered: Object.keys(p.v).length, ids: Object.keys(p.v), notes: p.n })), rows: L.tally(people) });
     }
 
     if (!L.passOk(body.tok)) return json(401, { ok: false, error: "password" });

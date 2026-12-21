@@ -166,3 +166,6 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #oPacts button.cur{outline:4px solid var(--asphalt)}
 .o-note{padding:0 14px 30px}
 .o-note textarea{display:block;width:100%;margin-top:6px;min-height:70px;font:400 16px/1.35 Overpass,sans-serif;border:2px solid var(--asphalt);background:#fff;padding:10px;color:var(--asphalt);border-radius:0}
+
+/* the archive: to look at only (Dec 21, 2026) */
+.o-arc{max-width:1180px;margin:0 auto;padding:22px 16px 0;font-size:16px;font-weight:600;color:var(--paper)}

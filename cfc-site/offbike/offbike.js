@@ -9,7 +9,11 @@
   var VN = { k: "Keep", m: "Maybe", p: "Pass" };
   var COLLS = [["pop", "Pop-up", "The eight nearest to real. Each has a front and a back."], ["min", "Minimal", "Small marks. Four CFC, four HAÜS."], ["exp", "Experimental", "Big shapes and bike parts. Twelve CFC, eight HAÜS."], ["cfc", "CFC", "cycle for only."], ["haus", "HAÜS", "The shop name only."], ["collab", "Collab", "Both names, on purpose, two pieces."], ["retro", "Retro", "Pixel collectibles. Six CFC, four HAÜS."], ["orig", "Originals", "The first thirty, 01 to 30, with the shop name."], ["pre", "Pre-HAÜS", "The same thirty before the shop name went on. E01 to E30."], ["first", "First mockups", "The first eight garments."], ["study", "Graphic studies", "Thirty graphics with no garment under them."], ["early", "Earliest", "Sixty from the very first rounds. Lots of near twins."]];
   var CN = {}; COLLS.forEach(function (c) { CN[c[0]] = c[1]; });
-  var D = [], B = [], ID = {}, N = 0;
+  /* Dec 21, 2026 (Robert: "too complicated … 32 to pick from. Will leave all the rest in the archive"): these four
+     collections are the 32 that get an answer; everything else is the archive, to look at only. */
+  var LIVE = { pop: 1, min: 1, cfc: 1, retro: 1 };
+  var isLive = function (d) { return LIVE[d[1]] === 1; };
+  var D = [], B = [], ID = {}, N = 0, NL = 0;
   var aes = null, tok = "", name = "", owner = false;
   var me = { v: {}, n: {} }, dirty = false, saving = false, saveT = 0, noteT = 0, online = true;
   var view = "vote", coll = "all", stf = "all", at = -1, side = 0, trail = [], pcur = 0, pside = 0, res = null;
@@ -68,14 +72,14 @@
     name = whoAmI();
     return take(bits).then(function () { return unlock("/offbike/art/catalog.bin?v=" + G.v); }).then(function (buf) {
       var cat = JSON.parse(new TextDecoder().decode(buf));
-      D = cat.designs; B = cat.boards; N = D.length; ID = {}; D.forEach(function (d, i) { ID[d[0]] = i; });
+      D = cat.designs; B = cat.boards; N = D.length; NL = D.filter(isLive).length; ID = {}; D.forEach(function (d, i) { ID[d[0]] = i; });
       try { localStorage.setItem(KEEP, JSON.stringify({ bits: hex(bits) })); } catch (e) { /* private mode */ }
       var mine = local(); me = clean(mine); dirty = !!(mine && mine.dirty);
       $("oGate").hidden = true; $("oApp").hidden = false; $("oOut").hidden = false; $("oPw").value = "";
-      ["P01", "D05", "17"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
+      ["P01", "D05", "C01"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
       paint($("oApp"), true);
-      $("oCount").textContent = "2027 · " + N + " pieces";
-      $("oIntro").textContent = "Every piece we’ve drawn, " + N + " of them, newest first. One at a time: Pass, Maybe or Keep.";
+      $("oCount").textContent = "2027 · " + NL + " pieces";
+      $("oIntro").textContent = NL + " pieces. One at a time: Pass, Maybe or Keep.";
       draw(); status();
       return api("in").then(function (r) {
         if (r && r.ok) {
@@ -112,7 +116,7 @@
   document.addEventListener("visibilitychange", function () { if (!document.hidden && dirty && aes) save(); });
 
   /* ---------- one at a time ---------- */
-  var inColl = function (d) { return coll === "all" || d[1] === coll; };
+  var inColl = isLive;
   function queue() { var q = []; D.forEach(function (d, i) { if (inColl(d)) q.push(i); }); return q; }
   function nextOpen(from) { var q = queue(), k = q.indexOf(from); for (var s = 1; s <= q.length; s++) { var i = q[(k + s + q.length) % q.length]; if (!me.v[D[i][0]]) return i; } return -1; }
   function first() { var q = queue(); at = -1; for (var j = 0; j < q.length; j++) if (!me.v[D[q[j]][0]]) { at = q[j]; break; } side = 0; showVote(); }
@@ -125,10 +129,10 @@
   }
   function showVote() {
     var q = queue(), voted = q.filter(function (i) { return me.v[D[i][0]]; }).length;
-    $("oPn").textContent = voted; $("oPt").textContent = "of " + q.length + " done" + (coll === "all" ? "" : " in " + CN[coll]);
+    $("oPn").textContent = voted; $("oPt").textContent = "of " + q.length + " done";
     $("oPl").textContent = (q.length - voted) + " to go"; $("oPb").style.width = (q.length ? voted / q.length * 100 : 0) + "%";
     var none = at < 0; $("oCard").hidden = none; $("oDone").hidden = !none;
-    if (none) { var k = q.filter(function (i) { return me.v[D[i][0]] === "k"; }).length; $("oDoneP").textContent = "You’ve been through all " + q.length + (coll === "all" ? "" : " in " + CN[coll]) + ". " + k + " kept. Change any answer from the gallery."; return; }
+    if (none) { var k = q.filter(function (i) { return me.v[D[i][0]] === "k"; }).length; $("oDoneP").textContent = "You’ve been through all " + q.length + ". " + k + " kept. Change any answer under All " + q.length + "."; return; }
     var d = D[at], id = d[0], v = me.v[id];
     if (side >= d[6].length) side = 0;
     $("oBox").innerHTML = box(d[6][side]); paint($("oBox"), true);
@@ -143,31 +147,31 @@
 
   /* ---------- gallery, results, the frame ---------- */
   function card(i) {
-    var d = D[i], id = d[0], v = me.v[id];
+    var d = D[i], id = d[0], v = isLive(d) ? me.v[id] : "";
     return '<button type="button" class="o-p" data-i="' + i + '" data-v="' + (v || "") + '" aria-label="Open ' + esc(id) + '"><span class="ph">' + box(d[6][0]) + (v ? '<span class="vt t' + v + '">' + VN[v] + "</span>" : "") + "</span>" +
-      '<span class="tx"><b>' + esc(id) + " " + esc(d[3]) + "</b><span>" + esc(d[2]) + (d[4] ? " · " + esc(d[4]) : "") + (me.n[id] ? " · note" : "") + "</span>" + (d[5] & 1 ? '<i class="o-fl">Copy to be replaced</i>' : "") + "</span></button>";
+      '<span class="tx"><b>' + esc(id) + " " + esc(d[3]) + "</b><span>" + esc(d[2]) + (d[4] ? " · " + esc(d[4]) : "") + (isLive(d) && me.n[id] ? " · note" : "") + "</span>" + (d[5] & 1 ? '<i class="o-fl">Copy to be replaced</i>' : "") + "</span></button>";
   }
   function frame() {
-    var voted = Object.keys(me.v).length, kept = 0; for (var a in me.v) if (me.v[a] === "k") kept++;
+    var voted = 0, kept = 0; D.forEach(function (d) { var v = isLive(d) && me.v[d[0]]; if (v) voted++; if (v === "k") kept++; });
     if (view === "res" && !owner) view = "vote";
-    var tabs = [["vote", "Vote", ""], ["gal", "Gallery", N]]; if (owner) tabs.push(["res", "Results", ""]);
+    var tabs = [["vote", "Vote", ""], ["gal", "All " + NL, ""], ["arc", "Archive", N - NL]]; if (owner) tabs.push(["res", "Results", ""]);
     $("oViews").innerHTML = tabs.map(function (t) { return '<button type="button" data-v="' + t[0] + '" aria-pressed="' + (view === t[0]) + '">' + t[1] + "<i>" + t[2] + "</i></button>"; }).join("");
     $("oColls").innerHTML = [["all", "All", N]].concat(COLLS.map(function (c) { return [c[0], c[1], D.filter(function (d) { return d[1] === c[0]; }).length]; })).filter(function (c) { return c[2]; })
       .map(function (c) { return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (coll === c[0]) + '">' + c[1] + "<i>" + c[2] + "</i></button>"; }).join("");
     var sc = { all: 0, k: 0, m: 0, p: 0, o: 0 }; D.filter(inColl).forEach(function (d) { sc.all++; sc[me.v[d[0]] || "o"]++; });
-    $("oStats").hidden = view !== "gal";
+    $("oColls").hidden = true; $("oStats").hidden = true;
     $("oStats").innerHTML = [["all", "Everything"], ["k", "Keep"], ["m", "Maybe"], ["p", "Pass"], ["o", "Not yet"]].map(function (s) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (stf === s[0]) + '">' + s[1] + "<i>" + sc[s[0]] + "</i></button>"; }).join("");
-    $("oTally").innerHTML = "<b>" + voted + "</b> of " + N + " done · <b>" + kept + "</b> kept";
+    $("oTally").innerHTML = "<b>" + voted + "</b> of " + NL + " done · <b>" + kept + "</b> kept";
   }
   function draw() {
     frame();
-    $("oVote").hidden = view !== "vote"; $("oRails").hidden = view !== "gal"; $("oResults").hidden = view !== "res"; $("oNone").hidden = true;
+    $("oVote").hidden = view !== "vote"; $("oRails").hidden = view !== "gal" && view !== "arc"; $("oResults").hidden = view !== "res"; $("oNone").hidden = true;
     if (view === "vote") { if (at < 0 || !inColl(D[at]) || (me.v[D[at][0]] && !trail.length)) first(); else showVote(); return; }
-    if (view === "gal") {
-      var html = "", n = 0;
+    if (view === "gal" || view === "arc") {
+      var html = view === "arc" ? '<p class="o-arc">The archive: every earlier round. Just for looking. Nothing here gets an answer.</p>' : "", n = 0;
       COLLS.forEach(function (c) {
-        if (coll !== "all" && coll !== c[0]) return;
-        var list = []; D.forEach(function (d, i) { if (d[1] === c[0] && (stf === "all" || (stf === "o" ? !me.v[d[0]] : me.v[d[0]] === stf))) list.push(i); });
+        if ((LIVE[c[0]] === 1) !== (view === "gal")) return;
+        var list = []; D.forEach(function (d, i) { if (d[1] === c[0]) list.push(i); });
         if (!list.length) return;
         html += '<section class="o-rail ' + (n++ % 2 ? "l" : "") + '"><h2>' + c[1] + '<b></b></h2><p class="sub">' + c[2] + '</p><div class="o-rack">' + list.map(card).join("") + "</div></section>";
       });
@@ -183,7 +187,7 @@
     var notes = []; res.people.forEach(function (p) { for (var id in (p.notes || {})) if (id in ID && inColl(D[ID[id]])) notes.push([id, p.label, p.notes[id]]); });
     el.innerHTML = '<div class="o-rank"><h2>Results</h2><p class="h">' + (res.failed ? "Couldn’t load them. Sign in on the dashboard, then open this tab again." : np + (np === 1 ? " person has" : " people have") + " answered. Only you see this tab. Keep counts 2, Maybe 1, Pass 0, averaged. Nothing here approves a design.") + "</p>" +
       rows.map(function (r, i) { var d = D[ID[r.id]]; return '<button type="button" class="o-row" data-i="' + ID[r.id] + '"><span class="no">' + (i + 1) + '</span><span class="th">' + box(d[6][0]) + '</span><span class="nm"><b>' + esc(d[0]) + " " + esc(d[3]) + "</b><span>" + esc(CN[d[1]]) + " · " + esc(d[2]) + '</span></span><span class="av"><b>' + Number(r.score).toFixed(1) + "</b><span>" + (+r.k) + " keep · " + (+r.m) + " maybe · " + (+r.p) + " pass</span></span></button>"; }).join("") +
-      (np ? '<h2>Who has answered</h2><ul class="o-who">' + res.people.map(function (p) { return "<li><span>" + esc(p.label) + "</span><span>" + (+p.answered) + " of " + N + "</span></li>"; }).join("") + "</ul>" : "") +
+      (np ? '<h2>Who has answered</h2><ul class="o-who">' + res.people.map(function (p) { return "<li><span>" + esc(p.label) + "</span><span>" + (p.ids || []).filter(function (id) { return id in ID && isLive(D[ID[id]]); }).length + " of " + NL + "</span></li>"; }).join("") + "</ul>" : "") +
       (notes.length ? '<h2>Notes</h2><ul class="o-who">' + notes.map(function (x) { return "<li><span><b>" + esc(x[0]) + "</b> " + esc(x[2]) + "</span><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul>" : "") + "</div>";
     paint(el, false);
   }
@@ -199,9 +203,10 @@
     pcur = i; pside = s || 0; var d = D[i];
     $("oVn").textContent = d[0]; popPic(); $("oVd").textContent = d[3]; $("oVs").textContent = CN[d[1]] + " · " + d[2] + (d[4] ? " · " + d[4] : "");
     $("oVflags").innerHTML = flags(d, true); $("oNote").value = me.n[d[0]] || ""; popState();
+    $("oPacts").style.display = isLive(d) ? "" : "none"; document.querySelector(".o-note").style.display = isLive(d) ? "" : "none";
     $("oPop").hidden = false; $("oShade").hidden = false; $("oPop").scrollTop = 0; document.body.style.overflow = "hidden";
   }
-  function shut() { $("oPop").hidden = true; $("oShade").hidden = true; document.body.style.overflow = ""; if (view === "vote") { frame(); showVote(); } else if (view === "gal") draw(); else frame(); }
+  function shut() { $("oPop").hidden = true; $("oShade").hidden = true; document.body.style.overflow = ""; if (view === "vote") { frame(); showVote(); } else if (view === "gal" || view === "arc") draw(); else frame(); }
 
   /* ---------- wiring ---------- */
   $("oForm").addEventListener("submit", function (e) {
@@ -232,7 +237,7 @@
   $("oPacts").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; cast(D[pcur][0], b.dataset.v, true); popState(); frame(); };
   $("oPfb").onclick = function (e) { var b = e.target.closest("button"); if (b) { pside = +b.dataset.s; popPic(); } };
   $("oClose").onclick = shut; $("oShade").onclick = shut;
-  function order() { if (view === "gal") return Array.prototype.map.call(document.querySelectorAll("#oRails .o-p"), function (p) { return +p.dataset.i; }); return queue(); }
+  function order() { if (view === "gal" || view === "arc") return Array.prototype.map.call(document.querySelectorAll("#oRails .o-p"), function (p) { return +p.dataset.i; }); return queue(); }
   $("oPrev").onclick = function () { var o = order(), k = Math.max(0, o.indexOf(pcur)); open(o[(k + o.length - 1) % o.length]); };
   $("oNext").onclick = function () { var o = order(), k = o.indexOf(pcur); open(o[(k + 1) % o.length]); };
   $("oZin").onclick = function (e) {
