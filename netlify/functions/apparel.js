@@ -1,8 +1,8 @@
 // /api/apparel → /.netlify/functions/apparel (netlify.toml). The door for /offbike/ (Dec 21, 2026); the rules and what
 // is stored are in lib/apparel.js. POSTs carry JSON { op, … } from the page itself.
-//   in      { tok, name }        the password's pass and a first name: that person's saved answers; `owner` when Robert
+//   in      { tok, who }         the code's pass and the browser's random id: that browser's saved answers; `owner` when Robert
 //                                is also signed in (the /training/ cookie), which is what shows him the Results tab
-//   save    { tok, name, doc }   that person's answers, whole
+//   save    { tok, who, doc }    that browser's answers, whole
 //   results                      everyone's answers and the tally. Robert only (the /training/ cookie), no password.
 "use strict";
 const L = require("./lib/apparel");
@@ -19,7 +19,7 @@ async function everyone(store) {
   try { listed = await store.list({ prefix: "v/" }); } catch (_) { return out; }
   for (const b of ((listed && listed.blobs) || []).slice(0, L.MAX_PEOPLE)) {
     const rec = await store.get(b.key, { type: "json" });
-    if (rec && rec.doc) out.push({ name: L.strip(rec.name, 40), at: rec.at || 0, v: L.cleanDoc(rec.doc).v, n: L.cleanDoc(rec.doc).n });
+    if (rec && rec.doc) out.push({ at: rec.at || 0, v: L.cleanDoc(rec.doc).v, n: L.cleanDoc(rec.doc).n });
   }
   return out;
 }
@@ -42,22 +42,22 @@ exports.handler = async (event) => {
     if (body.op === "results") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
       const people = await everyone(store);
-      return json(200, { ok: true, people: people.map((p) => ({ name: p.name, at: p.at, answered: Object.keys(p.v).length, notes: p.n })), rows: L.tally(people) });
+      return json(200, { ok: true, people: people.sort((a, b) => a.at - b.at).map((p) => ({ at: p.at, answered: Object.keys(p.v).length, notes: p.n })), rows: L.tally(people) });
     }
 
     if (!L.passOk(body.tok)) return json(401, { ok: false, error: "password" });
-    const who = L.person(body.name);
-    if (!who) return json(400, { ok: false, error: "name" });
+    const who = L.person(body.who);
+    if (!who) return json(400, { ok: false, error: "who" });
     const key = `v/${who.key}`;
 
     if (body.op === "in") {
       const rec = await store.get(key, { type: "json" });
-      return json(200, { ok: true, name: who.name, doc: rec && rec.doc ? L.cleanDoc(rec.doc) : null, owner });
+      return json(200, { ok: true, doc: rec && rec.doc ? L.cleanDoc(rec.doc) : null, owner });
     }
     if (body.op === "save") {
       const had = await store.get(key, { type: "json" });
       if (!had) { let n = 0; try { n = ((await store.list({ prefix: "v/" })).blobs || []).length; } catch (_) { /* count unknown: let it through */ } if (n >= L.MAX_PEOPLE) return json(429, { ok: false, error: "full" }); }
-      await store.setJSON(key, { name: who.name, doc: L.cleanDoc(body.doc), at: Date.now() });
+      await store.setJSON(key, { doc: L.cleanDoc(body.doc), at: Date.now() });
       return json(200, { ok: true });
     }
     return json(400, { ok: false, error: "op" });

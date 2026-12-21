@@ -1,6 +1,6 @@
 // node scripts/build-offbike.js → cfc-site/offbike/index.html (Dec 21, 2026). Off-bike 2027: the private page where the
 // people Robert invites go through every apparel concept, Pass, Maybe or Keep. A private tool with no site chrome, like
-// /training/ and /dashboard/. One password for everyone and a first name (his call: "I just wanna password"); the
+// /training/ and /dashboard/. One code for everyone and no name (his calls, Dec 21, 2026); the
 // tallies open only with his own sign-in. Rules and storage: netlify/functions/lib/apparel.js. Nothing about the designs
 // is built in: the artwork and its list are locked in cfc-site/offbike/art/ (tools/offbike/pack.js) and open in the
 // browser with the password, because the repo is public. Bump V when offbike.css or offbike.js changes.
@@ -10,7 +10,7 @@ const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 1;
+const V = 2;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -42,16 +42,14 @@ const html = `<!DOCTYPE html>
     <div class="o-tick" aria-hidden="true"><div>${TICK.repeat(4)}</div></div>
     <div class="o-door">
       <h1 id="oGateH">Help pick the pop-up.</h1>
-      <p class="o-lede">Every piece we’ve drawn. Pass, Maybe or Keep. Robert sent you the password.</p>
+      <p class="o-lede">Every piece we’ve drawn. Pass, Maybe or Keep. Robert sent you the code.</p>
       <form id="oForm">
-        <label class="o-lab" for="oName">Your first name</label>
-        <input class="o-field" id="oName" type="text" autocomplete="given-name" maxlength="40" required>
-        <label class="o-lab" for="oPw">Password</label>
-        <input class="o-field" id="oPw" type="password" autocomplete="off" maxlength="200" required>
+        <label class="o-lab" for="oPw">Code</label>
+        <input class="o-field" id="oPw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="200" required>
         <button class="o-btn o-btn--ink" type="submit">Start</button>
         <p class="o-say" id="oGateSay" role="status" aria-live="polite" hidden></p>
       </form>
-      <p class="o-small">We keep your name and your answers so your place is saved. Nothing else. Nothing here is for sale.</p>
+      <p class="o-small">We keep your answers so your place is saved on this phone. No name, nothing else. Nothing here is for sale.</p>
     </div>
   </section>
 

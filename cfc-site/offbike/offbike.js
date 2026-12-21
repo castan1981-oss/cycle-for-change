@@ -1,5 +1,5 @@
 /* /offbike/ (Dec 21, 2026). The password opens the artwork here in the browser (the files in /offbike/art/ are locked)
-   and is never sent anywhere: the function gets a pass made from it. Answers go to /api/apparel under the first name
+   and is never sent anywhere: the function gets a pass made from it. Answers go to /api/apparel under a random id this browser makes
    typed at the door, and are kept on this device too, so a dropped connection loses nothing. */
 (function () {
   "use strict";
@@ -17,7 +17,9 @@
   var hex = function (u) { return Array.prototype.map.call(u, function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join(""); };
   var unhex = function (s) { var u = new Uint8Array(s.length / 2); for (var i = 0; i < u.length; i++) u[i] = parseInt(s.substr(i * 2, 2), 16); return u; };
   var pad2 = function (n) { return (n < 10 ? "0" : "") + n; };
-  var nameKey = function (s) { return String(s).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); };
+  /* no name is asked: this browser makes itself a random id once, and its answers are kept under it */
+  var WHO = "cfc-offbike-who-1";
+  function whoAmI() { var w = ""; try { w = localStorage.getItem(WHO) || ""; } catch (e) { /* private mode */ } if (!/^[0-9a-f]{24}$/.test(w)) { w = hex(crypto.getRandomValues(new Uint8Array(12))); try { localStorage.setItem(WHO, w); } catch (e) { /* private mode */ } } return w; }
 
   /* ---------- the lock ---------- */
   function derive(pass) {
@@ -52,22 +54,22 @@
 
   /* ---------- the door ---------- */
   function api(op, extra) {
-    var body = { op: op, tok: tok, name: name }; for (var k in (extra || {})) body[k] = extra[k];
+    var body = { op: op, tok: tok, who: name }; for (var k in (extra || {})) body[k] = extra[k];
     return fetch("/api/apparel", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, error: "server" }; }); });
   }
   function gateSay(t) { var p = $("oGateSay"); p.textContent = t || ""; p.hidden = !t; }
   function showGate() { $("oApp").hidden = true; $("oOut").hidden = true; $("oGate").hidden = false; }
-  function local() { try { var d = JSON.parse(localStorage.getItem(DOC)); if (d && d.key === nameKey(name)) return d; } catch (e) { /* none */ } return null; }
-  function keepLocal() { try { localStorage.setItem(DOC, JSON.stringify({ key: nameKey(name), v: me.v, n: me.n, dirty: dirty })); } catch (e) { /* private mode */ } }
+  function local() { try { var d = JSON.parse(localStorage.getItem(DOC)); if (d && d.key === name) return d; } catch (e) { /* none */ } return null; }
+  function keepLocal() { try { localStorage.setItem(DOC, JSON.stringify({ key: name, v: me.v, n: me.n, dirty: dirty })); } catch (e) { /* private mode */ } }
   function clean(d) { var o = { v: {}, n: {} }; d = d || {}; for (var a in (d.v || {})) if (a in ID && VN[d.v[a]]) o.v[a] = d.v[a]; for (var b in (d.n || {})) if (b in ID && typeof d.n[b] === "string" && d.n[b]) o.n[b] = d.n[b].slice(0, 600); return o; }
 
-  function enter(bits, typedName, fromForm) {
-    name = typedName;
+  function enter(bits, fromForm) {
+    name = whoAmI();
     return take(bits).then(function () { return unlock("/offbike/art/catalog.bin?v=" + G.v); }).then(function (buf) {
       var cat = JSON.parse(new TextDecoder().decode(buf));
       D = cat.designs; B = cat.boards; N = D.length; ID = {}; D.forEach(function (d, i) { ID[d[0]] = i; });
-      try { localStorage.setItem(KEEP, JSON.stringify({ bits: hex(bits), name: name })); } catch (e) { /* private mode */ }
+      try { localStorage.setItem(KEEP, JSON.stringify({ bits: hex(bits) })); } catch (e) { /* private mode */ }
       var mine = local(); me = clean(mine); dirty = !!(mine && mine.dirty);
       $("oGate").hidden = true; $("oApp").hidden = false; $("oOut").hidden = false; $("oPw").value = "";
       ["P01", "D05", "17"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
@@ -77,26 +79,25 @@
       draw(); status();
       return api("in").then(function (r) {
         if (r && r.ok) {
-          online = true; owner = !!r.owner; if (r.name) name = r.name;
+          online = true; owner = !!r.owner;
           var server = clean(r.doc);
           if (dirty) { for (var a in me.v) server.v[a] = me.v[a]; for (var b in me.n) server.n[b] = me.n[b]; me = server; save(); }
           else { me = server; keepLocal(); }
           if (view === "vote" && !trail.length) at = -1;
           draw();
-        } else if (r && r.error === "name") { signOut(); gateSay("That name didn’t work. Use two letters or more."); }
-        else online = false;
+        } else online = false;
         status();
       }).catch(function () { online = false; status(); });
     }).catch(function () {
       aes = null; tok = "";
-      if (fromForm) gateSay("That password didn’t open it. Check it and try again."); else { try { localStorage.removeItem(KEEP); } catch (e) { /* none */ } }
+      if (fromForm) gateSay("That code didn’t open it. Check it and try again."); else { try { localStorage.removeItem(KEEP); } catch (e) { /* none */ } }
       showGate();
     });
   }
   function signOut() { try { localStorage.removeItem(KEEP); } catch (e) { /* none */ } aes = null; tok = ""; owner = false; res = null; showGate(); }
   function status() {
     $("oStat").textContent = !online ? "Can’t reach the site right now. Your answers are held on this phone and will send when it’s back."
-      : dirty || saving ? "Saving…" : "Saved under " + name + ".";
+      : dirty || saving ? "Saving…" : "Saved. Your place is kept on this phone.";
   }
   function save() {
     dirty = true; keepLocal(); status(); clearTimeout(saveT);
@@ -177,11 +178,12 @@
   function results() {
     var el = $("oResults");
     if (!res) { el.innerHTML = '<div class="o-rank"><h2>Results</h2><p class="h">Loading…</p></div>'; api("results").then(function (r) { res = r && r.ok ? r : { people: [], rows: [], failed: true }; if (view === "res") results(); }).catch(function () { res = { people: [], rows: [], failed: true }; if (view === "res") results(); }); return; }
+    res.people.forEach(function (p, i) { p.label = "Person " + (i + 1); });
     var rows = res.rows.filter(function (r) { return r.id in ID && inColl(D[ID[r.id]]); }), np = res.people.length;
-    var notes = []; res.people.forEach(function (p) { for (var id in (p.notes || {})) if (id in ID && inColl(D[ID[id]])) notes.push([id, p.name, p.notes[id]]); });
+    var notes = []; res.people.forEach(function (p) { for (var id in (p.notes || {})) if (id in ID && inColl(D[ID[id]])) notes.push([id, p.label, p.notes[id]]); });
     el.innerHTML = '<div class="o-rank"><h2>Results</h2><p class="h">' + (res.failed ? "Couldn’t load them. Sign in on the dashboard, then open this tab again." : np + (np === 1 ? " person has" : " people have") + " answered. Only you see this tab. Keep counts 2, Maybe 1, Pass 0, averaged. Nothing here approves a design.") + "</p>" +
       rows.map(function (r, i) { var d = D[ID[r.id]]; return '<button type="button" class="o-row" data-i="' + ID[r.id] + '"><span class="no">' + (i + 1) + '</span><span class="th">' + box(d[6][0]) + '</span><span class="nm"><b>' + esc(d[0]) + " " + esc(d[3]) + "</b><span>" + esc(CN[d[1]]) + " · " + esc(d[2]) + '</span></span><span class="av"><b>' + Number(r.score).toFixed(1) + "</b><span>" + (+r.k) + " keep · " + (+r.m) + " maybe · " + (+r.p) + " pass</span></span></button>"; }).join("") +
-      (np ? '<h2>Who has answered</h2><ul class="o-who">' + res.people.map(function (p) { return "<li><span>" + esc(p.name) + "</span><span>" + (+p.answered) + " of " + N + "</span></li>"; }).join("") + "</ul>" : "") +
+      (np ? '<h2>Who has answered</h2><ul class="o-who">' + res.people.map(function (p) { return "<li><span>" + esc(p.label) + "</span><span>" + (+p.answered) + " of " + N + "</span></li>"; }).join("") + "</ul>" : "") +
       (notes.length ? '<h2>Notes</h2><ul class="o-who">' + notes.map(function (x) { return "<li><span><b>" + esc(x[0]) + "</b> " + esc(x[2]) + "</span><span>" + esc(x[1]) + "</span></li>"; }).join("") + "</ul>" : "") + "</div>";
     paint(el, false);
   }
@@ -203,12 +205,11 @@
 
   /* ---------- wiring ---------- */
   $("oForm").addEventListener("submit", function (e) {
-    e.preventDefault(); var n = $("oName").value.trim(), p = $("oPw").value;
-    if (nameKey(n).length < 2) { gateSay("Add your first name, two letters or more."); return; }
-    if (!p) { gateSay("Add the password Robert sent you."); return; }
+    e.preventDefault(); var p = $("oPw").value.trim();
+    if (!p) { gateSay("Add the code Robert sent you."); return; }
     if (!(window.crypto && crypto.subtle)) { gateSay("This browser can’t open the page. Try Safari or Chrome."); return; }
     gateSay("Opening…");
-    derive(p).then(function (bits) { return enter(bits, n, true); }).catch(function () { gateSay("That password didn’t open it. Check it and try again."); });
+    derive(p).then(function (bits) { return enter(bits, true); }).catch(function () { gateSay("That code didn’t open it. Check it and try again."); });
   });
   $("oOut").onclick = signOut;
   $("oViews").onclick = function (e) { var b = e.target.closest("button"); if (b) { view = b.dataset.v; if (view === "res") res = null; draw(); } };
@@ -249,6 +250,6 @@
 
   /* ---------- start ---------- */
   var kept = null; try { kept = JSON.parse(localStorage.getItem(KEEP)); } catch (e) { /* none */ }
-  if (kept && /^[0-9a-f]{128}$/.test(kept.bits || "") && kept.name && window.crypto && crypto.subtle) enter(unhex(kept.bits), kept.name, false);
+  if (kept && /^[0-9a-f]{128}$/.test(kept.bits || "") && window.crypto && crypto.subtle) enter(unhex(kept.bits), false);
   else showGate();
 })();

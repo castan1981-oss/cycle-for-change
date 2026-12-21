@@ -15,12 +15,14 @@ test("only the pass made from the password gets in", () => {
   assert.strictEqual(L.passOk(null), false);
   assert.strictEqual(L.passOk(L.GATE.check), false, "the stored check is a hash of the pass, never the pass");
 });
-test("a first name keys one person, however it's typed", () => {
-  assert.strictEqual(L.person("  Robert C. ").key, "robert-c");
-  assert.strictEqual(L.person("robert c").key, "robert-c");
-  assert.strictEqual(L.person("José").key, "jose");
-  assert.strictEqual(L.person("J"), null);
-  assert.strictEqual(L.person("<b>"), null);
+test("no name is asked: answers are keyed by the browser's own random id and nothing else", () => {
+  assert.strictEqual(L.person("0123456789abcdef01234567").key, "0123456789abcdef01234567");
+  assert.strictEqual(L.person("Robert"), null);
+  assert.strictEqual(L.person("../0123456789abcdef0123"), null);
+  assert.strictEqual(L.person("0123456789ABCDEF01234567"), null);
+  assert.strictEqual(L.person(null), null);
+  const page = fs.readFileSync(path.join(root, "cfc-site", "offbike", "index.html"), "utf8");
+  assert.ok(!/id="oName"|first name/i.test(page), "the page asks for no name");
 });
 test("answers are Pass, Maybe or Keep on a design id, and notes are plain and short", () => {
   const d = L.cleanDoc({ v: { P01: "k", "D-H04": "m", A060: "p", "01": "k", bad: "k", P02: "x", "../x": "k" }, n: { P01: "  bigger <b>logo</b> ", nope: "x", P03: "y".repeat(900) }, extra: 1 });
@@ -63,8 +65,8 @@ test("the door: no password, no answers; a voter never gets the tally", async ()
   delete require.cache[require.resolve("../../netlify/functions/apparel.js")];
   const fn = require("../../netlify/functions/apparel.js");
   const call = async (body) => { const r = await fn.handler({ httpMethod: "POST", headers: { origin: "https://cycleforchange.org", host: "cycleforchange.org" }, body: JSON.stringify(body) }); return [r.statusCode, JSON.parse(r.body)]; };
-  assert.deepStrictEqual((await call({ op: "in", tok: "a".repeat(64), name: "Sam" }))[0], 401);
-  assert.deepStrictEqual((await call({ op: "save", tok: "a".repeat(64), name: "Sam", doc: { v: { P01: "k" } } }))[0], 401);
+  assert.deepStrictEqual((await call({ op: "in", tok: "a".repeat(64), who: "0123456789abcdef01234567" }))[0], 401);
+  assert.deepStrictEqual((await call({ op: "save", tok: "a".repeat(64), who: "0123456789abcdef01234567", doc: { v: { P01: "k" } } }))[0], 401);
   assert.deepStrictEqual(await call({ op: "results" }), [401, { ok: false, error: "sign-in" }]);
   assert.strictEqual(Object.keys(mem).length, 0);
   const off = await fn.handler({ httpMethod: "POST", headers: { origin: "https://example.com" }, body: "{}" });

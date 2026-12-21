@@ -15,7 +15,8 @@ const root = path.join(__dirname, "..", "..");
 const src = process.argv[2];
 const pass = process.env.OFFBIKE_PASS || "";
 if (!src || !fs.existsSync(path.join(src, "catalog.json"))) { console.error("usage: OFFBIKE_PASS=… node tools/offbike/pack.js <folder with catalog.json and b-NN.jpg>"); process.exit(1); }
-if (pass.length < 12) { console.error("OFFBIKE_PASS must be 12 characters or more: the locked files are public, so the password is the only lock."); process.exit(1); }
+// Robert, Dec 21, 2026: a short code ("2027") is his call: "Early leaks don't matter." A short code is a courtesy lock only.
+if (pass.length < 4) { console.error("OFFBIKE_PASS must be 4 characters or more."); process.exit(1); }
 
 const salt = crypto.randomBytes(16);
 const bits = crypto.pbkdf2Sync(pass, salt, ITER, 64, "sha256");
