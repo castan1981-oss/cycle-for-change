@@ -378,7 +378,7 @@
   var B = root.CFCStudioPage, S = root.CFCStudio, G = root.OFFBIKE || {}, $ = function (id) { return document.getElementById(id); };
   if (!B || !$("dSec")) return;
   var KEYNAME = "cfc-designer", OWNER = "cfc-designer-owner", POP = "cfc-offbike-1";
-  var dirty = {}, failed = false, opening = false, linked = false, siteSpec = {};
+  var dirty = {}, failed = false, opening = false, linked = false, siteSpec = {}, carried = null;
   try { dirty = JSON.parse(localStorage.getItem("cfc-studio-unsent") || "{}") || {}; } catch (e) { dirty = {}; }
   var key = null, wasOwner = false, role = null, pieces = [], cur = null, texts = {}, busy = false, want = null, cat = null, aes = null, sheets = {}, side = 0;
   var savedSpec = {}, saveT = 0, saving = false, standIn = {}, tinting = false;
@@ -588,8 +588,8 @@
   function bar(p) {
     var n = nextStep(p, role, placed(p).length, !!standIn[p.id]);
     $("dNow").textContent = n.say; $("dBarName").textContent = p.name || p.code;
-    var now = JSON.stringify(specOf(p) || null), same = savedSpec[p.id] === now || (!savedSpec[p.id] && now === "null");
-    $("dBarSay").textContent = p.status === "approved" ? "Locked" : saving ? "Saving…" : failed ? "Not saved. Trying again…" : !same ? "Saving…" : savedSpec[p.id] ? "Saved" : p.code;
+    var now = JSON.stringify(specOf(p) || null), same = savedSpec[p.id] === now || (!savedSpec[p.id] && now === "null") || (now === "null" && carried === B.state.prod);
+    $("dBarSay").textContent = p.status === "approved" ? "Locked" : saving ? "Saving…" : failed ? "Not saved. Trying again…" : !same ? "Saving…" : savedSpec[p.id] && p.spec ? "Saved" : p.code;
     $("dBarGo").textContent = n.btn; $("dBarGo").dataset.act = n.act;
     $("dBarAlt").hidden = !n.alt; $("dBarAlt").textContent = n.alt || ""; $("dBarAlt").dataset.act = n.altAct || "";
   }
@@ -676,6 +676,7 @@
   }
   function open(id, back) {
     if (cur && cur !== id) flush();
+    if (B.noMore) B.noMore(); carried = null;
     cur = id; side = 0; say(""); draw();
     if (!back) { try { if (history.state && history.state.piece) history.replaceState({ piece: id }, "", location.pathname); else history.pushState({ piece: id }, "", location.pathname); } catch (e) {} }
     var p = piece(); if (!p) return;
@@ -685,12 +686,13 @@
     var k = akey(p), show = function () {
       var stale = dirty[p.id] && dirty[p.id] !== (p.at || 1);
       var mine = dirty[p.id] && !stale && p.status !== "approved" && B.state.pieces.some(function (x) { return own(p, x.art); });
-      if (stale) say("A change made on this device earlier never reached the site, and the piece has changed since. This is the newer one.");
+      var mineText = stale ? JSON.stringify(specOf(p) || null) : "";
       if (!mine) { opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return !own(p, x.art); }); applySpec(p); delete dirty[p.id]; keepDirty(); }
       if (!mine && !p.art && standIn[p.id] && B.imgs[k] && !(p.spec && p.spec.pieces.length) && !B.state.pieces.some(function (x) { return x.art === k; })) { opening = true; setStand(p, standIn[p.id]); savedSpec[p.id] = JSON.stringify(specOf(p) || null); }
       if (B.imgs[k]) B.state.art = k;
-      if (!mine && !(standIn[p.id] && !p.art && !(p.spec && p.spec.pieces.length))) savedSpec[p.id] = p.spec ? JSON.stringify(specOf(p) || null) : "";
+      if (!mine && !(standIn[p.id] && !p.art && !(p.spec && p.spec.pieces.length))) { savedSpec[p.id] = ""; var st0 = p.spec ? JSON.stringify(specOf(p) || null) : ""; savedSpec[p.id] = st0 === "null" ? "" : st0; }
       B.render(); opening = false; panel(); if (mine) flush();
+      if (stale && mineText !== JSON.stringify(specOf(p) || null)) say("A change made on this device earlier never reached the site, and the piece has changed since. This is the newer one.");
     };
     if (!p.art && cat && !standIn[p.id]) {
       show(); say("Getting the picture…");
@@ -812,6 +814,7 @@
   /* the layout saves itself a moment after anything on the garment changes: nobody has to remember to */
   function specOf(p) {
     var st = B.state, list = placed(p), d = B.dims(); if (!list.length && !(p.spec && p.spec.pieces && p.spec.pieces.length) && !savedSpec[p.id]) return null;
+    if (!list.length && carried === st.prod && st.pieces.some(function (x) { return own(p, x.art); })) return null;   /* the design is still on the garment he came from */
     if (st.over[st.prod]) st.over[st.prod] = { a: st.over[st.prod].a || d.a, b: st.over[st.prod].b || d.b };
     return { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { var row = { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; if (slotOf(x.art)) row.a = slotOf(x.art); return row; }) };
   }
@@ -849,10 +852,11 @@
   /* the garment changes and the design comes along, at the same size, the same way down from the collar */
   B.onProd = function (from, to) {
     var p = piece(); if (!p || p.status === "approved" || !S.PRODUCTS[to]) return;
+    if (!S.GARMENT[to] || !S.GARMENT[from]) { carried = to; return; }   /* tee, sweatshirt and hoodie only: the page says to pick a spot */
     var k = akey(p), st = B.state, f0, f1;
     st.pieces.forEach(function (x) {
       if (!own(p, x.art) || x.prod !== from) return;
-      f0 = B.fr(x.side, from); f1 = B.fr(x.side, to) || B.fr("front", to); if (!f0 || !f1) return;
+      f0 = B.fr(x.side, from); f1 = B.fr(x.side, to) || B.fr("front", to); if (!f0 || !f1 || !(f1.W > 0) || !isFinite(f0.ref) || !isFinite(f1.ref)) return;
       x.top = Math.round((x.top - f0.ref + f1.ref) * 4) / 4; x.prod = to; x.w = Math.min(x.w, Math.max(1, f1.W - 1)); x.cx = Math.max(-f1.W / 2, Math.min(f1.W / 2, x.cx));
     });
   };
@@ -962,7 +966,7 @@
     var add = el("button", "s-chip s-chip--add", "New printer"); add.type = "button"; add.setAttribute("aria-pressed", String(!!edit.fresh));
     add.addEventListener("click", function () {
       edit = { fresh: true, id: "", name: "", png: true, pdf: false, svg: false, dpi: 300, mirror: false, white: false, margin: 0, sizes: "all", prefix: "", send: "", note: "" };
-      drawPrinters(); fillForm(); $("dPrintFold").open = true; $("dPrintSum").textContent = "Type what they asked for below, then save."; $("dpName").focus();
+      drawPrinters(); fillForm(); $("dPrintFold").open = true; $("dPrintGo").hidden = true; $("dPrintSum").textContent = "Type what they asked for below, then save."; $("dpName").focus();
     });
     box.appendChild(add);
   }
@@ -999,6 +1003,7 @@ var asked = Math.round(+$("dpDpi").value) || 300;
     if (!edit.name) { $("dPrintSay").textContent = "Give the printer a name first."; $("dpName").focus(); return; }
     var row = {}, k; for (k in edit) if (k !== "fresh") row[k] = edit[k];
     if (!row.id) row.id = (B.slug(row.name).slice(0, 14) || "printer") + "-" + Math.random().toString(36).slice(2, 6);
+    if (printers.some(function (x) { return x.id !== edit.id && x.name.toLowerCase() === edit.name.toLowerCase(); })) { $("dPrintSay").textContent = "There’s already a printer called " + edit.name + ". Give this one another name."; return; }
     if (edit.fresh && printers.length >= 12) { $("dPrintSay").textContent = "Twelve printers is the most the list holds. Remove one first."; return; }
     if (row.prefix && /[^A-Za-z0-9-]/.test(row.prefix)) row.prefix = row.prefix.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
     pid = row.id;
@@ -1069,7 +1074,8 @@ var base = (x.prefix ? x.prefix + "-" : "") + p.code + "-" + B.slug(one.label) +
   }
   $("dBarGo").addEventListener("click", function () { go($("dBarGo").dataset.act); });
   $("dBarAlt").addEventListener("click", function () { go($("dBarAlt").dataset.act); });
-  function shut() { flush(); cur = null; say(""); draw(); $("dSec").scrollIntoView({ block: "start" }); }
+  $("dNote").addEventListener("blur", function () { if (piece()) setTimeout(function () { if (piece() && document.activeElement !== $("dNote")) panel(); }, 300); });
+  function shut() { flush(); if (B.noMore) B.noMore(); cur = null; say(""); draw(); $("dSec").scrollIntoView({ block: "start" }); }
   $("dAll").addEventListener("click", function () { if (history.state && history.state.piece) history.back(); else shut(); });
   root.addEventListener("popstate", function (e) { var id = e.state && e.state.piece; if (id && pieces.some(function (p) { return p.id === id; })) open(id, true); else if (cur) shut(); });
   /* what the other person did shows without a reload: the shelf is read again every half minute, and when the page is looked at again */

@@ -303,11 +303,15 @@
 
   /* ---------- controls */
   function chips(el, items, cur, fn, cls) {
-    el.innerHTML = "";
+    /* the same buttons stay in place when only the picked one changes: a button swapped out under a finger loses the tap */
+    var sig = JSON.stringify(items.map(function (it) { return [it[1], it[2] || ""]; })) + (cls || "");
+    el._fn = fn;
+    if (el._sig === sig && el.children.length === items.length) { items.forEach(function (it, i) { var b = el.children[i]; b._v = it[0]; b.setAttribute("aria-pressed", String(it[0] === cur)); }); return; }
+    el.innerHTML = ""; el._sig = sig;
     items.forEach(function (it) {
-      var b = document.createElement("button"); b.type = "button"; b.className = cls || "s-chip"; b.textContent = it[1]; b.setAttribute("aria-pressed", String(it[0] === cur));
+      var b = document.createElement("button"); b.type = "button"; b.className = cls || "s-chip"; b.textContent = it[1]; b.setAttribute("aria-pressed", String(it[0] === cur)); b._v = it[0];
       if (it[2]) { b.style.setProperty("--sw", it[2]); b.setAttribute("aria-label", it[1]); b.textContent = ""; }
-      b.addEventListener("click", function () { fn(it[0]); }); el.appendChild(b);
+      b.addEventListener("click", function () { el._fn(b._v); }); el.appendChild(b);
     });
   }
   function render() {
@@ -371,11 +375,12 @@
     if (root.CFCStudioPage && root.CFCStudioPage.onChange) root.CFCStudioPage.onChange();   /* the designer side keeps a piece's layout saved */
   }
   var more = false;
-  if ($("sMore")) $("sMore").addEventListener("click", function () { more = true; $("sMore").textContent = "Now tap the second spot"; });
+  function setMore(on) { more = !!on; if ($("sMore")) $("sMore").textContent = more ? "Now tap the second spot (tap here to cancel)" : "Add a second spot"; }
+  if ($("sMore")) $("sMore").addEventListener("click", function () { setMore(!more); });
   function add(pre) {
     var f = fr(pre.side), list = pre.twin ? [pre.cx, pre.twin] : [pre.cx], P = root.CFCStudioPage;
     /* in an open piece a spot moves the design there; "Add a second spot" is the way to have two */
-    if (P && P.single && P.single() && !more) state.pieces = state.pieces.filter(function (x) { return !(x.art === state.art && x.prod === state.prod); });
+    if (P && P.single && P.single() && !more) state.pieces = state.pieces.filter(function (x) { return !(x.art === state.art && x.prod === state.prod && x.side === pre.side); });
     more = false;
     list.forEach(function (cx) {
       var pl = place(pre, ar(state.art), f);
@@ -608,5 +613,5 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
   root.CFCStudio = CORE;
   /* the designer side (designer.js) works through these; this file still sends nothing anywhere */
-  root.CFCStudioPage = { fr: fr, state: state, imgs: imgs, readArt: readArt, render: render, sel: sel, mine: mine, artOf: artOf, dims: function () { return dims(state); }, spec: spec, pieceSvg: pieceSvg, pieceCanvas: pieceCanvas, bestDpi: bestDpi, pngBlob: pngBlob, pdfBlob: pdfBlob, isVector: isVector, hand: hand, slug: slug, inkFor: inkFor };
+  root.CFCStudioPage = { noMore: function () { setMore(false); }, fr: fr, state: state, imgs: imgs, readArt: readArt, render: render, sel: sel, mine: mine, artOf: artOf, dims: function () { return dims(state); }, spec: spec, pieceSvg: pieceSvg, pieceCanvas: pieceCanvas, bestDpi: bestDpi, pngBlob: pngBlob, pdfBlob: pdfBlob, isVector: isVector, hand: hand, slug: slug, inkFor: inkFor };
 })(typeof window !== "undefined" ? window : globalThis);
