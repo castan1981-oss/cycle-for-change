@@ -370,3 +370,11 @@ test("a piece holds several designs, and a note can be an ask for Claude", () =>
   assert.match(fn, /op === "lay"[\s\S]{0,80}!drec\.ask/);
   assert.match(js, /Ask Claude|op: "ask"/);
 });
+
+test("the second tester's findings stay fixed", () => {
+  const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), st = fs.readFileSync(path.join(dir, "studio.js"), "utf8");
+  assert.match(js, /if \(!S\.GARMENT\[to\] \|\| !S\.GARMENT\[from\]\)/, "a design is not carried to or from a bottle or a cap");
+  assert.match(st, /x\.side === pre\.side/, "a spot tap moves the design on that side only");
+  assert.match(st, /el\._sig === sig/, "buttons are not swapped out under a finger");
+  assert.match(js, /savedSpec\[p\.id\] && p\.spec \? "Saved"/, "Saved only when the site has a layout");
+});
