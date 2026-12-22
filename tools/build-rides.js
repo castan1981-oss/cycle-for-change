@@ -1769,7 +1769,7 @@ function cityPage(h, { pages, notes = null, others = [], areaRides = [], areaHub
       const long = x.kind !== "day" && list.length > 8;
       const dg = long ? dayGrouped(list) : null;
       pages.push({ path: url, rides: x.rides, html: subPage({
-        title: xh1, h1: xh1, crumbs: subCrumbs(x.name, `${SITE}${url}`), canonical: `${SITE}${url}`,
+        title: `${xh1} (${list.length} rides)`, h1: xh1, crumbs: subCrumbs(x.name, `${SITE}${url}`), canonical: `${SITE}${url}`,
         description: trunc(`${plural(x.rides.length, x.kind === "day" ? `${x.name} group ride` : `${x.h1.replace(/ group rides$/, "").toLowerCase()} group ride`)} within ${radius} of ${name}: ${x.rides.slice(0, 3).map((r) => r.name).join(", ")}. Day, time, start and when each was checked.`, 158),
         rides: list, body: dg ? dg.html : rowsHtml(list), jump: dg ? dg.strip : "",
         badgeHtml: x.kind === "day" ? badge({ day: x.key, sub: h.city }) : badge({ markId: x.markId, sub: h.city }), first: x.kind === "tag" && (x.key === "beginner" || x.key === "no-drop"),
@@ -1863,7 +1863,7 @@ function areaPage({ rides, hubsIn, base, h1, title, crumbs, canonical, descripti
     const url = `${base}${f.slug}/`;
     const xh1 = `${f.h1} in ${areaWord}`;
     pages.push({ path: url, rides: list, html: subPage({
-      title: xh1, h1: xh1, crumbs: [...crumbs, [FACET_DOOR[f.slug], `${SITE}${url}`]], canonical: `${SITE}${url}`,
+      title: `${xh1} (${list.length} rides)`, h1: xh1, crumbs: [...crumbs, [FACET_DOOR[f.slug], `${SITE}${url}`]], canonical: `${SITE}${url}`,
       description: trunc(`${plural(list.length, `${f.h1.replace(/ group rides$/, "").toLowerCase()} group ride`)} in ${areaWord}: ${list.slice(0, 3).map((r) => r.name).join(", ")}. ${f.intro}`, 158),
       rides: list, badgeHtml: badge({ markId: FACET_MARK[f.slug], sub: areaWord }), body: groupedRows(list, { hubOf, collapse: list.length > LIST_MAX }), jump: list.length > LIST_MAX && new Set(list.map((r) => r.city)).size > 2 ? cityJump(list) : "",
       upHref: base, upText: `All group rides in ${areaWord}`, sideHref: `/rides/${f.slug}/`, sideText: `${FACET_DOOR[f.slug]} rides everywhere`, first: f.slug === "beginner" || f.slug === "no-drop",

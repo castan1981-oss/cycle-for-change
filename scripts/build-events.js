@@ -566,9 +566,18 @@ function answerFirst(e, yr, span, at) {
   const firstSentence = (s) => { const m = String(s || "").trim().match(/^.*?[.!?](?=\s|$)/); return m ? m[0] : ""; };
   // a label with no number in it ("Double Bypass") gets its miles
   const labels = (e.distances || []).filter((d) => d.label).map((d) => (/\d/.test(d.label) || !d.miles ? d.label : `${d.label} (${d.miles} miles)`));
+  const reg = firstSentence(e.registration_note);
+  // Tune-up, Dec 22, 2026: the Nov 24 version (name, date, sign-up line, distances) left the pages at 1.4% CTR on 699
+  // impressions. Second version: say what the event is first, from the summary's own first sentence, then the date, then
+  // the sign-up line if it still fits. A first sentence too long to leave room for the date keeps the Nov 24 order.
+  const what = firstSentence(e.summary);
+  if (what && what.includes(e.name) && `${what} ${span}, ${yr}.`.length <= 155) {
+    let o = `${what} ${span}, ${yr}.`;
+    if (reg && (o + " " + reg).length <= 155) o += " " + reg;
+    return o;
+  }
   let out = `${e.name} ${yr}: ${span} in ${at}.`;
   // the sign-up line goes first: it is the part with a deadline
-  const reg = firstSentence(e.registration_note);
   if (reg && (out + " " + reg).length <= 155) out += " " + reg;
   for (let k = Math.min(4, labels.length); k > 0; k--) {
     const part = labels.slice(0, k), d = `${part.join(part.some((l) => l.includes(",")) ? "; " : ", ")}${labels.length > k ? " and more" : ""}.`;
