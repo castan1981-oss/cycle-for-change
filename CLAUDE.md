@@ -1557,7 +1557,7 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
   carries its own size (`withDpi()` writes pHYs; 300 dots an inch unless the phone can't hold it). A PNG or photo he
   added rides inside the SVG and PDF as a picture, and the page says so. All three mirrored on ask, and
   print sheets at true size on Letter, A4, Tabloid or A3 with a 1 inch check (`pack()`; a piece too big says so).
-- **Nothing is uploaded**: no fetch, no form (`tools/test/offbike-studio.test.js` fails on either). A file is read in
+- **Nothing is uploaded by the studio itself**: no fetch, no form in `studio.js` or the page (`tools/test/offbike-studio.test.js` fails on either; the designer side below is the one exception and has its own rules). A file is read in
   the browser and kept in IndexedDB, the layout in localStorage. `/privacy/#studio` says so; keep the two in step.
 - The sizes are typical unisex blanks and the spots are common shop starting points, both said as such on the page;
   the garments are flat drawings. Heat, time and pressure are never given: they come from the transfer's maker.
@@ -1566,8 +1566,31 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
 - **A finished pop-up piece is a vector master** (the same ask): redrawn as an SVG with its lettering turned into
   outlines (Overpass set by HarfBuzz, never live text, so a printer needs no font), added to the studio as that SVG.
   Every other format comes out of the studio from it.
-- Not built: sleeves, socks and bike kit panels, pulling a picked off-bike design straight in, gang sheets for a
-  transfer printer's roll. Each waits for Robert's word.
+- **The designer side** (Dec 21, 2026; Robert: "What if I want my designer to be able use the website like a tool",
+  then, asked who: "Its benson he is great ok make this work"). "The pieces", at the top of the same page, shut until
+  it is opened: a shelf of the pieces kept from the pop-up, each with a code and a short name. The designer opens one,
+  adds its **master art** (an SVG; the page checks it for pictures inside, live lettering and its colors), sets it on
+  the garment with the studio's own controls, **saves that layout to the piece**, takes the **printer pack** (the piece
+  at every size as SVG, PDF and PNG plus the numbers, one zip made in the browser) and **sends it to Robert** with a
+  note. Robert approves it or sends it back with what to change; an approved piece is locked until he opens it again.
+  Only he approves, reopens or removes. He also sees "Kept on the pop-up" (pieces with a Keep, most kept first) to put
+  on the shelf: the tally stays his, the designer never sees it.
+  - **Who gets in**: Robert by `/training/`'s sign-in (the dashboard's; the coach's opens nothing here) and the
+    designer by a private link, `/offbike/studio/#designer=<key>`. Only the key's SHA-256 is in
+    `netlify/functions/lib/studio.js` (`DESIGNER`); the link is in Robert's hands and never in the repo, a PR, an issue
+    or a log. A new link is a new key and a new hash. The 2027 code opens nothing here.
+  - `cfc-site/offbike/studio/designer.js` (by hand) is **the one script on the page that talks to the site**, only to
+    `/api/studio` (`netlify/functions/studio.js`), and only once the link or his sign-in has opened it; `studio.js` still
+    sends nothing (it hands designer.js what it needs as `window.CFCStudioPage`). A plain visitor's page makes no call.
+  - Storage: Netlify Blobs, store `studio` (previews: `studio-preview`): `p/<id>` the piece (code, name, where it
+    stands, the saved layout, the note and the reply), `a/<id>` its master art as SVG text. Master art is refused, never
+    repaired, if it carries a script, an event handler, a foreignObject or a link to a file somewhere else. The readable
+    pop-up catalog still never comes here: a shelf piece is a code and a name someone typed, and art the designer drew.
+  - `/privacy/#studio` says what the designer side keeps; keep the two in step. Tests:
+    `tools/test/offbike-designer.test.js`.
+  - Not built: telling Robert a piece is waiting anywhere but this page (the dashboard doesn't list them yet), AI or
+    PDF files as master art (SVG only), more than one designer, comments on a piece beyond the one note and reply.
+- Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
 
 ## 9. Kit
 
@@ -1963,3 +1986,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The studio saves each piece as SVG, PDF and PNG (Robert: "I just need a vector file for each graphic"): vector when the art is vector, at the size set, mirrored on ask; the PDF is made in the browser.
 - 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.
 - 2026-12-21 — Off-bike 2027 asks about every piece again (Robert: "Everything", without losing votes or comments): all 230 in the vote, no Archive tab; answers and notes kept by piece id.
+- 2026-12-21 — The off-bike studio gets a designer side (Robert: "What if I want my designer to be able use the website like a tool … Its benson"): a shelf of kept pieces, master art as SVG with checks, the layout saved to the piece, a printer pack of every size, and a send to Robert, who approves or sends back. A private link for the designer; `/privacy/#studio` follows.

@@ -4,7 +4,7 @@
    and every number is real inches: how wide, how far below the collar, how far off center. Then the art at true size
    for a transfer printer, and a print sheet for iron-on paper.
    Nothing is uploaded: a file he adds is read in the browser and kept on that phone (IndexedDB), the layout in
-   localStorage. No fetch, no form. The mark's paths come from scripts/mark-2027.js through the build (window.CFC_MARK),
+   localStorage. No fetch, no form (the designer side, designer.js, is the only script here that talks to the site). The mark's paths come from scripts/mark-2027.js through the build (window.CFC_MARK),
    never a copy typed here. The arithmetic is at the top and runs in node (tools/test/offbike-studio.test.js). */
 (function (root) {
   "use strict";
@@ -506,15 +506,19 @@
       return chain.then(function () { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/offbike/studio/vendor/" + f; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); });
     }, Promise.resolve()));
   }
+  /* one piece's SVG (pieceSvg) as a PDF page of the same inches */
+  function pdfBlob(s) {
+    return pdfLibs().then(function () {
+      var holder = document.createElement("div"); holder.style.cssText = "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden"; holder.innerHTML = s.text; document.body.appendChild(holder);
+      var doc = new root.jspdf.jsPDF({ unit: "in", format: [s.w, s.h], orientation: s.w > s.h ? "landscape" : "portrait", compress: true });
+      return doc.svg(holder.firstChild, { x: 0, y: 0, width: s.w, height: s.h }).then(function () { holder.remove(); return doc.output("blob"); });
+    });
+  }
   $("sArtPdf").addEventListener("click", function () {
     var p = sel() || mine()[0]; if (!p || !artOf(p.art)) return; var s = pieceSvg(p, state.mirror);
     $("sOutSay").textContent = "Making the PDF…";
-    pdfLibs().then(function () {
-      var holder = document.createElement("div"); holder.style.cssText = "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden"; holder.innerHTML = s.text; document.body.appendChild(holder);
-      var doc = new root.jspdf.jsPDF({ unit: "in", format: [s.w, s.h], orientation: s.w > s.h ? "landscape" : "portrait", compress: true });
-      return doc.svg(holder.firstChild, { x: 0, y: 0, width: s.w, height: s.h }).then(function () {
-        holder.remove(); hand(doc.output("blob"), fileName(p, "pdf"), "Saved the " + p.label.toLowerCase() + " as a PDF, " + inch(s.w) + " wide." + (isVector(p) ? "" : " This art is a picture, so the PDF carries the picture, not shapes."));
-      });
+    pdfBlob(s).then(function (blob) {
+      hand(blob, fileName(p, "pdf"), "Saved the " + p.label.toLowerCase() + " as a PDF, " + inch(s.w) + " wide." + (isVector(p) ? "" : " This art is a picture, so the PDF carries the picture, not shapes."));
     }).catch(function () { $("sOutSay").textContent = "The PDF didn’t come out. The SVG has the same shapes; send that one."; });
   });
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
@@ -593,4 +597,6 @@
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
   root.CFCStudio = CORE;
+  /* the designer side (designer.js) works through these; this file still sends nothing anywhere */
+  root.CFCStudioPage = { state: state, imgs: imgs, readArt: readArt, render: render, sel: sel, mine: mine, artOf: artOf, dims: function () { return dims(state); }, spec: spec, pieceSvg: pieceSvg, pieceCanvas: pieceCanvas, bestDpi: bestDpi, pngBlob: pngBlob, pdfBlob: pdfBlob, isVector: isVector, hand: hand, slug: slug, inkFor: inkFor };
 })(typeof window !== "undefined" ? window : globalThis);
