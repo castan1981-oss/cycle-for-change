@@ -136,6 +136,10 @@ details.s-fold>div{padding:0 0 16px}
 .d-step b{font-weight:900;color:var(--lift);font-size:15px;min-width:1.4em}
 body.d-open .s-open,body.d-open #dh,body.d-open #dWho,body.d-open #dHow,body.d-open #dShelf,body.d-open #dAddFold,body.d-open #dEmpty,body.d-open #dEmptyGo{display:none}
 body.d-open{padding-bottom:96px}
+#sMore{display:none;margin-top:10px}
+body.d-open #sMore{display:inline-flex}
+.d-locked{opacity:.55}
+@media print{body.d-open{padding-bottom:0}}
 body.d-open #sArtBox{display:none}
 .d-wheresay{display:none;font-weight:700;color:var(--lift)}
 body.d-open.d-noart .d-wheresay{display:block}

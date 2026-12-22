@@ -19,7 +19,7 @@ async function everyone(store) {
   try { listed = await store.list({ prefix: "v/" }); } catch (_) { return out; }
   for (const b of ((listed && listed.blobs) || []).slice(0, L.MAX_PEOPLE)) {
     const rec = await store.get(b.key, { type: "json" });
-    if (rec && rec.doc) out.push({ at: rec.at || 0, v: L.cleanDoc(rec.doc).v, n: L.cleanDoc(rec.doc).n });
+    if (rec && rec.doc) out.push({ at: rec.at || 0, first: rec.first || rec.at || 0, v: L.cleanDoc(rec.doc).v, n: L.cleanDoc(rec.doc).n });
   }
   return out;
 }
@@ -42,7 +42,7 @@ exports.handler = async (event) => {
     if (body.op === "results") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
       const people = await everyone(store);
-      return json(200, { ok: true, people: people.sort((a, b) => a.at - b.at).map((p) => ({ at: p.at, answered: Object.keys(p.v).length, notes: p.n })), rows: L.tally(people) });
+      return json(200, { ok: true, people: people.sort((a, b) => (a.first || a.at) - (b.first || b.at)).map((p) => ({ at: p.at, answered: Object.keys(p.v).length, notes: p.n })), rows: L.tally(people) });
     }
 
     if (!L.passOk(body.tok)) return json(401, { ok: false, error: "password" });
@@ -57,7 +57,9 @@ exports.handler = async (event) => {
     if (body.op === "save") {
       const had = await store.get(key, { type: "json" });
       if (!had) { let n = 0; try { n = ((await store.list({ prefix: "v/" })).blobs || []).length; } catch (_) { /* count unknown: let it through */ } if (n >= L.MAX_PEOPLE) return json(429, { ok: false, error: "full" }); }
-      await store.setJSON(key, { doc: L.cleanDoc(body.doc), at: Date.now() });
+      const t = Date.now();
+      // when this browser first answered stays with it, so Person 1 is still Person 1 after they answer again
+      await store.setJSON(key, { doc: L.cleanDoc(body.doc), at: t, first: (had && (had.first || had.at)) || t });
       return json(200, { ok: true });
     }
     return json(400, { ok: false, error: "op" });

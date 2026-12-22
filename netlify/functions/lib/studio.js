@@ -80,8 +80,10 @@ function cleanSpec(x) {
     if (Array.isArray(p.range) && p.range.length === 2) { const lo = num(p.range[0], 0.25, 40), hi = num(p.range[1], 0.25, 40); if (lo && hi && lo <= hi) row.range = [lo, hi]; }
     out.pieces.push(row);
   }
-  return out.pieces.length ? out : null;
+  // an empty garment is a layout too: "Take it off" has to stay taken off
+  return out;
 }
+const laid = (rec) => !!(rec && rec.spec && Array.isArray(rec.spec.pieces) && rec.spec.pieces.length);
 // Master art: an SVG and nothing that runs. Refused, never repaired: the designer fixes the file and sends it again.
 function cleanArt(text) {
   if (typeof text !== "string" || text.length < 20 || text.length > MAX_ART) return { ok: false, why: "size" };
@@ -128,4 +130,4 @@ function head(rec) {
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+module.exports = { laid, MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };

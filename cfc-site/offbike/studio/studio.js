@@ -205,6 +205,7 @@
   }
   function drawArt(ctx, key, x, y, w, ink) {
     var a = artOf(key); if (!a) { ctx.save(); ctx.strokeStyle = PINK; ctx.lineWidth = w / 60; ctx.setLineDash([w / 20, w / 20]); ctx.strokeRect(x, y, w, w * 0.4); ctx.restore(); return; }
+    if (a.im && a.box && w > a.w) { var z = a.k || 1; try { ctx.drawImage(a.im, a.box[0] / z, a.box[1] / z, a.box[2] / z, a.box[3] / z, x, y, w, w * a.h / a.w); return; } catch (e) {} }
     if (a.cv) { ctx.drawImage(a.cv, x, y, w, w * a.h / a.w); return; }
     var P = markPaths(), k = w / a.w;
     ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = ink;
@@ -312,7 +313,7 @@
   function render() {
     var P = PRODUCTS[state.prod], d = dims(state), p = sel(), f = fr();
     if (P.sides.indexOf(state.side) < 0) state.side = "front";
-    chips($("sProd"), Object.keys(PRODUCTS).map(function (k) { return [k, PRODUCTS[k].name]; }), state.prod, function (k) { state.prod = k; state.sel = null; render(); });
+    chips($("sProd"), Object.keys(PRODUCTS).map(function (k) { return [k, PRODUCTS[k].name]; }), state.prod, function (k) { var was = state.prod; if (root.CFCStudioPage && root.CFCStudioPage.onProd && k !== was) root.CFCStudioPage.onProd(was, k); state.prod = k; state.sel = null; render(); });
     chips($("sSize"), P.sizes.map(function (s) { return [s, s]; }), state.size[state.prod], function (s) { state.size[state.prod] = s; delete state.over[state.prod]; render(); });
     chips($("sColor"), COLORS.map(function (c) { return [c[1], c[0], c[1]]; }), state.color[state.prod], function (c) { state.color[state.prod] = c; render(); }, "s-sw");
     $("sAny").value = state.color[state.prod];
@@ -339,7 +340,7 @@
       $("sXl").textContent = GARMENT[p.prod] ? "Off center (+ is your right as you look at it)" : "Off center";
       $("sSay").textContent = inch(q(p.w, 0.125)) + " × " + inch(Math.round(h * 100) / 100) + " (" + cm(p.w) + " × " + cm(h) + "). " + sideWord(p.side, Math.round(p.cx * 100) / 100).replace(/^c/, "C") + ".";
       var warn = "";
-      if (a && a.cv) { var dpi = dpiAt(a.w, p.w); if (dpi < 150) warn = "This file is " + a.w + " pixels wide. At " + inch(q(p.w, 0.125)) + " that is " + Math.round(dpi) + " dots an inch, and it will print soft. It stays sharp up to about " + inch(Math.floor(a.w / 150 * 4) / 4) + "."; }
+      if (a && a.cv && !a.svg && !a.stand) { var dpi = dpiAt(a.w, p.w); if (dpi < 150) warn = "This file is " + a.w + " pixels wide. At " + inch(q(p.w, 0.125)) + " that is " + Math.round(dpi) + " dots an inch, and it will print soft. It stays sharp up to about " + inch(Math.floor(a.w / 150 * 4) / 4) + "."; }
       if (p.range && (p.w < p.range[0] - 0.01 || p.w > p.range[1] + 0.01)) warn += (warn ? " " : "") + "Shops usually run a " + p.label.toLowerCase() + " at " + inch(p.range[0]) + " to " + inch(p.range[1]) + ".";
       if (f.kind === "garment" && f.pocket && p.side === "front" && p.top + h > f.pocket && p.top < f.pocket) warn += (warn ? " " : "") + "It runs onto the pocket. A transfer won’t sit flat over that seam.";
       if (f.kind === "garment" && Math.abs(p.cx) + p.w / 2 > f.W / 2 - 1) warn += (warn ? " " : "") + "It is within an inch of the side seam.";
@@ -369,13 +370,18 @@
     fit(); paint(); save();
     if (root.CFCStudioPage && root.CFCStudioPage.onChange) root.CFCStudioPage.onChange();   /* the designer side keeps a piece's layout saved */
   }
+  var more = false;
+  if ($("sMore")) $("sMore").addEventListener("click", function () { more = true; $("sMore").textContent = "Now tap the second spot"; });
   function add(pre) {
-    var f = fr(pre.side), list = pre.twin ? [pre.cx, pre.twin] : [pre.cx];
+    var f = fr(pre.side), list = pre.twin ? [pre.cx, pre.twin] : [pre.cx], P = root.CFCStudioPage;
+    /* in an open piece a spot moves the design there; "Add a second spot" is the way to have two */
+    if (P && P.single && P.single() && !more) state.pieces = state.pieces.filter(function (x) { return !(x.art === state.art && x.prod === state.prod); });
+    more = false;
     list.forEach(function (cx) {
       var pl = place(pre, ar(state.art), f);
       state.pieces.push({ id: state.n++, prod: state.prod, side: pre.side, art: state.art, label: pre.label, range: [pre.lo, pre.hi], w: pl.w, cx: cx, top: pl.top, qty: 1, ink: "auto" });
     });
-    state.sel = state.n - 1; state.side = pre.side; render();
+    state.sel = state.n - 1; state.side = pre.side; if ($("sMore")) $("sMore").textContent = "Add a second spot"; render();
     wrap.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }
   function num(id, fn) {
@@ -441,7 +447,7 @@
       im.onload = function () {
         var w = im.naturalWidth || 1200, h = im.naturalHeight || 1200, vec = /svg/.test(blob.type), k = vec ? 3000 / w : Math.min(1, 4096 / Math.max(w, h));
         var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        var t = trim(c); imgs[key] = { name: name, cv: t, w: t.width, h: t.height, box: t.box, full: [c.width, c.height] };
+        var t = trim(c); imgs[key] = { name: name, cv: t, w: t.width, h: t.height, box: t.box, full: [c.width, c.height], nat: [w, h], k: k }; if (vec) imgs[key].im = im;
         if (vec && blob.text) blob.text().then(function (txt) { imgs[key].svg = txt; res(key); }, function () { res(key); }); else res(key);
       };
       im.onerror = function () { URL.revokeObjectURL(url); res(null); };
@@ -472,9 +478,12 @@
   }
   function hand(blob, name, say) {
     var file = null; try { file = new File([blob], name, { type: blob.type }); } catch (e) {}
-    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) { navigator.share({ files: [file] }).catch(function () {}); return; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) { navigator.share({ files: [file] }).catch(function (e) { if (!e || e.name !== "AbortError") down(); }); return; }
+    down();
+    function down() {
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
     if (say) $("sOutSay").textContent = say;
+    }
   }
   /* The piece as an SVG at its real size. The mark and an SVG he added stay shapes; a photo or PNG rides inside as a picture. */
   function isVector(p) { var a = artOf(p.art); return !!a && (!a.cv || !!a.svg); }
@@ -486,7 +495,7 @@
       inner = MARK.cycle.map(function (d) { return path(d, ink); }).join("") + "<g" + down + ">" + MARK.for.map(function (d) { return path(d, ink); }).join("") + path(MARK.plate, PINK) + "</g>";
     } else if (a.svg) {
       var doc = new DOMParser().parseFromString(a.svg, "image/svg+xml"), root = doc.documentElement;
-      if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 " + (parseFloat(root.getAttribute("width")) || a.full[0]) + " " + (parseFloat(root.getAttribute("height")) || a.full[1]));
+      if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", "0 0 " + ((a.nat && a.nat[0]) || parseFloat(root.getAttribute("width")) || a.full[0]) + " " + ((a.nat && a.nat[1]) || parseFloat(root.getAttribute("height")) || a.full[1]));
       root.setAttribute("x", 0); root.setAttribute("y", 0); root.setAttribute("width", a.full[0]); root.setAttribute("height", a.full[1]);
       [].forEach.call(root.querySelectorAll("script, foreignObject"), function (n) { n.parentNode.removeChild(n); });
       vb = a.box; inner = new XMLSerializer().serializeToString(root);
