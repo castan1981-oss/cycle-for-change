@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 4;
+const V = 5;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -39,7 +39,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="s-head">
   <a class="s-mark" href="/offbike/studio/" aria-label="Off-bike studio">${M.LINE("s-mark-svg", true)}</a>
-  <span class="s-nav"><button type="button" class="s-back" id="dOpen">Pieces</button><a class="s-back" href="/offbike/">The pop-up</a></span>
+  <span class="s-nav"><button type="button" class="s-back" id="dOpen">Pieces</button><a class="s-back" href="/offbike/">The vote page</a></span>
 </header>
 <p class="s-say d-doorsay" id="dDoorSay" role="status" hidden></p>
 <p class="s-say d-doorsay" id="dDoorLink" hidden><a href="/dashboard/">Open the dashboard to sign in</a></p>
@@ -54,46 +54,38 @@ const html = `<!DOCTYPE html>
   <section class="s-sec d-sec" id="dSec" aria-labelledby="dh" hidden>
     <h2 id="dh">The pieces</h2>
     <p class="s-say" id="dWho"></p>
-    <p class="s-say" id="dEmpty" hidden>Nothing on the shelf yet. Add the first piece below.</p>
-    <ul class="s-list" id="dShelf"></ul>
-    <details class="s-fold"><summary>Add a piece</summary><div>
-      <div id="dKeptRow" hidden><span class="s-lab">Kept on the pop-up</span><div class="s-chips" id="dKept"></div></div>
+    <ol class="d-how" id="dHow"><li>Add the design</li><li>Put it on the shirt</li><li>Send it</li></ol>
+    <p class="s-say" id="dEmpty" hidden></p>
+    <p id="dEmptyGo" hidden><a class="s-btn s-btn--fill d-link" href="/offbike/">Open the vote page</a></p>
+    <ul class="d-shelf" id="dShelf"></ul>
+    <details class="s-fold" id="dAddFold"><summary>Add a piece by its code</summary><div>
+      <div id="dKeptRow" hidden><span class="s-lab">People kept these on the vote page. Tap one to add it.</span><div class="s-chips" id="dKept"></div></div>
       <div class="s-two">
         <label><span class="s-lab">Its code, like P02</span><input class="s-field" id="dCode" type="text" maxlength="8" autocapitalize="characters" autocomplete="off"></label>
         <label><span class="s-lab">A short name</span><input class="s-field" id="dName" type="text" maxlength="60" autocomplete="off"></label>
       </div>
-      <button type="button" class="s-btn" id="dAdd">Put it on the shelf</button>
+      <button type="button" class="s-btn" id="dAdd">Add it</button>
     </div></details>
     <div id="dPiece" hidden>
+      <button type="button" class="s-quiet d-backall" id="dAll">All pieces</button>
       <p class="s-pieceh" id="dPieceH"></p>
-      <p class="s-warn" id="dLock" hidden></p>
+      <p class="d-now" id="dNow" role="status"></p>
       <div class="d-ref" id="dRef" hidden>
         <div id="dRefPic"></div>
         <div class="s-chips d-reffb" id="dRefFb" hidden><button type="button" class="s-chip" data-s="0">Front</button><button type="button" class="s-chip" data-s="1">Back</button></div>
         <p class="s-say" id="dRefSay"></p>
-        <div class="d-refcode" id="dRefCode" hidden><label class="s-lab" for="dRefIn">The pop-up’s code</label><div class="d-refrow"><input class="s-field" id="dRefIn" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><button type="button" class="s-btn" id="dRefGo">Show the picture</button></div></div>
+        <div class="d-refcode" id="dRefCode" hidden><label class="s-lab" for="dRefIn">The vote page’s code</label><div class="d-refrow"><input class="s-field" id="dRefIn" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><button type="button" class="s-btn" id="dRefGo">Show the picture</button></div></div>
       </div>
-      <div id="dFileRow"><label class="s-filebtn">Add or replace the art (SVG or PNG)<input id="dFile" type="file" accept="image/svg+xml,.svg,image/png,image/jpeg,image/webp"></label></div>
+      <h3 class="d-step"><b>1</b> The design</h3>
+      <div id="dFileRow"><label class="s-filebtn"><span id="dFileLab">Add the design</span><input id="dFile" type="file" accept="image/svg+xml,.svg,image/png,image/jpeg,image/webp"></label>
+        <p class="s-say">The design file from your phone or computer. An SVG is best. A PNG works to get started.</p></div>
       <ul class="d-checks" id="dChecks"></ul>
-      <p class="s-say">Set it on the garment in steps 1 and 2 below, then save the layout here.</p>
-      <button type="button" class="s-btn" id="dSave">Save this layout to the piece</button>
-      <button type="button" class="s-btn" id="dPack">Printer pack: every size, SVG, PDF and PNG</button>
-      <p class="s-h3">Notes on this piece</p>
-      <ul class="d-thread" id="dThread" hidden></ul>
-      <label class="s-lab" for="dNote" id="dNoteLab">Note</label>
-      <textarea class="d-note" id="dNote" rows="3" maxlength="600" placeholder="What changed, what to look at, what to fix"></textarea>
-      <button type="button" class="s-btn" id="dSayBtn">Add the note</button>
-      <button type="button" class="s-btn s-btn--fill" id="dSend">Send it to Robert</button>
-      <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
-      <button type="button" class="s-btn" id="dBack" hidden>Send it back with the note</button>
-      <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
-      <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>
     </div>
     <p class="s-say" id="dSay" role="status"></p>
   </section>
 
   <section class="s-sec" aria-labelledby="h1">
-    <h2 id="h1"><b>1</b> What is it going on?</h2>
+    <h2 id="h1"><b>1</b> <span id="h1t">What is it going on?</span></h2>
     <div class="s-chips" id="sProd" style="margin-top:14px"></div>
     <div id="sSizeRow"><span class="s-lab">Size</span><div class="s-chips" id="sSize"></div></div>
     <span class="s-lab">Color</span><div class="s-chips" id="sColor"></div>
@@ -108,7 +100,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="s-sec" aria-labelledby="h2">
-    <h2 id="h2"><b>2</b> Put the art on</h2>
+    <h2 id="h2"><b>2</b> <span id="h2t">Put the art on</span></h2>
     <div class="s-work">
       <div class="s-left">
         <div class="s-stagebar"><div class="s-chips" id="sSide"></div></div>
@@ -119,11 +111,14 @@ const html = `<!DOCTYPE html>
         <p class="s-hint">Drag the art to move it. Pinch it, or pull the pink corner, to size it. Inches, laid flat.</p>
       </div>
       <div>
+        <div id="sArtBox">
         <span class="s-lab">The art</span>
         <div class="s-chips" id="sArt"></div>
         <label class="s-filebtn">Add your own file<input id="sFile" type="file" accept="image/svg+xml,image/png,image/webp,image/jpeg"></label>
         <p class="s-say">An SVG stays vector all the way to the printer. A PNG or photo works for sizing and printed transfers.</p>
         <p class="s-say" id="sFileSay" hidden></p>
+        </div>
+        <p class="s-say d-wheresay" id="dWhereSay">Add the design first, in step 1. Then pick where it goes here.</p>
         <span class="s-lab">Where</span>
         <div class="s-chips" id="sPre"></div>
         <p class="s-say" id="sNone">Pick a spot and the art lands there at the size shops usually start from.</p>
@@ -148,8 +143,24 @@ const html = `<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="s-sec d-sec" id="dSendSec" aria-labelledby="dh4" hidden>
+    <h2 id="dh4"><b>4</b> <span id="dSendH">Send it</span></h2>
+    <p class="s-warn" id="dLock" hidden></p>
+    <ul class="d-thread" id="dThread" hidden></ul>
+    <label class="s-lab" for="dNote" id="dNoteLab">Note</label>
+    <textarea class="d-note" id="dNote" rows="3" maxlength="600" placeholder="Anything they should know"></textarea>
+    <button type="button" class="s-btn s-btn--fill" id="dSend">Send it to Robert</button>
+    <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
+    <button type="button" class="s-btn" id="dBack" hidden>Ask for a change</button>
+    <button type="button" class="s-btn" id="dSayBtn">Just leave the note</button>
+    <button type="button" class="s-btn" id="dPack">Download the print files</button>
+    <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
+    <p class="s-say" id="dSay2" role="status"></p>
+    <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>
+  </section>
+
   <section class="s-sec" id="sOut" aria-labelledby="h3" hidden>
-    <h2 id="h3"><b>3</b> Take it to the press</h2>
+    <h2 id="h3"><b>3</b> <span id="h3t">Take it to the press</span></h2>
     <button type="button" class="s-btn s-btn--fill" id="sCard">Save the placement card</button>
     <p class="s-h3">The art, at true size</p>
     <div class="s-three">
@@ -180,6 +191,7 @@ const html = `<!DOCTYPE html>
   </section>
   <p class="s-end" id="dEnd">A file you add is read on this phone and stays on this phone. Nothing is sent anywhere. Your layout is kept in this browser so it is here next time.</p>
 </main>
+<div class="d-bar" id="dBar" hidden><p><b id="dBarName"></b><span id="dBarSay"></span></p><div><button type="button" class="s-btn" id="dBarAlt" hidden></button><button type="button" class="s-btn s-btn--fill" id="dBarGo"></button></div></div>
 <script>window.CFC_MARK=${JSON.stringify(MARK)};</script>
 <script>window.OFFBIKE=${JSON.stringify({ salt: GATE.salt, iter: GATE.iter, v: POP_V })};</script>
 <script src="/offbike/studio/studio.js?v=${V}"></script>

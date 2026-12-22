@@ -367,6 +367,7 @@
     chips($("sPaper"), Object.keys(PAPERS).map(function (k) { return [k, PAPERS[k].name]; }), state.paper, function (k) { state.paper = k; render(); });
     $("sMirror").checked = !!state.mirror;
     fit(); paint(); save();
+    if (root.CFCStudioPage && root.CFCStudioPage.onChange) root.CFCStudioPage.onChange();   /* the designer side keeps a piece's layout saved */
   }
   function add(pre) {
     var f = fr(pre.side), list = pre.twin ? [pre.cx, pre.twin] : [pre.cx];

@@ -74,7 +74,30 @@
     var t = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
     return same ? t : d.toLocaleDateString([], { month: "short", day: "numeric" }) + ", " + t;
   }
-  var CORE = { check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, when: when };
+  /* Robert: "Make it extremly intuitive like for like just a normal person". Where a piece stands, in plain words, for
+     the person reading it; and the one next thing to do, which is the button at the foot of the screen. */
+  var NAMES = { owner: "Robert", designer: "Benson" };
+  function plain(p, role) {
+    var me = role === "owner", them = me ? NAMES.designer : NAMES.owner;
+    return p.status === "approved" ? "Approved. Ready to print."
+      : p.status === "sent" ? (me ? "Your turn: say yes or ask for a change" : "Waiting on " + them)
+      : p.status === "back" ? (me ? them + " is making your change" : "Your turn: " + them + " asked for a change")
+      : (me ? them + " is working on it" : "Your turn");
+  }
+  function nextStep(p, role, placedCount) {
+    var me = role === "owner";
+    if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Download the print files", act: "pack" };
+    if (me) {
+      if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
+      return { say: p.art ? NAMES.designer + " is working on this one." : NAMES.designer + " hasn’t added the design yet.", btn: "Leave a note", act: "note" };
+    }
+    if (p.status === "sent") return { say: "Sent. Waiting on " + NAMES.owner + ".", btn: "Leave a note", act: "note" };
+    if (!p.art) return { say: "Start here: add the design.", btn: "Add the design", act: "file" };
+    if (!placedCount) return { say: "Now put it on the shirt. Pick where it goes.", btn: "Pick where it goes", act: "place" };
+    if (p.status === "back") return { say: NAMES.owner + " asked for a change. Fix it, then send it again.", btn: "Send it to " + NAMES.owner, act: "send" };
+    return { say: "Move it and size it until it looks right. Then send it.", btn: "Send it to " + NAMES.owner, act: "send" };
+  }
+  var CORE = { check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
   if (typeof module !== "undefined" && module.exports) module.exports = CORE;
   if (typeof document === "undefined") return;
 
@@ -83,6 +106,7 @@
   if (!B || !$("dSec")) return;
   var KEYNAME = "cfc-designer", OWNER = "cfc-designer-owner", POP = "cfc-offbike-1";
   var key = null, wasOwner = false, role = null, pieces = [], cur = null, texts = {}, busy = false, want = null, cat = null, aes = null, sheets = {}, side = 0;
+  var savedSpec = {}, saveT = 0, saving = false;
   try {
     var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash), pm = /[#&]piece=([0-9a-f]{10})/.exec(location.hash);
     if (m) localStorage.setItem(KEYNAME, m[1]);
@@ -96,10 +120,10 @@
     return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
       .then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "offline" }; });
   }
-  function say(t) { $("dSay").textContent = t || ""; }
+  function say(t) { $("dSay").textContent = t || ""; $("dSay2").textContent = t || ""; }
   function oops(j) {
     say(j.error === "locked" ? "This piece is approved and locked. Robert can open it again."
-      : j.error === "unfinished" ? "It needs its art and a saved layout first."
+      : j.error === "unfinished" ? "Add the design and put it on the shirt first."
       : j.error === "art" ? (WHY[j.why] || WHY["not-svg"])
       : j.error === "size" ? WHY.size
       : j.error === "empty" ? "Type the note first."
@@ -114,7 +138,7 @@
   function piece() { return pieces.filter(function (p) { return p.id === cur; })[0] || null; }
   function sort() { pieces.sort(function (a, b) { return rank(a, role) - rank(b, role) || (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at); }); }
   function put(p) { pieces = pieces.filter(function (x) { return x.id !== p.id; }).concat([p]); sort(); }
-  function title(p) { return p.code + (p.name ? " · " + p.name : ""); }
+  function title(p) { return p.name ? p.name + " · " + p.code : p.code; }
   function placed(p) { var st = B.state, k = akey(p); return st.pieces.filter(function (x) { return x.prod === st.prod && x.art === k; }); }
   function design(p) { if (!cat) return null; for (var i = 0; i < cat.designs.length; i++) if (cat.designs[i][0] === p.code) return cat.designs[i]; return null; }
 
@@ -143,14 +167,14 @@
   function refPic(p) {
     var box = $("dRef"), d = design(p); box.hidden = false; $("dRefPic").textContent = ""; $("dRefFb").hidden = true;
     $("dRefCode").hidden = !!cat || !G.salt;
-    if (!cat) { $("dRefSay").textContent = G.salt ? "Type the pop-up’s code once to see this piece’s picture here." : ""; box.hidden = !G.salt; return; }
-    if (!d) { $("dRefSay").textContent = "No piece with the code " + p.code + " on the pop-up, so there is no picture to show."; return; }
+    if (!cat) { $("dRefSay").textContent = G.salt ? "Type the vote page’s code once to see this piece’s picture here." : ""; box.hidden = !G.salt; return; }
+    if (!d) { box.hidden = true; return; }
     var views = d[6] || [], v = views[Math.min(side, views.length - 1)], c = crop(v, cat.boards[v[0]]), pic = el("span", "d-refpic");
     pic.style.aspectRatio = c.ratio; pic.style.backgroundSize = c.size; pic.style.backgroundPosition = c.pos; pic.setAttribute("role", "img"); pic.setAttribute("aria-label", "The pop-up’s picture of " + p.code);
     sheet(v[0]).then(function (u) { pic.style.backgroundImage = "url(" + u + ")"; }).catch(function () {});
     $("dRefPic").appendChild(pic);
     $("dRefFb").hidden = views.length < 2; [].forEach.call($("dRefFb").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.s === side)); });
-    $("dRefSay").textContent = "From the pop-up: " + [d[3], d[4]].filter(Boolean).join(". ") + "." + (d[7] ? " " + d[7] : "");
+    $("dRefSay").textContent = "How it looked on the vote page: " + [d[3], d[4]].filter(Boolean).join(". ") + "." + (d[7] ? " " + d[7] : "");
   }
   [].forEach.call($("dRefFb").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { side = +b.dataset.s; var p = piece(); if (p) refPic(p); }); });
   $("dRefGo").addEventListener("click", function () {
@@ -158,60 +182,88 @@
     crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"])
       .then(function (km) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: unhex(G.salt), iterations: G.iter, hash: "SHA-256" }, km, 512); })
       .then(function (b) { return openCatalog(new Uint8Array(b)); })
-      .then(function (ok) { var p = piece(); if (!ok) { $("dRefSay").textContent = "That code didn’t open it. It’s the same code as the pop-up."; return; } if (p) refPic(p); draw(); })
+      .then(function (ok) { var p = piece(); if (!ok) { $("dRefSay").textContent = "That code didn’t open it. It’s the same code as the vote page."; return; } if (p) refPic(p); draw(); })
       .catch(function () { $("dRefSay").textContent = "This browser can’t open the picture. Try Safari or Chrome."; });
   });
 
-  /* ---- the shelf */
+  /* ---- the shelf: a card a piece, its picture from the vote page, and where it stands in plain words */
+  function thumb(p) {
+    var t = el("span", "d-thumb"), d = design(p); t.setAttribute("aria-hidden", "true");
+    if (d && d[6] && d[6][0]) {
+      var v = d[6][0], c = crop(v, cat.boards[v[0]]); t.style.backgroundSize = c.size; t.style.backgroundPosition = c.pos;
+      sheet(v[0]).then(function (u) { t.style.backgroundImage = "url(" + u + ")"; }).catch(function () {});
+    }
+    return t;
+  }
   function shelf() {
-    var ul = $("dShelf"); ul.textContent = "";
-    $("dEmpty").hidden = !!pieces.length;
+    var ul = $("dShelf"), me = role === "owner"; ul.textContent = "";
+    $("dEmpty").hidden = !!pieces.length; $("dEmptyGo").hidden = !!pieces.length; $("dHow").hidden = !pieces.length;
+    $("dEmpty").textContent = "Nothing here yet. Open the vote page, tap a piece you like, then tap “Size it in the studio”. It shows up here.";
     pieces.forEach(function (p) {
-      var li = el("li"), b = el("button", "s-row"); b.type = "button"; b.setAttribute("aria-pressed", String(p.id === cur));
-      var yours = rank(p, role) === 0;
-      b.appendChild(el("b", null, title(p)));
-      b.appendChild(el("span", yours ? "d-yours" : null, (yours ? "Your move · " : "") + WORD[p.status] + " · " + (p.art ? (p.art.kind === "pic" ? "a picture in, vector to come" : "master art in") : "needs art") + " · " + (p.spec ? "layout saved" : "no layout yet")));
+      var li = el("li"), b = el("button", "d-card"), words = el("span"), yours = rank(p, role) === 0 || (!me && p.status === "draft");
+      b.type = "button"; b.dataset.yours = String(yours);
+      words.appendChild(el("b", null, p.name || p.code)); words.appendChild(el("small", null, p.code)); words.appendChild(el("i", null, plain(p, role)));
+      b.appendChild(thumb(p)); b.appendChild(words);
       b.addEventListener("click", function () { open(p.id); }); li.appendChild(b); ul.appendChild(li);
     });
     var waiting = pieces.filter(function (p) { return rank(p, role) === 0; }).length;
-    $("dWho").textContent = role === "owner"
-      ? "You’re signed in as Robert. " + (waiting ? waiting + (waiting === 1 ? " piece is" : " pieces are") + " waiting on you." : "Nothing is waiting on you.")
-      : "You’re in as the designer. " + (waiting ? waiting + (waiting === 1 ? " piece came" : " pieces came") + " back from Robert with changes." : "Pick a piece, add its art, set it on the garment below, then send it to Robert.");
+    $("dWho").textContent = me
+      ? "Hi Robert. " + (waiting ? waiting + (waiting === 1 ? " piece is" : " pieces are") + " waiting on your yes." : "Nothing is waiting on you.") + " Tap a piece to open it."
+      : "Hi " + NAMES.designer + ". " + (waiting ? waiting + (waiting === 1 ? " piece came" : " pieces came") + " back with a change to make. " : "") + "Tap a piece to open it.";
     $("dOpen").textContent = waiting ? "Pieces · " + waiting : "Pieces";
   }
   function checks(p) {
     var ul = $("dChecks"), t = texts[p.id]; ul.textContent = "";
-    if (!p.art) { ul.appendChild(el("li", "d-no", "No art yet. Add an SVG for the real thing, or a PNG to start sizing now.")); return; }
+    $("dFileLab").textContent = p.art ? "Swap the design" : "Add the design";
+    if (!p.art) return;
     if (p.art.kind === "pic") {
-      ul.appendChild(el("li", "d-no", "This is a picture, not vector. Good for sizing it now and for printed transfers. Cut vinyl, screen print and embroidery need the SVG."));
+      ul.appendChild(el("li", "d-ok", "This is a picture. Fine for sizing it, and for printed transfers."));
+      ul.appendChild(el("li", "d-no", "For cut vinyl, screen print or embroidery, swap in the SVG when it’s ready."));
       var one = placed(p)[0], im = B.imgs[akey(p)];
-      if (one && im) { var dpi = Math.round(im.w / one.w); ul.appendChild(el("li", dpi >= 150 ? "d-ok" : "d-no", dpi + " dots an inch at " + S.inch(one.w) + " wide. " + (dpi >= 150 ? "Sharp enough to print." : "That prints soft. Make it smaller or use a bigger file."))); }
+      if (one && im && Math.round(im.w / one.w) < 150) ul.appendChild(el("li", "d-no", "It will print soft at " + S.inch(one.w) + " wide. Make it smaller, or use a bigger file."));
       return;
     }
     var c = t ? check(t) : { pictures: p.art.pictures, text: p.art.text, colors: [] };
-    ul.appendChild(el("li", c.pictures ? "d-no" : "d-ok", c.pictures ? c.pictures + (c.pictures === 1 ? " picture" : " pictures") + " inside the file. Those parts won’t stay sharp at size and can’t be cut." : "Vector shapes all the way through, no pictures inside."));
-    ul.appendChild(el("li", c.text ? "d-no" : "d-ok", c.text ? "Live lettering inside. Turn it into outlines so the printer needs no font." : "Lettering is outlines. The printer needs no font."));
-    if (c.colors.length) ul.appendChild(el("li", "d-ok", (c.colors.length === 1 ? "One color" : c.colors.length + " colors") + " in the file: " + c.colors.slice(0, 8).join(", ") + (c.colors.length > 8 ? " and more" : "") + ". Cut vinyl and screen print take one layer a color."));
+    if (!c.pictures && !c.text) ul.appendChild(el("li", "d-ok", "Good file. Ready for any printer."));
+    if (c.pictures) ul.appendChild(el("li", "d-no", "There’s a picture inside this file. That part won’t stay sharp and can’t be cut. Redraw it as shapes if you can."));
+    if (c.text) ul.appendChild(el("li", "d-no", "The lettering is still type. Turn it into outlines so the printer doesn’t need the font."));
+    if (c.colors.length) ul.appendChild(el("li", "d-ok", (c.colors.length === 1 ? "One color" : c.colors.length + " colors") + " in it. Each color is one layer for vinyl or screen print."));
   }
-  var SAID = { sent: "sent it to Robert", back: "sent it back", approved: "approved it", reopened: "opened it again" };
+  var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again" };
   function thread(p) {
     var ul = $("dThread"), now = Date.now(); ul.textContent = ""; ul.hidden = !p.msgs.length;
     p.msgs.forEach(function (x) {
-      var li = el("li", (x.by === "robert") === (role === "owner") ? "d-me" : "d-them"), who = x.by === "robert" ? "Robert" : "Designer";
+      var mine = (x.by === "robert") === (role === "owner"), li = el("li", mine ? "d-me" : "d-them"), who = mine ? "You" : x.by === "robert" ? NAMES.owner : NAMES.designer;
       li.appendChild(el("b", null, who + (x.kind !== "note" ? " " + SAID[x.kind] : "") + " · " + when(x.at, now)));
       if (x.t) li.appendChild(el("span", null, x.t));
       ul.appendChild(li);
     });
   }
+  /* the studio's own steps take the numbers after "1 The design" while a piece is open, and their own back after */
+  function numbers(on) {
+    [["h1", on ? "2" : "1", on ? "Pick what it goes on" : "What is it going on?"], ["h2", on ? "3" : "2", on ? "Put it on" : "Put the art on"], ["h3", on ? "5" : "3", on ? "One file at a time" : "Take it to the press"]].forEach(function (x) {
+      var b = document.querySelector("#" + x[0] + " b"); if (b) b.textContent = x[1]; if ($(x[0] + "t")) $(x[0] + "t").textContent = x[2];
+    });
+  }
+  function bar(p) {
+    var n = nextStep(p, role, placed(p).length);
+    $("dNow").textContent = n.say; $("dBarName").textContent = p.name || p.code;
+    $("dBarSay").textContent = saving ? "Saving…" : savedSpec[p.id] ? "Saved" : p.code;
+    $("dBarGo").textContent = n.btn; $("dBarGo").dataset.act = n.act;
+    $("dBarAlt").hidden = !n.alt; $("dBarAlt").textContent = n.alt || ""; $("dBarAlt").dataset.act = n.altAct || "";
+  }
   function panel() {
-    var p = piece(); $("dPiece").hidden = !p; if (!p) return;
-    var locked = p.status === "approved", owner = role === "owner", sent = p.status === "sent";
-    $("dPieceH").textContent = title(p) + " — " + WORD[p.status];
-    $("dLock").hidden = !locked; $("dLock").textContent = owner ? "Approved and locked. Open it again to let it change." : "Approved and locked. Only Robert can open it again.";
-    refPic(p); checks(p); thread(p);
-    $("dFileRow").hidden = locked; $("dSave").hidden = locked; $("dPack").hidden = !p.art;
-    $("dNoteLab").textContent = owner ? "Note for the designer" : "Note for Robert";
-    $("dSend").hidden = locked || sent || owner;
+    var p = piece(), on = !!p; if (!on) document.body.classList.remove("d-noart"); $("dPiece").hidden = !on; $("dSendSec").hidden = !on; $("dBar").hidden = !on; document.body.classList.toggle("d-open", on); numbers(on);
+    if (!p) return;
+    var locked = p.status === "approved", owner = role === "owner", sent = p.status === "sent", them = owner ? NAMES.designer : NAMES.owner;
+    $("dPieceH").textContent = title(p);
+    $("dLock").hidden = !locked; $("dLock").textContent = owner ? "Approved and locked. Open it again if something needs to change." : "Approved and locked. Only Robert can open it again.";
+    document.body.classList.toggle("d-noart", !p.art);
+    refPic(p); checks(p); thread(p); bar(p);
+    $("dFileRow").hidden = locked; $("dPack").hidden = !(p.art && placed(p).length);
+    $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
+    $("dNoteLab").textContent = "A note for " + them + (owner && sent ? " (say what to change)" : " (if you want)");
+    $("dSend").hidden = locked || sent || owner; $("dSend").textContent = "Send it to " + NAMES.owner;
     $("dApprove").hidden = !(owner && sent); $("dBack").hidden = !(owner && sent);
     $("dReopen").hidden = !(owner && locked); $("dRemove").hidden = !owner;
   }
@@ -242,11 +294,12 @@
   function open(id) {
     cur = id; side = 0; say(""); draw();
     var p = piece(); if (!p) return;
-    var k = akey(p), show = function () { if (!placed(p).length) applySpec(p); if (B.imgs[k]) B.state.art = k; B.render(); panel(); };
+    $("dPiece").scrollIntoView({ block: "start" });
+    var k = akey(p), show = function () { if (!placed(p).length) applySpec(p); if (B.imgs[k]) B.state.art = k; var sp = p.spec && specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); B.render(); panel(); };
     if (!p.art || B.imgs[k]) { show(); return; }
-    say("Getting the art…");
+    say("Getting the design…");
     api({ op: "getart", id: p.id }).then(function (j) {
-      if (!j.ok) { say("The art didn’t load. Try again."); return; }
+      if (!j.ok) { say("The design didn’t load. Try again."); return; }
       return loadArt(p, j).then(function () { say(""); show(); });
     });
   }
@@ -273,60 +326,75 @@
     var p = piece(), file = $("dFile").files[0]; $("dFile").value = ""; if (!p || !file) return;
     var name = file.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 60), isSvg = /svg/.test(file.type) || /\.svg$/i.test(file.name), isPic = /^image\/(png|jpeg|webp)$/.test(file.type);
     if (!isSvg && !isPic) { say(WHY.other); return; }
-    var after = function (art) { return function () { loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); }); say("Art added. Pick a spot under “Where” to put it on, then save the layout."); }; };
+    var after = function (art) { return function () { loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); }); say("Design added. Next: pick where it goes."); }; };
     if (isSvg) file.text().then(function (text) {
       if (!check(text).svg) { say(WHY["not-svg"]); return; }
       if (text.length > 1500000) { say(WHY.size); return; }
-      say("Adding the art…"); act({ op: "art", id: p.id, svg: text, name: name }, after({ svg: text }));
+      say("Adding the design…"); act({ op: "art", id: p.id, svg: text, name: name }, after({ svg: text }));
     });
     else picData(file).then(function (data) {
       if (data.length > 4000000) { say(WHY.size); return; }
       say("Adding the picture…"); act({ op: "art", id: p.id, pic: data, name: name }, after({ pic: data }));
     }).catch(function () { say(WHY["not-pic"]); });
   });
-  $("dSave").addEventListener("click", function () {
-    var p = piece(); if (!p) return; var st = B.state, list = placed(p);
-    if (!list.length) { say(p.art ? "Put this piece’s art on a spot first (under “Where”), then save." : "Add the art first."); return; }
-    var spec = { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { return { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; }) };
-    act({ op: "save", id: p.id, spec: spec }, function () { say("Layout saved to " + p.code + ": " + list.map(B.spec).join(" ")); });
-  });
+  /* the layout saves itself a moment after anything on the garment changes: nobody has to remember to */
+  function specOf(p) {
+    var st = B.state, list = placed(p); if (!list.length) return null;
+    return { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { return { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; }) };
+  }
+  function flush() {
+    clearTimeout(saveT); var p = piece(); if (!p || p.status === "approved") return Promise.resolve(true);
+    var spec = specOf(p); if (!spec) return Promise.resolve(false);
+    var text = JSON.stringify(spec); if (savedSpec[p.id] === text) return Promise.resolve(true);
+    saving = true; bar(p);
+    return api({ op: "save", id: p.id, spec: spec }).then(function (j) {
+      saving = false; if (j.ok) { savedSpec[p.id] = text; if (j.piece) put(j.piece); }
+      if (piece()) bar(piece()); return !!j.ok;
+    });
+  }
+  B.onChange = function () {
+    var p = piece(); if (!p || !role || p.status === "approved") return;
+    checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length);
+    clearTimeout(saveT); saveT = setTimeout(flush, 1200);
+  };
   function note() { var t = $("dNote").value; $("dNote").value = ""; return t; }
-  $("dSayBtn").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type the note first."); return; } act({ op: "say", id: p.id, text: note() }, function () { say("Note added."); }); });
+  $("dSayBtn").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type the note first."); $("dNote").focus(); return; } act({ op: "say", id: p.id, text: note() }, function () { say("Note sent."); }); });
   $("dSend").addEventListener("click", function () {
     var p = piece(); if (!p) return;
-    if (!(p.art && p.spec)) { say(!p.art ? "Add the art first, then save the layout." : "Save the layout first, then send it."); return; }
-    act({ op: "send", id: p.id, note: note() }, function () { say("Sent. " + p.code + " is with Robert."); });
+    if (!p.art) { say("Add the design first."); return; }
+    if (!placed(p).length && !p.spec) { say("Put it on the shirt first: pick where it goes."); return; }
+    flush().then(function () { act({ op: "send", id: p.id, note: note() }, function () { say("Sent. " + NAMES.owner + " will see it next time he opens this."); }); });
   });
-  $("dApprove").addEventListener("click", function () { var p = piece(); if (p) act({ op: "approve", id: p.id, note: note() }, function () { say(p.code + " is approved and locked."); }); });
-  $("dBack").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Say what to change in the note, then send it back."); return; } act({ op: "back", id: p.id, note: note() }, function () { say(p.code + " went back to the designer."); }); });
-  $("dReopen").addEventListener("click", function () { var p = piece(); if (p) act({ op: "reopen", id: p.id }, function () { say(p.code + " is open again."); }); });
+  $("dApprove").addEventListener("click", function () { var p = piece(); if (p) act({ op: "approve", id: p.id, note: note() }, function () { say("Approved. It’s locked and ready to print."); }); });
+  $("dBack").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type what to change in the note, then tap this again."); $("dNote").focus(); return; } act({ op: "back", id: p.id, note: note() }, function () { say("Sent back. " + NAMES.designer + " will see your note."); }); });
+  $("dReopen").addEventListener("click", function () { var p = piece(); if (p) act({ op: "reopen", id: p.id }, function () { say("Open again. " + NAMES.designer + " can change it."); }); });
   $("dRemove").addEventListener("click", function () {
     var p = piece(); if (!p) return;
-    if ($("dRemove").dataset.sure !== p.id) { $("dRemove").dataset.sure = p.id; $("dRemove").textContent = "Tap again to remove " + p.code + " and its art"; return; }
-    act({ op: "remove", id: p.id }, function () { pieces = pieces.filter(function (x) { return x.id !== p.id; }); cur = null; $("dRemove").dataset.sure = ""; $("dRemove").textContent = "Remove this piece"; say(p.code + " is off the shelf."); });
+    if ($("dRemove").dataset.sure !== p.id) { $("dRemove").dataset.sure = p.id; $("dRemove").textContent = "Tap again to remove it for good, design and notes too"; return; }
+    act({ op: "remove", id: p.id }, function () { pieces = pieces.filter(function (x) { return x.id !== p.id; }); cur = null; $("dRemove").dataset.sure = ""; $("dRemove").textContent = "Remove this piece"; say("Removed."); });
   });
   function addPiece(code, name) {
     var d = null; if (cat) for (var i = 0; i < cat.designs.length; i++) if (cat.designs[i][0] === String(code).trim().toUpperCase()) d = cat.designs[i];
-    act({ op: "add", code: code, name: name || (d ? [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) : "") }, function (j) { $("dCode").value = ""; $("dName").value = ""; say(j.piece.code + (j.existing ? " was already on the shelf." : " is on the shelf.")); open(j.piece.id); });
+    act({ op: "add", code: code, name: name || (d ? [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) : "") }, function (j) { $("dCode").value = ""; $("dName").value = ""; open(j.piece.id); say(j.existing ? "That one was already here." : "Added."); });
   }
   $("dAdd").addEventListener("click", function () { addPiece($("dCode").value, $("dName").value); });
 
   /* the printer pack: this piece at every size, as SVG, PDF and PNG, with the numbers in a text file */
   $("dPack").addEventListener("click", function () {
     var p = piece(); if (!p || busy) return; var st = B.state, list = placed(p);
-    if (!list.length) { say("Put this piece’s art on a spot first, then take the pack."); return; }
+    if (!list.length) { say("Put it on the shirt first, then download the files."); return; }
     var one = B.sel() && B.sel().art === akey(p) ? B.sel() : list[0], P = S.PRODUCTS[st.prod], d = B.dims(), enc = new TextEncoder(), files = [];
     var run = S.GARMENT[st.prod] ? S.sizeRun(st.prod, one.w, d.a, one.range && one.range[0], one.range && one.range[1]) : [{ size: st.size[st.prod], w: one.w }];
     var base = function (r) { return p.code + "-" + B.slug(one.label) + "-" + B.slug(r.size) + "-" + String(S.q(r.w, 0.125)).replace(".", "_") + "in" + (st.mirror ? "-mirrored" : ""); };
     var lines = ["Cycle for Change, off-bike 2027", title(p) + " — " + WORD[p.status], "", P.name + ", " + one.label + (st.mirror ? ", mirrored" : ", not mirrored"),
       "As set on size " + st.size[st.prod] + ": " + B.spec(one), "", "Width of the art on each size (it follows the chest, to the quarter inch):"];
-    busy = true; say("Making the printer pack…");
+    busy = true; say("Making the print files…");
     run.reduce(function (chain, r, i) {
       return chain.then(function () {
         var q = {}; Object.keys(one).forEach(function (k) { q[k] = one[k]; }); q.w = r.w;
         var s = B.pieceSvg(q, st.mirror), dpi = B.bestDpi(q); lines.push("  " + r.size + ": " + S.inch(s.w) + " wide by " + S.inch(s.h) + " tall");
         files.push({ name: base(r) + ".svg", bytes: enc.encode(s.text) });
-        say("Making the printer pack… size " + (i + 1) + " of " + run.length);
+        say("Making the print files… size " + (i + 1) + " of " + run.length);
         return B.pdfBlob(s).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { files.push({ name: base(r) + ".pdf", bytes: new Uint8Array(buf) }); return B.pngBlob(B.pieceCanvas(q, dpi, st.mirror, false), dpi); })
           .then(function (b) { return b.arrayBuffer(); }).then(function (buf) { files.push({ name: base(r) + "-" + dpi + "dpi.png", bytes: new Uint8Array(buf) }); });
       });
@@ -334,9 +402,22 @@
       lines.push("", B.isVector(one) ? "The SVG and PDF files are vector. The PNG files carry their own size." : "This art came in as a picture, so the SVG and PDF carry the picture, not shapes.", "Heat, time and pressure come from whoever makes the transfer.");
       files.unshift({ name: p.code + "-read-me.txt", bytes: enc.encode(lines.join("\r\n")) });
       busy = false; B.hand(new Blob([zip(files, S.crc32)], { type: "application/zip" }), p.code + "-printer-pack.zip");
-      say("Saved the printer pack for " + p.code + ": " + run.length + (run.length === 1 ? " size" : " sizes") + ", " + (files.length - 1) + " files and the numbers.");
-    }).catch(function () { busy = false; say("The pack didn’t come out. The SVG, PDF and PNG buttons further down still work one at a time."); });
+      say("Downloaded. One zip with " + run.length + (run.length === 1 ? " size" : " sizes") + ": an SVG, a PDF and a PNG of each, plus a sheet with the measurements.");
+    }).catch(function () { busy = false; say("The files didn’t come out. The SVG, PDF and PNG buttons further down still work one at a time."); });
   });
+
+  function go(what) {
+    var p = piece(); if (!p) return;
+    if (what === "file") $("dFile").click();
+    else if (what === "place") { document.getElementById("h2").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick a spot under “Where”. Then drag it, or use the plus and minus."); }
+    else if (what === "send") $("dSend").click();
+    else if (what === "approve") $("dApprove").click();
+    else if (what === "pack") $("dPack").click();
+    else { $("dSendSec").scrollIntoView({ block: "start", behavior: "smooth" }); $("dNote").focus(); if (what === "ask") say("Type what to change, then tap “Ask for a change”."); }
+  }
+  $("dBarGo").addEventListener("click", function () { go($("dBarGo").dataset.act); });
+  $("dBarAlt").addEventListener("click", function () { go($("dBarAlt").dataset.act); });
+  $("dAll").addEventListener("click", function () { flush(); cur = null; say(""); draw(); $("dSec").scrollIntoView({ block: "start" }); });
 
   /* Robert only: what people kept on the pop-up, to put on the shelf */
   function kept() {
@@ -355,15 +436,15 @@
     Promise.all([api({ op: "in" }), popUp()]).then(function (r) {
       var j = r[0];
       if (!j.ok) {
-        if (!quiet) { $("dDoorSay").hidden = false; $("dDoorSay").textContent = j.error === "offline" ? "No connection. Try again." : "Robert: sign in on your dashboard first, then tap Pieces again. Designer: open the private link Robert sent you."; $("dDoorLink").hidden = j.error === "offline"; }
+        if (!quiet) { $("dDoorSay").hidden = false; $("dDoorSay").textContent = j.error === "offline" ? "No connection. Try again." : "Robert: sign in on your dashboard first, then come back and tap Pieces. " + NAMES.designer + ": open the link Robert sent you."; $("dDoorLink").hidden = j.error === "offline"; }
         return;
       }
       role = j.role; pieces = j.pieces || []; sort();
       try { if (role === "owner") localStorage.setItem(OWNER, "1"); } catch (e) {}
       $("dSec").hidden = false; $("dDoorSay").hidden = true; $("dDoorLink").hidden = true;
-      $("dEnd").textContent = "You’re in the designer side. The art you add to a piece, the layout you save to it and the notes you leave are kept on the site for Robert and the designer. Anything else you add or set stays on this device.";
+      $("dEnd").textContent = "The design you add to a piece, where you put it and the notes you leave are kept on the site so the two of you can both open them. Anything else you add or set stays on this device.";
       draw(); if (role === "owner") kept();
-      if (want && pieces.some(function (p) { return p.id === want; })) { open(want); $("dPiece").scrollIntoView({ block: "start" }); }
+      if (want && pieces.some(function (p) { return p.id === want; })) open(want);
       else if (!quiet) $("dSec").scrollIntoView({ block: "start", behavior: "smooth" });
       want = null;
     });
