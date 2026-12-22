@@ -11,7 +11,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 1;
+const V = 2;
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 const MARK = { cycle: ds(M.CYCLE_PATHS), for: ds(M.FOR_PATHS), plate: M.PLATE_D };
 const step = (id, by) => `<div class="s-step"><button type="button" data-step="${id}" data-by="-${by}" aria-label="Less">−</button><input class="s-field" id="${id}" type="number" inputmode="decimal" step="any"><button type="button" data-step="${id}" data-by="${by}" aria-label="More">+</button></div>`;
@@ -72,7 +72,8 @@ const html = `<!DOCTYPE html>
       <div>
         <span class="s-lab">The art</span>
         <div class="s-chips" id="sArt"></div>
-        <label class="s-filebtn">Add your own file<input id="sFile" type="file" accept="image/png,image/svg+xml,image/webp,image/jpeg"></label>
+        <label class="s-filebtn">Add your own file<input id="sFile" type="file" accept="image/svg+xml,image/png,image/webp,image/jpeg"></label>
+        <p class="s-say">An SVG stays vector all the way to the printer. A PNG or photo works for sizing and printed transfers.</p>
         <p class="s-say" id="sFileSay" hidden></p>
         <span class="s-lab">Where</span>
         <div class="s-chips" id="sPre"></div>
@@ -101,8 +102,14 @@ const html = `<!DOCTYPE html>
   <section class="s-sec" id="sOut" aria-labelledby="h3" hidden>
     <h2 id="h3"><b>3</b> Take it to the press</h2>
     <button type="button" class="s-btn s-btn--fill" id="sCard">Save the placement card</button>
-    <button type="button" class="s-btn" id="sArtPng">Save the art at true size</button>
-    <p class="s-say" id="sOutSay" role="status">The art file is a PNG with a see-through background at 300 dots an inch, the size you set. It is what a transfer printer asks for.</p>
+    <p class="s-h3">The art, at true size</p>
+    <div class="s-three">
+      <button type="button" class="s-btn" id="sArtSvg">SVG</button>
+      <button type="button" class="s-btn" id="sArtPdf">PDF</button>
+      <button type="button" class="s-btn" id="sArtPng">PNG</button>
+    </div>
+    <p class="s-say" id="sFmtSay"></p>
+    <p class="s-say" id="sOutSay" role="status"></p>
     <label class="s-check"><input type="checkbox" id="sMirror"><span>Mirror it. Yes for vinyl you cut and for iron-on paper made for light fabric. No for printed DTF transfers and for dark-fabric paper.</span></label>
     <p class="s-h3">Print it yourself</p>
     <span class="s-lab">Paper</span><div class="s-chips" id="sPaper"></div>
