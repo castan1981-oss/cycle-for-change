@@ -319,6 +319,9 @@ const updatedLong = new Date(data.updated + "T12:00:00Z").toLocaleDateString("en
 const title = "2027 cycling events calendar: US bike rides and races";
 const description = `${events.length} US bike rides and races in 2027: century and charity rides, fondos, gravel, tours and races. ${nConf} with the organizer's date. Updated ${updatedLong}.`;
 // Search pass (Oct 5, 2026): a description names as many events as fit in 158 characters, whole names only
+// Tune-up, Dec 22, 2026: the Nov 24 gravel description named whichever races came first by date (Rez Gravel, Low Gap) and the
+// page reached 1.3% CTR on 77 impressions. Second version names the three races with their own event pages, as people say them.
+const GRAVEL_NAMES = [[144, "Unbound Gravel"], [204, "SBT GRVL"], [75, "Belgian Waffle Ride"]];
 const fitNames = (head, names, tail = " and more.") => { for (let k = Math.min(3, names.length); k > 0; k--) { const s = `${head}${names.slice(0, k).join(", ")}${tail}`; if (s.length <= 158) return s; } return head.replace(/[:,]\s*$/, ".") };
 
 const ld = [
@@ -581,7 +584,7 @@ for (const c of CATS) {
     // ("century rides 2027", "bike events 2027", "goba 2027"), and the count.
     h1: `2027 ${CAT_H1[c]} in the US`, title: c === "Gravel" ? `Gravel races 2027: ${list.length} US gravel rides and races` : c === "Multi-day tour" ? `Multi-day bike tours 2027: ${list.length} US tours by month` : `2027 ${CAT_H1[c]} in the US`,
     description: c === "Gravel"
-      ? fitNames(`Gravel races in 2027: ${list.length} US gravel rides and races by month, ${nConfOf(list)} with the organizer's date. `, list.map((e) => e.name))
+      ? fitNames(`Gravel races in 2027: ${list.length} US gravel rides and races by month, ${nConfOf(list)} with the organizer's date. `, GRAVEL_NAMES.map(([id, n]) => (list.some((e) => e.id === id) ? n : null)).filter(Boolean).concat(list.map((e) => e.name)).filter((n, i, a) => a.indexOf(n) === i))
       : c === "Multi-day tour"
       ? fitNames(`Multi-day bike tours in 2027: ${list.length} US tours by month, ${nConfOf(list)} with the organizer's date. `, list.map((e) => e.name))
       : fitNames(`${list.length} ${CAT_H1[c]} in the US in 2027, ${nConfOf(list)} with the organizer's date, by month: `, list.map((e) => e.name)) });
