@@ -599,5 +599,5 @@
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
   root.CFCStudio = CORE;
   /* the designer side (designer.js) works through these; this file still sends nothing anywhere */
-  root.CFCStudioPage = { state: state, imgs: imgs, readArt: readArt, render: render, sel: sel, mine: mine, artOf: artOf, dims: function () { return dims(state); }, spec: spec, pieceSvg: pieceSvg, pieceCanvas: pieceCanvas, bestDpi: bestDpi, pngBlob: pngBlob, pdfBlob: pdfBlob, isVector: isVector, hand: hand, slug: slug, inkFor: inkFor };
+  root.CFCStudioPage = { fr: fr, state: state, imgs: imgs, readArt: readArt, render: render, sel: sel, mine: mine, artOf: artOf, dims: function () { return dims(state); }, spec: spec, pieceSvg: pieceSvg, pieceCanvas: pieceCanvas, bestDpi: bestDpi, pngBlob: pngBlob, pdfBlob: pdfBlob, isVector: isVector, hand: hand, slug: slug, inkFor: inkFor };
 })(typeof window !== "undefined" ? window : globalThis);
