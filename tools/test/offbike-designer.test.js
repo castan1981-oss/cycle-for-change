@@ -55,10 +55,21 @@ test("a piece goes shelf, art, layout, sent, approved, and locks", async () => {
     assert.strictEqual((await d.call({ op: "getart", id, key })).svg, SVG);
     const saved = (await d.call({ op: "save", id, spec: SPEC, key })).piece.spec;
     assert.deepStrictEqual([saved.prod, saved.color, saved.pieces[0].w, saved.pieces[0].top], ["tee", "#17161A", 12, 5.75]);
-    assert.strictEqual((await d.call({ op: "send", id, note: "First pass <b>", key })).piece.status, "sent");
+    assert.deepStrictEqual([(await d.call({ op: "add", code: "P02", name: "again", key })).existing, d.mem.size], [true, 2], "a code already on the shelf is that piece, never a second one");
+    const sent = (await d.call({ op: "send", id, note: "First pass <b>", key })).piece;
+    assert.deepStrictEqual([sent.status, sent.msgs.length, sent.msgs[0].by, sent.msgs[0].kind, sent.msgs[0].t], ["sent", 1, "designer", "sent", "First pass b"]);
+    assert.strictEqual((await d.call({ op: "say", id, text: "  ", key })).error, "empty");
+    assert.strictEqual((await d.call({ op: "say", id, text: "Looks right to me", }, "owner")).piece.msgs[1].by, "robert");
+    const back = (await d.call({ op: "back", id, note: "Half an inch smaller" }, "owner")).piece;
+    assert.deepStrictEqual([back.status, back.msgs[2].kind, back.msgs[2].t], ["back", "back", "Half an inch smaller"]);
+    assert.strictEqual((await d.call({ op: "art", id, pic: "data:image/png;base64," + "A".repeat(64), name: "p02", key })).piece.art.kind, "pic");
+    assert.match((await d.call({ op: "getart", id, key })).pic, /^data:image\/png;base64,/);
+    assert.strictEqual((await d.call({ op: "art", id, pic: "data:image/svg+xml;base64," + "A".repeat(64), key })).why, "not-pic");
+    assert.strictEqual((await d.call({ op: "send", id, key })).piece.status, "sent");
     for (const op of ["approve", "back", "reopen", "remove", "kept"]) assert.strictEqual((await d.call({ op, id, key })).status, 401, op + " is Robert's");
     assert.strictEqual((await d.call({ op: "approve", id }, "owner")).piece.status, "approved");
     for (const body of [{ op: "save", id, spec: SPEC, key }, { op: "art", id, svg: SVG, key }, { op: "send", id, key }]) assert.strictEqual((await d.call(body)).error, "locked");
+    assert.strictEqual((await d.call({ op: "say", id, text: "Thanks", key })).ok, true, "a note can still be left on a locked piece");
     assert.strictEqual((await d.call({ op: "reopen", id }, "owner")).piece.status, "draft");
     assert.strictEqual((await d.call({ op: "remove", id }, "owner")).ok, true);
     assert.strictEqual(d.mem.size, 0, "removing a piece takes its art with it");
@@ -113,14 +124,32 @@ test("the printer pack is a zip a computer opens", () => {
 
 test("the page talks only to its own door, and only when someone opens the pieces", () => {
   const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
-  assert.deepStrictEqual(js.match(/fetch\(\s*"[^"]*"/g), ['fetch("/api/studio"']);
+  assert.deepStrictEqual(js.match(/fetch\(\s*"[^"]*"/g), ['fetch("/api/studio"', 'fetch("/offbike/art/"'], "its own door, and the pop-up's locked files");
   for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!js.includes(bad), bad);
-  assert.match(js, /if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
+  assert.match(js, /if \(want\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
   assert.match(html, /id="dSec"[^>]* hidden/);
-  for (const id of ["dShelf", "dFile", "dSave", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  for (const id of ["dShelf", "dFile", "dSave", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
   assert.ok(html.includes("/offbike/studio/designer.js?v="));
   const toml = fs.readFileSync(path.join(__dirname, "../../netlify.toml"), "utf8");
   assert.match(toml, /from = "\/api\/studio"\n\s+to = "\/\.netlify\/functions\/studio"/);
   const privacy = fs.readFileSync(path.join(__dirname, "../../cfc-site/privacy/index.html"), "utf8");
   assert.match(privacy, /id="studio"[\s\S]{0,900}designer/, "/privacy/#studio says what the designer side keeps");
+});
+
+test("the shelf puts your move first, and the pop-up's words pick a garment", () => {
+  const ps = [{ status: "approved" }, { status: "draft" }, { status: "sent" }, { status: "back" }];
+  assert.deepStrictEqual(ps.map((p) => D.rank(p, "owner")), [3, 1, 0, 2]);
+  assert.deepStrictEqual(ps.map((p) => D.rank(p, "designer")), [3, 1, 2, 0]);
+  assert.deepStrictEqual(["Cobalt crew", "Washed black tee", "Bone hoodie", "Poster"].map(D.garmentOf), ["crew", "tee", "hoodie", null]);
+  assert.deepStrictEqual(D.crop([3, 0, 130, 768, 800], [1536, 1024]), { ratio: "768/800", size: "200.000% 128.000%", pos: "0.000% 58.036%" });
+});
+
+test("a piece goes from the vote page to the studio in one tap, for Robert and the designer only", () => {
+  const js = fs.readFileSync(path.join(dir, "../offbike.js"), "utf8"), html = fs.readFileSync(path.join(dir, "../index.html"), "utf8");
+  assert.match(html, /id="oStudio" hidden/, "the button is shut for a voter");
+  assert.match(js, /\$\("oStudio"\)\.hidden = !\(owner \|\| designerKey\(\)\)/);
+  assert.match(js, /location\.href = "\/offbike\/studio\/#piece=" \+ j\.piece\.id/);
+  const studio = fs.readFileSync(path.join(dir, "index.html"), "utf8"), G = require("../../netlify/functions/lib/offbike-gate.json");
+  assert.ok(studio.includes(JSON.stringify(G.salt)) && !studio.includes(G.check), "the studio carries the pop-up's public salt, never its check");
+  assert.ok(!/ffd8ff|catalog\.json/.test(studio));
 });

@@ -7,14 +7,17 @@
 // a file he adds never leaves his phone. The mark's paths are handed to the page from mark-2027.js here, never retyped.
 // The designer side (Dec 21, 2026; Robert: "What if I want my designer to be able use the website like a tool"): the
 // "Pieces" section and designer.js. It stays shut, and sends nothing, until the designer's private link or Robert's own
-// sign-in opens it (netlify/functions/lib/studio.js).
+// sign-in opens it (netlify/functions/lib/studio.js). "Pieces" in the header is its door. Once open it shows each
+// piece's pop-up picture, unlocked in the browser with the pop-up's own code (window.OFFBIKE is the pop-up's public salt).
 // Bump V when studio.css, studio.js or designer.js changes.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 3;
+const V = 4;
+const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
+const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 const MARK = { cycle: ds(M.CYCLE_PATHS), for: ds(M.FOR_PATHS), plate: M.PLATE_D };
 const step = (id, by) => `<div class="s-step"><button type="button" data-step="${id}" data-by="-${by}" aria-label="Less">−</button><input class="s-field" id="${id}" type="number" inputmode="decimal" step="any"><button type="button" data-step="${id}" data-by="${by}" aria-label="More">+</button></div>`;
@@ -36,8 +39,10 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="s-head">
   <a class="s-mark" href="/offbike/studio/" aria-label="Off-bike studio">${M.LINE("s-mark-svg", true)}</a>
-  <a class="s-back" href="/offbike/">The pop-up</a>
+  <span class="s-nav"><button type="button" class="s-back" id="dOpen">Pieces</button><a class="s-back" href="/offbike/">The pop-up</a></span>
 </header>
+<p class="s-say d-doorsay" id="dDoorSay" role="status" hidden></p>
+<p class="s-say d-doorsay" id="dDoorLink" hidden><a href="/dashboard/">Open the dashboard to sign in</a></p>
 <main id="main">
   <noscript><p class="s-open">This page needs JavaScript turned on.</p></noscript>
   <div class="s-open">
@@ -61,23 +66,26 @@ const html = `<!DOCTYPE html>
     </div></details>
     <div id="dPiece" hidden>
       <p class="s-pieceh" id="dPieceH"></p>
-      <p class="s-warn" id="dNotes" hidden></p>
-      <div id="dFileRow"><label class="s-filebtn">Add or replace the master art (SVG)<input id="dFile" type="file" accept="image/svg+xml,.svg"></label></div>
+      <p class="s-warn" id="dLock" hidden></p>
+      <div class="d-ref" id="dRef" hidden>
+        <div id="dRefPic"></div>
+        <div class="s-chips d-reffb" id="dRefFb" hidden><button type="button" class="s-chip" data-s="0">Front</button><button type="button" class="s-chip" data-s="1">Back</button></div>
+        <p class="s-say" id="dRefSay"></p>
+        <div class="d-refcode" id="dRefCode" hidden><label class="s-lab" for="dRefIn">The pop-up’s code</label><div class="d-refrow"><input class="s-field" id="dRefIn" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><button type="button" class="s-btn" id="dRefGo">Show the picture</button></div></div>
+      </div>
+      <div id="dFileRow"><label class="s-filebtn">Add or replace the art (SVG or PNG)<input id="dFile" type="file" accept="image/svg+xml,.svg,image/png,image/jpeg,image/webp"></label></div>
       <ul class="d-checks" id="dChecks"></ul>
       <p class="s-say">Set it on the garment in steps 1 and 2 below, then save the layout here.</p>
       <button type="button" class="s-btn" id="dSave">Save this layout to the piece</button>
       <button type="button" class="s-btn" id="dPack">Printer pack: every size, SVG, PDF and PNG</button>
-      <div id="dSendRow">
-        <label class="s-lab" for="dNote">Note for Robert</label>
-        <textarea class="d-note" id="dNote" rows="3" maxlength="600" placeholder="What changed, what to look at"></textarea>
-        <button type="button" class="s-btn s-btn--fill" id="dSend">Send it to Robert</button>
-      </div>
+      <p class="s-h3">Notes on this piece</p>
+      <ul class="d-thread" id="dThread" hidden></ul>
+      <label class="s-lab" for="dNote" id="dNoteLab">Note</label>
+      <textarea class="d-note" id="dNote" rows="3" maxlength="600" placeholder="What changed, what to look at, what to fix"></textarea>
+      <button type="button" class="s-btn" id="dSayBtn">Add the note</button>
+      <button type="button" class="s-btn s-btn--fill" id="dSend">Send it to Robert</button>
       <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
-      <div id="dBackRow" hidden>
-        <label class="s-lab" for="dReply">What to change</label>
-        <textarea class="d-note" id="dReply" rows="3" maxlength="600"></textarea>
-        <button type="button" class="s-btn" id="dBack">Send it back</button>
-      </div>
+      <button type="button" class="s-btn" id="dBack" hidden>Send it back with the note</button>
       <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
       <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>
     </div>
@@ -171,9 +179,9 @@ const html = `<!DOCTYPE html>
     </dl>
   </section>
   <p class="s-end" id="dEnd">A file you add is read on this phone and stays on this phone. Nothing is sent anywhere. Your layout is kept in this browser so it is here next time.</p>
-  <p class="s-end d-door" id="dDoor"><button type="button" class="s-quiet" id="dOpen">Designer or Robert? Open the pieces</button><span id="dDoorSay" role="status" hidden></span></p>
 </main>
 <script>window.CFC_MARK=${JSON.stringify(MARK)};</script>
+<script>window.OFFBIKE=${JSON.stringify({ salt: GATE.salt, iter: GATE.iter, v: POP_V })};</script>
 <script src="/offbike/studio/studio.js?v=${V}"></script>
 <script src="/offbike/studio/designer.js?v=${V}"></script>
 </body>

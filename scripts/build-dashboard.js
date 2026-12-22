@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 7;   // Dec 13, 2026: ride tips (Ruling 010-B) in Content approval; an old ride review says review, not tip
+const V = 8;   // Dec 21, 2026: apparel pieces the designer sent, in Content approval
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

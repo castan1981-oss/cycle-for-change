@@ -10,7 +10,7 @@ const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 6;
+const V = 7;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -98,6 +98,7 @@ const html = `<!DOCTYPE html>
   <div class="o-pop-meta"><p id="oVd"></p><p id="oVs"></p><div id="oVflags"></div></div>
   <div class="o-acts" id="oPacts"><button type="button" data-v="p">Pass</button><button type="button" data-v="m">Maybe</button><button type="button" data-v="k">Keep</button></div>
   <label class="o-lab o-note">Note for this one<textarea id="oNote" maxlength="600" placeholder="Bigger, smaller, different shirt…"></textarea></label>
+  <p class="o-studio"><button type="button" id="oStudio" hidden>Size it in the studio</button><span id="oStudioSay" role="status"></span></p>
 </section>
 <script>window.OFFBIKE=${JSON.stringify({ salt: GATE.salt, iter: GATE.iter, v: V })};</script>
 <script src="/offbike/offbike.js?v=${V}" defer></script>

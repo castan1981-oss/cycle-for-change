@@ -34,7 +34,7 @@
   function start() {
     return api({ op: "home" }).then(function (j) {
       if (!j.ok) { door(true); if (j.status === 403) signSay("This sign-in is for Training only."); return; }
-      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.oks = j.oks || 0; S.inbox = j.inbox || 0; S.masterAt = j.master && j.master.t;
+      S.blocks = j.blocks || []; S.made = j.made; S.reviews = j.reviews || 0; S.oks = j.oks || 0; S.inbox = j.inbox || 0; S.pieces = j.pieces || 0; S.masterAt = j.master && j.master.t;
       door(false); route();
     }).catch(function () { door(true); signSay("Couldn't reach the site. Try again."); });
   }
@@ -75,7 +75,7 @@
     S.blocks.forEach(function (b) {
       var n = null;
       if (b.view === "made") n = el("span", { class: "d-block-n" }, [String(S.made.fresh), el("small", { text: "not posted yet" })]);
-      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + S.oks + S.inbox + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
+      else if (b.view === "approval") { var w = S.made.waiting + S.reviews + S.oks + S.inbox + (S.pieces || 0) + (S.prs ? S.prs.length : 0); n = w ? el("span", { class: "d-block-n", "data-hot": true, text: String(w) }) : el("span", { class: "d-block-n" }); }
       else n = el("span", { class: "d-block-n" });
       grid.appendChild(el("a", { class: "d-block", href: "#/b/" + b.id }, [n, el("div", {}, [el("b", { text: b.name }), b.line ? el("span", { text: b.line }) : null])]));
     });
@@ -491,9 +491,28 @@
     }).catch(function () { cBox.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the check-ins." })); });
   }
 
+  // ---- apparel pieces the designer sent (Dec 21, 2026): listed here, opened and answered in the off-bike studio ----
+  function apparel(box) {
+    box.appendChild(el("h2", { class: "d-group", text: "Apparel pieces from the designer" }));
+    fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ op: "in" }) })
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        if (!j.ok) { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the pieces." })); return; }
+        var list = j.pieces.filter(function (p) { return p.status === "sent"; }); S.pieces = list.length;
+        if (!list.length) { box.appendChild(el("p", { class: "d-small d-pad", text: "Nothing waiting." })); return; }
+        var ul = el("ul", { class: "d-rows" });
+        list.forEach(function (p) {
+          var last = (p.msgs || []).filter(function (m) { return m.t; }).pop();
+          ul.appendChild(el("li", {}, [el("a", { class: "d-row", href: "/offbike/studio/#piece=" + p.id }, [el("span", {}, [el("b", { text: p.code + (p.name ? " · " + p.name : "") }), el("small", { text: last ? last.t : "Sent for your yes" })]), el("i", { text: "Open" })])]));
+        });
+        box.appendChild(ul);
+      }).catch(function () { box.appendChild(el("p", { class: "d-small d-pad", text: "Couldn't get the pieces." })); });
+  }
+
   function approval() {
-    var r = el("div"), o = el("div"), ci = el("div"), ro = el("div"), a = el("div"), b = el("div");
-    [r, o, ci, ro, a, b].forEach(function (x) { view.appendChild(x); });
+    var ap = el("div"), r = el("div"), o = el("div"), ci = el("div"), ro = el("div"), a = el("div"), b = el("div");
+    [ap, r, o, ci, ro, a, b].forEach(function (x) { view.appendChild(x); });
+    apparel(ap);
     reviews(r);
     oks(o);
     inbox(ci, ro);

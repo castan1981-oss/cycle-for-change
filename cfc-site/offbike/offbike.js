@@ -213,7 +213,20 @@
     $("oVn").textContent = d[0]; popPic(); $("oVd").textContent = d[3]; $("oVs").textContent = CN[d[1]] + " · " + d[2] + (d[4] ? " · " + d[4] : "");
     $("oVflags").innerHTML = flags(d, true); $("oNote").value = me.n[d[0]] || ""; popState();
     $("oPacts").hidden = !isNew(d); $("oNote").parentNode.hidden = !isNew(d);
+    $("oStudio").hidden = !(owner || designerKey()); $("oStudioSay").textContent = "";
     $("oPop").hidden = false; $("oShade").hidden = false; $("oPop").scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+  /* Dec 21, 2026 (Robert: "Run me through how I go from the vote page to the designer page with that design"; "easy
+     colaberation"): one tap puts this piece on the studio's shelf and opens it there. Only for him (signed in) and the
+     designer (whose browser holds the studio's private link); nobody else sees the button. */
+  function designerKey() { try { return localStorage.getItem("cfc-designer") || ""; } catch (e) { return ""; } }
+  function toStudio() {
+    var d = D[pcur], body = { op: "add", code: d[0], name: [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) }, k = designerKey(); if (k) body.key = k;
+    $("oStudioSay").textContent = "Sending it to the studio…";
+    fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.ok && j.piece) location.href = "/offbike/studio/#piece=" + j.piece.id; else $("oStudioSay").textContent = j && j.error === "sign-in" ? "Sign in on the dashboard first, or open your studio link again." : "That didn’t go through. Try again."; })
+      .catch(function () { $("oStudioSay").textContent = "No connection. Try again."; });
   }
   function shut() { $("oPop").hidden = true; $("oShade").hidden = true; document.body.style.overflow = ""; if (view === "vote") { frame(); showVote(); } else if (view === "gal" || view === "arc") draw(); else frame(); }
 
@@ -246,6 +259,7 @@
   $("oPacts").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; cast(D[pcur][0], b.dataset.v, true); popState(); frame(); };
   $("oPfb").onclick = function (e) { var b = e.target.closest("button"); if (b) { pside = +b.dataset.s; popPic(); } };
   $("oClose").onclick = shut; $("oShade").onclick = shut;
+  $("oStudio").onclick = toStudio;
   function order() { if (view === "gal" || view === "arc") return Array.prototype.map.call(document.querySelectorAll("#oRails .o-p"), function (p) { return +p.dataset.i; }); return queue(); }
   $("oPrev").onclick = function () { var o = order(), k = Math.max(0, o.indexOf(pcur)); open(o[(k + o.length - 1) % o.length]); };
   $("oNext").onclick = function () { var o = order(), k = o.indexOf(pcur); open(o[(k + 1) % o.length]); };
