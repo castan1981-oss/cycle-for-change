@@ -110,6 +110,10 @@ details.s-fold>div{padding:0 0 16px}
 .d-checks li::before{content:"";position:absolute;left:0;top:.3em;width:11px;height:11px;border:2px solid var(--lift);box-sizing:border-box}
 .d-checks li.d-ok::before{background:var(--lift)}
 .d-checks li.d-no{font-weight:700}
+.d-checks li.d-tints{padding-left:0}.d-checks li.d-tints::before{display:none}
+.d-tintrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.d-tint input{appearance:none;-webkit-appearance:none;width:52px;height:52px;padding:0;border:2px solid var(--paper);border-radius:0;background:none;cursor:pointer}
+.d-tint input::-webkit-color-swatch-wrapper{padding:3px}.d-tint input::-webkit-color-swatch{border:0;border-radius:0}.d-tint input::-moz-color-swatch{border:0}
 .d-note{display:block;width:100%;font:400 16px/1.4 Overpass,sans-serif;padding:12px 10px 9px;border:2px solid var(--paper);background:var(--tar);color:var(--paper);border-radius:0;resize:vertical}
 .d-sec input[type="text"].s-field{text-align:left;font-size:16px}
 /* the plain-words pass (Robert: "extremly intuitive like for like just a normal person"): a shelf of cards with

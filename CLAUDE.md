@@ -1626,8 +1626,19 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     drawing (each layout is saved with its own piece), so two designs never show on one shirt. `V` 7. The first two
     vector designs (07, J01) were drawn as SVG with outlined Overpass and loaded onto the live shelf the same evening;
     their source is outside the repo.
+  - **Every piece opens on its shirt** (Dec 21, 2026; Robert: "I want everytging perfect so can you redesign it that
+    way"). A piece with no drawn design opens with its vote-page picture cut out (`cutout()` in designer.js: the wall,
+    the garment, its cloth color from the sleeves and hem, the ink that isn't cloth) and set on the right garment in
+    the picture's own cloth color, at the width and drop the picture shows against the body (`standFor()`,
+    `setStand()`). It is made in the browser from the locked sheet and never sent or kept; the page says it is for
+    size and place only and can't be printed, and Send still needs the drawn design. Opening saves nothing; a change
+    saves the layout, and the drawn design takes that layout over when it is added. About six in seven pieces cut
+    cleanly (197 of 230 on Dec 21); a bone tee on a bone wall or a tiny mark gives nothing, and those keep the
+    download-and-add path. **Colors of a drawn design change in the studio**: each color in an SVG design is a swatch
+    under "The design"; a new color rewrites that fill or stroke (`recolor()`) and saves the design. `V` 8.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
-    picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it).
+    picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it),
+    changing the shapes or the words inside a design (that is a new file).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
 
 ## 9. Kit
@@ -2029,3 +2040,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The designer side in plain words (Robert: "extremly intuitive like for like just a normal person"): picture cards, whose turn it is, numbered steps, one next button at the foot of the screen, no save button (it saves itself), and everyday words throughout.
 - 2026-12-21 — The studio hands over a piece's vote-page picture as a file (Robert: "He needs the files so he can edit"): "Download this picture" on every piece, so Benson has something to draw from.
 - 2026-12-21 — The studio shows one piece on the garment at a time; the first two designs (07, J01) drawn as vector files and loaded onto the shelf, so Benson adjusts them in the studio.
+- 2026-12-21 — Every studio piece opens on its shirt (Robert: "I want everytging perfect"): a piece with no drawn design shows its vote-page picture cut out, on the right color garment at the picture's size, for sizing only; the colors of a drawn design change in the studio.

@@ -30,6 +30,93 @@
     return { svg: isSvg, pictures: (text.match(/<image\b/gi) || []).length, text: (text.match(/<(text|tspan)\b/gi) || []).length, colors: colors.slice(0, 24) };
   }
 
+  /* one color of a design changed for another, wherever a fill, a stroke or a stop names it */
+  function recolor(text, from, to) {
+    from = hex(from); if (!from || !/^#[0-9a-fA-F]{6}$/.test(to)) return String(text || "");
+    return String(text || "").replace(/((?:fill|stroke|stop-color)\s*(?:=\s*["']|:)\s*)([^"';}]+)/gi, function (all, head, val) { return hex(val) === from ? head + to.toUpperCase() : all; });
+  }
+
+  /* ---- the design cut out of a vote-page picture (a photo of the garment on a plain wall), so a piece with no drawn
+     design yet still opens on its shirt at about the right size. d = RGBA bytes, w × h. Returns null when it can't
+     tell the design from the garment (a bone tee on a bone wall, ink the garment's own color): then nothing is shown,
+     which is better than a wrong cut. It is a stand-in for sizing and placing, never a print file. */
+  function cutout(d, w, h) {
+    var n = w * h, i, x, y, k;
+    var px = function (j) { return [d[j * 4], d[j * 4 + 1], d[j * 4 + 2]]; };
+    var dist = function (a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); };
+    var med = function (list) { list.sort(function (a, b) { return a - b; }); return list[list.length >> 1] || 0; };
+    /* the wall: the middle color of the picture's edge */
+    var er = [], eg = [], eb = [];
+    for (x = 0; x < w; x += 2) [x, (h - 1) * w + x].forEach(function (j) { er.push(d[j * 4]); eg.push(d[j * 4 + 1]); eb.push(d[j * 4 + 2]); });
+    for (y = 0; y < h; y += 2) [y * w, y * w + w - 1].forEach(function (j) { er.push(d[j * 4]); eg.push(d[j * 4 + 1]); eb.push(d[j * 4 + 2]); });
+    var wall = [med(er), med(eg), med(eb)];
+    /* everything the wall reaches from the edge is outside; the rest is the garment and what is printed on it */
+    var out = new Uint8Array(n), stack = [];
+    var push = function (j) { if (!out[j] && dist(px(j), wall) < 34) { out[j] = 1; stack.push(j); } };
+    for (x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+    for (y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+    while (stack.length) { i = stack.pop(); x = i % w; if (x > 0) push(i - 1); if (x < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < n - w) push(i + w); }
+    /* the garment is the piece of "inside" that holds the middle of the picture */
+    var body = new Uint8Array(n), mid = (h >> 1) * w + (w >> 1), gx0 = w, gx1 = -1, gy0 = h, gy1 = -1, area = 0;
+    if (out[mid]) return (cutout.why = "middle is wall", null);
+    stack = [mid]; body[mid] = 1;
+    var grow = function (j) { if (!out[j] && !body[j]) { body[j] = 1; stack.push(j); } };
+    while (stack.length) {
+      i = stack.pop(); x = i % w; y = (i / w) | 0; area++; if (x < gx0) gx0 = x; if (x > gx1) gx1 = x; if (y < gy0) gy0 = y; if (y > gy1) gy1 = y;
+      if (x > 0) grow(i - 1); if (x < w - 1) grow(i + 1); if (i >= w) grow(i - w); if (i < n - w) grow(i + w);
+    }
+    var gw = gx1 - gx0 + 1, gh = gy1 - gy0 + 1; if (area < n * 0.12 || gw < w * 0.3 || gh < h * 0.3) return (cutout.why = "garment small " + (area / n).toFixed(2), null);
+    /* the body's width at the hem (the lowest row that is mostly body), and the top of the collar, for the scale */
+    var cxm = (gx0 + gx1) >> 1, hy, hx0 = cxm, hx1 = cxm, run = function (yy) { hx0 = hx1 = cxm; if (!body[yy * w + cxm]) return 0; while (hx0 > 0 && body[yy * w + hx0 - 1]) hx0--; while (hx1 < w - 1 && body[yy * w + hx1 + 1]) hx1++; return hx1 - hx0 + 1; };
+    for (hy = gy0 + Math.round(gh * 0.955); hy > gy0 + gh * 0.6; hy -= 2) if (run(hy) >= gw * 0.35) break;
+    var bodyW = hx1 - hx0 + 1, center = (hx0 + hx1) / 2, top = gy0; if (bodyW < gw * 0.35) return (cutout.why = "hem", null);
+    for (y = gy0; y < gy1; y++) if (body[y * w + Math.round(center)]) { top = y; break; }
+    /* where a design can be: the chest and belly, not the sleeves, collar or hem */
+    var ax0 = Math.round(center - bodyW * 0.44), ax1 = Math.round(center + bodyW * 0.44), ay0 = top + Math.round(bodyW * 0.13), ay1 = Math.min(hy - Math.round(gh * 0.03), gy0 + Math.round(gh * 0.9));
+    /* the garment's own color: the most common one outside that box (sleeves, shoulders, hem), where nothing is printed */
+    var bins = {}, best = null, bestN = 0, edge = function (j) { var xx = j % w, yy = (j / w) | 0; return body[j] && (xx < ax0 || xx > ax1 || yy < ay0 || yy > ay1); };
+    for (i = 0; i < n; i += 2) if (edge(i)) { k = (d[i * 4] >> 4) << 8 | (d[i * 4 + 1] >> 4) << 4 | (d[i * 4 + 2] >> 4); bins[k] = (bins[k] || 0) + 1; if (bins[k] > bestN) { bestN = bins[k]; best = k; } }
+    if (best == null) return (cutout.why = "no cloth", null);
+    var seed = [((best >> 8) & 15) * 16 + 8, ((best >> 4) & 15) * 16 + 8, (best & 15) * 16 + 8], sr = 0, sg = 0, sb = 0, sn = 0;
+    for (i = 0; i < n; i += 2) if (edge(i) && dist(px(i), seed) < 40) { sr += d[i * 4]; sg += d[i * 4 + 1]; sb += d[i * 4 + 2]; sn++; }
+    var cloth = [sr / sn, sg / sn, sb / sn];
+    /* cloth in shade or in light is still cloth: a pixel is weighed after its brightness is brought to the cloth's */
+    var off = function (j) {
+      var p = px(j), pp = p[0] * p[0] + p[1] * p[1] + p[2] * p[2] || 1, s = Math.max(0.62, Math.min(1.7, (p[0] * cloth[0] + p[1] * cloth[1] + p[2] * cloth[2]) / pp));
+      return dist([p[0] * s, p[1] * s, p[2] * s], cloth);
+    };
+    var T = 46, ink = new Uint8Array(n), rows = new Uint16Array(h), cols = new Uint16Array(w);
+    for (y = ay0; y <= ay1; y++) for (x = Math.max(0, ax0); x <= Math.min(w - 1, ax1); x++) { i = y * w + x; if (body[i] && off(i) > T) ink[i] = 1; }
+    for (y = ay0 + 1; y < ay1; y++) for (x = Math.max(1, ax0); x < Math.min(w - 1, ax1); x++) {   /* a lone speck is a fold, not ink */
+      i = y * w + x; if (!ink[i]) continue;
+      k = ink[i - 1] + ink[i + 1] + ink[i - w] + ink[i + w] + ink[i - w - 1] + ink[i - w + 1] + ink[i + w - 1] + ink[i + w + 1];
+      if (k >= 4) { rows[y]++; cols[x]++; }
+    }
+    /* keep the biggest block of rows: a small label by the hem is its own piece */
+    var need = Math.max(2, Math.round(bodyW * 0.012)), gap = Math.round(gh * 0.07), bands = [], cur = null, last = -999;
+    for (y = ay0; y <= ay1; y++) if (rows[y] >= need) { if (!cur || y - last > gap) { cur = { y0: y, y1: y, n: 0 }; bands.push(cur); } cur.y1 = y; cur.n += rows[y]; last = y; }
+    if (!bands.length) return (cutout.why = "no ink", null);
+    bands.sort(function (a, b) { return b.n - a.n; }); var by0 = bands[0].y0, by1 = bands[0].y1, bx0 = w, bx1 = -1;
+    for (x = 0; x < w; x++) cols[x] = 0;
+    for (y = by0; y <= by1; y++) for (x = Math.max(1, ax0); x < Math.min(w - 1, ax1); x++) if (ink[y * w + x]) cols[x]++;
+    var needC = Math.max(2, Math.round((by1 - by0 + 1) * 0.02));
+    for (x = 0; x < w; x++) if (cols[x] >= needC) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; }
+    if (bx1 < 0) return (cutout.why = "no ink cols", null);
+    var bw = bx1 - bx0 + 1, bh = by1 - by0 + 1, share = bw * bh / (bodyW * gh), fill = 0;
+    for (y = by0; y <= by1; y++) for (x = bx0; x <= bx1; x++) fill += ink[y * w + x];
+    if (fill < bw * bh * 0.06) return (cutout.why = "specks " + (fill / (bw * bh)).toFixed(2), null);   /* folds and shade, not a design */
+    if (bw < bodyW * 0.06 || bh < 6 || share > 0.85) return (cutout.why = "share " + share.toFixed(2) + " bw " + (bw / bodyW).toFixed(2) + " gw " + (gw / w).toFixed(2), null);
+    /* the cut itself: cloth goes clear, with a soft edge */
+    var rgba = new Uint8ClampedArray(bw * bh * 4), o, v;
+    for (y = 0; y < bh; y++) for (x = 0; x < bw; x++) {
+      i = (by0 + y) * w + bx0 + x; o = (y * bw + x) * 4; v = body[i] ? off(i) : 0;
+      rgba[o] = d[i * 4]; rgba[o + 1] = d[i * 4 + 1]; rgba[o + 2] = d[i * 4 + 2]; rgba[o + 3] = v <= T * 0.7 ? 0 : v >= T * 1.25 ? 255 : Math.round(255 * (v - T * 0.7) / (T * 0.55));
+    }
+    var two = function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); };
+    return { w: bw, h: bh, rgba: rgba, cloth: ("#" + two(cloth[0]) + two(cloth[1]) + two(cloth[2])).toUpperCase(),
+      wide: bw / bodyW, off: ((bx0 + bx1) / 2 - center) / bodyW, drop: Math.max(0, (by0 - top) / bodyW - 0.1) };
+  }
+
   /* ---- a zip with nothing squeezed (the PDFs and PNGs are already packed): files = [{ name, bytes }] */
   function zip(files, crc32, when) {
     var enc = new TextEncoder(), d = when || new Date(), parts = [], central = [], at = 0;
@@ -84,8 +171,11 @@
       : p.status === "back" ? (me ? them + " is making your change" : "Your turn: " + them + " asked for a change")
       : (me ? them + " is working on it" : "Your turn");
   }
-  function nextStep(p, role, placedCount) {
+  function nextStep(p, role, placedCount, standIn) {
     var me = role === "owner";
+    if (!p.art && standIn && p.status !== "approved") return me
+      ? { say: "This is the vote page’s picture, so you can set the size and the spot. " + NAMES.designer + " still adds the print design.", btn: "Leave a note", act: "note" }
+      : { say: "This is the vote page’s picture, to set the size and the spot. Add the print design when it’s drawn.", btn: "Add the print design", act: "file" };
     if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Download the print files", act: "pack" };
     if (me) {
       if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
@@ -97,7 +187,7 @@
     if (p.status === "back") return { say: NAMES.owner + " asked for a change. Fix it, then send it again.", btn: "Send it to " + NAMES.owner, act: "send" };
     return { say: "Move it and size it until it looks right. Then send it.", btn: "Send it to " + NAMES.owner, act: "send" };
   }
-  var CORE = { check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
+  var CORE = { check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, recolor: recolor, cutout: cutout, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
   if (typeof module !== "undefined" && module.exports) module.exports = CORE;
   if (typeof document === "undefined") return;
 
@@ -106,7 +196,7 @@
   if (!B || !$("dSec")) return;
   var KEYNAME = "cfc-designer", OWNER = "cfc-designer-owner", POP = "cfc-offbike-1";
   var key = null, wasOwner = false, role = null, pieces = [], cur = null, texts = {}, busy = false, want = null, cat = null, aes = null, sheets = {}, side = 0;
-  var savedSpec = {}, saveT = 0, saving = false;
+  var savedSpec = {}, saveT = 0, saving = false, standIn = {}, tinting = false;
   try {
     var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash), pm = /[#&]piece=([0-9a-f]{10})/.exec(location.hash);
     if (m) localStorage.setItem(KEYNAME, m[1]);
@@ -198,9 +288,34 @@
     crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"])
       .then(function (km) { return crypto.subtle.deriveBits({ name: "PBKDF2", salt: unhex(G.salt), iterations: G.iter, hash: "SHA-256" }, km, 512); })
       .then(function (b) { return openCatalog(new Uint8Array(b)); })
-      .then(function (ok) { var p = piece(); if (!ok) { $("dRefSay").textContent = "That code didn’t open it. It’s the same code as the vote page."; return; } if (p) refPic(p); draw(); })
+      .then(function (ok) { var p = piece(); if (!ok) { $("dRefSay").textContent = "That code didn’t open it. It’s the same code as the vote page."; return; } if (p) { refPic(p); open(p.id); } else draw(); })
       .catch(function () { $("dRefSay").textContent = "This browser can’t open the picture. Try Safari or Chrome."; });
   });
+
+  /* ---- a piece with no drawn design yet opens with its vote-page picture cut out and set on the shirt where the
+     picture has it. Made here, in this browser, from the locked sheet; it is never sent or kept on the site. */
+  function standFor(p) {
+    var d = design(p), k = akey(p); if (p.art || !d || !d[6] || !d[6][0]) return Promise.resolve(null);
+    if (standIn[p.id]) return Promise.resolve(standIn[p.id]);
+    var v = d[6][0], board = cat.boards[v[0]];
+    return sheet(v[0]).then(function (u) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = u; }); })
+      .then(function (im) {
+        var q = im.naturalWidth / board[0], sw = v[3] * q, sh = v[4] * q, z = Math.min(1, 640 / sw), c = document.createElement("canvas"); c.width = Math.round(sw * z); c.height = Math.round(sh * z);
+        var x = c.getContext("2d"); x.drawImage(im, v[1] * q, v[2] * q, sw, sh, 0, 0, c.width, c.height);
+        var cut = cutout(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); if (!cut) return null;
+        var o = document.createElement("canvas"); o.width = cut.w; o.height = cut.h; o.getContext("2d").putImageData(new ImageData(cut.rgba, cut.w, cut.h), 0, 0);
+        return new Promise(function (ok) { o.toBlob(ok, "image/png"); }).then(function (blob) { return B.readArt(blob, title(p), k); })
+          .then(function (key) { if (!key || p.art) return null; standIn[p.id] = { cloth: cut.cloth, wide: cut.wide, off: cut.off, drop: cut.drop }; return standIn[p.id]; });
+      }).catch(function () { return null; });
+  }
+  function setStand(p, g) {
+    var st = B.state, k = akey(p), prod = garmentOf((design(p) || [])[3] || p.name) || "tee"; if (!S.GARMENT[prod]) return;
+    st.prod = prod; st.color[prod] = g.cloth; st.side = "front";
+    var a = B.dims().a, f = B.fr("front", prod), w = Math.max(1, S.q(g.wide * a)), top = f.ref + Math.max(1, S.q(g.drop * a));
+    st.pieces = st.pieces.filter(function (x) { return x.art !== k; });
+    st.pieces.push({ id: st.n++, prod: prod, side: "front", art: k, label: "From the vote page", range: [Math.min(1, w), Math.max(14, w)], w: w, cx: S.q(g.off * a), top: top, qty: 1, ink: "auto" });
+    st.sel = st.n - 1; st.art = k;
+  }
 
   /* ---- the shelf: a card a piece, its picture from the vote page, and where it stands in plain words */
   function thumb(p) {
@@ -230,8 +345,8 @@
   }
   function checks(p) {
     var ul = $("dChecks"), t = texts[p.id]; ul.textContent = "";
-    $("dFileLab").textContent = p.art ? "Swap the design" : "Add the design";
-    if (!p.art) return;
+    $("dFileLab").textContent = p.art ? "Swap the design" : standIn[p.id] ? "Add the print design" : "Add the design";
+    if (!p.art) { if (standIn[p.id]) ul.appendChild(el("li", "d-no", "On the shirt now: the vote page’s picture, cut out. Good for the size and the spot. It can’t be printed; the print design gets drawn and added here.")); return; }
     if (p.art.kind === "pic") {
       ul.appendChild(el("li", "d-ok", "This is a picture. Fine for sizing it, and for printed transfers."));
       ul.appendChild(el("li", "d-no", "For cut vinyl, screen print or embroidery, swap in the SVG when it’s ready."));
@@ -244,6 +359,17 @@
     if (c.pictures) ul.appendChild(el("li", "d-no", "There’s a picture inside this file. That part won’t stay sharp and can’t be cut. Redraw it as shapes if you can."));
     if (c.text) ul.appendChild(el("li", "d-no", "The lettering is still type. Turn it into outlines so the printer doesn’t need the font."));
     if (c.colors.length) ul.appendChild(el("li", "d-ok", (c.colors.length === 1 ? "One color" : c.colors.length + " colors") + " in it. Each color is one layer for vinyl or screen print."));
+    var list = t && p.status !== "approved" ? c.colors.filter(function (x) { return /^#[0-9A-F]{6}$/.test(x); }) : [];
+    if (list.length) {
+      var li = el("li", "d-tints"), row = el("span", "d-tintrow"); li.appendChild(el("b", null, "Change a color: tap it."));
+      list.forEach(function (col, i) {
+        var lab = el("label", "d-tint"), inp = document.createElement("input"), from = col; inp.type = "color"; inp.value = col.toLowerCase(); inp.setAttribute("aria-label", "Color " + (i + 1) + " of the design, now " + col);
+        inp.addEventListener("input", function () { tinting = true; var nt = recolor(texts[p.id], from, inp.value); from = inp.value.toUpperCase(); loadArt(p, { svg: nt }).then(function () { B.render(); }); });
+        inp.addEventListener("change", function () { tinting = false; var nt = texts[p.id]; say("Saving the new color…"); act({ op: "art", id: p.id, svg: nt, name: (p.art && p.art.name) || p.code }, function () { say("Color changed and saved."); }); });
+        lab.appendChild(inp); row.appendChild(lab);
+      });
+      li.appendChild(row); ul.appendChild(li);
+    }
   }
   var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again" };
   function thread(p) {
@@ -262,7 +388,7 @@
     });
   }
   function bar(p) {
-    var n = nextStep(p, role, placed(p).length);
+    var n = nextStep(p, role, placed(p).length, !!standIn[p.id]);
     $("dNow").textContent = n.say; $("dBarName").textContent = p.name || p.code;
     $("dBarSay").textContent = saving ? "Saving…" : savedSpec[p.id] ? "Saved" : p.code;
     $("dBarGo").textContent = n.btn; $("dBarGo").dataset.act = n.act;
@@ -274,7 +400,7 @@
     var locked = p.status === "approved", owner = role === "owner", sent = p.status === "sent", them = owner ? NAMES.designer : NAMES.owner;
     $("dPieceH").textContent = title(p);
     $("dLock").hidden = !locked; $("dLock").textContent = owner ? "Approved and locked. Open it again if something needs to change." : "Approved and locked. Only Robert can open it again.";
-    document.body.classList.toggle("d-noart", !p.art);
+    document.body.classList.toggle("d-noart", !p.art && !standIn[p.id]);
     refPic(p); checks(p); thread(p); bar(p);
     $("dFileRow").hidden = locked; $("dPack").hidden = !(p.art && placed(p).length);
     $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
@@ -314,6 +440,16 @@
     /* one piece on the garment at a time: another piece's art, left there from the last one opened, comes off (its layout is saved with it) */
     B.state.pieces = B.state.pieces.filter(function (x) { return !/^m-/.test(String(x.art)) || x.art === akey(p); });
     var k = akey(p), show = function () { if (!placed(p).length) applySpec(p); if (B.imgs[k]) B.state.art = k; var sp = p.spec && specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); B.render(); panel(); };
+    if (!p.art && cat && !standIn[p.id]) {
+      show(); say("Getting the picture…");
+      standFor(p).then(function (g) {
+        if (cur !== id) return; say("");
+        if (g && !placed(p).length) { if (p.spec) applySpec(p); else { setStand(p, g); var sp = specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); } }
+        if (g && B.imgs[k]) B.state.art = k;
+        B.render(); panel();
+      });
+      return;
+    }
     if (!p.art || B.imgs[k]) { show(); return; }
     say("Getting the design…");
     api({ op: "getart", id: p.id }).then(function (j) {
@@ -344,7 +480,7 @@
     var p = piece(), file = $("dFile").files[0]; $("dFile").value = ""; if (!p || !file) return;
     var name = file.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 60), isSvg = /svg/.test(file.type) || /\.svg$/i.test(file.name), isPic = /^image\/(png|jpeg|webp)$/.test(file.type);
     if (!isSvg && !isPic) { say(WHY.other); return; }
-    var after = function (art) { return function () { loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); }); say("Design added. Next: pick where it goes."); }; };
+    var after = function (art) { return function () { delete standIn[p.id]; placed(p).forEach(function (x) { if (x.label === "From the vote page") x.label = "Front"; }); loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); }); say("Design added. Next: pick where it goes."); }; };
     if (isSvg) file.text().then(function (text) {
       if (!check(text).svg) { say(WHY["not-svg"]); return; }
       if (text.length > 1500000) { say(WHY.size); return; }
@@ -372,7 +508,7 @@
   }
   B.onChange = function () {
     var p = piece(); if (!p || !role || p.status === "approved") return;
-    checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length);
+    if (!tinting) checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length);
     clearTimeout(saveT); saveT = setTimeout(flush, 1200);
   };
   function note() { var t = $("dNote").value; $("dNote").value = ""; return t; }

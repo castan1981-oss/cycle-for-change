@@ -174,3 +174,37 @@ test("a piece always says the one next thing to do, in plain words", () => {
   assert.match(fs.readFileSync(path.join(dir, "studio.js"), "utf8"), /CFCStudioPage\.onChange\(\)/);
   for (const jargon of ["master art", "Master art", "printer pack", "the pop-up’s"]) assert.ok(!js.includes('"' + jargon) && !new RegExp(">[^<]*" + jargon).test(html), jargon + " is not a word a normal person uses");
 });
+
+test("a color of a design changes wherever it is named, and nothing else does", () => {
+  const D = require("../../cfc-site/offbike/studio/designer.js");
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg"><path fill="#1c1a22" d="M0 0"/><g style="fill:#1C1A22;stroke:#C2557F"/><rect fill="none"/></svg>';
+  const out = D.recolor(svg, "#1C1A22", "#ff8800");
+  assert.equal((out.match(/#FF8800/g) || []).length, 2); assert.match(out, /#C2557F/); assert.match(out, /fill="none"/);
+  assert.equal(D.recolor(svg, "#1C1A22", "red"), svg);                                    // only a full hex color is taken
+  assert.deepEqual(D.check(out).colors, ["#FF8800", "#C2557F"]);
+});
+
+test("the design is cut out of a picture of a shirt on a wall, with its size against the body", () => {
+  const D = require("../../cfc-site/offbike/studio/designer.js");
+  const w = 200, h = 200, d = new Uint8ClampedArray(w * h * 4), put = (x0, y0, x1, y1, c) => { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) d.set([c[0], c[1], c[2], 255], (y * w + x) * 4); };
+  put(0, 0, w, h, [236, 230, 222]);             // the wall
+  put(40, 30, 160, 180, [30, 50, 160]);         // the shirt, 120 across
+  put(70, 70, 130, 100, [240, 240, 236]);       // the print, 60 across, 40 below the top
+  const cut = D.cutout(d, w, h);
+  assert.ok(cut); assert.equal(cut.w, 60); assert.equal(cut.h, 30);
+  assert.ok(Math.abs(cut.wide - 0.5) < 0.02); assert.ok(Math.abs(cut.off) < 0.02);
+  assert.match(cut.cloth, /^#1E32A0$/);
+  assert.equal(cut.rgba[3], 255);                                                         // ink is kept
+  const blank = new Uint8ClampedArray(d); for (let y = 70; y < 100; y++) for (let x = 70; x < 130; x++) blank.set([30, 50, 160, 255], (y * w + x) * 4);
+  assert.equal(D.cutout(blank, w, h), null);                                              // a plain shirt has nothing to cut
+  put(0, 0, w, h, [236, 230, 222]); assert.equal(D.cutout(d, w, h), null);                // no shirt at all
+});
+
+test("a piece with only its vote-page picture says so, and asks for the print design", () => {
+  const D = require("../../cfc-site/offbike/studio/designer.js");
+  const p = { status: "draft", art: null };
+  assert.equal(D.nextStep(p, "designer", 1, true).btn, "Add the print design");
+  assert.equal(D.nextStep(p, "owner", 1, true).act, "note");
+  assert.equal(D.nextStep(p, "designer", 0, false).btn, "Add the design");
+  assert.equal(D.nextStep({ status: "draft", art: { kind: "svg" } }, "designer", 1, true).act, "send");   // a drawn design wins
+});
