@@ -29,7 +29,7 @@
 const crypto = require("crypto");
 
 const DESIGNER = "29f0d4e7430ebcb8a0477049fdd69867e5ddf81198676a6b9c72106a8b1c5c0f";
-const DRAWER = "5fae08ba8d63935f6045d6415fefac0d327126cae5fd67e2e2e63489e0235219";
+const DRAWER = "626a321ddda154779ed449fc23c02fde8f9be2355101059e87665bd1bd031160";
 const MAX_PIECES = 80;
 const MAX_ART = 1500000;                         // characters of SVG
 const MAX_PIC = 4000000;                         // characters of a picture's data address (about 3 MB of picture)
