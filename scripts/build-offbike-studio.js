@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 9;
+const V = 10;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -162,6 +162,29 @@ const html = `<!DOCTYPE html>
     <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
     <p class="s-say" id="dSay2" role="status"></p>
     <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>
+  </section>
+
+  <section class="s-sec d-sec" id="dPrintSec" aria-labelledby="dh5" hidden>
+    <h2 id="dh5"><b>5</b> <span>For the printer</span></h2>
+    <p class="s-say">Pick who is printing it. You get one zip made the way they asked, with a sheet of the sizes.</p>
+    <div class="s-chips" id="dPrinters" style="margin-top:14px"></div>
+    <p class="d-now" id="dPrintSum"></p>
+    <button type="button" class="s-btn s-btn--fill" id="dPrintGo">Make their files</button>
+    <p class="s-say" id="dPrintSay" role="status"></p>
+    <details class="s-fold" id="dPrintFold"><summary>Change what this printer needs</summary><div>
+      <label class="s-lab" for="dpName">Printer’s name</label><input class="s-field" id="dpName" type="text" maxlength="40" autocomplete="off">
+      <span class="s-lab">File types they take</span><div class="s-chips" id="dpTypes"><button type="button" class="s-chip" data-k="png">PNG</button><button type="button" class="s-chip" data-k="pdf">PDF</button><button type="button" class="s-chip" data-k="svg">SVG</button></div>
+      <label class="s-lab" for="dpDpi">Dots an inch, for the PNG</label><input class="s-field" id="dpDpi" type="number" inputmode="numeric" min="72" max="1200" step="1">
+      <span class="s-lab">Mirrored</span><div class="s-chips" id="dpMirror"><button type="button" class="s-chip" data-v="0">No, as it reads</button><button type="button" class="s-chip" data-v="1">Yes, flipped</button></div>
+      <span class="s-lab">Background</span><div class="s-chips" id="dpBg"><button type="button" class="s-chip" data-v="0">See-through</button><button type="button" class="s-chip" data-v="1">White</button></div>
+      <span class="s-lab">Space around the design</span><div class="s-chips" id="dpMargin"><button type="button" class="s-chip" data-v="0">None</button><button type="button" class="s-chip" data-v="0.125">1/8 in</button><button type="button" class="s-chip" data-v="0.25">1/4 in</button><button type="button" class="s-chip" data-v="0.5">1/2 in</button></div>
+      <span class="s-lab">Which sizes</span><div class="s-chips" id="dpSizes"><button type="button" class="s-chip" data-v="all">Every size</button><button type="button" class="s-chip" data-v="one">Only the size set above</button></div>
+      <label class="s-lab" for="dpPrefix">Start each file name with (if they ask)</label><input class="s-field" id="dpPrefix" type="text" maxlength="24" autocomplete="off">
+      <label class="s-lab" for="dpSend">Where the files go (their email or upload page)</label><input class="s-field" id="dpSend" type="text" maxlength="200" autocomplete="off">
+      <label class="s-lab" for="dpNote">Anything else they asked for</label><textarea class="d-note" id="dpNote" rows="3" maxlength="400"></textarea>
+      <button type="button" class="s-btn s-btn--fill" id="dpSave">Save this printer</button>
+      <div class="s-acts"><button type="button" class="s-quiet" id="dpDel">Remove this printer</button></div>
+    </div></details>
   </section>
 
   <section class="s-sec" id="sOut" aria-labelledby="h3" hidden>

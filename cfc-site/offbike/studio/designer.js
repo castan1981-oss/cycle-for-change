@@ -308,7 +308,7 @@
     var me = role === "owner";
     if (!p.art && p.redraw && p.status !== "approved") return { say: "A clean redraw is asked for. It lands here when it’s drawn.", btn: "Leave a note", act: "note" };
     if (!p.art && standIn && p.status !== "approved") return { say: "This is the vote page’s picture, to set the size and the spot. Tap Make the file to get a design you can edit.", btn: "Make the file", act: "make" };
-    if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Download the print files", act: "pack" };
+    if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Make the printer’s files", act: "printer" };
     if (me) {
       if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
       return { say: p.art ? NAMES.designer + " is working on this one." : NAMES.designer + " hasn’t added his design file yet. He can download the picture here to work from.", btn: "Leave a note", act: "note" };
@@ -327,7 +327,30 @@
     heavy: "This one is too heavy to draw from the picture.",
     nocut: "The design couldn’t be picked out of this picture."
   };
-  var CORE = { trace: trace, TRICKY: TRICKY, check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, recolor: recolor, cutout: cutout, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
+  /* ---- For the printer (Dec 22, 2026; Robert: "we could just put in their information and what they ask for, and then
+     it gives them specifically what those printers need … easy … at the end"). Two starting points until they save
+     their own; what a printer takes is the printer's to say, so the page says to check with them. */
+  var PRINTERS = [
+    { id: "transfers", name: "Printed transfers", png: true, pdf: false, svg: false, dpi: 300, mirror: false, white: false, margin: 0, sizes: "all", prefix: "", send: "", note: "" },
+    { id: "vinyl", name: "Cut vinyl", png: false, pdf: true, svg: true, dpi: 300, mirror: false, white: false, margin: 0, sizes: "all", prefix: "", send: "", note: "" }
+  ];
+  function printerSay(x) {
+    var types = [x.png ? "PNG at " + x.dpi + " dots an inch" : "", x.pdf ? "PDF" : "", x.svg ? "SVG" : ""].filter(Boolean);
+    return types.join(", ") + ". " + (x.mirror ? "Mirrored." : "Not mirrored.") + " " + (x.white ? "White background." : "See-through background.") + " " +
+      (x.margin ? x.margin + " in of space around it." : "No space around it.") + " " + (x.sizes === "one" ? "Only the size set." : "Every size.");
+  }
+  /* a piece's SVG with space around it and, if asked, a white ground: the same shapes, a bigger sheet */
+  function frameSvg(text, w, h, margin, white) {
+    var end = text.indexOf(">"), head = text.slice(0, end + 1), vb = /viewBox="([^"]+)"/.exec(head);
+    if (!vb || (!margin && !white)) return { text: text, w: w, h: h };
+    var b = vb[1].split(/[\s,]+/).map(Number), u = margin * b[2] / w, r = function (v) { return Math.round(v * 1000) / 1000; };
+    var nb = [r(b[0] - u), r(b[1] - u), r(b[2] + 2 * u), r(b[3] + 2 * u)], W = r(w + 2 * margin), H = r(h + 2 * margin);
+    head = head.replace(/width="[^"]*"/, 'width="' + W + 'in"').replace(/height="[^"]*"/, 'height="' + H + 'in"').replace(/viewBox="[^"]*"/, 'viewBox="' + nb.join(" ") + '"');
+    return { text: head + (white ? '<rect x="' + nb[0] + '" y="' + nb[1] + '" width="' + nb[2] + '" height="' + nb[3] + '" fill="#FFFFFF"/>' : "") + text.slice(end + 1), w: W, h: H };
+  }
+  /* the dots an inch a phone can hold for a piece this big: what they asked for, or the most that fits */
+  function fitDpi(w, h, dpi, room) { var d = dpi, cap = room || 16e6; while (d > 72 && w * d * h * d > cap) d -= 25; return Math.max(72, d); }
+  var CORE = { PRINTERS: PRINTERS, printerSay: printerSay, frameSvg: frameSvg, fitDpi: fitDpi, trace: trace, TRICKY: TRICKY, check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, recolor: recolor, cutout: cutout, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
   if (typeof module !== "undefined" && module.exports) module.exports = CORE;
   if (typeof document === "undefined") return;
 
@@ -525,7 +548,7 @@
   }
   /* the studio's own steps take the numbers after "1 The design" while a piece is open, and their own back after */
   function numbers(on) {
-    [["h1", on ? "2" : "1", on ? "Pick what it goes on" : "What is it going on?"], ["h2", on ? "3" : "2", on ? "Put it on" : "Put the art on"], ["h3", on ? "5" : "3", on ? "One file at a time" : "Take it to the press"]].forEach(function (x) {
+    [["h1", on ? "2" : "1", on ? "Pick what it goes on" : "What is it going on?"], ["h2", on ? "3" : "2", on ? "Put it on" : "Put the art on"], ["h3", on ? "6" : "3", on ? "One file at a time" : "Take it to the press"]].forEach(function (x) {
       var b = document.querySelector("#" + x[0] + " b"); if (b) b.textContent = x[1]; if ($(x[0] + "t")) $(x[0] + "t").textContent = x[2];
     });
   }
@@ -537,7 +560,7 @@
     $("dBarAlt").hidden = !n.alt; $("dBarAlt").textContent = n.alt || ""; $("dBarAlt").dataset.act = n.altAct || "";
   }
   function panel() {
-    var p = piece(), on = !!p; if (!on) document.body.classList.remove("d-noart"); $("dPiece").hidden = !on; $("dSendSec").hidden = !on; $("dBar").hidden = !on; document.body.classList.toggle("d-open", on); numbers(on);
+    var p = piece(), on = !!p; if (!on) { document.body.classList.remove("d-noart"); $("dPrintSec").hidden = true; } $("dPiece").hidden = !on; $("dSendSec").hidden = !on; $("dBar").hidden = !on; document.body.classList.toggle("d-open", on); numbers(on);
     if (!p) return;
     var locked = p.status === "approved", owner = role === "owner", sent = p.status === "sent", them = owner ? NAMES.designer : NAMES.owner;
     $("dPieceH").textContent = title(p);
@@ -545,7 +568,7 @@
     document.body.classList.toggle("d-noart", !p.art && !standIn[p.id]);
     refPic(p); checks(p); thread(p); bar(p);
     $("dFileRow").hidden = locked; $("dPack").hidden = !(p.art && placed(p).length);
-    makeRows(p, locked);
+    makeRows(p, locked); printRows(p);
     $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
     $("dNoteLab").textContent = "A note for " + them + (owner && sent ? " (say what to change)" : " (if you want)");
     $("dSend").hidden = locked || sent || owner; $("dSend").textContent = "Send it to " + NAMES.owner;
@@ -700,7 +723,7 @@
   }
   B.onChange = function () {
     var p = piece(); if (!p || !role || p.status === "approved") return;
-    if (!tinting) checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length);
+    if (!tinting) checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length); $("dPrintSec").hidden = !(p.art && placed(p).length);
     clearTimeout(saveT); saveT = setTimeout(flush, 1200);
   };
   function note() { var t = $("dNote").value; $("dNote").value = ""; return t; }
@@ -752,10 +775,118 @@
     }).catch(function () { busy = false; say("The files didn’t come out. The SVG, PDF and PNG buttons further down still work one at a time."); });
   });
 
+  /* ---- For the printer: pick who prints it, get one zip made the way they asked. The printers are kept on the site
+     so both of them see the same list; what each needs is typed once. */
+  var printers = PRINTERS.slice(), pid = "transfers", edit = null;
+  try { pid = localStorage.getItem("cfc-printer") || pid; } catch (e) {}
+  function printer() { return printers.filter(function (x) { return x.id === pid; })[0] || printers[0]; }
+  function press(box, test) { [].forEach.call($(box).querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(!!test(b))); }); }
+  function fillForm() {
+    var x = edit; $("dpName").value = x.name; $("dpDpi").value = x.dpi; $("dpPrefix").value = x.prefix; $("dpSend").value = x.send; $("dpNote").value = x.note;
+    press("dpTypes", function (b) { return x[b.dataset.k]; }); press("dpMirror", function (b) { return (b.dataset.v === "1") === !!x.mirror; }); press("dpBg", function (b) { return (b.dataset.v === "1") === !!x.white; });
+    press("dpMargin", function (b) { return +b.dataset.v === +x.margin; }); press("dpSizes", function (b) { return b.dataset.v === x.sizes; });
+    $("dpDel").hidden = !x.id || printers.length < 2;
+  }
+  function drawPrinters() {
+    var box = $("dPrinters"), cur = printer(); box.textContent = "";
+    printers.forEach(function (x) {
+      var b = el("button", "s-chip", x.name); b.type = "button"; b.setAttribute("aria-pressed", String(!edit.fresh && x.id === cur.id));
+      b.addEventListener("click", function () { pid = x.id; try { localStorage.setItem("cfc-printer", pid); } catch (e) {} edit = null; $("dPrintSay").textContent = ""; printRows(piece()); });
+      box.appendChild(b);
+    });
+    var add = el("button", "s-chip s-chip--add", "New printer"); add.type = "button"; add.setAttribute("aria-pressed", String(!!edit.fresh));
+    add.addEventListener("click", function () {
+      edit = { fresh: true, id: "", name: "", png: true, pdf: false, svg: false, dpi: 300, mirror: false, white: false, margin: 0, sizes: "all", prefix: "", send: "", note: "" };
+      drawPrinters(); fillForm(); $("dPrintFold").open = true; $("dPrintSum").textContent = "Type what they asked for below, then save."; $("dpName").focus();
+    });
+    box.appendChild(add);
+  }
+  function printRows(p) {
+    var on = !!(p && p.art && placed(p).length); $("dPrintSec").hidden = !on; if (!on) return;
+    if (!edit) { var c = printer(), k; edit = {}; for (k in c) edit[k] = c[k]; }
+    drawPrinters(); fillForm();
+    if (!edit.fresh) $("dPrintSum").textContent = printer().name + ": " + printerSay(printer()) + (printer().send ? " Send to: " + printer().send : "");
+    $("dPrintGo").hidden = !!edit.fresh;
+  }
+  function chipSet(box, set) { [].forEach.call($(box).querySelectorAll("button"), function (b) { b.addEventListener("click", function () { if (!edit) return; readForm(); set(b); fillForm(); }); }); }
+  chipSet("dpTypes", function (b) { edit[b.dataset.k] = !edit[b.dataset.k]; if (!edit.png && !edit.pdf && !edit.svg) edit[b.dataset.k] = true; });
+  chipSet("dpMirror", function (b) { edit.mirror = b.dataset.v === "1"; }); chipSet("dpBg", function (b) { edit.white = b.dataset.v === "1"; });
+  chipSet("dpMargin", function (b) { edit.margin = +b.dataset.v; }); chipSet("dpSizes", function (b) { edit.sizes = b.dataset.v; });
+  function readForm() {
+    edit.name = $("dpName").value.trim(); edit.dpi = Math.max(72, Math.min(1200, Math.round(+$("dpDpi").value) || 300));
+    edit.prefix = $("dpPrefix").value.trim(); edit.send = $("dpSend").value.trim(); edit.note = $("dpNote").value.trim();
+  }
+  function keepPrinters(list, said) {
+    $("dPrintSay").textContent = "Saving…";
+    api({ op: "setprinters", printers: list }).then(function (j) {
+      if (!j.ok) { $("dPrintSay").textContent = j.error === "offline" ? "No connection. The printer wasn’t saved; try again." : "That didn’t save. Try again."; return; }
+      printers = j.printers.length ? j.printers : PRINTERS.slice(); if (!printers.some(function (x) { return x.id === pid; })) pid = printers[0].id;
+      try { localStorage.setItem("cfc-printer", pid); } catch (e) {}
+      edit = null; $("dPrintFold").open = false; printRows(piece()); $("dPrintSay").textContent = said;
+    });
+  }
+  $("dpSave").addEventListener("click", function () {
+    if (!edit) return; readForm();
+    if (!edit.name) { $("dPrintSay").textContent = "Give the printer a name first."; $("dpName").focus(); return; }
+    var row = {}, k; for (k in edit) if (k !== "fresh") row[k] = edit[k];
+    if (!row.id) row.id = (B.slug(row.name).slice(0, 14) || "printer") + "-" + Math.random().toString(36).slice(2, 6);
+    pid = row.id;
+    keepPrinters(printers.filter(function (x) { return x.id !== row.id; }).concat([row]), "Saved. " + row.name + " is on the list for both of you.");
+  });
+  $("dpDel").addEventListener("click", function () {
+    if (!edit || !edit.id) return; var gone = edit.id, name = edit.name;
+    if ($("dpDel").dataset.sure !== gone) { $("dpDel").dataset.sure = gone; $("dpDel").textContent = "Tap again to remove " + name; return; }
+    $("dpDel").dataset.sure = ""; $("dpDel").textContent = "Remove this printer";
+    keepPrinters(printers.filter(function (x) { return x.id !== gone; }), "Removed " + name + ".");
+  });
+  $("dPrintGo").addEventListener("click", function () {
+    var p = piece(), x = printer(); if (!p || busy || !x) return; var st = B.state, list = placed(p);
+    if (!list.length) { $("dPrintSay").textContent = "Put it on the shirt first."; return; }
+    var P = S.PRODUCTS[st.prod], d = B.dims(), enc = new TextEncoder(), files = [], low = 0, made = 0;
+    var lines = ["Cycle for Change, off-bike 2027", title(p) + " — " + WORD[p.status], "", "Made for: " + x.name, printerSay(x)];
+    if (x.send) lines.push("Send to: " + x.send); if (x.note) lines.push("They asked: " + x.note);
+    lines.push("", P.name + ", as set on size " + st.size[st.prod] + ".", "Heat, time and pressure come from whoever makes the transfer.", "");
+    var jobs = [];
+    list.forEach(function (one) {
+      var run = x.sizes === "all" && S.GARMENT[st.prod] ? S.sizeRun(st.prod, one.w, d.a, one.range && one.range[0], one.range && one.range[1]) : [{ size: st.size[st.prod], w: one.w }];
+      lines.push(one.label + " (" + (one.side === "back" ? "back" : "front") + "), " + (one.qty || 1) + " of each size, " + B.spec(one));
+      run.forEach(function (r) { jobs.push({ one: one, r: r }); });
+    });
+    busy = true; $("dPrintSay").textContent = "Making " + x.name + "’s files…";
+    jobs.reduce(function (chain, job, i) {
+      return chain.then(function () {
+        var q = {}, one = job.one, r = job.r; Object.keys(one).forEach(function (k) { q[k] = one[k]; }); q.w = r.w;
+        var base = (x.prefix ? x.prefix + "-" : "") + p.code + "-" + B.slug(one.label) + "-" + B.slug(r.size) + "-" + String(S.q(r.w, 0.125)).replace(".", "_") + "in" + (x.mirror ? "-mirrored" : "");
+        var raw = B.pieceSvg(q, x.mirror), s = frameSvg(raw.text, raw.w, raw.h, x.margin, x.white);
+        lines.push("  " + r.size + ": " + S.inch(raw.w) + " wide by " + S.inch(raw.h) + " tall" + (x.margin ? ", on a sheet " + S.inch(s.w) + " by " + S.inch(s.h) : ""));
+        $("dPrintSay").textContent = "Making " + x.name + "’s files… " + (i + 1) + " of " + jobs.length;
+        var step = Promise.resolve();
+        if (x.svg) { files.push({ name: base + ".svg", bytes: enc.encode(s.text) }); made++; }
+        if (x.pdf) step = step.then(function () { return B.pdfBlob(s); }).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { files.push({ name: base + ".pdf", bytes: new Uint8Array(buf) }); made++; });
+        if (x.png) step = step.then(function () {
+          var dpi = fitDpi(s.w, s.h, x.dpi, /Mobi|Android|iPhone|iPad/.test(navigator.userAgent) ? 16e6 : 64e6), art = B.pieceCanvas(q, dpi, x.mirror, false), pad = Math.round(x.margin * dpi), c = art;
+          if (dpi < x.dpi) low = low ? Math.min(low, dpi) : dpi;
+          if (pad || x.white) { c = document.createElement("canvas"); c.width = art.width + 2 * pad; c.height = art.height + 2 * pad; var g = c.getContext("2d"); if (x.white) { g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, c.width, c.height); } g.drawImage(art, pad, pad); }
+          return B.pngBlob(c, dpi).then(function (b) { return b.arrayBuffer(); }).then(function (buf) { files.push({ name: base + "-" + dpi + "dpi.png", bytes: new Uint8Array(buf) }); made++; });
+        });
+        return step;
+      });
+    }, Promise.resolve()).then(function () {
+      var vec = B.isVector(list[0]);
+      if (x.svg || x.pdf) lines.push("", vec ? "The " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " files are shapes, at the real size." : "This design came in as a picture, so the " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " carries the picture, not shapes.");
+      if (x.png) lines.push(x.svg || x.pdf ? "The PNG files carry their own size." : "", x.svg || x.pdf ? "" : "The PNG files carry their own size, so they open at the real inches.");
+      if (low) lines.push("Some PNG files are at " + low + " dots an inch, not " + x.dpi + ": at full size they were too big for this device. A computer can make bigger ones than a phone, and a PDF or SVG has no limit.");
+      files.unshift({ name: p.code + "-for-" + B.slug(x.name) + "-read-me.txt", bytes: enc.encode(lines.join("\r\n")) });
+      busy = false; B.hand(new Blob([zip(files, S.crc32)], { type: "application/zip" }), p.code + "-for-" + B.slug(x.name) + ".zip");
+      $("dPrintSay").textContent = "Downloaded one zip for " + x.name + ": " + made + (made === 1 ? " file" : " files") + " and a sheet with the sizes." + (low ? " Some PNGs came out at " + low + " dots an inch on this device; the sheet says so." : "") + (x.send ? " It goes to " + x.send + "." : "") + (p.status !== "approved" ? " Robert hasn’t approved this piece yet." : "");
+    }).catch(function () { busy = false; $("dPrintSay").textContent = "The files didn’t come out. Try again, or use the buttons under “One file at a time”."; });
+  });
+
   function go(what) {
     var p = piece(); if (!p) return;
     if (what === "file") $("dFile").click();
     else if (what === "make") $("dMake").click();
+    else if (what === "printer") { $("dPrintSec").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick the printer, then tap “Make their files”."); }
     else if (what === "place") { document.getElementById("h2").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick a spot under “Where”. Then drag it, or use the plus and minus."); }
     else if (what === "send") $("dSend").click();
     else if (what === "approve") $("dApprove").click();
@@ -791,6 +922,7 @@
       $("dSec").hidden = false; $("dDoorSay").hidden = true; $("dDoorLink").hidden = true;
       $("dEnd").textContent = "The design you add to a piece, where you put it and the notes you leave are kept on the site so the two of you can both open them. Anything else you add or set stays on this device.";
       draw(); if (role === "owner") kept();
+      api({ op: "printers" }).then(function (pj) { if (pj.ok && pj.printers.length) { printers = pj.printers; if (!printers.some(function (x) { return x.id === pid; })) pid = printers[0].id; edit = null; if (piece()) printRows(piece()); } });
       if (want && pieces.some(function (p) { return p.id === want; })) open(want);
       else if (!quiet) $("dSec").scrollIntoView({ block: "start", behavior: "smooth" });
       want = null;
