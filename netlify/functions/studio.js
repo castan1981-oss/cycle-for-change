@@ -8,6 +8,7 @@
 //   say     { id, text }       a note on the piece's thread, from either of them, any time
 //   send    { id, note }       hand it to Robert
 //   approve { id } / back { id, note } / reopen { id } / remove { id }        Robert only
+//   printers                   the printers they send files to and what each asks for      setprinters { printers } saves the list
 //   redraw  { id, on, why }    ask for a clean redraw of the piece's design (or take the ask back)
 // The drawer (Claude's scheduled redraw check, its own key) has three and no others:
 //   wanted                     the pieces waiting on a clean redraw
@@ -75,6 +76,13 @@ exports.handler = async (event) => {
     }
 
     if (op === "in") return json(200, { ok: true, role, pieces: await shelf(store) });
+
+    if (op === "printers") return json(200, { ok: true, printers: L.cleanPrinters(await store.get("doc/printers", { type: "json" })) });
+    if (op === "setprinters") {
+      const list = L.cleanPrinters(body.printers);
+      await store.setJSON("doc/printers", list);
+      return json(200, { ok: true, printers: list });
+    }
 
     if (op === "kept") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });

@@ -1658,6 +1658,19 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     sheets it opens go to a folder outside the repo and never into git. A redrawn file is `art.made: "redraw"`, shapes
     only (lettering as outlines), with a note on the thread marked "Claude"; the piece stays a draft for the two of
     them to check. `/privacy/#studio` says all of it.
+  - **For the printer** (Dec 22, 2026; Robert: "we could just put in their information and what they ask for, and then
+    it gives them specifically what those printers need … easy … at the end"). Step 5 of an open piece, once it has a
+    design and a place (step 6 is the old "One file at a time"): pick a printer, tap "Make their files", get one zip made
+    that printer's way with a read-me of the sizes, how many, where to send it and what they asked. A printer is a name,
+    the file types (PNG, PDF, SVG), the PNG's dots an inch, mirrored or not, see-through or white, space around the
+    design, every size or only the one set, a start for file names, where the files go and a note (`cleanPrinters()`
+    in `lib/studio.js`, twelve at most, kept at `doc/printers` so both of them see one list; ops `printers` and
+    `setprinters`). Two starting points until they save their own: "Printed transfers" (PNG, 300) and "Cut vinyl" (PDF
+    and SVG); what a printer takes is the printer's to say. Space and a white ground are added round the same shapes
+    (`frameSvg()`); a PNG too big for the device's canvas steps its dots an inch down (`fitDpi()`: about 16 million
+    dots on a phone, 64 on a computer) and the read-me and the page say so. An approved piece's foot button is "Make
+    the printer's files". Nothing is sent to a printer by the site. Not built: Illustrator or EPS files, Pantone or CMYK
+    conversion, many pieces laid out on one roll. `V` 10.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer,
     changing the shapes or the words inside a design (that is a new file).
@@ -2064,3 +2077,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The studio shows one piece on the garment at a time; the first two designs (07, J01) drawn as vector files and loaded onto the shelf, so Benson adjusts them in the studio.
 - 2026-12-21 — Every studio piece opens on its shirt (Robert: "I want everytging perfect"): a piece with no drawn design shows its vote-page picture cut out, on the right color garment at the picture's size, for sizing only; the colors of a drawn design change in the studio.
 - 2026-12-22 — The studio makes the file (Robert: "push a button and it creates the file we use"): Make the file traces a piece's vote-page picture into an editable SVG in the browser and saves it on the piece; what it can't draw asks for a clean redraw, which a scheduled check picks up with a key of its own (`tools/offbike/redraw.js`).
+- 2026-12-22 — The studio's last step is For the printer (Robert: "it gives them specifically what those printers need"): pick a printer, get one zip made the way it asked (file types, dots an inch, mirrored, background, space, sizes, file names) with a sheet of the sizes; the printers are a short list both of them keep.

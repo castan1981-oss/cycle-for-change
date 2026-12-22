@@ -129,7 +129,7 @@ test("the page talks only to its own door, and only when someone opens the piece
   for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!plainJs.includes(bad), bad);
   assert.match(js, /if \(want\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
   assert.match(html, /id="dSec"[^>]* hidden/);
-  for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow", "dMake", "dGet", "dRedraw"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow", "dMake", "dGet", "dRedraw", "dPrintGo", "dPrinters", "dpSave", "dpDel"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
   assert.ok(html.includes("/offbike/studio/designer.js?v="));
   const toml = fs.readFileSync(path.join(__dirname, "../../netlify.toml"), "utf8");
   assert.match(toml, /from = "\/api\/studio"\n\s+to = "\/\.netlify\/functions\/studio"/);
@@ -165,7 +165,7 @@ test("a piece always says the one next thing to do, in plain words", () => {
   assert.deepStrictEqual(n({ status: "sent", art: {} }, "designer", 1), ["note", "Leave a note", null]);
   assert.deepStrictEqual(n({ status: "sent", art: {} }, "owner", 1), ["approve", "Approve it", "ask"]);
   assert.deepStrictEqual(n({ status: "draft", art: null }, "owner", 0), ["note", "Leave a note", null]);
-  for (const role of ["owner", "designer"]) assert.deepStrictEqual(n({ status: "approved", art: {} }, role, 1), ["pack", "Download the print files", null]);
+  for (const role of ["owner", "designer"]) assert.deepStrictEqual(n({ status: "approved", art: {} }, role, 1), ["printer", "Make the printer’s files", null]);
   assert.strictEqual(D.plain({ status: "sent" }, "owner"), "Your turn: say yes or ask for a change");
   assert.strictEqual(D.plain({ status: "sent" }, "designer"), "Waiting on Robert");
   assert.strictEqual(D.plain({ status: "back" }, "designer"), "Your turn: Robert asked for a change");
@@ -288,4 +288,38 @@ test("a clean redraw is asked for on the piece, and the redraw check's key does 
     assert.strictEqual((await d.call({ op: "art", id: b.id, svg: SVG, key: dkey })).status, 404);
     assert.strictEqual((await d.call({ op: "redraw", id: b.id, on: true }, "owner")).status, 409);
   } finally { L.drawerOk = was; }
+});
+
+// Robert, Dec 22, 2026: "we could just put in their information and what they ask for, and then it gives them
+// specifically what those printers need … easy … at the end".
+test("the printers are a short list both of them keep, and only what a printer asks for is kept", async () => {
+  const d = door(), key = "k".repeat(30), was = L.designerOk; L.designerOk = (k) => k === key;
+  try {
+    assert.deepStrictEqual((await d.call({ op: "printers" }, "owner")).printers, []);
+    assert.strictEqual((await d.call({ op: "printers" })).status, 401);
+    const mine = { id: "az-transfers-x1", name: "AZ Transfers <b>", png: true, pdf: true, dpi: 9999, mirror: 1, white: 0, margin: 0.25, sizes: "one", prefix: "CFC job/1", send: "orders@example.com", note: "22 in roll", extra: "dropped" };
+    const j = await d.call({ op: "setprinters", printers: [mine, { id: "BAD ID", name: "x" }, { id: "no-name" }, mine], key });
+    assert.deepStrictEqual(j.printers, [{ id: "az-transfers-x1", name: "AZ Transfers b", png: true, pdf: true, svg: false, dpi: 1200, mirror: true, white: false, margin: 0.25, sizes: "one", prefix: "CFC-job-1", send: "orders@example.com", note: "22 in roll" }]);
+    assert.deepStrictEqual((await d.call({ op: "printers" }, "owner")).printers, j.printers, "Robert sees the printer the designer saved");
+    assert.strictEqual(L.cleanPrinters([{ id: "aa", name: "No type" }])[0].png, true, "a printer takes at least one kind of file");
+    assert.strictEqual(L.cleanPrinters(Array.from({ length: 30 }, (_, i) => ({ id: "p" + i, name: "P" + i }))).length, L.MAX_PRINTERS);
+  } finally { L.designerOk = was; }
+});
+
+test("a printer's files: what they asked for in a sentence, space and a white ground on the same shapes, dots a phone can hold", () => {
+  assert.strictEqual(D.PRINTERS.length, 2);
+  assert.deepStrictEqual(L.cleanPrinters(D.PRINTERS), D.PRINTERS, "the two starting points are printers the site would keep");
+  assert.strictEqual(D.printerSay(D.PRINTERS[0]), "PNG at 300 dots an inch. Not mirrored. See-through background. No space around it. Every size.");
+  assert.match(D.printerSay({ pdf: true, svg: true, dpi: 300, mirror: true, white: true, margin: 0.25, sizes: "one" }), /^PDF, SVG\. Mirrored\. White background\. 0\.25 in of space around it\. Only the size set\.$/);
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="12in" height="6in" viewBox="0 0 240 120"><path d="M0 0h240v120H0z"/></svg>';
+  assert.deepStrictEqual(D.frameSvg(svg, 12, 6, 0, false), { text: svg, w: 12, h: 6 }, "nothing asked, nothing changed");
+  const f = D.frameSvg(svg, 12, 6, 0.25, true);
+  assert.deepStrictEqual([f.w, f.h], [12.5, 6.5]);
+  assert.match(f.text, /^<svg [^>]*width="12\.5in" height="6\.5in" viewBox="-5 -5 250 130"><rect x="-5" y="-5" width="250" height="130" fill="#FFFFFF"\/><path d="M0 0h240v120H0z"\/><\/svg>$/);
+  assert.ok(L.cleanArt(f.text).ok);
+  assert.ok(!/<rect/.test(D.frameSvg(svg, 12, 6, 0.5, false).text), "space without a ground adds no shape");
+  assert.deepStrictEqual([D.fitDpi(12, 6, 300), D.fitDpi(3, 1, 600)], [300, 600]);
+  assert.ok(D.fitDpi(14, 16, 300) < 300 && 14 * 16 * D.fitDpi(14, 16, 300) ** 2 <= 16e6, "a piece too big for a phone's canvas steps down, and the sheet says so");
+  assert.strictEqual(D.fitDpi(14, 16, 300, 64e6), 300, "a computer has more room");
+  assert.deepStrictEqual([D.nextStep({ status: "approved", art: { kind: "svg" } }, "designer", 1, false).act, D.nextStep({ status: "approved", art: { kind: "svg" } }, "owner", 1, false).btn], ["printer", "Make the printer’s files"]);
 });

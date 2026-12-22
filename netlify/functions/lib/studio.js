@@ -19,6 +19,9 @@
 //   a/<id>   that piece's master art: an SVG as text, or a picture (PNG, JPEG or WebP) as a data address, for sizing
 //            before the vector file exists. Read back only by Robert and the designer (and, for a piece waiting on a
 //            clean redraw, by the redraw check).
+//   doc/printers  the printers the two of them send files to (Dec 22, 2026): a name, the file types, dots an inch,
+//            mirrored or not, background, margin, which sizes, a start for file names, where to send and a note.
+//            A business's own details, typed by Robert or the designer. Twelve at most.
 // Nothing about a person: no name, no email, no device.
 
 "use strict";
@@ -104,10 +107,25 @@ function addNote(rec, n) {
   rec.msgs = list.concat([n]).slice(-MAX_MSGS);
   return rec;
 }
+// The printers: what each one asks for, so the last step makes that printer's files. Anything not on this list is dropped.
+const MAX_PRINTERS = 12;
+function cleanPrinters(list) {
+  const out = [], seen = {};
+  for (const x of Array.isArray(list) ? list.slice(0, MAX_PRINTERS) : []) {
+    if (!x || typeof x !== "object") continue;
+    const id = /^[a-z0-9-]{2,24}$/.test(String(x.id)) ? String(x.id) : null, name = strip(x.name, 40);
+    if (!id || !name || seen[id]) continue; seen[id] = 1;
+    const row = { id, name, png: !!x.png, pdf: !!x.pdf, svg: !!x.svg, dpi: Math.round(num(x.dpi, 72, 1200) || 300), mirror: !!x.mirror, white: !!x.white,
+      margin: num(x.margin, 0, 2) || 0, sizes: x.sizes === "one" ? "one" : "all", prefix: strip(x.prefix, 24).replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, ""), send: strip(x.send, 200), note: strip(x.note, 400) };
+    if (!row.png && !row.pdf && !row.svg) row.png = true;
+    out.push(row);
+  }
+  return out;
+}
 // what a list row carries: everything but the art itself
 function head(rec) {
   return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, redraw: rec.redraw && rec.redraw.at ? { at: rec.redraw.at, by: rec.redraw.by === "robert" ? "robert" : "designer", why: WHYS[rec.redraw.why] === 1 ? rec.redraw.why : "asked" } : null, at: rec.at || 0 };
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+module.exports = { MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
