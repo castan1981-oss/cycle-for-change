@@ -19,6 +19,7 @@
 //   a/<id>   that piece's master art: an SVG as text, or a picture (PNG, JPEG or WebP) as a data address, for sizing
 //            before the vector file exists. Read back only by Robert and the designer (and, for a piece waiting on a
 //            clean redraw, by the redraw check).
+//   a/<id>.<n>  one more design on that piece (n is 1 to 5): a file added to it, or a copy of another piece's design.
 //   doc/printers  the printers the two of them send files to (Dec 22, 2026): a name, the file types, dots an inch,
 //            mirrored or not, background, margin, which sizes, a start for file names, where to send and a note.
 //            A business's own details, typed by Robert or the designer. Twelve at most.
@@ -35,7 +36,10 @@ const MAX_PIC = 4000000;                         // characters of a picture's da
 const MAX_MSGS = 60;
 // draft: the designer has it. sent: waiting on Robert. back: Robert sent it back with something to change. approved: locked.
 const STATUS = { draft: 1, sent: 1, back: 1, approved: 1 };
-const KINDS = { note: 1, sent: 1, back: 1, approved: 1, reopened: 1, redraw: 1 };
+const KINDS = { note: 1, sent: 1, back: 1, approved: 1, reopened: 1, redraw: 1, ask: 1, done: 1 };
+// a piece holds its main design and up to five more (Dec 22, 2026; Robert: "pull multiple designs into any piece")
+const MAX_MORE = 5;
+const slotOf = (v) => { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= MAX_MORE ? n : 0; };
 // how a piece's design got there: traced from the vote page's picture by the page's own button, added as a file by
 // hand, or redrawn clean by the redraw check
 const MADE = { trace: 1, hand: 1, redraw: 1 };
@@ -77,6 +81,7 @@ function cleanSpec(x) {
     const w = num(p && p.w, 0.25, 40), cx = num(p && p.cx, -40, 40), top = num(p && p.top, -10, 60);
     if (w == null || cx == null || top == null) continue;
     const row = { side: p.side === "back" ? "back" : "front", label: strip(p.label, 40) || "Piece", w, cx, top, qty: num(p.qty, 1, 500) || 1, ink: /^#[0-9a-fA-F]{6}$/.test(p.ink) ? p.ink : "auto" };
+    if (slotOf(p.a)) row.a = slotOf(p.a);   // which of the piece's designs this placement is: none is the main one
     if (Array.isArray(p.range) && p.range.length === 2) { const lo = num(p.range[0], 0.25, 40), hi = num(p.range[1], 0.25, 40); if (lo && hi && lo <= hi) row.range = [lo, hi]; }
     out.pieces.push(row);
   }
@@ -126,8 +131,9 @@ function cleanPrinters(list) {
 }
 // what a list row carries: everything but the art itself
 function head(rec) {
-  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, redraw: rec.redraw && rec.redraw.at ? { at: rec.redraw.at, by: rec.redraw.by === "robert" ? "robert" : "designer", why: WHYS[rec.redraw.why] === 1 ? rec.redraw.why : "asked" } : null, at: rec.at || 0 };
+  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, more: (Array.isArray(rec.more) ? rec.more : []).filter((m) => m && slotOf(m.n)).slice(0, MAX_MORE).map((m) => ({ n: m.n, name: strip(m.name, 60), kind: m.kind === "pic" ? "pic" : "svg", at: m.at || 0 })),
+    ask: rec.ask && rec.ask.at ? { at: rec.ask.at, by: rec.ask.by === "robert" ? "robert" : "designer", t: strip(rec.ask.t, 600) } : null, redraw: rec.redraw && rec.redraw.at ? { at: rec.redraw.at, by: rec.redraw.by === "robert" ? "robert" : "designer", why: WHYS[rec.redraw.why] === 1 ? rec.redraw.why : "asked" } : null, at: rec.at || 0 };
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { laid, MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+module.exports = { MAX_MORE, slotOf, laid, MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };

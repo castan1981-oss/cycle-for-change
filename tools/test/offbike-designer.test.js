@@ -351,3 +351,22 @@ test("what the testers found on Dec 22 stays fixed", () => {
   assert.match(fn, /rec\.status === "sent" && !owner\) rec\.status = "draft"/, "moving a sent piece takes it back from Robert");
   assert.match(fs.readFileSync(path.join(__dirname, "../../netlify/functions/apparel.js"), "utf8"), /first:/, "Person 1 stays Person 1");
 });
+
+test("a piece holds several designs, and a note can be an ask for Claude", () => {
+  const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8"), fn = fs.readFileSync(path.join(__dirname, "../../netlify/functions/studio.js"), "utf8");
+  // a placement says which of the piece's designs it is; the main one says nothing
+  const sp = L.cleanSpec({ prod: "tee", size: "M", color: "#000000", pieces: [{ side: "front", label: "a", w: 4, cx: 0, top: 3 }, { side: "front", label: "b", w: 3, cx: 2, top: 5, a: 2 }, { side: "front", label: "c", w: 3, cx: 2, top: 5, a: 9 }] });
+  assert.deepStrictEqual(sp.pieces.map((x) => x.a || 0), [0, 2, 0], "five more at most; anything else is the main design");
+  assert.strictEqual(L.MAX_MORE, 5);
+  const h = L.head({ id: "0123456789", code: "P02", name: "x", status: "draft", more: [{ n: 1, name: "<b>two</b>", kind: "svg", at: 5 }, { n: 7, name: "bad" }], ask: { at: 9, by: "robert", t: "make it smaller" } });
+  assert.deepStrictEqual(h.more, [{ n: 1, name: "b two /b", kind: "svg", at: 5 }]);
+  assert.deepStrictEqual(h.ask, { at: 9, by: "robert", t: "make it smaller" });
+  assert.strictEqual(L.note("owner", "ask", "x", 1).kind, "ask");
+  assert.strictEqual(D.plain({ status: "draft", ask: { at: 1 } }, "designer"), "Waiting on Claude");
+  for (const id of ["dMoreBox", "dFile2", "dFrom", "dFromGo", "dAsk", "dAskOff"]) assert.ok(html.includes('id="' + id + '"'), id);
+  assert.match(fn, /op === "copyart" \|\| op === "dropart"/);
+  // Claude's check acts only on a piece someone asked it about, and never on an approved one
+  assert.match(fn, /!\(drec\.redraw \|\| drec\.ask\) \|\| drec\.status === "approved"/);
+  assert.match(fn, /op === "lay"[\s\S]{0,80}!drec\.ask/);
+  assert.match(js, /Ask Claude|op: "ask"/);
+});
