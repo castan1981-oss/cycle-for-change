@@ -161,6 +161,12 @@ body.d-open.d-noart #sPre,body.d-open.d-noart #sNone{display:none}
 .d-refsave .s-btn{margin-top:0}
 .d-refrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
 .d-refrow .s-btn{margin-top:0;width:auto}
+.d-more{margin:8px 0 4px;display:grid;gap:8px;max-width:38em;list-style:none;padding:0}
+.d-more li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line,rgba(239,237,234,.25));padding-top:8px;font-size:15px}
+.d-more li b{font-weight:700;overflow-wrap:anywhere}
+.d-more li button{min-height:44px}
+#dMoreBox{margin-top:18px}
+#dAskBox{margin-top:10px}
 .d-yours{color:var(--lift)!important;font-weight:700}
 .d-thread{margin-top:12px;display:grid;gap:8px;max-width:38em}
 .d-thread li{padding:10px 12px 8px;border:1px solid var(--line);font-size:15px}

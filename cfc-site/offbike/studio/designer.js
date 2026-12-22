@@ -315,6 +315,7 @@
   function plain(p, role) {
     var me = role === "owner", them = me ? NAMES.designer : NAMES.owner;
     if (p.redraw && p.status !== "approved") return "Waiting on a clean redraw";
+    if (p.ask && p.status !== "approved") return "Waiting on Claude";
     return p.status === "approved" ? "Approved. Ready to print."
       : p.status === "sent" ? (me ? "Your turn: say yes or ask for a change" : "Waiting on " + them)
       : p.status === "back" ? (me ? them + " is making your change" : "Your turn: " + them + " asked for a change")
@@ -402,6 +403,8 @@
       : j.error === "size" ? WHY.size
       : j.error === "empty" ? "Type the note first."
       : j.error === "sign-in" ? "You’re signed out. Open your link again."
+      : j.error === "more-full" ? "A piece holds six designs at most. Remove one to add another."
+      : j.error === "no-art" ? "That piece has no design to bring in yet."
       : j.error === "full" ? "The shelf is full. Robert can take a piece off."
       : j.error === "code" ? "Give it the piece’s code from the vote page, like P02 or J03."
       : j.error === "locked" ? "This piece is approved and locked. Robert can open it again."
@@ -409,12 +412,15 @@
       : "That didn’t go through. Try again.");
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
-  function akey(p) { return "m-" + p.id; }
+  /* a piece's designs: the main one, and up to five more (n is 1 to 5) */
+  function akey(p, n) { return "m-" + p.id + (n ? "." + n : ""); }
+  function own(p, k) { k = String(k); return k === "m-" + p.id || k.indexOf("m-" + p.id + ".") === 0; }
+  function slotOf(k) { var m = /\.(\d)$/.exec(String(k)); return m ? +m[1] : 0; }
   function piece() { return pieces.filter(function (p) { return p.id === cur; })[0] || null; }
   function sort() { pieces.sort(function (a, b) { return rank(a, role) - rank(b, role) || (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at); }); }
   function put(p) { pieces = pieces.filter(function (x) { return x.id !== p.id; }).concat([p]); sort(); }
   function title(p) { return p.name ? p.name + " · " + p.code : p.code; }
-  function placed(p) { var st = B.state, k = akey(p); return st.pieces.filter(function (x) { return x.prod === st.prod && x.art === k; }); }
+  function placed(p) { var st = B.state; return st.pieces.filter(function (x) { return x.prod === st.prod && own(p, x.art); }); }
   /* what a piece goes on, from the vote page's own words for it (its name and its line), else from the name typed */
   function wears(p) { var d = design(p) || []; return garmentOf([d[3], d[4]].filter(Boolean).join(" ")) || garmentOf(p.name); }
   function design(p) { if (!cat) return null; for (var i = 0; i < cat.designs.length; i++) if (cat.designs[i][0] === p.code) return cat.designs[i]; return null; }
@@ -562,7 +568,7 @@
       li.appendChild(row); ul.appendChild(li);
     }
   }
-  var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again", redraw: "asked for a clean redraw" };
+  var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again", redraw: "asked for a clean redraw", ask: "asked Claude", done: "did it" };
   function thread(p) {
     var ul = $("dThread"), now = Date.now(); ul.textContent = ""; ul.hidden = !p.msgs.length;
     p.msgs.forEach(function (x) {
@@ -596,7 +602,7 @@
     document.body.classList.toggle("d-noart", !p.art && !standIn[p.id]);
     refPic(p); checks(p); thread(p); bar(p);
     $("dFileRow").hidden = locked; $("dPack").hidden = true;
-    makeRows(p, locked); printRows(p); numbers(true); lock(locked);
+    makeRows(p, locked); moreRows(p, locked); askRows(p, locked); printRows(p); numbers(true); lock(locked);
     $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
     $("dNoteLab").textContent = "A note for " + them + (owner && sent ? " (say what to change)" : " (if you want)");
     $("dSend").hidden = locked || sent || owner; $("dSend").textContent = "Send it to " + NAMES.owner;
@@ -620,15 +626,51 @@
     if (art.svg) { texts[p.id] = art.svg; return B.readArt(new Blob([art.svg], { type: "image/svg+xml" }), title(p), akey(p)); }
     delete texts[p.id]; return B.readArt(blobOf(art.pic), title(p), akey(p));
   }
+  /* the piece's other designs, read from the site once each */
+  function extras(p) {
+    return Promise.all((p.more || []).map(function (m) {
+      var k = akey(p, m.n); if (B.imgs[k] && B.imgs[k].at === m.at) return null;
+      return api({ op: "getart", id: p.id, slot: m.n }).then(function (j) {
+        if (!j.ok) return null;
+        return B.readArt(j.svg ? new Blob([j.svg], { type: "image/svg+xml" }) : blobOf(j.pic), m.name || title(p), k).then(function () { if (B.imgs[k]) B.imgs[k].at = m.at; });
+      });
+    }));
+  }
+  function moreRows(p, locked) {
+    var box = $("dMoreBox"), ul = $("dMore"), full = (p.more || []).length >= 5; box.hidden = !p.art; if (!p.art) return;
+    ul.textContent = ""; $("dMoreSay").textContent = "";
+    var row = function (name, k, n) {
+      var li = el("li"), use = el("button", "s-quiet", "Place this one"), on = placed(p).filter(function (x) { return x.art === k; }).length;
+      li.appendChild(el("b", null, name + (on ? " · on the garment" + (on > 1 ? " ×" + on : "") : "")));
+      use.type = "button"; use.addEventListener("click", function () { B.state.art = k; B.render(); document.getElementById("h2").scrollIntoView({ block: "start", behavior: "smooth" }); say("Now tap a spot under “Where”: this design lands there. Then drag it."); });
+      if (!locked) li.appendChild(use);
+      if (n && !locked) { var off = el("button", "s-quiet", "Remove"); off.type = "button"; off.addEventListener("click", function () {
+        opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return x.art !== k; }); delete B.imgs[k]; opening = false;
+        act({ op: "dropart", id: p.id, slot: n }, function (j) { siteSpec[p.id] = null; layFrom(j.piece); B.render(); say("Taken off this piece."); });
+      }); li.appendChild(off); }
+      ul.appendChild(li);
+    };
+    row((p.art && p.art.name) || "The main design", akey(p), 0);
+    (p.more || []).forEach(function (m) { row(m.name || "Design " + (m.n + 1), akey(p, m.n), m.n); });
+    document.querySelector('label.s-filebtn input#dFile2').parentNode.hidden = locked || full;
+    var sel = $("dFrom"), others = pieces.filter(function (x) { return x.id !== p.id && x.art; }); sel.textContent = "";
+    others.forEach(function (x) { var o = document.createElement("option"); o.value = x.id; o.textContent = title(x); sel.appendChild(o); });
+    $("dFromRow").hidden = locked || full || !others.length;
+    if (full && !locked) $("dMoreSay").textContent = "A piece holds six designs at most. Remove one to add another.";
+  }
+  function askRows(p, locked) {
+    $("dAsk").hidden = locked; $("dAskHelp").hidden = locked || !!p.ask; $("dAskBox").hidden = locked || !p.ask;
+    if (p.ask) $("dAskSay").textContent = "Claude has been asked: “" + p.ask.t + "” It’s picked up a few times a day. A note lands here when it’s done.";
+  }
   function applySpec(p) {
     var sp = p.spec, st = B.state, k = akey(p);
     if (!sp || !S.PRODUCTS[sp.prod]) { var g = wears(p) || "tee"; if (!st.pieces.some(function (x) { return x.art === k; })) st.prod = g; return; }
     st.prod = sp.prod; if (S.PRODUCTS[sp.prod].sizes.indexOf(sp.size) >= 0) st.size[sp.prod] = sp.size;
     if (sp.over) st.over[sp.prod] = { a: sp.over.a, b: sp.over.b }; else delete st.over[sp.prod];
     st.color[sp.prod] = sp.color; st.mirror = !!sp.mirror;
-    st.pieces = st.pieces.filter(function (x) { return x.art !== k; });
+    st.pieces = st.pieces.filter(function (x) { return !own(p, x.art); });
     sp.pieces.forEach(function (x) {
-      st.pieces.push({ id: st.n++, prod: sp.prod, side: x.side, art: k, label: x.label, range: x.range || [Math.min(1, x.w), Math.max(14, x.w)], w: x.w, cx: x.cx, top: x.top, qty: x.qty || 1, ink: x.ink || "auto" });
+      st.pieces.push({ id: st.n++, prod: sp.prod, side: x.side, art: akey(p, x.a || 0), label: x.label, range: x.range || [Math.min(1, x.w), Math.max(14, x.w)], w: x.w, cx: x.cx, top: x.top, qty: x.qty || 1, ink: x.ink || "auto" });
       st.sel = st.n - 1; st.side = x.side;
     });
   }
@@ -639,12 +681,12 @@
     var p = piece(); if (!p) return;
     $("dPiece").scrollIntoView({ block: "start" });
     /* one piece on the garment at a time: another piece's art, left there from the last one opened, comes off (its layout is saved with it) */
-    B.state.pieces = B.state.pieces.filter(function (x) { return !/^m-/.test(String(x.art)) || x.art === akey(p); });
+    B.state.pieces = B.state.pieces.filter(function (x) { return !/^m-/.test(String(x.art)) || own(p, x.art); });
     var k = akey(p), show = function () {
       var stale = dirty[p.id] && dirty[p.id] !== (p.at || 1);
-      var mine = dirty[p.id] && !stale && p.status !== "approved" && B.state.pieces.some(function (x) { return x.art === k; });
+      var mine = dirty[p.id] && !stale && p.status !== "approved" && B.state.pieces.some(function (x) { return own(p, x.art); });
       if (stale) say("A change made on this device earlier never reached the site, and the piece has changed since. This is the newer one.");
-      if (!mine) { opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return x.art !== k; }); applySpec(p); delete dirty[p.id]; keepDirty(); }
+      if (!mine) { opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return !own(p, x.art); }); applySpec(p); delete dirty[p.id]; keepDirty(); }
       if (!mine && !p.art && standIn[p.id] && B.imgs[k] && !(p.spec && p.spec.pieces.length) && !B.state.pieces.some(function (x) { return x.art === k; })) { opening = true; setStand(p, standIn[p.id]); savedSpec[p.id] = JSON.stringify(specOf(p) || null); }
       if (B.imgs[k]) B.state.art = k;
       if (!mine && !(standIn[p.id] && !p.art && !(p.spec && p.spec.pieces.length))) savedSpec[p.id] = p.spec ? JSON.stringify(specOf(p) || null) : "";
@@ -661,11 +703,11 @@
       });
       return;
     }
-    if (!p.art || B.imgs[k]) { show(); return; }
+    if (!p.art || B.imgs[k]) { extras(p).then(show); return; }
     say("Getting the design…");
     api({ op: "getart", id: p.id }).then(function (j) {
       if (!j.ok) { say("The design didn’t load. Try again."); return; }
-      return loadArt(p, j).then(function () { say(""); show(); });
+      return loadArt(p, j).then(function () { return extras(p); }).then(function () { say(""); show(); });
     });
   }
 
@@ -771,13 +813,13 @@
   function specOf(p) {
     var st = B.state, list = placed(p), d = B.dims(); if (!list.length && !(p.spec && p.spec.pieces && p.spec.pieces.length) && !savedSpec[p.id]) return null;
     if (st.over[st.prod]) st.over[st.prod] = { a: st.over[st.prod].a || d.a, b: st.over[st.prod].b || d.b };
-    return { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { return { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; }) };
+    return { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { var row = { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; if (slotOf(x.art)) row.a = slotOf(x.art); return row; }) };
   }
   /* the site's layout for a piece, put on the garment as it stands there */
   function layFrom(q) {
     var k = akey(q), now = q.spec ? JSON.stringify(q.spec) : ""; if (siteSpec[q.id] === now) return; siteSpec[q.id] = now;
     if (!q.spec) return;
-    opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return x.art !== k; }); applySpec(q); savedSpec[q.id] = JSON.stringify(specOf(q) || null); B.render(); opening = false;
+    opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return !own(q, x.art); }); applySpec(q); savedSpec[q.id] = JSON.stringify(specOf(q) || null); B.render(); opening = false;
   }
   function keepDirty() { try { localStorage.setItem("cfc-studio-unsent", JSON.stringify(dirty)); } catch (e) {} }
   function flush(last) {
@@ -809,7 +851,7 @@
     var p = piece(); if (!p || p.status === "approved" || !S.PRODUCTS[to]) return;
     var k = akey(p), st = B.state, f0, f1;
     st.pieces.forEach(function (x) {
-      if (x.art !== k || x.prod !== from) return;
+      if (!own(p, x.art) || x.prod !== from) return;
       f0 = B.fr(x.side, from); f1 = B.fr(x.side, to) || B.fr("front", to); if (!f0 || !f1) return;
       x.top = Math.round((x.top - f0.ref + f1.ref) * 4) / 4; x.prod = to; x.w = Math.min(x.w, Math.max(1, f1.W - 1)); x.cx = Math.max(-f1.W / 2, Math.min(f1.W / 2, x.cx));
     });
@@ -818,6 +860,36 @@
   root.addEventListener("pagehide", function () { if (piece()) flush(true); });
   document.addEventListener("visibilitychange", function () { if (document.hidden) { if (piece()) flush(true); } else if (role) refresh(); });
   function note() { return $("dNote").value; }
+  $("dAsk").addEventListener("click", function () {
+    var p = piece(); if (!p) return;
+    if (!$("dNote").value.trim()) { say("Type what you want changed first, then tap Ask Claude."); $("dNote").focus(); return; }
+    act({ op: "ask", id: p.id, text: note(), note: "" }, function () { say("Asked. It’s picked up a few times a day, and a note here will say what was done."); });
+  });
+  $("dAskOff").addEventListener("click", function () { var p = piece(); if (p) act({ op: "ask", id: p.id, on: false }, function () { say("Taken back. Claude won’t change this piece."); }); });
+  function addMore(p, art, name) {
+    $("dMoreSay").textContent = "Adding it…";
+    act(art.from ? { op: "copyart", id: p.id, from: art.from } : { op: "art", id: p.id, slot: "new", svg: art.svg, pic: art.pic, name: name }, function (j) {
+      extras(j.piece).then(function () {
+        var last = (j.piece.more || []).slice().sort(function (a, b) { return b.at - a.at; })[0]; if (last && B.imgs[akey(j.piece, last.n)]) B.state.art = akey(j.piece, last.n);
+        B.render(); panel(); $("dMoreSay").textContent = "Added. Tap a spot under “Where” to put it on, then drag it."; 
+      });
+    });
+  }
+  $("dFromGo").addEventListener("click", function () { var p = piece(), from = $("dFrom").value; if (p && from) addMore(p, { from: from }); });
+  $("dFile2").addEventListener("change", function () {
+    var p = piece(), file = $("dFile2").files[0]; $("dFile2").value = ""; if (!p || !file) return;
+    var name = file.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 60), isSvg = /svg/.test(file.type) || /\.svg$/i.test(file.name), isPic = /^image\/(png|jpeg|webp)$/.test(file.type);
+    if (!isSvg && !isPic) { $("dMoreSay").textContent = WHY.other; return; }
+    if (isSvg) file.text().then(function (text) {
+      if (!check(text).svg) { $("dMoreSay").textContent = WHY["not-svg"]; return; }
+      if (text.length > 1500000) { $("dMoreSay").textContent = WHY.size; return; }
+      addMore(p, { svg: text }, name);
+    });
+    else picData(file).then(function (data) {
+      if (data.length > 4000000) { $("dMoreSay").textContent = "That picture is too heavy to keep, even made smaller. Crop it to the design and add it again."; return; }
+      addMore(p, { pic: data }, name);
+    }).catch(function () { $("dMoreSay").textContent = WHY["not-pic"]; });
+  });
   $("dSayBtn").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type the note first."); $("dNote").focus(); return; } act({ op: "say", id: p.id, text: note() }, function () { say("Note sent."); }); });
   $("dSend").addEventListener("click", function () {
     var p = piece(); if (!p) return;
@@ -1005,12 +1077,12 @@ var base = (x.prefix ? x.prefix + "-" : "") + p.code + "-" + B.slug(one.label) +
     if (!role || busy) return;
     api({ op: "in" }).then(function (j) {
       if (!j.ok) return;
-      var p = piece(), was = p && JSON.stringify([p.at, p.status, p.msgs.length, p.spec, p.art && p.art.at]);
+      var p = piece(), was = p && JSON.stringify([p.at, p.status, p.msgs.length, p.spec, p.art && p.art.at, p.more, p.ask]);
       pieces = j.pieces || []; sort();
       var q = piece(); if (cur && !q) { cur = null; say("This piece was removed."); draw(); return; }
       if (!q) { shelf(); return; }
-      var now = JSON.stringify([q.at, q.status, q.msgs.length, q.spec, q.art && q.art.at]); if (now === was && !force) { shelf(); return; }
-      var artNew = !p || (q.art && q.art.at) !== (p.art && p.art.at), layNew = !p || JSON.stringify(q.spec) !== JSON.stringify(p.spec) || q.status !== p.status;
+      var now = JSON.stringify([q.at, q.status, q.msgs.length, q.spec, q.art && q.art.at, q.more, q.ask]); if (now === was && !force) { shelf(); return; }
+      var artNew = !p || (q.art && q.art.at) !== (p.art && p.art.at) || JSON.stringify(q.more) !== JSON.stringify(p.more), layNew = !p || JSON.stringify(q.spec) !== JSON.stringify(p.spec) || q.status !== p.status;
       if (artNew && q.art) { delete B.imgs[akey(q)]; delete dirty[q.id]; open(q.id, true); return; }
       if (layNew && !dirty[q.id] && !saving) { siteSpec[q.id] = null; layFrom(q); }
       shelf(); if (document.activeElement !== $("dNote")) panel(); else { thread(q); bar(q); }

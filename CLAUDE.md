@@ -1689,6 +1689,19 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     a code the vote page doesn't have is refused; the printers list is read again before one change is saved; Person 1
     stays Person 1 in Results (`first` on a voter's record). "Download the print files" is gone: For the printer is
     the one way to a zip. `V` 11. A second pass of the testers added: Robert approves the version his page read (`at` goes with approve; the site answers "changed" and he looks again), a waiting change is dropped when the piece has moved on since (`dirty` holds the piece's `at`), and the vote page's picture goes back on a piece with no design each time it opens.
+  - **Several designs on one piece** (Dec 22, 2026; Robert: "he should … be able to have the ability to pull multiple
+    designs into any piece"; asked how: mix any). A piece keeps its main design and up to five more (`more`, `a/<id>.<n>`,
+    `MAX_MORE`): "Add another design" (a file) or "bring one in from another piece" (`copyart`, a copy of that piece's
+    main design, so later changes there don't follow). Step 1 lists them ("Designs on this piece") with "Place this one"
+    and Remove; a placement carries which design it is (`a` in the spec; none is the main one), so each has its own spot
+    and size and the printer's files hold all of them. Colors, the checks and Make the file are still the main design's.
+  - **Ask Claude to do it** (the same message: "you should have some way to take the notes and apply them after the
+    submit"; asked how, he left it to Claude). A button beside "Just leave the note": the note becomes the piece's `ask`
+    and the shelf says "Waiting on Claude". The scheduled check (the redraw check, same key) lists it, may put a changed
+    design file on the piece (`art`), change its layout (`lay`) and must answer (`done`, a note marked "Claude"); the ask
+    is then done. Plain notes between the two of them are never acted on. Never on a piece nobody asked about, never on
+    an approved one; a note it can't act on gets an answer saying so and nothing changes. `tools/offbike/redraw.js` has
+    `lay` and `done`. `/privacy/#studio` says it. `V` 12.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer,
     changing the shapes or the words inside a design (that is a new file).
@@ -2097,3 +2110,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-22 — The studio makes the file (Robert: "push a button and it creates the file we use"): Make the file traces a piece's vote-page picture into an editable SVG in the browser and saves it on the piece; what it can't draw asks for a clean redraw, which a scheduled check picks up with a key of its own (`tools/offbike/redraw.js`).
 - 2026-12-22 — The studio's last step is For the printer (Robert: "it gives them specifically what those printers need"): pick a printer, get one zip made the way it asked (file types, dots an inch, mirrored, background, space, sizes, file names) with a sheet of the sizes; the printers are a short list both of them keep.
 - 2026-12-22 — The studio after two testers used it (Robert: "get this cleaned up and super usable"): the saved layout always shows, Saved means saved, approved pieces are locked for real, the printer step fills in on every path, photos and vector PNGs come out right, and about thirty smaller fixes.
+- 2026-12-22 — The studio takes several designs on one piece (a file, or one brought in from another piece) and a note can be sent to Claude with "Ask Claude to do it": the scheduled check changes the design or the layout and answers on the piece.

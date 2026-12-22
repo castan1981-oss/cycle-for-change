@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 11;
+const V = 12;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -85,6 +85,13 @@ const html = `<!DOCTYPE html>
       <ul class="d-checks" id="dChecks"></ul>
       <button type="button" class="s-btn" id="dGet" hidden>Download the design file</button>
       <div id="dRedrawRow" hidden><p class="s-say" id="dRedrawSay"></p><button type="button" class="s-quiet" id="dRedraw">Ask for a clean redraw</button></div>
+      <div id="dMoreBox" hidden>
+        <span class="s-lab">Designs on this piece</span>
+        <ul class="d-more" id="dMore"></ul>
+        <label class="s-filebtn">Add another design<input id="dFile2" type="file" accept="image/svg+xml,.svg,image/png,image/jpeg,image/webp"></label>
+        <div id="dFromRow"><label class="s-lab" for="dFrom">Or bring one in from another piece</label><div class="d-refrow"><select class="s-field" id="dFrom"></select><button type="button" class="s-btn" id="dFromGo">Bring it in</button></div></div>
+        <p class="s-say" id="dMoreSay" role="status"></p>
+      </div>
     </div>
     <p class="s-say" id="dSay" role="status"></p>
   </section>
@@ -159,6 +166,9 @@ const html = `<!DOCTYPE html>
     <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
     <button type="button" class="s-btn" id="dBack" hidden>Ask for a change</button>
     <button type="button" class="s-btn" id="dSayBtn">Just leave the note</button>
+    <button type="button" class="s-btn" id="dAsk">Ask Claude to do it</button>
+    <p class="s-say" id="dAskHelp">Ask Claude: type what to change (“make the lettering thicker”, “smaller, on the left chest”) and tap it. It’s picked up a few times a day, and a note here says what was done.</p>
+    <div id="dAskBox" hidden><p class="s-warn" id="dAskSay"></p><button type="button" class="s-quiet" id="dAskOff">Take the ask back</button></div>
     <button type="button" class="s-btn" id="dPack" hidden>Download the print files</button>
     <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
     <p class="s-say" id="dSay2" role="status"></p>

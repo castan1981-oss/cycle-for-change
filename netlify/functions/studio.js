@@ -9,9 +9,12 @@
 //   send    { id, note }       hand it to Robert
 //   approve { id } / back { id, note } / reopen { id } / remove { id }        Robert only
 //   printers                   the printers they send files to and what each asks for      setprinters { printers } saves the list
+//   art { …, slot } / copyart { id, from } / dropart { id, slot }   one more design on the piece (five at most): a file, or a copy of another piece's
+//   ask     { id, text, on }   "Ask Claude to do it": a note the scheduled check acts on (or take the ask back)
 //   redraw  { id, on, why }    ask for a clean redraw of the piece's design (or take the ask back)
-// The drawer (Claude's scheduled redraw check, its own key) has three and no others:
-//   wanted                     the pieces waiting on a clean redraw
+// The drawer (Claude's scheduled check, its own key) has these and no others, and only on a piece someone asked it about:
+//   lay { id, spec } / done { id, note }   for an "Ask Claude" note: move the design, and say it's done
+//   wanted                     the pieces waiting on a clean redraw or an ask
 //   getart  { id }             the design on one of those, to draw from
 //   art     { id, svg, note }  the clean redraw, onto one of those; the ask is then done
 //   kept                       the pop-up's pieces with at least one Keep, most kept first. Robert only: the tally is his.
@@ -55,21 +58,39 @@ exports.handler = async (event) => {
     const op = body.op, now = Date.now();
 
     if (role === "drawer") {
-      if (op === "wanted") return json(200, { ok: true, pieces: (await shelf(store)).filter((p) => p.redraw && p.status !== "approved") });
+      if (op === "wanted") return json(200, { ok: true, pieces: (await shelf(store)).filter((p) => (p.redraw || p.ask) && p.status !== "approved") });
       if ((op !== "getart" && op !== "art") || !L.idOk(body.id)) return json(401, { ok: false, error: "sign-in" });
       const dkey = `p/${body.id}`, drec = await store.get(dkey, { type: "json" });
-      if (!drec || !drec.redraw || drec.status === "approved") return json(404, { ok: false, error: "gone" });
+      if (!drec || !(drec.redraw || drec.ask) || drec.status === "approved") return json(404, { ok: false, error: "gone" });
+      const dslot = L.slotOf(body.slot), dname = dslot ? `a/${drec.id}.${dslot}` : `a/${drec.id}`;
+      // what was asked of Claude in a note ("Ask Claude to do it"): it may also move the design, and says when it's done
+      if (op === "lay") {
+        if (!drec.ask) return json(404, { ok: false, error: "gone" });
+        const spec = L.cleanSpec(body.spec); if (!spec) return json(400, { ok: false, error: "spec" });
+        drec.spec = spec; drec.at = now; if (drec.status === "sent") drec.status = "draft";
+        await store.setJSON(dkey, drec); return json(200, { ok: true, piece: L.head(drec) });
+      }
+      if (op === "done") {
+        if (!drec.ask) return json(404, { ok: false, error: "gone" });
+        drec.ask = null; L.addNote(drec, L.note("drawer", "done", body.note || "Done. Have a look.", now)); drec.at = now;
+        await store.setJSON(dkey, drec); return json(200, { ok: true, piece: L.head(drec) });
+      }
       if (op === "getart") {
-        const text = drec.art ? await store.get(`a/${drec.id}`, { type: "text" }) : null;
+        const text = (dslot ? (drec.more || []).some((m) => m.n === dslot) : drec.art) ? await store.get(dname, { type: "text" }) : null;
         if (!text) return json(404, { ok: false, error: "no-art" });
         return json(200, text.startsWith("data:image/") ? { ok: true, pic: text } : { ok: true, svg: text });
       }
       const dart = L.cleanArt(body.svg);
       if (!dart.ok) return json(400, { ok: false, error: "art", why: dart.why });
-      await store.set(`a/${drec.id}`, dart.svg);
-      drec.art = { name: L.strip(body.name, 60) || drec.code, kind: "svg", pictures: dart.pictures, text: dart.text, made: "redraw", at: now };
-      drec.redraw = null;
-      L.addNote(drec, L.note("drawer", "note", body.note || "The clean redraw is on this piece now. Check it against the picture.", now));
+      await store.set(dname, dart.svg);
+      if (dslot) {
+        const row = (drec.more || []).find((m) => m.n === dslot); if (!row) return json(404, { ok: false, error: "no-art" });
+        row.kind = "svg"; row.at = now;
+      } else {
+        const was = drec.art;
+        drec.art = { name: L.strip(body.name, 60) || drec.code, kind: "svg", pictures: dart.pictures, text: dart.text, made: drec.redraw || !was ? "redraw" : was.made || "hand", at: now };
+      }
+      if (drec.redraw) { drec.redraw = null; L.addNote(drec, L.note("drawer", "note", body.note || "The clean redraw is on this piece now. Check it against the picture.", now)); }
       drec.at = now; if (drec.status === "sent") drec.status = "draft";
       await store.setJSON(dkey, drec);
       return json(200, { ok: true, piece: L.head(drec) });
@@ -113,15 +134,17 @@ exports.handler = async (event) => {
     const key = `p/${body.id}`, rec = await store.get(key, { type: "json" });
     if (!rec) return json(404, { ok: false, error: "gone" });
 
+    const slot = L.slotOf(body.slot), aname = slot ? `a/${rec.id}.${slot}` : `a/${rec.id}`;
     if (op === "getart") {
-      const body = rec.art ? await store.get(`a/${rec.id}`, { type: "text" }) : null;
-      if (!body) return json(404, { ok: false, error: "no-art" });
-      return json(200, body.startsWith("data:image/") ? { ok: true, pic: body } : { ok: true, svg: body });
+      const text = (slot ? (rec.more || []).some((m) => m.n === slot) : rec.art) ? await store.get(aname, { type: "text" }) : null;
+      if (!text) return json(404, { ok: false, error: "no-art" });
+      return json(200, text.startsWith("data:image/") ? { ok: true, pic: text } : { ok: true, svg: text });
     }
     if (op === "remove") {
       // Robert removes any piece; the designer only one with nothing on it (a mistyped code)
       if (!owner && (rec.art || L.laid(rec) || (rec.msgs || []).length)) return json(401, { ok: false, error: "sign-in" });
       await store.delete(key); try { await store.delete(`a/${rec.id}`); } catch (_) { /* none */ }
+      for (const m of rec.more || []) { try { await store.delete(`a/${rec.id}.${m.n}`); } catch (_) { /* none */ } }
       return json(200, { ok: true });
     }
     if (op === "approve" || op === "back" || op === "reopen") {
@@ -142,6 +165,33 @@ exports.handler = async (event) => {
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (rec.status === "approved") return json(409, { ok: false, error: "locked" });
+    // "Ask Claude to do it": a note meant for the scheduled check, which changes the design or the layout and answers
+    if (op === "ask") {
+      if (body.on === false) { rec.ask = null; rec.at = now; await store.setJSON(key, rec); return json(200, { ok: true, piece: L.head(rec) }); }
+      const n = L.note(role, "ask", body.text, now); if (!n.t) return json(400, { ok: false, error: "empty" });
+      rec.ask = { at: now, by: n.by, t: n.t }; L.addNote(rec, n); rec.at = now; await store.setJSON(key, rec);
+      return json(200, { ok: true, piece: L.head(rec) });
+    }
+    // one more design on the piece: a copy of another piece's design, or (below, "art" with a slot) a file added to it
+    if (op === "copyart" || op === "dropart") {
+      rec.more = (Array.isArray(rec.more) ? rec.more : []).filter((m) => m && L.slotOf(m.n));
+      if (op === "dropart") {
+        if (!slot) return json(400, { ok: false, error: "slot" });
+        rec.more = rec.more.filter((m) => m.n !== slot); try { await store.delete(aname); } catch (_) { /* none */ }
+        if (rec.spec && Array.isArray(rec.spec.pieces)) rec.spec.pieces = rec.spec.pieces.filter((x) => x.a !== slot);
+      } else {
+        if (!L.idOk(body.from)) return json(400, { ok: false, error: "id" });
+        const src = await store.get(`p/${body.from}`, { type: "json" }), text = src && src.art ? await store.get(`a/${src.id}`, { type: "text" }) : null;
+        if (!text) return json(404, { ok: false, error: "no-art" });
+        let free = 0; for (let n = 1; n <= L.MAX_MORE; n++) if (!rec.more.some((m) => m.n === n)) { free = n; break; }
+        if (!free) return json(429, { ok: false, error: "more-full" });
+        await store.set(`a/${rec.id}.${free}`, text);
+        rec.more.push({ n: free, name: L.strip([src.code, src.name].filter(Boolean).join(" · "), 60), kind: text.startsWith("data:image/") ? "pic" : "svg", at: now });
+      }
+      rec.at = now; if (rec.status === "sent" && !owner) rec.status = "draft";
+      await store.setJSON(key, rec);
+      return json(200, { ok: true, piece: L.head(rec) });
+    }
     if (op === "save") {
       const spec = L.cleanSpec(body.spec);
       if (!spec) return json(400, { ok: false, error: "spec" });
@@ -160,6 +210,17 @@ exports.handler = async (event) => {
       const isPic = typeof body.pic === "string";
       const art = isPic ? L.cleanPic(body.pic) : L.cleanArt(body.svg), had = rec.art;
       if (!art.ok) return json(400, { ok: false, error: "art", why: art.why });
+      if (body.slot != null && body.slot !== 0) {
+        // a file added as one more design: slot "new" takes the next free one, a number replaces that one
+        rec.more = (Array.isArray(rec.more) ? rec.more : []).filter((m) => m && L.slotOf(m.n));
+        let n = slot; if (!n) { for (let k = 1; k <= L.MAX_MORE; k++) if (!rec.more.some((m) => m.n === k)) { n = k; break; } }
+        if (!n) return json(429, { ok: false, error: "more-full" });
+        await store.set(`a/${rec.id}.${n}`, isPic ? art.pic : art.svg);
+        rec.more = rec.more.filter((m) => m.n !== n).concat([{ n, name: L.strip(body.name, 60), kind: isPic ? "pic" : "svg", at: now }]).sort((x, y) => x.n - y.n);
+        rec.at = now; if (rec.status === "sent" && !owner) rec.status = "draft";
+        await store.setJSON(key, rec);
+        return json(200, { ok: true, piece: L.head(rec), slot: n });
+      }
       await store.set(`a/${rec.id}`, isPic ? art.pic : art.svg);
       rec.art = isPic ? { name: L.strip(body.name, 60), kind: "pic", at: now } : { name: L.strip(body.name, 60), kind: "svg", pictures: art.pictures, text: art.text, at: now };
       /* how it got here stays with it: a recolor keeps what the design was; a file added by hand answers a redraw ask */
