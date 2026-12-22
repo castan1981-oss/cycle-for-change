@@ -1618,6 +1618,10 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     Saved), and Send saves first. In a piece the studio's own art chooser is hidden (the design is the piece's), and
     "Where" waits for the design. The words: "the design" (never master art), "print files" (never printer pack),
     "the vote page" (never the pop-up). An empty shelf says how to fill it and links the vote page.
+  - **The picture as a file** (Dec 21, 2026; Robert: "He needs the files so he can edit"): a piece's vote-page picture
+    has "Download this picture" under it (front or back), cut from its sheet in the browser at the sheet's own size and
+    handed over as a PNG. It is the only file a pop-up piece has until someone draws it; the step-one line says so.
+    Nothing is sent. `V` 6.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
@@ -2019,3 +2023,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The off-bike studio gets a designer side (Robert: "What if I want my designer to be able use the website like a tool … Its benson"): a shelf of kept pieces, master art as SVG with checks, the layout saved to the piece, a printer pack of every size, and a send to Robert, who approves or sends back. A private link for the designer; `/privacy/#studio` follows.
 - 2026-12-21 — The designer side made easy for two (Robert: "easy colaberation"): "Size it in the studio" on a piece in the vote page (him and the designer only), the pop-up's picture on the piece, one notes thread, a picture as art until the vector exists, whose move it is on the shelf, "Pieces" in the header, and waiting pieces on the dashboard.
 - 2026-12-21 — The designer side in plain words (Robert: "extremly intuitive like for like just a normal person"): picture cards, whose turn it is, numbered steps, one next button at the foot of the screen, no save button (it saves itself), and everyday words throughout.
+- 2026-12-21 — The studio hands over a piece's vote-page picture as a file (Robert: "He needs the files so he can edit"): "Download this picture" on every piece, so Benson has something to draw from.

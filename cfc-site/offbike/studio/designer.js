@@ -89,10 +89,10 @@
     if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Download the print files", act: "pack" };
     if (me) {
       if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
-      return { say: p.art ? NAMES.designer + " is working on this one." : NAMES.designer + " hasn’t added the design yet.", btn: "Leave a note", act: "note" };
+      return { say: p.art ? NAMES.designer + " is working on this one." : NAMES.designer + " hasn’t added his design file yet. He can download the picture here to work from.", btn: "Leave a note", act: "note" };
     }
     if (p.status === "sent") return { say: "Sent. Waiting on " + NAMES.owner + ".", btn: "Leave a note", act: "note" };
-    if (!p.art) return { say: "Start here: add the design.", btn: "Add the design", act: "file" };
+    if (!p.art) return { say: "Start here: download the picture, make your design file from it, then add it.", btn: "Add the design", act: "file" };
     if (!placedCount) return { say: "Now put it on the shirt. Pick where it goes.", btn: "Pick where it goes", act: "place" };
     if (p.status === "back") return { say: NAMES.owner + " asked for a change. Fix it, then send it again.", btn: "Send it to " + NAMES.owner, act: "send" };
     return { say: "Move it and size it until it looks right. Then send it.", btn: "Send it to " + NAMES.owner, act: "send" };
@@ -165,7 +165,7 @@
     return sheets[i] || (sheets[i] = unlock("b-" + n + ".bin").then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "image/jpeg" })); }).catch(function (e) { delete sheets[i]; throw e; }));
   }
   function refPic(p) {
-    var box = $("dRef"), d = design(p); box.hidden = false; $("dRefPic").textContent = ""; $("dRefFb").hidden = true;
+    var box = $("dRef"), d = design(p); box.hidden = false; $("dRefPic").textContent = ""; $("dRefFb").hidden = true; $("dRefSaveRow").hidden = true;
     $("dRefCode").hidden = !!cat || !G.salt;
     if (!cat) { $("dRefSay").textContent = G.salt ? "Type the vote page’s code once to see this piece’s picture here." : ""; box.hidden = !G.salt; return; }
     if (!d) { box.hidden = true; return; }
@@ -174,8 +174,24 @@
     sheet(v[0]).then(function (u) { pic.style.backgroundImage = "url(" + u + ")"; }).catch(function () {});
     $("dRefPic").appendChild(pic);
     $("dRefFb").hidden = views.length < 2; [].forEach.call($("dRefFb").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", String(+b.dataset.s === side)); });
+    $("dRefSaveRow").hidden = false; $("dRefSave").textContent = views.length < 2 ? "Download this picture" : "Download the " + (side ? "back" : "front") + " picture";
     $("dRefSay").textContent = "How it looked on the vote page: " + [d[3], d[4]].filter(Boolean).join(". ") + "." + (d[7] ? " " + d[7] : "");
   }
+  /* Robert: "He needs the files so he can edit". The vote page's picture of the piece, cut from its sheet at full size
+     and handed over as a file, so the designer has something to open and draw from. Made in this browser; nothing is sent. */
+  $("dRefSave").addEventListener("click", function () {
+    var p = piece(), d = p && design(p); if (!d) return;
+    var views = d[6] || [], v = views[Math.min(side, views.length - 1)], board = cat.boards[v[0]], name = p.code + (views.length < 2 ? "" : side ? "-back" : "-front") + ".png";
+    $("dRefSaveSay").textContent = "Getting the picture…";
+    sheet(v[0]).then(function (u) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = u; }); })
+      .then(function (im) {
+        var k = im.naturalWidth / board[0], c = document.createElement("canvas"); c.width = Math.round(v[3] * k); c.height = Math.round(v[4] * k);
+        c.getContext("2d").drawImage(im, -v[1] * k, -v[2] * k);
+        return new Promise(function (ok) { c.toBlob(ok, "image/png"); });
+      })
+      .then(function (blob) { B.hand(blob, name); $("dRefSaveSay").textContent = "Saved as " + name + ". Open it in your design program, draw the design from it, then add your file below."; })
+      .catch(function () { $("dRefSaveSay").textContent = "The picture didn’t come out. Try again."; });
+  });
   [].forEach.call($("dRefFb").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { side = +b.dataset.s; var p = piece(); if (p) refPic(p); }); });
   $("dRefGo").addEventListener("click", function () {
     var pass = $("dRefIn").value.trim(); if (!pass) return; $("dRefSay").textContent = "Opening…";
