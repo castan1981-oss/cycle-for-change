@@ -1605,6 +1605,19 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     says it is a picture and gives its dots an inch at the width set. **Whose move it is** leads the shelf ("Your
     move"), and "Pieces" in the header is the door and carries the count. **The dashboard** counts pieces waiting on
     him in Content approval and lists them ("Apparel pieces from the designer"), each a link that opens the piece.
+  - **In plain words, one step at a time** (later the same evening; Robert: "Make it extremly intuitive like for like
+    just a normal person"). The shelf is cards: the piece's vote-page picture, its name, its code and where it stands in
+    plain words by who is reading ("Your turn", "Waiting on Robert", "Benson is working on it", "Approved. Ready to
+    print.": `plain()`); the two of them are "Robert" and "Benson" on the page, and your own notes say "You". An open
+    piece takes the page over (`body.d-open`: the studio's opener and the shelf step aside, "All pieces" goes back)
+    and runs as numbered steps: 1 The design, 2 Pick what it goes on, 3 Put it on, 4 Send it, 5 One file at a time.
+    One pink line under the name says what to do now, and **a bar at the foot always carries the one next button**
+    (`nextStep()`: Add the design, Pick where it goes, Send it to Robert; for him Approve it with Ask for a change
+    beside it; Download the print files once approved). **There is no save button**: the layout saves itself a moment
+    after anything on the garment changes (`studio.js` calls `CFCStudioPage.onChange`; the bar says Saving, then
+    Saved), and Send saves first. In a piece the studio's own art chooser is hidden (the design is the piece's), and
+    "Where" waits for the design. The words: "the design" (never master art), "print files" (never printer pack),
+    "the vote page" (never the pop-up). An empty shelf says how to fill it and links the vote page.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
@@ -2005,3 +2018,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Off-bike 2027 asks about every piece again (Robert: "Everything", without losing votes or comments): all 230 in the vote, no Archive tab; answers and notes kept by piece id.
 - 2026-12-21 — The off-bike studio gets a designer side (Robert: "What if I want my designer to be able use the website like a tool … Its benson"): a shelf of kept pieces, master art as SVG with checks, the layout saved to the piece, a printer pack of every size, and a send to Robert, who approves or sends back. A private link for the designer; `/privacy/#studio` follows.
 - 2026-12-21 — The designer side made easy for two (Robert: "easy colaberation"): "Size it in the studio" on a piece in the vote page (him and the designer only), the pop-up's picture on the piece, one notes thread, a picture as art until the vector exists, whose move it is on the shelf, "Pieces" in the header, and waiting pieces on the dashboard.
+- 2026-12-21 — The designer side in plain words (Robert: "extremly intuitive like for like just a normal person"): picture cards, whose turn it is, numbered steps, one next button at the foot of the screen, no save button (it saves itself), and everyday words throughout.

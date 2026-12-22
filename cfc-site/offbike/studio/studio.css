@@ -112,6 +112,36 @@ details.s-fold>div{padding:0 0 16px}
 .d-checks li.d-no{font-weight:700}
 .d-note{display:block;width:100%;font:400 16px/1.4 Overpass,sans-serif;padding:12px 10px 9px;border:2px solid var(--paper);background:var(--tar);color:var(--paper);border-radius:0;resize:vertical}
 .d-sec input[type="text"].s-field{text-align:left;font-size:16px}
+/* the plain-words pass (Robert: "extremly intuitive like for like just a normal person"): a shelf of cards with
+   pictures, one line saying what to do now, numbered steps, and one button at the foot that is always the next thing */
+.d-how{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px;font-weight:700;color:var(--mute);counter-reset:how}
+.d-how li{counter-increment:how}
+.d-how li::before{content:counter(how) " ";color:var(--lift);font-weight:900}
+.d-shelf{margin-top:14px;display:grid;gap:10px}
+.d-card{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);padding:8px;min-height:88px}
+.d-card[data-yours="true"]{border-color:var(--lift);border-left:4px solid var(--plate)}
+.d-card .d-thumb{display:block;width:72px;aspect-ratio:1/1;background-color:var(--wall);background-repeat:no-repeat;background-size:cover;background-position:center}
+.d-card b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.d-card small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.d-card i{display:block;font-style:normal;font-size:14px;font-weight:700;margin-top:4px}
+.d-card[data-yours="true"] i{color:var(--lift)}
+.d-link{text-align:center;text-decoration:none;display:flex!important;align-items:center;justify-content:center}
+.d-backall{margin-top:14px}
+.d-now{margin-top:6px;font-weight:800;font-size:19px;line-height:1.25;color:var(--lift);max-width:24em}
+.d-step{font-weight:800;font-size:22px;letter-spacing:-.01em;display:flex;gap:10px;align-items:baseline;margin-top:22px}
+.d-step b{font-weight:900;color:var(--lift);font-size:15px;min-width:1.4em}
+body.d-open .s-open,body.d-open #dh,body.d-open #dWho,body.d-open #dHow,body.d-open #dShelf,body.d-open #dAddFold,body.d-open #dEmpty,body.d-open #dEmptyGo{display:none}
+body.d-open{padding-bottom:96px}
+body.d-open #sArtBox{display:none}
+.d-wheresay{display:none;font-weight:700;color:var(--lift)}
+body.d-open.d-noart .d-wheresay{display:block}
+body.d-open.d-noart #sPre,body.d-open.d-noart #sNone{display:none}
+.d-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--tar);border-top:3px solid var(--plate);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.d-bar p{font-size:13px;color:var(--mute);line-height:1.3;min-width:0}
+.d-bar p b{display:block;color:var(--paper);font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-bar div{display:flex;gap:8px}
+.d-bar .s-btn{margin:0;width:auto;min-height:48px;padding:3px 14px 0;display:block}
+@media (max-width:420px){.d-bar .s-btn{padding:3px 10px 0;font-size:12px}}
 .s-nav{display:flex;gap:6px;align-items:center}
 .s-nav .s-back{padding:12px 0 12px 12px}
 .d-doorsay{padding:0 16px;font-weight:700}

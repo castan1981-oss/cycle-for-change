@@ -128,7 +128,7 @@ test("the page talks only to its own door, and only when someone opens the piece
   for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!js.includes(bad), bad);
   assert.match(js, /if \(want\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
   assert.match(html, /id="dSec"[^>]* hidden/);
-  for (const id of ["dShelf", "dFile", "dSave", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
   assert.ok(html.includes("/offbike/studio/designer.js?v="));
   const toml = fs.readFileSync(path.join(__dirname, "../../netlify.toml"), "utf8");
   assert.match(toml, /from = "\/api\/studio"\n\s+to = "\/\.netlify\/functions\/studio"/);
@@ -152,4 +152,25 @@ test("a piece goes from the vote page to the studio in one tap, for Robert and t
   const studio = fs.readFileSync(path.join(dir, "index.html"), "utf8"), G = require("../../netlify/functions/lib/offbike-gate.json");
   assert.ok(studio.includes(JSON.stringify(G.salt)) && !studio.includes(G.check), "the studio carries the pop-up's public salt, never its check");
   assert.ok(!/ffd8ff|catalog\.json/.test(studio));
+});
+
+
+test("a piece always says the one next thing to do, in plain words", () => {
+  const n = (p, role, placed) => { const x = D.nextStep(p, role, placed); return [x.act, x.btn, x.altAct || null]; };
+  assert.deepStrictEqual(n({ status: "draft", art: null }, "designer", 0), ["file", "Add the design", null]);
+  assert.deepStrictEqual(n({ status: "draft", art: {} }, "designer", 0), ["place", "Pick where it goes", null]);
+  assert.deepStrictEqual(n({ status: "draft", art: {} }, "designer", 1), ["send", "Send it to Robert", null]);
+  assert.deepStrictEqual(n({ status: "back", art: {} }, "designer", 1), ["send", "Send it to Robert", null]);
+  assert.deepStrictEqual(n({ status: "sent", art: {} }, "designer", 1), ["note", "Leave a note", null]);
+  assert.deepStrictEqual(n({ status: "sent", art: {} }, "owner", 1), ["approve", "Approve it", "ask"]);
+  assert.deepStrictEqual(n({ status: "draft", art: null }, "owner", 0), ["note", "Leave a note", null]);
+  for (const role of ["owner", "designer"]) assert.deepStrictEqual(n({ status: "approved", art: {} }, role, 1), ["pack", "Download the print files", null]);
+  assert.strictEqual(D.plain({ status: "sent" }, "owner"), "Your turn: say yes or ask for a change");
+  assert.strictEqual(D.plain({ status: "sent" }, "designer"), "Waiting on Robert");
+  assert.strictEqual(D.plain({ status: "back" }, "designer"), "Your turn: Robert asked for a change");
+  const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.ok(!html.includes('id="dSave"'), "no save button: the layout saves itself");
+  assert.match(js, /B\.onChange = function/);
+  assert.match(fs.readFileSync(path.join(dir, "studio.js"), "utf8"), /CFCStudioPage\.onChange\(\)/);
+  for (const jargon of ["master art", "Master art", "printer pack", "the pop-up’s"]) assert.ok(!js.includes('"' + jargon) && !new RegExp(">[^<]*" + jargon).test(html), jargon + " is not a word a normal person uses");
 });
