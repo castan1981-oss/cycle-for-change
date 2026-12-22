@@ -73,9 +73,16 @@ test("the door: no password, no answers; a voter never gets the tally", async ()
   assert.strictEqual(off.statusCode, 403);
   if (was) require.cache[bp] = was; else delete require.cache[bp];
 });
-test("the page asks about the newest sets only; the rest is a view-only archive", () => {
+test("the page asks about every piece (ASK_ALL); with it off, the newest sets only and the rest a view-only archive", () => {
   const js = fs.readFileSync(path.join(root, "cfc-site", "offbike", "offbike.js"), "utf8");
   assert.match(js, /NEWSETS = \{ joint: 1, pop: 1, min: 1, exp: 1 \}/);
   assert.match(js, /\$\("oPacts"\)\.hidden = !isNew\(d\)/, "an archive piece shows no Pass, Maybe or Keep");
   assert.match(js, /\["arc", "Archive"/);
+  assert.match(js, /var ASK_ALL = true;/);
+  assert.match(js, /\(ASK_ALL \|\| NEWSETS\[d\[1\]\] === 1\) && !DROP\[d\[0\]\]/);
+  const L = require(path.join(root, "netlify", "functions", "lib", "apparel.js")), v = {}, n = {};
+  for (let i = 1; i <= 230; i++) { v["A" + String(i).padStart(3, "0")] = "k"; n["A" + String(i).padStart(3, "0")] = "note " + i; }
+  const kept = L.cleanDoc({ v, n });
+  assert.strictEqual(Object.keys(kept.v).length, 230, "a person's answer on every piece is kept");
+  assert.strictEqual(Object.keys(kept.n).length, 230, "and a note on every piece");
 });

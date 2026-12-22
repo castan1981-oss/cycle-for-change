@@ -1508,6 +1508,11 @@ be made.
   Archive is still 182. The two earlier both-name pieces (X01, X02) stay in the Archive. These are concepts: using the
   shop's mark on anything sold needs the shop's yes first. `pack.js` keeps the salt between packs, so adding artwork
   under the same code leaves people signed in.
+- **Every piece is asked about again** (Robert, Dec 21, 2026, the evening; asked which pieces should go back into the
+  vote: "Everything", and "not lose what people have voted on and left comments"). `ASK_ALL` in `offbike.js` is the one
+  switch: Vote and "All 230" carry the whole catalog, the collaboration set still first, and the Archive tab is gone
+  while nothing is archived. Answers and notes are kept by piece id (`v/<random id>`), so what anyone gave before, on
+  any piece, is still theirs and still counts; Results rank all 230. `NEWSETS` stays for the day he narrows it again.
 - **A private tool, not a page of the site**: `node scripts/build-offbike.js` → `cfc-site/offbike/index.html` (its own
   `offbike.css` / `offbike.js`, no site chrome; `V` in the build script). noindex by meta and header, never in a
   sitemap, the nav or llms.txt.
@@ -1957,3 +1962,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The off-bike studio (`/offbike/studio/`; Robert: a program for sizing the iron-on transfers, "one that we can use ourselves", on the site): art on a tee, sweatshirt, hoodie, bottle or cap in real inches, a placement card, the art at true size, print sheets. Nothing uploaded; `/privacy/#studio` says so.
 - 2026-12-21 — The studio saves each piece as SVG, PDF and PNG (Robert: "I just need a vector file for each graphic"): vector when the art is vector, at the size set, mirrored on ask; the PDF is made in the browser.
 - 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.
+- 2026-12-21 — Off-bike 2027 asks about every piece again (Robert: "Everything", without losing votes or comments): all 230 in the vote, no Archive tab; answers and notes kept by piece id.

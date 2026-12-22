@@ -10,7 +10,7 @@ const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 5;
+const V = 6;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html>
     <div class="o-tick" aria-hidden="true"><div>${TICK.repeat(4)}</div></div>
     <div class="o-door">
       <h1 id="oGateH">Help pick the pop-up.</h1>
-      <p class="o-lede">The newest pieces. Pass, Maybe or Keep. Robert sent you the code.</p>
+      <p class="o-lede">Every piece. Pass, Maybe or Keep. Robert sent you the code.</p>
       <form id="oForm">
         <label class="o-lab" for="oPw">Code</label>
         <input class="o-field" id="oPw" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" maxlength="200" required>

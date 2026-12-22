@@ -12,7 +12,11 @@
   /* Dec 21, 2026 (Robert: "too complicated … leave all the rest in the archive"): the page asks about the newest three
      sets only. Everything earlier is the Archive: looked through, never asked about. DROP takes a piece out by id. */
   var NEWSETS = { joint: 1, pop: 1, min: 1, exp: 1 }, DROP = {};
-  var isNew = function (d) { return NEWSETS[d[1]] === 1 && !DROP[d[0]]; };
+  /* Later the same day (Robert, asked which pieces should go back into the vote: "Everything"; "not lose what people
+     have voted on and left comments"): every piece is asked about again. ASK_ALL is the one switch; NEWSETS stays for
+     the day he narrows it again. Answers and notes are kept by piece id, so nothing anyone gave was lost either way. */
+  var ASK_ALL = true;
+  var isNew = function (d) { return (ASK_ALL || NEWSETS[d[1]] === 1) && !DROP[d[0]]; };
   var D = [], B = [], ID = {}, N = 0, NN = 0;
   var aes = null, tok = "", name = "", owner = false;
   var me = { v: {}, n: {} }, dirty = false, saving = false, saveT = 0, noteT = 0, online = true;
@@ -79,7 +83,7 @@
       ["J01", "J05", "J09"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
       paint($("oApp"), true);
       $("oCount").textContent = "2027 · " + NN + " pieces";
-      $("oIntro").textContent = "The " + NN + " newest pieces, starting with the twelve CFC × HAÜS ones. One at a time: Pass, Maybe or Keep. Everything earlier is in the Archive, to look through.";
+      $("oIntro").textContent = NN === N ? "All " + NN + " pieces, starting with the twelve CFC × HAÜS ones. One at a time: Pass, Maybe or Keep. What you already answered is still here." : "The " + NN + " newest pieces, starting with the twelve CFC × HAÜS ones. One at a time: Pass, Maybe or Keep. Everything earlier is in the Archive, to look through.";
       draw(); status();
       return api("in").then(function (r) {
         if (r && r.ok) {
@@ -154,7 +158,7 @@
   function frame() {
     var voted = 0, kept = 0; D.forEach(function (d) { if (isNew(d) && me.v[d[0]]) { voted++; if (me.v[d[0]] === "k") kept++; } });
     if (view === "res" && !owner) view = "vote";
-    var tabs = [["vote", "Vote", ""], ["gal", "All " + NN, ""], ["arc", "Archive", N - NN]]; if (owner) tabs.push(["res", "Results", ""]);
+    var tabs = [["vote", "Vote", ""], ["gal", "All " + NN, ""]]; if (N > NN) tabs.push(["arc", "Archive", N - NN]); else if (view === "arc") view = "gal"; if (owner) tabs.push(["res", "Results", ""]);
     $("oViews").innerHTML = tabs.map(function (t) { return '<button type="button" data-v="' + t[0] + '" aria-pressed="' + (view === t[0]) + '">' + t[1] + "<i>" + t[2] + "</i></button>"; }).join("");
     $("oColls").hidden = view !== "arc";
     $("oColls").innerHTML = [["all", "All", N - NN]].concat(COLLS.map(function (c) { return [c[0], c[1], D.filter(function (d) { return d[1] === c[0] && !isNew(d); }).length]; })).filter(function (c) { return c[2]; })
