@@ -311,6 +311,8 @@
     cur = id; side = 0; say(""); draw();
     var p = piece(); if (!p) return;
     $("dPiece").scrollIntoView({ block: "start" });
+    /* one piece on the garment at a time: another piece's art, left there from the last one opened, comes off (its layout is saved with it) */
+    B.state.pieces = B.state.pieces.filter(function (x) { return !/^m-/.test(String(x.art)) || x.art === akey(p); });
     var k = akey(p), show = function () { if (!placed(p).length) applySpec(p); if (B.imgs[k]) B.state.art = k; var sp = p.spec && specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); B.render(); panel(); };
     if (!p.art || B.imgs[k]) { show(); return; }
     say("Getting the design…");
