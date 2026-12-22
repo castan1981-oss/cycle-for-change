@@ -1622,6 +1622,10 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     has "Download this picture" under it (front or back), cut from its sheet in the browser at the sheet's own size and
     handed over as a PNG. It is the only file a pop-up piece has until someone draws it; the step-one line says so.
     Nothing is sent. `V` 6.
+  - **One piece on the garment at a time** (Dec 21, 2026): opening a piece takes any other shelf piece's art off the
+    drawing (each layout is saved with its own piece), so two designs never show on one shirt. `V` 7. The first two
+    vector designs (07, J01) were drawn as SVG with outlined Overpass and loaded onto the live shelf the same evening;
+    their source is outside the repo.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
@@ -2024,3 +2028,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The designer side made easy for two (Robert: "easy colaberation"): "Size it in the studio" on a piece in the vote page (him and the designer only), the pop-up's picture on the piece, one notes thread, a picture as art until the vector exists, whose move it is on the shelf, "Pieces" in the header, and waiting pieces on the dashboard.
 - 2026-12-21 — The designer side in plain words (Robert: "extremly intuitive like for like just a normal person"): picture cards, whose turn it is, numbered steps, one next button at the foot of the screen, no save button (it saves itself), and everyday words throughout.
 - 2026-12-21 — The studio hands over a piece's vote-page picture as a file (Robert: "He needs the files so he can edit"): "Download this picture" on every piece, so Benson has something to draw from.
+- 2026-12-21 — The studio shows one piece on the garment at a time; the first two designs (07, J01) drawn as vector files and loaded onto the shelf, so Benson adjusts them in the studio.
