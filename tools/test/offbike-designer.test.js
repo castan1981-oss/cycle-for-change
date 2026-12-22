@@ -1,0 +1,126 @@
+// The off-bike studio's designer side (cfc-site/offbike/studio/designer.js, netlify/functions/studio.js): who gets in,
+// what a master file may be, what a saved layout keeps, and that nobody but Robert approves. Also kept true: the
+// designer's key is never in the repo, and the page talks only to its own door.
+const test = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+const crypto = require("node:crypto");
+const L = require("../../netlify/functions/lib/studio.js");
+const T = require("../../netlify/functions/lib/training.js");
+const D = require("../../cfc-site/offbike/studio/designer.js");
+const S = require("../../cfc-site/offbike/studio/studio.js");
+const dir = path.join(__dirname, "../../cfc-site/offbike/studio");
+
+// the function with a stand-in store: no network, nothing kept after the test
+function door(owner) {
+  const mem = new Map();
+  const store = {
+    get: async (k, o) => (mem.has(k) ? (o && o.type === "json" ? JSON.parse(mem.get(k)) : mem.get(k)) : null),
+    set: async (k, v) => { mem.set(k, String(v)); }, setJSON: async (k, v) => { mem.set(k, JSON.stringify(v)); },
+    delete: async (k) => { mem.delete(k); }, list: async ({ prefix }) => ({ blobs: [...mem.keys()].filter((k) => k.startsWith(prefix)).map((key) => ({ key })) }),
+  };
+  const blobsPath = require.resolve("../../netlify/functions/lib/blobs.js"), fnPath = require.resolve("../../netlify/functions/studio.js");
+  require.cache[blobsPath] = { id: blobsPath, filename: blobsPath, loaded: true, exports: { connect: () => true, store: () => store } };
+  delete require.cache[fnPath];
+  const fn = require("../../netlify/functions/studio.js"), was = T.whoIs;
+  const call = async (body, who) => {
+    T.whoIs = async () => (who === "owner" ? { id: "robert" } : who === "coach" ? { id: "john" } : null);
+    try { const r = await fn.handler({ httpMethod: "POST", headers: { origin: "https://cycleforchange.org", host: "cycleforchange.org" }, body: JSON.stringify(body) }); return { status: r.statusCode, ...JSON.parse(r.body) }; }
+    finally { T.whoIs = was; }
+  };
+  return { call, mem };
+}
+const SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path fill="#EFEDEA" d="M0 0h10v10H0z"/></svg>';
+const SPEC = { prod: "tee", size: "M", color: "#17161a", pieces: [{ side: "back", label: "Full back", range: [10, 14], w: 12, cx: 0, top: 5.75, qty: 1, ink: "auto" }] };
+
+test("only Robert or the designer's key gets in, and the key is not in the repo", async () => {
+  const key = crypto.randomBytes(20).toString("hex"), d = door();
+  assert.strictEqual(L.designerOk(key), false);
+  assert.match(L.DESIGNER, /^[0-9a-f]{64}$/);
+  for (const body of [{ op: "in" }, { op: "in", key }, { op: "in", key: "2027" }, { op: "add", code: "P02", key }]) assert.strictEqual((await d.call(body)).status, 401);
+  assert.strictEqual((await d.call({ op: "in" }, "coach")).status, 401, "the coach's sign-in opens nothing here");
+  const j = await d.call({ op: "in" }, "owner");
+  assert.deepStrictEqual([j.status, j.role, j.pieces], [200, "owner", []]);
+});
+
+test("a piece goes shelf, art, layout, sent, approved, and locks", async () => {
+  const d = door();
+  const real = L.designerOk; L.designerOk = (k) => k === "the-designer-key-for-this-test";
+  try {
+    const key = "the-designer-key-for-this-test";
+    const id = (await d.call({ op: "add", code: "p02", name: "Back graphic", key })).piece.id;
+    assert.strictEqual((await d.call({ op: "send", id, key })).error, "unfinished");
+    assert.strictEqual((await d.call({ op: "art", id, svg: SVG, name: "p02-back", key })).piece.art.pictures, 0);
+    assert.strictEqual((await d.call({ op: "getart", id, key })).svg, SVG);
+    const saved = (await d.call({ op: "save", id, spec: SPEC, key })).piece.spec;
+    assert.deepStrictEqual([saved.prod, saved.color, saved.pieces[0].w, saved.pieces[0].top], ["tee", "#17161A", 12, 5.75]);
+    assert.strictEqual((await d.call({ op: "send", id, note: "First pass <b>", key })).piece.status, "sent");
+    for (const op of ["approve", "back", "reopen", "remove", "kept"]) assert.strictEqual((await d.call({ op, id, key })).status, 401, op + " is Robert's");
+    assert.strictEqual((await d.call({ op: "approve", id }, "owner")).piece.status, "approved");
+    for (const body of [{ op: "save", id, spec: SPEC, key }, { op: "art", id, svg: SVG, key }, { op: "send", id, key }]) assert.strictEqual((await d.call(body)).error, "locked");
+    assert.strictEqual((await d.call({ op: "reopen", id }, "owner")).piece.status, "draft");
+    assert.strictEqual((await d.call({ op: "remove", id }, "owner")).ok, true);
+    assert.strictEqual(d.mem.size, 0, "removing a piece takes its art with it");
+  } finally { L.designerOk = real; }
+});
+
+test("master art is an SVG and nothing that runs or reaches outside", () => {
+  assert.strictEqual(L.cleanArt(SVG).ok, true);
+  assert.strictEqual(L.cleanArt('<?xml version="1.0"?>\n<!-- made in a drawing app -->\n' + SVG).svg, SVG);
+  const bad = {
+    "not-svg": ["<html><svg></svg></html>", "%PDF-1.7 and some more bytes here", SVG.replace("</svg>", "")],
+    script: [SVG.replace("<path", "<script>1</script><path"), SVG.replace("<path", '<path onclick="x()"'), SVG.replace("<path", "<foreignObject></foreignObject><path"), SVG.replace('fill="#EFEDEA"', 'href="javascript:x"')],
+    outside: [SVG.replace("<path", '<image href="https://example.com/a.png"/><path'), SVG.replace("<path", "<style>@import url(a.css)</style><path"), SVG.replace('fill="#EFEDEA"', 'fill="url(//example.com/a.svg#g)"')],
+    size: ["<svg>" + " ".repeat(L.MAX_ART) + "</svg>", ""],
+  };
+  for (const why of Object.keys(bad)) for (const t of bad[why]) assert.deepStrictEqual(L.cleanArt(t), { ok: false, why }, why + ": " + t.slice(0, 60));
+  const pic = L.cleanArt(SVG.replace("<path", '<image href="data:image/png;base64,AAAA"/><text>cycle</text><path'));
+  assert.deepStrictEqual([pic.ok, pic.pictures, pic.text], [true, 1, 1]);
+});
+
+test("a layout keeps only a garment and placements in inches", () => {
+  assert.strictEqual(L.cleanSpec({ prod: "jacket", pieces: SPEC.pieces }), null);
+  assert.strictEqual(L.cleanSpec({ prod: "tee", pieces: [] }), null);
+  const s = L.cleanSpec({ ...SPEC, extra: "x", pieces: [{ ...SPEC.pieces[0], label: "<i>Full back</i>", art: "m-1", id: 9 }, { w: "wide" }] });
+  assert.deepStrictEqual(Object.keys(s).sort(), ["color", "mirror", "pieces", "prod", "size"]);
+  assert.strictEqual(s.pieces.length, 1);
+  assert.deepStrictEqual(Object.keys(s.pieces[0]).sort(), ["cx", "ink", "label", "qty", "range", "side", "top", "w"]);
+  assert.ok(!/[<>]/.test(s.pieces[0].label));
+  assert.strictEqual(L.cleanHead({ code: "has spaces", name: "x" }), null);
+  assert.deepStrictEqual(L.cleanHead({ code: "d-h04", name: " HAÜS  tee " }), { code: "D-H04", name: "HAÜS tee" });
+});
+
+test("the page's own checks read a file's pictures, lettering and colors", () => {
+  const c = D.check('<svg><g style="fill:#c2557f;stroke:none"><path fill="#EFE" d="M0 0"/><path fill="rgb(28, 26, 34)"/><text>for</text><image href="data:,"/></g></svg>');
+  assert.deepStrictEqual(c, { svg: true, pictures: 1, text: 1, colors: ["#C2557F", "#EEFFEE", "#1C1A22"] });
+  assert.strictEqual(D.check("not a file").svg, false);
+});
+
+test("the printer pack is a zip a computer opens", () => {
+  const enc = new TextEncoder(), files = [{ name: "P02-read-me.txt", bytes: enc.encode("12 in wide") }, { name: "P02-full-back-m-12in.svg", bytes: enc.encode(SVG) }];
+  const z = D.zip(files, S.crc32, new Date(2026, 11, 21, 19, 30, 0)), dv = new DataView(z.buffer);
+  assert.strictEqual(dv.getUint32(0, true), 0x04034b50);
+  const end = z.length - 22;
+  assert.strictEqual(dv.getUint32(end, true), 0x06054b50);
+  assert.strictEqual(dv.getUint16(end + 10, true), 2);
+  const cd = dv.getUint32(end + 16, true);
+  assert.strictEqual(dv.getUint32(cd, true), 0x02014b50);
+  assert.strictEqual(dv.getUint32(cd + 16, true), S.crc32(files[0].bytes) >>> 0);
+  assert.strictEqual(new TextDecoder().decode(z.subarray(30, 30 + 15)), "P02-read-me.txt");
+  assert.strictEqual(new TextDecoder().decode(z.subarray(45, 55)), "12 in wide");
+});
+
+test("the page talks only to its own door, and only when someone opens the pieces", () => {
+  const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.deepStrictEqual(js.match(/fetch\(\s*"[^"]*"/g), ['fetch("/api/studio"']);
+  for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!js.includes(bad), bad);
+  assert.match(js, /if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
+  assert.match(html, /id="dSec"[^>]* hidden/);
+  for (const id of ["dShelf", "dFile", "dSave", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  assert.ok(html.includes("/offbike/studio/designer.js?v="));
+  const toml = fs.readFileSync(path.join(__dirname, "../../netlify.toml"), "utf8");
+  assert.match(toml, /from = "\/api\/studio"\n\s+to = "\/\.netlify\/functions\/studio"/);
+  const privacy = fs.readFileSync(path.join(__dirname, "../../cfc-site/privacy/index.html"), "utf8");
+  assert.match(privacy, /id="studio"[\s\S]{0,900}designer/, "/privacy/#studio says what the designer side keeps");
+});

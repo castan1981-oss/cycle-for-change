@@ -62,7 +62,8 @@ test("left and right are the wearer's", () => {
   assert.strictEqual(S.sideWord("front", 0), "centered");
 });
 
-test("the page sends nothing anywhere, and its mark is the mark", () => {
+// the designer side (designer.js) is the one script here that talks to the site; tools/test/offbike-designer.test.js holds it
+test("the studio itself sends nothing anywhere, and its mark is the mark", () => {
   const js = fs.readFileSync(path.join(dir, "studio.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   for (const bad of ["fetch(", "XMLHttpRequest", "sendBeacon", "<form", "WebSocket"]) assert.ok(!js.includes(bad) && !html.includes(bad), bad);
   const mark = JSON.parse(html.match(/window\.CFC_MARK=(\{.*?\});<\/script>/)[1]);

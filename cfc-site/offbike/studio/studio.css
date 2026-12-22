@@ -102,6 +102,19 @@ details.s-fold>div{padding:0 0 16px}
 .s-know dd{color:var(--mute);font-size:15px;max-width:38em}
 .s-end{padding:28px 16px 40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:28px}
 
+/* the designer side (designer.js): the shelf of pieces, a piece's checks and its notes. The studio's own tokens. */
+.d-sec{margin-top:8px}
+.d-sec .s-row b{font-weight:900}
+.d-checks{margin-top:14px;display:grid;gap:8px;font-size:15px;max-width:38em}
+.d-checks li{position:relative;padding-left:22px}
+.d-checks li::before{content:"";position:absolute;left:0;top:.3em;width:11px;height:11px;border:2px solid var(--lift);box-sizing:border-box}
+.d-checks li.d-ok::before{background:var(--lift)}
+.d-checks li.d-no{font-weight:700}
+.d-note{display:block;width:100%;font:400 16px/1.4 Overpass,sans-serif;padding:12px 10px 9px;border:2px solid var(--paper);background:var(--tar);color:var(--paper);border-radius:0;resize:vertical}
+.d-sec input[type="text"].s-field{text-align:left;font-size:16px}
+.d-door{margin-top:0;border-top:0;padding-top:0}
+.d-door span{display:block;margin-top:8px}
+
 @media (min-width:900px){
   body{font-size:17px}
   .s-head,.s-open,.s-sec,.s-end{padding-left:max(32px,calc(50vw - 560px));padding-right:max(32px,calc(50vw - 560px))}

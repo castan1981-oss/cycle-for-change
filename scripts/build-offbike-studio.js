@@ -5,13 +5,16 @@
 // A private tool with no site chrome, like /offbike/ (noindex by meta and by /offbike/*'s header, never in a sitemap,
 // the nav or llms.txt). No code to get in: nothing on it is private. It carries the mark and whatever file he adds, and
 // a file he adds never leaves his phone. The mark's paths are handed to the page from mark-2027.js here, never retyped.
-// Bump V when studio.css or studio.js changes.
+// The designer side (Dec 21, 2026; Robert: "What if I want my designer to be able use the website like a tool"): the
+// "Pieces" section and designer.js. It stays shut, and sends nothing, until the designer's private link or Robert's own
+// sign-in opens it (netlify/functions/lib/studio.js).
+// Bump V when studio.css, studio.js or designer.js changes.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 2;
+const V = 3;
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
 const MARK = { cycle: ds(M.CYCLE_PATHS), for: ds(M.FOR_PATHS), plate: M.PLATE_D };
 const step = (id, by) => `<div class="s-step"><button type="button" data-step="${id}" data-by="-${by}" aria-label="Less">−</button><input class="s-field" id="${id}" type="number" inputmode="decimal" step="any"><button type="button" data-step="${id}" data-by="${by}" aria-label="More">+</button></div>`;
@@ -42,6 +45,44 @@ const html = `<!DOCTYPE html>
     <h1>Size it. Place it. <i>Press it.</i></h1>
     <p class="s-lede">Put the art on the shirt, the bottle or the cap and read the real inches: how wide, how far below the collar, how far off center. Then take the file at true size.</p>
   </div>
+
+  <section class="s-sec d-sec" id="dSec" aria-labelledby="dh" hidden>
+    <h2 id="dh">The pieces</h2>
+    <p class="s-say" id="dWho"></p>
+    <p class="s-say" id="dEmpty" hidden>Nothing on the shelf yet. Add the first piece below.</p>
+    <ul class="s-list" id="dShelf"></ul>
+    <details class="s-fold"><summary>Add a piece</summary><div>
+      <div id="dKeptRow" hidden><span class="s-lab">Kept on the pop-up</span><div class="s-chips" id="dKept"></div></div>
+      <div class="s-two">
+        <label><span class="s-lab">Its code, like P02</span><input class="s-field" id="dCode" type="text" maxlength="8" autocapitalize="characters" autocomplete="off"></label>
+        <label><span class="s-lab">A short name</span><input class="s-field" id="dName" type="text" maxlength="60" autocomplete="off"></label>
+      </div>
+      <button type="button" class="s-btn" id="dAdd">Put it on the shelf</button>
+    </div></details>
+    <div id="dPiece" hidden>
+      <p class="s-pieceh" id="dPieceH"></p>
+      <p class="s-warn" id="dNotes" hidden></p>
+      <div id="dFileRow"><label class="s-filebtn">Add or replace the master art (SVG)<input id="dFile" type="file" accept="image/svg+xml,.svg"></label></div>
+      <ul class="d-checks" id="dChecks"></ul>
+      <p class="s-say">Set it on the garment in steps 1 and 2 below, then save the layout here.</p>
+      <button type="button" class="s-btn" id="dSave">Save this layout to the piece</button>
+      <button type="button" class="s-btn" id="dPack">Printer pack: every size, SVG, PDF and PNG</button>
+      <div id="dSendRow">
+        <label class="s-lab" for="dNote">Note for Robert</label>
+        <textarea class="d-note" id="dNote" rows="3" maxlength="600" placeholder="What changed, what to look at"></textarea>
+        <button type="button" class="s-btn s-btn--fill" id="dSend">Send it to Robert</button>
+      </div>
+      <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
+      <div id="dBackRow" hidden>
+        <label class="s-lab" for="dReply">What to change</label>
+        <textarea class="d-note" id="dReply" rows="3" maxlength="600"></textarea>
+        <button type="button" class="s-btn" id="dBack">Send it back</button>
+      </div>
+      <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
+      <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>
+    </div>
+    <p class="s-say" id="dSay" role="status"></p>
+  </section>
 
   <section class="s-sec" aria-labelledby="h1">
     <h2 id="h1"><b>1</b> What is it going on?</h2>
@@ -129,10 +170,12 @@ const html = `<!DOCTYPE html>
       <dt>Heat, time and pressure</dt><dd>They come from whoever made the transfer. Go by their sheet, and press one test first.</dd>
     </dl>
   </section>
-  <p class="s-end">A file you add is read on this phone and stays on this phone. Nothing is sent anywhere. Your layout is kept in this browser so it is here next time.</p>
+  <p class="s-end" id="dEnd">A file you add is read on this phone and stays on this phone. Nothing is sent anywhere. Your layout is kept in this browser so it is here next time.</p>
+  <p class="s-end d-door" id="dDoor"><button type="button" class="s-quiet" id="dOpen">Designer or Robert? Open the pieces</button><span id="dDoorSay" role="status" hidden></span></p>
 </main>
 <script>window.CFC_MARK=${JSON.stringify(MARK)};</script>
 <script src="/offbike/studio/studio.js?v=${V}"></script>
+<script src="/offbike/studio/designer.js?v=${V}"></script>
 </body>
 </html>
 `;

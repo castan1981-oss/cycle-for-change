@@ -1,0 +1,78 @@
+// The off-bike studio's designer side (/offbike/studio/, Dec 21, 2026). Robert: "What if I want my designer to be able
+// use the website like a tool" … "Its benson he is great ok make this work". The pieces kept from the pop-up sit on a
+// shelf; the designer adds each one's master art (an SVG), sets it on the garment in real inches, saves that layout to
+// the piece and sends it to Robert, who approves it or sends it back. The rules live here so netlify/functions/studio.js
+// stays a thin door and tools/test/offbike-designer.test.js can hold them.
+//
+// Who gets in: Robert (the /training/ sign-in, the dashboard's) and the designer, who opens a private link,
+// /offbike/studio/#designer=<key>. The repo is public, so only the key's SHA-256 is here; the link is in Robert's hands
+// and never in the repo, a PR, an issue or a log. A new link is a new key and a new hash below.
+// Only Robert approves, reopens or removes a piece. An approved piece is locked until he reopens it.
+//
+// What's stored (Netlify Blobs, store "studio"; deploy previews write to "studio-preview"):
+//   p/<id>   one piece: its code and name, where it stands, the saved layout (garment, size, color, each placement in
+//            inches), the note sent with it and Robert's reply, whether it has master art, and when each last changed.
+//   a/<id>   that piece's master art: the SVG as text. Read back only by Robert and the designer.
+// Nothing about a person: no name, no email, no device.
+
+"use strict";
+const crypto = require("crypto");
+
+const DESIGNER = "29f0d4e7430ebcb8a0477049fdd69867e5ddf81198676a6b9c72106a8b1c5c0f";
+const MAX_PIECES = 80;
+const MAX_ART = 1500000;                         // characters of SVG
+const STATUS = { draft: 1, sent: 1, approved: 1 };
+const PRODS = { tee: 1, crew: 1, hoodie: 1, bottle: 1, cap: 1 };
+const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
+const strip = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+const num = (v, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, Math.round(n * 1000) / 1000)) : null; };
+
+function storeName(h) {
+  const ctx = String((h && h["x-nf-deploy-context"]) || "").toLowerCase();
+  const host = String((h && (h["x-forwarded-host"] || h.host)) || "").toLowerCase().split(":")[0];
+  return ctx === "production" || /^(www\.)?cycleforchange\.org$/.test(host) ? "studio" : "studio-preview";
+}
+function designerOk(key) {
+  if (typeof key !== "string" || key.length < 24 || key.length > 200) return false;
+  return crypto.timingSafeEqual(Buffer.from(sha(key), "hex"), Buffer.from(DESIGNER, "hex"));
+}
+const newId = () => crypto.randomBytes(5).toString("hex");
+const idOk = (id) => typeof id === "string" && /^[0-9a-f]{10}$/.test(id);
+
+// a piece's code as the pop-up writes it (P02, J01, D-H04, 17) and a short name
+function cleanHead(x) {
+  const code = strip(x && x.code, 8).toUpperCase(), name = strip(x && x.name, 60);
+  return /^[A-Z0-9][A-Z0-9-]{0,7}$/.test(code) ? { code, name } : null;
+}
+// the layout the studio saves: one garment, and each placement of the master on it, inches laid flat
+function cleanSpec(x) {
+  const d = x && typeof x === "object" ? x : {};
+  if (PRODS[d.prod] !== 1) return null;
+  const out = { prod: d.prod, size: strip(d.size, 12), color: /^#[0-9a-fA-F]{6}$/.test(d.color) ? d.color.toUpperCase() : "#17161A", mirror: !!d.mirror, pieces: [] };
+  if (d.over && typeof d.over === "object") { const a = num(d.over.a, 1, 60), b = num(d.over.b, 1, 60); if (a && b) out.over = { a, b }; }
+  for (const p of Array.isArray(d.pieces) ? d.pieces.slice(0, 8) : []) {
+    const w = num(p && p.w, 0.25, 40), cx = num(p && p.cx, -40, 40), top = num(p && p.top, -10, 60);
+    if (w == null || cx == null || top == null) continue;
+    const row = { side: p.side === "back" ? "back" : "front", label: strip(p.label, 40) || "Piece", w, cx, top, qty: num(p.qty, 1, 500) || 1, ink: /^#[0-9a-fA-F]{6}$/.test(p.ink) ? p.ink : "auto" };
+    if (Array.isArray(p.range) && p.range.length === 2) { const lo = num(p.range[0], 0.25, 40), hi = num(p.range[1], 0.25, 40); if (lo && hi && lo <= hi) row.range = [lo, hi]; }
+    out.pieces.push(row);
+  }
+  return out.pieces.length ? out : null;
+}
+// Master art: an SVG and nothing that runs. Refused, never repaired: the designer fixes the file and sends it again.
+function cleanArt(text) {
+  if (typeof text !== "string" || text.length < 20 || text.length > MAX_ART) return { ok: false, why: "size" };
+  const body = text.replace(/^\uFEFF/, "").replace(/^\s*(<\?xml[^>]*\?>|<!DOCTYPE[^>]*>|<!--[\s\S]*?-->|\s)*/i, "");
+  if (!/^<svg[\s>]/i.test(body) || !/<\/svg>\s*$/i.test(body)) return { ok: false, why: "not-svg" };
+  if (/<\s*(script|foreignObject|iframe|object|embed|audio|video|link|meta)\b/i.test(body)) return { ok: false, why: "script" };
+  if (/\son[a-z]+\s*=/i.test(body) || /javascript\s*:/i.test(body) || /<!ENTITY/i.test(text)) return { ok: false, why: "script" };
+  if (/(?:href|src)\s*=\s*["']\s*(?:https?:)?\/\//i.test(body) || /url\(\s*["']?\s*(?:https?:)?\/\//i.test(body) || /@import/i.test(body)) return { ok: false, why: "outside" };
+  return { ok: true, svg: body, pictures: (body.match(/<image\b/gi) || []).length, text: (body.match(/<(text|tspan)\b/gi) || []).length };
+}
+// what a list row carries: everything but the art itself
+function head(rec) {
+  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, note: rec.note || "", reply: rec.reply || "", art: rec.art || null, at: rec.at || 0 };
+}
+const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
+
+module.exports = { DESIGNER, MAX_PIECES, MAX_ART, STATUS, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
