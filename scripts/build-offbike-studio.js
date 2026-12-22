@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 5;
+const V = 6;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -74,6 +74,7 @@ const html = `<!DOCTYPE html>
         <div id="dRefPic"></div>
         <div class="s-chips d-reffb" id="dRefFb" hidden><button type="button" class="s-chip" data-s="0">Front</button><button type="button" class="s-chip" data-s="1">Back</button></div>
         <p class="s-say" id="dRefSay"></p>
+        <div class="d-refsave" id="dRefSaveRow" hidden><button type="button" class="s-btn" id="dRefSave">Download this picture</button><p class="s-say" id="dRefSaveSay">This picture is the only file there is so far. Open it in your design program, draw the design from it, then add your file below.</p></div>
         <div class="d-refcode" id="dRefCode" hidden><label class="s-lab" for="dRefIn">The vote page’s code</label><div class="d-refrow"><input class="s-field" id="dRefIn" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><button type="button" class="s-btn" id="dRefGo">Show the picture</button></div></div>
       </div>
       <h3 class="d-step"><b>1</b> The design</h3>
