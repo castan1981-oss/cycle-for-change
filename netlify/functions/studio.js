@@ -119,13 +119,16 @@ exports.handler = async (event) => {
       return json(200, body.startsWith("data:image/") ? { ok: true, pic: body } : { ok: true, svg: body });
     }
     if (op === "remove") {
-      if (!owner) return json(401, { ok: false, error: "sign-in" });
+      // Robert removes any piece; the designer only one with nothing on it (a mistyped code)
+      if (!owner && (rec.art || L.laid(rec) || (rec.msgs || []).length)) return json(401, { ok: false, error: "sign-in" });
       await store.delete(key); try { await store.delete(`a/${rec.id}`); } catch (_) { /* none */ }
       return json(200, { ok: true });
     }
     if (op === "approve" || op === "back" || op === "reopen") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
-      if (op === "approve" && !(rec.art && rec.spec)) return json(409, { ok: false, error: "unfinished" });
+      if (op === "approve" && !(rec.art && L.laid(rec))) return json(409, { ok: false, error: "unfinished" });
+      // he approves what he was looking at: if the piece moved since his page read it, he looks again first
+      if (op === "approve" && body.at && body.at !== rec.at) return json(409, { ok: false, error: "changed" });
       rec.status = op === "approve" ? "approved" : op === "back" ? "back" : "draft";
       L.addNote(rec, L.note("robert", op === "approve" ? "approved" : op === "back" ? "back" : "reopened", op === "reopen" ? "" : body.note, now));
       rec.at = now; await store.setJSON(key, rec);
@@ -142,7 +145,15 @@ exports.handler = async (event) => {
     if (op === "save") {
       const spec = L.cleanSpec(body.spec);
       if (!spec) return json(400, { ok: false, error: "spec" });
-      rec.spec = spec; rec.at = now; await store.setJSON(key, rec);
+      rec.spec = spec; rec.at = now;
+      // the designer moved it after sending: it is his again until he sends it again (Robert adjusting it while he reviews keeps it sent)
+      if (rec.status === "sent" && !owner) rec.status = "draft";
+      await store.setJSON(key, rec);
+      return json(200, { ok: true, piece: L.head(rec) });
+    }
+    if (op === "unsend") {
+      if (rec.status !== "sent") return json(200, { ok: true, piece: L.head(rec) });
+      rec.status = "draft"; L.addNote(rec, L.note(role, "note", "Took it back to keep working on it.", now)); rec.at = now; await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (op === "art") {
@@ -168,7 +179,7 @@ exports.handler = async (event) => {
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (op === "send") {
-      if (!(rec.art && rec.spec)) return json(409, { ok: false, error: "unfinished" });
+      if (!(rec.art && L.laid(rec))) return json(409, { ok: false, error: "unfinished" });
       rec.status = "sent"; L.addNote(rec, L.note(role, "sent", body.note, now)); rec.at = now; await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }

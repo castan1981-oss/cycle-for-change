@@ -92,7 +92,11 @@ test("master art is an SVG and nothing that runs or reaches outside", () => {
 
 test("a layout keeps only a garment and placements in inches", () => {
   assert.strictEqual(L.cleanSpec({ prod: "jacket", pieces: SPEC.pieces }), null);
-  assert.strictEqual(L.cleanSpec({ prod: "tee", pieces: [] }), null);
+  // "Take it off" has to stay taken off: an empty garment is kept, but it is not a layout that can be sent or approved
+  assert.deepStrictEqual(L.cleanSpec({ prod: "tee", pieces: [] }).pieces, []);
+  assert.strictEqual(L.laid({ spec: L.cleanSpec({ prod: "tee", pieces: [] }) }), false);
+  assert.strictEqual(L.laid({ spec: L.cleanSpec(SPEC) }), true);
+  assert.strictEqual(L.laid({ spec: null }), false);
   const s = L.cleanSpec({ ...SPEC, extra: "x", pieces: [{ ...SPEC.pieces[0], label: "<i>Full back</i>", art: "m-1", id: 9 }, { w: "wide" }] });
   assert.deepStrictEqual(Object.keys(s).sort(), ["color", "mirror", "pieces", "prod", "size"]);
   assert.strictEqual(s.pieces.length, 1);
@@ -127,7 +131,7 @@ test("the page talks only to its own door, and only when someone opens the piece
   assert.deepStrictEqual(js.match(/fetch\(\s*"[^"]*"/g), ['fetch("/api/studio"', 'fetch("/offbike/art/"'], "its own door, and the pop-up's locked files");
   const plainJs = js.split('xmlns="http://www.w3.org/2000/svg"').join("");   // the one address in it is the name every SVG file carries, in the file "Make the file" writes
   for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!plainJs.includes(bad), bad);
-  assert.match(js, /if \(want\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
+  assert.match(js, /if \(want \|\| linked\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
   assert.match(html, /id="dSec"[^>]* hidden/);
   for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow", "dMake", "dGet", "dRedraw", "dPrintGo", "dPrinters", "dpSave", "dpDel"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
   assert.ok(html.includes("/offbike/studio/designer.js?v="));
@@ -162,9 +166,12 @@ test("a piece always says the one next thing to do, in plain words", () => {
   assert.deepStrictEqual(n({ status: "draft", art: {} }, "designer", 0), ["place", "Pick where it goes", null]);
   assert.deepStrictEqual(n({ status: "draft", art: {} }, "designer", 1), ["send", "Send it to Robert", null]);
   assert.deepStrictEqual(n({ status: "back", art: {} }, "designer", 1), ["send", "Send it to Robert", null]);
-  assert.deepStrictEqual(n({ status: "sent", art: {} }, "designer", 1), ["note", "Leave a note", null]);
+  assert.deepStrictEqual(n({ status: "sent", art: {} }, "designer", 1), ["note", "Leave a note", "unsend"]);
   assert.deepStrictEqual(n({ status: "sent", art: {} }, "owner", 1), ["approve", "Approve it", "ask"]);
-  assert.deepStrictEqual(n({ status: "draft", art: null }, "owner", 0), ["note", "Leave a note", null]);
+  // Robert can finish a piece on his own: add, place, approve
+  assert.deepStrictEqual(n({ status: "draft", art: null }, "owner", 0), ["file", "Add the design", "note"]);
+  assert.deepStrictEqual(n({ status: "draft", art: {} }, "owner", 0), ["place", "Pick where it goes", null]);
+  assert.deepStrictEqual(n({ status: "draft", art: {} }, "owner", 1), ["approve", "Approve it", "note"]);
   for (const role of ["owner", "designer"]) assert.deepStrictEqual(n({ status: "approved", art: {} }, role, 1), ["printer", "Make the printer’s files", null]);
   assert.strictEqual(D.plain({ status: "sent" }, "owner"), "Your turn: say yes or ask for a change");
   assert.strictEqual(D.plain({ status: "sent" }, "designer"), "Waiting on Robert");
@@ -322,4 +329,25 @@ test("a printer's files: what they asked for in a sentence, space and a white gr
   assert.ok(D.fitDpi(14, 16, 300) < 300 && 14 * 16 * D.fitDpi(14, 16, 300) ** 2 <= 16e6, "a piece too big for a phone's canvas steps down, and the sheet says so");
   assert.strictEqual(D.fitDpi(14, 16, 300, 64e6), 300, "a computer has more room");
   assert.deepStrictEqual([D.nextStep({ status: "approved", art: { kind: "svg" } }, "designer", 1, false).act, D.nextStep({ status: "approved", art: { kind: "svg" } }, "owner", 1, false).btn], ["printer", "Make the printer’s files"]);
+});
+
+test("what the testers found on Dec 22 stays fixed", () => {
+  const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), st = fs.readFileSync(path.join(dir, "studio.js"), "utf8"), fn = fs.readFileSync(path.join(__dirname, "../../netlify/functions/studio.js"), "utf8");
+  assert.match(js, /B\.onChange = function[\s\S]{0,700}printRows\(p\)/, "the printer step fills in as soon as a design is placed");
+  assert.match(js, /Not saved\. Trying again/, "the bar never says Saved when it isn't");
+  assert.match(js, /pagehide/, "a change still waiting goes out when the page closes");
+  assert.match(js, /setAttribute\("inert"/, "an approved piece's controls are off");
+  assert.match(js, /image\/jpeg/, "a heavy photo is kept as a JPEG that fits");
+  assert.match(js, /used\[base\] > 1/, "no two files in a zip share a name");
+  assert.match(js, /Twelve printers is the most/);
+  assert.match(js, /function note\(\) \{ return \$\("dNote"\)\.value; \}/, "a note stays in the box until the site has it");
+  assert.match(st, /a\.im && a\.box/, "a vector design is drawn from the SVG at the size asked");
+  assert.match(st, /!a\.svg && !a\.stand/, "no soft-file warning on a vector or on the vote page's picture");
+  assert.match(st, /AbortError/, "a share sheet that refuses falls back to a download");
+  assert.match(fn, /op === "unsend"/);
+  assert.match(fn, /error: "changed"/, "Robert approves the version he looked at, or looks again");
+  assert.match(js, /dirty\[p\.id\] = p\.at \|\| 1/, "a waiting change never overwrites a newer piece");
+  assert.deepStrictEqual([D.nextStep({ status: "back", art: {} }, "owner", 1).act, D.plain({ status: "draft" }, "owner")], ["note", "Not sent yet"]);
+  assert.match(fn, /rec\.status === "sent" && !owner\) rec\.status = "draft"/, "moving a sent piece takes it back from Robert");
+  assert.match(fs.readFileSync(path.join(__dirname, "../../netlify/functions/apparel.js"), "utf8"), /first:/, "Person 1 stays Person 1");
 });

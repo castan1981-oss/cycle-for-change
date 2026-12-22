@@ -96,12 +96,28 @@
     var need = Math.max(2, Math.round(bodyW * 0.012)), gap = Math.round(gh * 0.07), bands = [], cur = null, last = -999;
     for (y = ay0; y <= ay1; y++) if (rows[y] >= need) { if (!cur || y - last > gap) { cur = { y0: y, y1: y, n: 0 }; bands.push(cur); } cur.y1 = y; cur.n += rows[y]; last = y; }
     if (!bands.length) return (cutout.why = "no ink", null);
-    bands.sort(function (a, b) { return b.n - a.n; }); var by0 = bands[0].y0, by1 = bands[0].y1, bx0 = w, bx1 = -1;
+    bands.sort(function (a, b) { return b.n - a.n; }); var more = bands.length > 1 && bands[1].n > bands[0].n * 0.02; var by0 = bands[0].y0, by1 = bands[0].y1, bx0 = w, bx1 = -1;
     for (x = 0; x < w; x++) cols[x] = 0;
     for (y = by0; y <= by1; y++) for (x = Math.max(1, ax0); x < Math.min(w - 1, ax1); x++) if (ink[y * w + x]) cols[x]++;
     var needC = Math.max(2, Math.round((by1 - by0 + 1) * 0.02));
     for (x = 0; x < w; x++) if (cols[x] >= needC) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; }
     if (bx1 < 0) return (cutout.why = "no ink cols", null);
+    /* a sleeve's shadow at the edge of the chest is not the design: a thin run of columns that stands well apart from the
+       rest and holds next to none of the ink comes off, from the outside in (Dec 22, 2026: it was doubling the width) */
+    var runs = [], rc = null, tot = 0, far = Math.max(3, Math.round(bodyW * 0.06));
+    for (x = bx0; x <= bx1; x++) { if (cols[x] >= needC) { if (!rc || x - rc.x1 > far) { rc = { x0: x, x1: x, n: 0 }; runs.push(rc); } rc.x1 = x; rc.n += cols[x]; tot += cols[x]; } }
+    while (runs.length > 1 && runs[0].n < tot * 0.035 && runs[0].x1 - runs[0].x0 < bodyW * 0.06) { tot -= runs[0].n; runs.shift(); }
+    while (runs.length > 1 && runs[runs.length - 1].n < tot * 0.035 && runs[runs.length - 1].x1 - runs[runs.length - 1].x0 < bodyW * 0.06) { tot -= runs[runs.length - 1].n; runs.pop(); }
+    /* a run that sits on the very edge of the chest box is where a sleeve meets the body: it goes when the design proper is elsewhere */
+    var edgeW = Math.max(2, Math.round(bodyW * 0.025)), lo = Math.max(1, ax0), hi = Math.min(w - 2, ax1);
+    while (runs.length > 1 && runs[0].x0 <= lo + edgeW && runs[0].n < tot * 0.12 && runs[0].x1 - runs[0].x0 < bodyW * 0.14) { tot -= runs[0].n; runs.shift(); }
+    while (runs.length > 1 && runs[runs.length - 1].x1 >= hi - edgeW && runs[runs.length - 1].n < tot * 0.12 && runs[runs.length - 1].x1 - runs[runs.length - 1].x0 < bodyW * 0.14) { tot -= runs[runs.length - 1].n; runs.pop(); }
+    bx0 = runs[0].x0; bx1 = runs[runs.length - 1].x1;
+    /* specks spread thin along an edge: when the outer 2% of the ink is strung out over a tenth of the chest, it is shade, not design */
+    var T2 = 0, acc = 0, xl = bx0, xr = bx1; for (x = bx0; x <= bx1; x++) T2 += cols[x];
+    for (x = bx0, acc = 0; x <= bx1; x++) { acc += cols[x]; if (acc >= T2 * 0.02) { xl = x; break; } }
+    for (x = bx1, acc = 0; x >= bx0; x--) { acc += cols[x]; if (acc >= T2 * 0.02) { xr = x; break; } }
+    if (xl - bx0 > bodyW * 0.1) bx0 = xl; if (bx1 - xr > bodyW * 0.1) bx1 = xr;
     var bw = bx1 - bx0 + 1, bh = by1 - by0 + 1, share = bw * bh / (bodyW * gh), fill = 0;
     for (y = by0; y <= by1; y++) for (x = bx0; x <= bx1; x++) fill += ink[y * w + x];
     if (fill < bw * bh * 0.06) return (cutout.why = "specks " + (fill / (bw * bh)).toFixed(2), null);   /* folds and shade, not a design */
@@ -113,7 +129,7 @@
       rgba[o] = d[i * 4]; rgba[o + 1] = d[i * 4 + 1]; rgba[o + 2] = d[i * 4 + 2]; rgba[o + 3] = v <= T * 0.7 ? 0 : v >= T * 1.25 ? 255 : Math.round(255 * (v - T * 0.7) / (T * 0.55));
     }
     var two = function (v) { return ("0" + Math.round(v).toString(16)).slice(-2); };
-    return { w: bw, h: bh, rgba: rgba, cloth: ("#" + two(cloth[0]) + two(cloth[1]) + two(cloth[2])).toUpperCase(),
+    return { w: bw, h: bh, rgba: rgba, more: more, cloth: ("#" + two(cloth[0]) + two(cloth[1]) + two(cloth[2])).toUpperCase(),
       wide: bw / bodyW, off: ((bx0 + bx1) / 2 - center) / bodyW, drop: Math.max(0, (by0 - top) / bodyW - 0.1) };
   }
 
@@ -302,7 +318,7 @@
     return p.status === "approved" ? "Approved. Ready to print."
       : p.status === "sent" ? (me ? "Your turn: say yes or ask for a change" : "Waiting on " + them)
       : p.status === "back" ? (me ? them + " is making your change" : "Your turn: " + them + " asked for a change")
-      : (me ? them + " is working on it" : "Your turn");
+      : (me ? "Not sent yet" : "Your turn");
   }
   function nextStep(p, role, placedCount, standIn) {
     var me = role === "owner";
@@ -311,9 +327,12 @@
     if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Make the printer’s files", act: "printer" };
     if (me) {
       if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
-      return { say: p.art ? NAMES.designer + " is working on this one." : NAMES.designer + " hasn’t added his design file yet. He can download the picture here to work from.", btn: "Leave a note", act: "note" };
+      if (p.status === "back") return { say: "You asked for a change. " + NAMES.designer + " is on it.", btn: "Leave a note", act: "note" };
+      if (p.art && placedCount) return { say: NAMES.designer + " hasn’t sent this one. If it’s right as it is, you can approve it yourself.", btn: "Approve it", act: "approve", alt: "Leave a note", altAct: "note" };
+      if (p.art) return { say: "The design is here. Pick where it goes.", btn: "Pick where it goes", act: "place" };
+      return { say: "No design on this one yet. Add one, or leave " + NAMES.designer + " a note.", btn: "Add the design", act: "file", alt: "Leave a note", altAct: "note" };
     }
-    if (p.status === "sent") return { say: "Sent. Waiting on " + NAMES.owner + ".", btn: "Leave a note", act: "note" };
+    if (p.status === "sent") return { say: "Sent. Waiting on " + NAMES.owner + ".", btn: "Leave a note", act: "note", alt: "Take it back", altAct: "unsend" };
     if (!p.art) return { say: "Start here: download the picture, make your design file from it, then add it.", btn: "Add the design", act: "file" };
     if (!placedCount) return { say: "Now put it on the shirt. Pick where it goes.", btn: "Pick where it goes", act: "place" };
     if (p.status === "back") return { say: NAMES.owner + " asked for a change. Fix it, then send it again.", btn: "Send it to " + NAMES.owner, act: "send" };
@@ -358,19 +377,21 @@
   var B = root.CFCStudioPage, S = root.CFCStudio, G = root.OFFBIKE || {}, $ = function (id) { return document.getElementById(id); };
   if (!B || !$("dSec")) return;
   var KEYNAME = "cfc-designer", OWNER = "cfc-designer-owner", POP = "cfc-offbike-1";
+  var dirty = {}, failed = false, opening = false, linked = false, siteSpec = {};
+  try { dirty = JSON.parse(localStorage.getItem("cfc-studio-unsent") || "{}") || {}; } catch (e) { dirty = {}; }
   var key = null, wasOwner = false, role = null, pieces = [], cur = null, texts = {}, busy = false, want = null, cat = null, aes = null, sheets = {}, side = 0;
   var savedSpec = {}, saveT = 0, saving = false, standIn = {}, tinting = false;
   try {
-    var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash), pm = /[#&]piece=([0-9a-f]{10})/.exec(location.hash);
+    linked = /[#&]designer=/.test(location.hash); var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash), pm = /[#&]piece=([0-9a-f]{10})/.exec(location.hash);
     if (m) localStorage.setItem(KEYNAME, m[1]);
     if (pm) want = pm[1];
-    if (m || pm) history.replaceState(null, "", location.pathname);
+    if (linked || pm) history.replaceState(null, "", location.pathname);
     key = localStorage.getItem(KEYNAME); wasOwner = localStorage.getItem(OWNER) === "1";
   } catch (e) {}
 
-  function api(body) {
+  function api(body, last) {
     if (key) body.key = key;
-    return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+    return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", keepalive: !!last, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "offline" }; });
   }
   function say(t) { $("dSay").textContent = t || ""; $("dSay2").textContent = t || ""; }
@@ -382,7 +403,8 @@
       : j.error === "empty" ? "Type the note first."
       : j.error === "sign-in" ? "You’re signed out. Open your link again."
       : j.error === "full" ? "The shelf is full. Robert can take a piece off."
-      : j.error === "code" ? "Give it the piece’s code from the pop-up, like P02 or J03."
+      : j.error === "code" ? "Give it the piece’s code from the vote page, like P02 or J03."
+      : j.error === "locked" ? "This piece is approved and locked. Robert can open it again."
       : j.error === "offline" ? "No connection. Nothing was saved; try again."
       : "That didn’t go through. Try again.");
   }
@@ -393,6 +415,8 @@
   function put(p) { pieces = pieces.filter(function (x) { return x.id !== p.id; }).concat([p]); sort(); }
   function title(p) { return p.name ? p.name + " · " + p.code : p.code; }
   function placed(p) { var st = B.state, k = akey(p); return st.pieces.filter(function (x) { return x.prod === st.prod && x.art === k; }); }
+  /* what a piece goes on, from the vote page's own words for it (its name and its line), else from the name typed */
+  function wears(p) { var d = design(p) || []; return garmentOf([d[3], d[4]].filter(Boolean).join(" ")) || garmentOf(p.name); }
   function design(p) { if (!cat) return null; for (var i = 0; i < cat.designs.length; i++) if (cat.designs[i][0] === p.code) return cat.designs[i]; return null; }
 
   /* ---- the pop-up's picture of a piece, opened here with the pop-up's own code (this browser keeps it once the vote
@@ -446,6 +470,7 @@
       .catch(function () { $("dRefSaveSay").textContent = "The picture didn’t come out. Try again."; });
   });
   [].forEach.call($("dRefFb").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { side = +b.dataset.s; var p = piece(); if (p) refPic(p); }); });
+  $("dRefIn").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("dRefGo").click(); } });
   $("dRefGo").addEventListener("click", function () {
     var pass = $("dRefIn").value.trim(); if (!pass) return; $("dRefSay").textContent = "Opening…";
     crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"])
@@ -468,11 +493,11 @@
         var cut = cutout(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); if (!cut) return null;
         var o = document.createElement("canvas"); o.width = cut.w; o.height = cut.h; o.getContext("2d").putImageData(new ImageData(cut.rgba, cut.w, cut.h), 0, 0);
         return new Promise(function (ok) { o.toBlob(ok, "image/png"); }).then(function (blob) { return B.readArt(blob, title(p), k); })
-          .then(function (key) { if (!key || p.art) return null; standIn[p.id] = { cloth: cut.cloth, wide: cut.wide, off: cut.off, drop: cut.drop }; return standIn[p.id]; });
+          .then(function (key) { if (!key || p.art) return null; B.imgs[key].stand = true; standIn[p.id] = { cloth: cut.cloth, wide: cut.wide, off: cut.off, drop: cut.drop, more: cut.more }; return standIn[p.id]; });
       }).catch(function () { return null; });
   }
   function setStand(p, g) {
-    var st = B.state, k = akey(p), prod = garmentOf((design(p) || [])[3] || p.name) || "tee"; if (!S.GARMENT[prod]) return;
+    var st = B.state, k = akey(p), prod = wears(p) || "tee"; if (!S.GARMENT[prod]) return;
     st.prod = prod; st.color[prod] = g.cloth; st.side = "front";
     var a = B.dims().a, f = B.fr("front", prod), w = Math.max(1, S.q(g.wide * a)), top = f.ref + Math.max(1, S.q(g.drop * a));
     st.pieces = st.pieces.filter(function (x) { return x.art !== k; });
@@ -509,7 +534,8 @@
   function checks(p) {
     var ul = $("dChecks"), t = texts[p.id]; ul.textContent = "";
     $("dFileLab").textContent = p.art ? "Swap the design" : standIn[p.id] ? "Add the print design" : "Add the design";
-    if (!p.art) { if (standIn[p.id]) ul.appendChild(el("li", "d-no", "On the shirt now: the vote page’s picture, cut out. Good for the size and the spot. It can’t be printed; the print design gets drawn and added here.")); return; }
+    if (!p.art) { if (standIn[p.id]) { ul.appendChild(el("li", "d-no", "On the shirt now: the vote page’s picture, cut out. Good for the size and the spot. It can’t be printed; the print design gets drawn and added here.")); if (!wears(p) && B.state.prod === "tee") ul.appendChild(el("li", "d-no", "The vote page doesn’t say what this one goes on, so it’s on a tee. If it’s a sweatshirt or a hoodie, pick that in step 2 and the design comes along."));
+      if (standIn[p.id].more) ul.appendChild(el("li", "d-no", "Only the main block was picked up. A hem label, a sleeve print or a second block in the picture is not on the shirt.")); } return; }
     if (p.art.kind === "pic") {
       ul.appendChild(el("li", "d-ok", "This is a picture. Fine for sizing it, and for printed transfers."));
       ul.appendChild(el("li", "d-no", "For cut vinyl, screen print or embroidery, swap in the SVG when it’s ready."));
@@ -518,7 +544,7 @@
       return;
     }
     var c = t ? check(t) : { pictures: p.art.pictures, text: p.art.text, colors: [] };
-    if (p.art.made === "trace") ul.appendChild(el("li", "d-no", "Made from the vote page’s picture. It’s a start to edit: check the edges and the lettering against the picture before it goes to print."));
+    if (p.art.made === "trace") ul.appendChild(el("li", "d-no", "Made from the vote page’s picture. It’s a start to edit: check that nothing is missing and look at the edges and the lettering against the picture before it goes to print."));
     else if (p.art.made === "redraw") ul.appendChild(el("li", "d-ok", "Redrawn clean from the picture. Check it against the picture before it goes to print."));
     else if (!c.pictures && !c.text) ul.appendChild(el("li", "d-ok", "Good file. Ready for any printer."));
     if (c.pictures) ul.appendChild(el("li", "d-no", "There’s a picture inside this file. That part won’t stay sharp and can’t be cut. Redraw it as shapes if you can."));
@@ -548,32 +574,39 @@
   }
   /* the studio's own steps take the numbers after "1 The design" while a piece is open, and their own back after */
   function numbers(on) {
-    [["h1", on ? "2" : "1", on ? "Pick what it goes on" : "What is it going on?"], ["h2", on ? "3" : "2", on ? "Put it on" : "Put the art on"], ["h3", on ? "6" : "3", on ? "One file at a time" : "Take it to the press"]].forEach(function (x) {
+    var last = on ? ($("dPrintSec").hidden ? "5" : "6") : "3";
+    [["h1", on ? "2" : "1", on ? "Pick what it goes on" : "What is it going on?"], ["h2", on ? "3" : "2", on ? "Put it on" : "Put the art on"], ["h3", last, on ? "One file at a time" : "Take it to the press"]].forEach(function (x) {
       var b = document.querySelector("#" + x[0] + " b"); if (b) b.textContent = x[1]; if ($(x[0] + "t")) $(x[0] + "t").textContent = x[2];
     });
   }
   function bar(p) {
     var n = nextStep(p, role, placed(p).length, !!standIn[p.id]);
     $("dNow").textContent = n.say; $("dBarName").textContent = p.name || p.code;
-    $("dBarSay").textContent = saving ? "Saving…" : savedSpec[p.id] ? "Saved" : p.code;
+    var now = JSON.stringify(specOf(p) || null), same = savedSpec[p.id] === now || (!savedSpec[p.id] && now === "null");
+    $("dBarSay").textContent = p.status === "approved" ? "Locked" : saving ? "Saving…" : failed ? "Not saved. Trying again…" : !same ? "Saving…" : savedSpec[p.id] ? "Saved" : p.code;
     $("dBarGo").textContent = n.btn; $("dBarGo").dataset.act = n.act;
     $("dBarAlt").hidden = !n.alt; $("dBarAlt").textContent = n.alt || ""; $("dBarAlt").dataset.act = n.altAct || "";
   }
   function panel() {
-    var p = piece(), on = !!p; if (!on) { document.body.classList.remove("d-noart"); $("dPrintSec").hidden = true; } $("dPiece").hidden = !on; $("dSendSec").hidden = !on; $("dBar").hidden = !on; document.body.classList.toggle("d-open", on); numbers(on);
+    var p = piece(), on = !!p; if (!on) { document.body.classList.remove("d-noart"); $("dPrintSec").hidden = true; lock(false); } $("dPiece").hidden = !on; $("dSendSec").hidden = !on; $("dBar").hidden = !on; document.body.classList.toggle("d-open", on); numbers(on);
     if (!p) return;
     var locked = p.status === "approved", owner = role === "owner", sent = p.status === "sent", them = owner ? NAMES.designer : NAMES.owner;
     $("dPieceH").textContent = title(p);
     $("dLock").hidden = !locked; $("dLock").textContent = owner ? "Approved and locked. Open it again if something needs to change." : "Approved and locked. Only Robert can open it again.";
     document.body.classList.toggle("d-noart", !p.art && !standIn[p.id]);
     refPic(p); checks(p); thread(p); bar(p);
-    $("dFileRow").hidden = locked; $("dPack").hidden = !(p.art && placed(p).length);
-    makeRows(p, locked); printRows(p);
+    $("dFileRow").hidden = locked; $("dPack").hidden = true;
+    makeRows(p, locked); printRows(p); numbers(true); lock(locked);
     $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
     $("dNoteLab").textContent = "A note for " + them + (owner && sent ? " (say what to change)" : " (if you want)");
     $("dSend").hidden = locked || sent || owner; $("dSend").textContent = "Send it to " + NAMES.owner;
     $("dApprove").hidden = !(owner && sent); $("dBack").hidden = !(owner && sent);
-    $("dReopen").hidden = !(owner && locked); $("dRemove").hidden = !owner;
+    $("dReopen").hidden = !(owner && locked); $("dRemove").hidden = !(owner || (!p.art && !p.spec && !p.msgs.length));
+    if ($("dRemove").dataset.sure && $("dRemove").dataset.sure !== p.id) { $("dRemove").dataset.sure = ""; $("dRemove").textContent = "Remove this piece"; }
+  }
+  /* an approved piece can't be moved: the garment, the stage and the size controls stop answering until Robert opens it again */
+  function lock(on) {
+    ["h1", "h2"].forEach(function (id) { var sec = document.querySelector('section[aria-labelledby="' + id + '"]'); if (!sec) return; if (on) sec.setAttribute("inert", ""); else sec.removeAttribute("inert"); sec.classList.toggle("d-locked", !!on); });
   }
   function draw() { shelf(); panel(); }
 
@@ -589,7 +622,7 @@
   }
   function applySpec(p) {
     var sp = p.spec, st = B.state, k = akey(p);
-    if (!sp || !S.PRODUCTS[sp.prod]) { var g = garmentOf((design(p) || [])[3] || p.name); if (g && !st.pieces.some(function (x) { return x.art === k; })) st.prod = g; return; }
+    if (!sp || !S.PRODUCTS[sp.prod]) { var g = wears(p) || "tee"; if (!st.pieces.some(function (x) { return x.art === k; })) st.prod = g; return; }
     st.prod = sp.prod; if (S.PRODUCTS[sp.prod].sizes.indexOf(sp.size) >= 0) st.size[sp.prod] = sp.size;
     if (sp.over) st.over[sp.prod] = { a: sp.over.a, b: sp.over.b }; else delete st.over[sp.prod];
     st.color[sp.prod] = sp.color; st.mirror = !!sp.mirror;
@@ -599,20 +632,32 @@
       st.sel = st.n - 1; st.side = x.side;
     });
   }
-  function open(id) {
+  function open(id, back) {
+    if (cur && cur !== id) flush();
     cur = id; side = 0; say(""); draw();
+    if (!back) { try { if (history.state && history.state.piece) history.replaceState({ piece: id }, "", location.pathname); else history.pushState({ piece: id }, "", location.pathname); } catch (e) {} }
     var p = piece(); if (!p) return;
     $("dPiece").scrollIntoView({ block: "start" });
     /* one piece on the garment at a time: another piece's art, left there from the last one opened, comes off (its layout is saved with it) */
     B.state.pieces = B.state.pieces.filter(function (x) { return !/^m-/.test(String(x.art)) || x.art === akey(p); });
-    var k = akey(p), show = function () { if (!placed(p).length) applySpec(p); if (B.imgs[k]) B.state.art = k; var sp = p.spec && specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); B.render(); panel(); };
+    var k = akey(p), show = function () {
+      var stale = dirty[p.id] && dirty[p.id] !== (p.at || 1);
+      var mine = dirty[p.id] && !stale && p.status !== "approved" && B.state.pieces.some(function (x) { return x.art === k; });
+      if (stale) say("A change made on this device earlier never reached the site, and the piece has changed since. This is the newer one.");
+      if (!mine) { opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return x.art !== k; }); applySpec(p); delete dirty[p.id]; keepDirty(); }
+      if (!mine && !p.art && standIn[p.id] && B.imgs[k] && !(p.spec && p.spec.pieces.length) && !B.state.pieces.some(function (x) { return x.art === k; })) { opening = true; setStand(p, standIn[p.id]); savedSpec[p.id] = JSON.stringify(specOf(p) || null); }
+      if (B.imgs[k]) B.state.art = k;
+      if (!mine && !(standIn[p.id] && !p.art && !(p.spec && p.spec.pieces.length))) savedSpec[p.id] = p.spec ? JSON.stringify(specOf(p) || null) : "";
+      B.render(); opening = false; panel(); if (mine) flush();
+    };
     if (!p.art && cat && !standIn[p.id]) {
       show(); say("Getting the picture…");
       standFor(p).then(function (g) {
         if (cur !== id) return; say("");
-        if (g && !placed(p).length) { if (p.spec) applySpec(p); else { setStand(p, g); var sp = specOf(p); if (sp) savedSpec[p.id] = JSON.stringify(sp); } }
+        opening = true;
+        if (g && !placed(p).length) { if (p.spec && p.spec.pieces.length) applySpec(p); else { setStand(p, g); savedSpec[p.id] = JSON.stringify(specOf(p) || null); } }
         if (g && B.imgs[k]) B.state.art = k;
-        B.render(); panel();
+        B.render(); opening = false; panel();
       });
       return;
     }
@@ -627,7 +672,16 @@
   /* ---- the buttons */
   function act(body, done) {
     if (busy) return; busy = true;
-    api(body).then(function (j) { busy = false; if (!j.ok) { oops(j); return; } if (j.piece) put(j.piece); done(j); draw(); });
+    var before = piece(), was = before && before.status, noted = body.note != null || body.op === "say";
+    api(body).then(function (j) {
+      busy = false;
+      if (!j.ok && j.error === "changed") { say(NAMES.designer + " changed this one after you opened it. This is how it is now: look again, then approve it."); refresh(true); return; }
+      if (!j.ok && j.error === "gone") { cur = null; say("This piece was removed."); refresh(true); draw(); return; }
+      if (!j.ok) { oops(j); return; }
+      if (noted) $("dNote").value = "";
+      if (j.piece) { put(j.piece); if (j.piece.id === cur && !dirty[cur]) layFrom(j.piece); } done(j); draw();
+      if (role === "designer" && was === "sent" && j.piece && j.piece.status === "draft" && body.op !== "unsend") say($("dSay").textContent + " This was with " + NAMES.owner + ". It’s back with you now: send it again when you’re done.");
+    });
   }
   /* a picture too heavy to keep is drawn down to 2,400 px on its long side, as a PNG */
   function picData(file) {
@@ -637,7 +691,14 @@
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
         var k = Math.min(1, 2400 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
-        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/png"));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        var out = c.toDataURL("image/png"), sizes = [2400, 2000, 1600, 1200], i = 0;
+        /* a photo as a PNG is heavier than the site keeps: it goes in as a JPEG on white, stepped down until it fits */
+        while (out.length > 3900000 && i < sizes.length) {
+          var kk = Math.min(1, sizes[i++] / Math.max(im.naturalWidth, im.naturalHeight)), j = document.createElement("canvas"); j.width = Math.round(im.naturalWidth * kk); j.height = Math.round(im.naturalHeight * kk);
+          var g = j.getContext("2d"); g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, j.width, j.height); g.drawImage(im, 0, 0, j.width, j.height); out = j.toDataURL("image/jpeg", 0.88);
+        }
+        ok(out);
       };
       im.onerror = function () { URL.revokeObjectURL(url); no(new Error("picture")); }; im.src = url;
     });
@@ -646,14 +707,14 @@
     var p = piece(), file = $("dFile").files[0]; $("dFile").value = ""; if (!p || !file) return;
     var name = file.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 60), isSvg = /svg/.test(file.type) || /\.svg$/i.test(file.name), isPic = /^image\/(png|jpeg|webp)$/.test(file.type);
     if (!isSvg && !isPic) { say(WHY.other); return; }
-    var after = function (art) { return function () { delete standIn[p.id]; placed(p).forEach(function (x) { if (x.label === "From the vote page") x.label = "Front"; }); loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); }); say("Design added. Next: pick where it goes."); }; };
+    var after = function (art) { return function () { delete standIn[p.id]; placed(p).forEach(function (x) { if (x.label === "From the vote page") x.label = "Front"; }); loadArt(p, art).then(function (k) { if (k) B.state.art = k; B.render(); panel(); say(placed(p).length ? "Design added. It’s on the garment where the picture was: move it and size it until it looks right." : "Design added. Next: pick where it goes."); }); }; };
     if (isSvg) file.text().then(function (text) {
       if (!check(text).svg) { say(WHY["not-svg"]); return; }
       if (text.length > 1500000) { say(WHY.size); return; }
       say("Adding the design…"); act({ op: "art", id: p.id, svg: text, name: name, made: "hand" }, after({ svg: text }));
     });
     else picData(file).then(function (data) {
-      if (data.length > 4000000) { say(WHY.size); return; }
+      if (data.length > 4000000) { say("That picture is too heavy to keep, even made smaller. Crop it to the design, or save it as a JPEG, and add it again."); return; }
       say("Adding the picture…"); act({ op: "art", id: p.id, pic: data, name: name }, after({ pic: data }));
     }).catch(function () { say(WHY["not-pic"]); });
   });
@@ -701,40 +762,70 @@
           delete standIn[p.id]; placed(p).forEach(function (pl) { if (pl.label === "From the vote page") pl.label = "Front"; });
           loadArt(p, { svg: t.svg }).then(function (key) { if (key) B.state.art = key; B.render(); panel(); });
           B.hand(new Blob([t.svg], { type: "image/svg+xml" }), name);
-          say("Made, and saved as " + name + ". It’s on the shirt now. It’s a start to edit: check it against the picture." + (back ? " This is the front; the back is its own file." : ""));
+          say("Made, and saved as " + name + ". It’s on the garment now. It’s a start to edit: check it against the picture." + (cut.more ? " Only the main block was drawn: a hem label, a sleeve print or a second block in the picture is not in the file." : "") + (back ? " This is the front; the back is its own file." : ""));
         });
       }).catch(function () { say("The file didn’t come out. Try again."); });
   });
 
   /* the layout saves itself a moment after anything on the garment changes: nobody has to remember to */
   function specOf(p) {
-    var st = B.state, list = placed(p); if (!list.length) return null;
+    var st = B.state, list = placed(p), d = B.dims(); if (!list.length && !(p.spec && p.spec.pieces && p.spec.pieces.length) && !savedSpec[p.id]) return null;
+    if (st.over[st.prod]) st.over[st.prod] = { a: st.over[st.prod].a || d.a, b: st.over[st.prod].b || d.b };
     return { prod: st.prod, size: st.size[st.prod], color: st.color[st.prod], mirror: !!st.mirror, over: st.over[st.prod] || null, pieces: list.map(function (x) { return { side: x.side, label: x.label, range: x.range, w: x.w, cx: x.cx, top: x.top, qty: x.qty, ink: x.ink }; }) };
   }
-  function flush() {
+  /* the site's layout for a piece, put on the garment as it stands there */
+  function layFrom(q) {
+    var k = akey(q), now = q.spec ? JSON.stringify(q.spec) : ""; if (siteSpec[q.id] === now) return; siteSpec[q.id] = now;
+    if (!q.spec) return;
+    opening = true; B.state.pieces = B.state.pieces.filter(function (x) { return x.art !== k; }); applySpec(q); savedSpec[q.id] = JSON.stringify(specOf(q) || null); B.render(); opening = false;
+  }
+  function keepDirty() { try { localStorage.setItem("cfc-studio-unsent", JSON.stringify(dirty)); } catch (e) {} }
+  function flush(last) {
     clearTimeout(saveT); var p = piece(); if (!p || p.status === "approved") return Promise.resolve(true);
     var spec = specOf(p); if (!spec) return Promise.resolve(false);
-    var text = JSON.stringify(spec); if (savedSpec[p.id] === text) return Promise.resolve(true);
-    saving = true; bar(p);
-    return api({ op: "save", id: p.id, spec: spec }).then(function (j) {
-      saving = false; if (j.ok) { savedSpec[p.id] = text; if (j.piece) put(j.piece); }
+    var text = JSON.stringify(spec); if (savedSpec[p.id] === text) { if (dirty[p.id]) { delete dirty[p.id]; keepDirty(); } return Promise.resolve(true); }
+    if (saving && !last) { saveT = setTimeout(flush, 500); return Promise.resolve(false); }
+    saving = true; bar(p); var id = p.id, was = p.status;
+    return api({ op: "save", id: id, spec: spec }, last).then(function (j) {
+      saving = false; failed = !j.ok && j.error !== "locked";
+      if (j.ok) { savedSpec[id] = text; delete dirty[id]; keepDirty(); if (j.piece) { put(j.piece); if (was === "sent" && j.piece.status === "draft" && cur === id) { say("This was with " + NAMES.owner + ". It’s back with you now: send it again when you’re done."); panel(); } } }
+      else if (j.error === "locked" || j.error === "gone") { delete dirty[id]; keepDirty(); failed = false; refresh(true); }
+      else { clearTimeout(saveT); saveT = setTimeout(flush, 4000); }
       if (piece()) bar(piece()); return !!j.ok;
     });
   }
   B.onChange = function () {
-    var p = piece(); if (!p || !role || p.status === "approved") return;
-    if (!tinting) checks(p); bar(p); $("dPack").hidden = !(p.art && placed(p).length); $("dPrintSec").hidden = !(p.art && placed(p).length);
-    clearTimeout(saveT); saveT = setTimeout(flush, 1200);
+    var p = piece(); if (!p || !role || opening) return;
+    if (p.status === "approved") return;   /* locked: the controls are off, and nothing is sent */
+    if (!tinting) checks(p); var text = JSON.stringify(specOf(p) || null);
+    if (text !== "null" && savedSpec[p.id] !== text && !dirty[p.id]) { dirty[p.id] = p.at || 1; keepDirty(); }
+    bar(p); printRows(p); numbers(true);
+    clearTimeout(saveT); saveT = setTimeout(flush, 600);
   };
-  function note() { var t = $("dNote").value; $("dNote").value = ""; return t; }
+  /* a tap on a spot moves the design there; a second copy is its own button, so a double tap never stacks two */
+  B.single = function () { return !!piece(); };
+  /* the garment changes and the design comes along, at the same size, the same way down from the collar */
+  B.onProd = function (from, to) {
+    var p = piece(); if (!p || p.status === "approved" || !S.PRODUCTS[to]) return;
+    var k = akey(p), st = B.state, f0, f1;
+    st.pieces.forEach(function (x) {
+      if (x.art !== k || x.prod !== from) return;
+      f0 = B.fr(x.side, from); f1 = B.fr(x.side, to) || B.fr("front", to); if (!f0 || !f1) return;
+      x.top = Math.round((x.top - f0.ref + f1.ref) * 4) / 4; x.prod = to; x.w = Math.min(x.w, Math.max(1, f1.W - 1)); x.cx = Math.max(-f1.W / 2, Math.min(f1.W / 2, x.cx));
+    });
+  };
+  root.addEventListener("online", function () { if (piece()) flush(); });
+  root.addEventListener("pagehide", function () { if (piece()) flush(true); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (piece()) flush(true); } else if (role) refresh(); });
+  function note() { return $("dNote").value; }
   $("dSayBtn").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type the note first."); $("dNote").focus(); return; } act({ op: "say", id: p.id, text: note() }, function () { say("Note sent."); }); });
   $("dSend").addEventListener("click", function () {
     var p = piece(); if (!p) return;
     if (!p.art) { say("Add the design first."); return; }
-    if (!placed(p).length && !p.spec) { say("Put it on the shirt first: pick where it goes."); return; }
+    if (!placed(p).length) { say("Put it on first: pick where it goes."); return; }
     flush().then(function () { act({ op: "send", id: p.id, note: note() }, function () { say("Sent. " + NAMES.owner + " will see it next time he opens this."); }); });
   });
-  $("dApprove").addEventListener("click", function () { var p = piece(); if (p) act({ op: "approve", id: p.id, note: note() }, function () { say("Approved. It’s locked and ready to print."); }); });
+  $("dApprove").addEventListener("click", function () { var p = piece(); if (!p) return; if (!p.art || !placed(p).length) { say("It needs a design on the garment before it can be approved."); return; } flush().then(function () { var q = piece(); act({ op: "approve", id: q.id, at: q.at, note: note() }, function () { say("Approved. It’s locked and ready to print."); }); }); });
   $("dBack").addEventListener("click", function () { var p = piece(); if (!p) return; if (!$("dNote").value.trim()) { say("Type what to change in the note, then tap this again."); $("dNote").focus(); return; } act({ op: "back", id: p.id, note: note() }, function () { say("Sent back. " + NAMES.designer + " will see your note."); }); });
   $("dReopen").addEventListener("click", function () { var p = piece(); if (p) act({ op: "reopen", id: p.id }, function () { say("Open again. " + NAMES.designer + " can change it."); }); });
   $("dRemove").addEventListener("click", function () {
@@ -744,6 +835,8 @@
   });
   function addPiece(code, name) {
     var d = null; if (cat) for (var i = 0; i < cat.designs.length; i++) if (cat.designs[i][0] === String(code).trim().toUpperCase()) d = cat.designs[i];
+    if (!String(code).trim()) { say("Type the piece’s code first, like P02 or J03."); return; }
+    if (cat && !d) { say("No piece on the vote page has the code " + String(code).trim().toUpperCase() + ". Check it and try again."); return; }
     act({ op: "add", code: code, name: name || (d ? [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) : "") }, function (j) { $("dCode").value = ""; $("dName").value = ""; open(j.piece.id); say(j.existing ? "That one was already here." : "Added."); });
   }
   $("dAdd").addEventListener("click", function () { addPiece($("dCode").value, $("dName").value); });
@@ -785,7 +878,7 @@
     var x = edit; $("dpName").value = x.name; $("dpDpi").value = x.dpi; $("dpPrefix").value = x.prefix; $("dpSend").value = x.send; $("dpNote").value = x.note;
     press("dpTypes", function (b) { return x[b.dataset.k]; }); press("dpMirror", function (b) { return (b.dataset.v === "1") === !!x.mirror; }); press("dpBg", function (b) { return (b.dataset.v === "1") === !!x.white; });
     press("dpMargin", function (b) { return +b.dataset.v === +x.margin; }); press("dpSizes", function (b) { return b.dataset.v === x.sizes; });
-    $("dpDel").hidden = !x.id || printers.length < 2;
+    $("dpDel").hidden = !x.id || printers.length < 2; $("dpDel").dataset.sure = ""; $("dpDel").textContent = "Remove this printer";
   }
   function drawPrinters() {
     var box = $("dPrinters"), cur = printer(); box.textContent = "";
@@ -809,16 +902,20 @@
     $("dPrintGo").hidden = !!edit.fresh;
   }
   function chipSet(box, set) { [].forEach.call($(box).querySelectorAll("button"), function (b) { b.addEventListener("click", function () { if (!edit) return; readForm(); set(b); fillForm(); }); }); }
-  chipSet("dpTypes", function (b) { edit[b.dataset.k] = !edit[b.dataset.k]; if (!edit.png && !edit.pdf && !edit.svg) edit[b.dataset.k] = true; });
+  chipSet("dpTypes", function (b) { edit[b.dataset.k] = !edit[b.dataset.k]; if (!edit.png && !edit.pdf && !edit.svg) { edit[b.dataset.k] = true; $("dPrintSay").textContent = "A printer needs at least one kind of file."; } });
   chipSet("dpMirror", function (b) { edit.mirror = b.dataset.v === "1"; }); chipSet("dpBg", function (b) { edit.white = b.dataset.v === "1"; });
   chipSet("dpMargin", function (b) { edit.margin = +b.dataset.v; }); chipSet("dpSizes", function (b) { edit.sizes = b.dataset.v; });
   function readForm() {
-    edit.name = $("dpName").value.trim(); edit.dpi = Math.max(72, Math.min(1200, Math.round(+$("dpDpi").value) || 300));
+var asked = Math.round(+$("dpDpi").value) || 300;
+    edit.name = $("dpName").value.trim(); edit.dpi = Math.max(72, Math.min(1200, asked)); if (asked !== edit.dpi) $("dPrintSay").textContent = "Dots an inch runs from 72 to 1,200, so it’s set to " + edit.dpi + ".";
     edit.prefix = $("dpPrefix").value.trim(); edit.send = $("dpSend").value.trim(); edit.note = $("dpNote").value.trim();
   }
-  function keepPrinters(list, said) {
+  function keepPrinters(change, said) {
     $("dPrintSay").textContent = "Saving…";
-    api({ op: "setprinters", printers: list }).then(function (j) {
+    api({ op: "printers" }).then(function (now) {
+      var base = now.ok && now.printers.length ? now.printers : printers;
+      return api({ op: "setprinters", printers: change(base) });
+    }).then(function (j) {
       if (!j.ok) { $("dPrintSay").textContent = j.error === "offline" ? "No connection. The printer wasn’t saved; try again." : "That didn’t save. Try again."; return; }
       printers = j.printers.length ? j.printers : PRINTERS.slice(); if (!printers.some(function (x) { return x.id === pid; })) pid = printers[0].id;
       try { localStorage.setItem("cfc-printer", pid); } catch (e) {}
@@ -830,14 +927,16 @@
     if (!edit.name) { $("dPrintSay").textContent = "Give the printer a name first."; $("dpName").focus(); return; }
     var row = {}, k; for (k in edit) if (k !== "fresh") row[k] = edit[k];
     if (!row.id) row.id = (B.slug(row.name).slice(0, 14) || "printer") + "-" + Math.random().toString(36).slice(2, 6);
+    if (edit.fresh && printers.length >= 12) { $("dPrintSay").textContent = "Twelve printers is the most the list holds. Remove one first."; return; }
+    if (row.prefix && /[^A-Za-z0-9-]/.test(row.prefix)) row.prefix = row.prefix.replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
     pid = row.id;
-    keepPrinters(printers.filter(function (x) { return x.id !== row.id; }).concat([row]), "Saved. " + row.name + " is on the list for both of you.");
+    keepPrinters(function (list) { var at = -1; list.forEach(function (x, i) { if (x.id === row.id) at = i; }); list = list.slice(); if (at >= 0) list[at] = row; else list.push(row); return list; }, "Saved. " + row.name + " is on the list for both of you.");
   });
   $("dpDel").addEventListener("click", function () {
     if (!edit || !edit.id) return; var gone = edit.id, name = edit.name;
     if ($("dpDel").dataset.sure !== gone) { $("dpDel").dataset.sure = gone; $("dpDel").textContent = "Tap again to remove " + name; return; }
     $("dpDel").dataset.sure = ""; $("dpDel").textContent = "Remove this printer";
-    keepPrinters(printers.filter(function (x) { return x.id !== gone; }), "Removed " + name + ".");
+    keepPrinters(function (list) { return list.filter(function (x) { return x.id !== gone; }); }, "Removed " + name + ".");
   });
   $("dPrintGo").addEventListener("click", function () {
     var p = piece(), x = printer(); if (!p || busy || !x) return; var st = B.state, list = placed(p);
@@ -846,7 +945,7 @@
     var lines = ["Cycle for Change, off-bike 2027", title(p) + " — " + WORD[p.status], "", "Made for: " + x.name, printerSay(x)];
     if (x.send) lines.push("Send to: " + x.send); if (x.note) lines.push("They asked: " + x.note);
     lines.push("", P.name + ", as set on size " + st.size[st.prod] + ".", "Heat, time and pressure come from whoever makes the transfer.", "");
-    var jobs = [];
+    var jobs = [], used = {};
     list.forEach(function (one) {
       var run = x.sizes === "all" && S.GARMENT[st.prod] ? S.sizeRun(st.prod, one.w, d.a, one.range && one.range[0], one.range && one.range[1]) : [{ size: st.size[st.prod], w: one.w }];
       lines.push(one.label + " (" + (one.side === "back" ? "back" : "front") + "), " + (one.qty || 1) + " of each size, " + B.spec(one));
@@ -856,7 +955,8 @@
     jobs.reduce(function (chain, job, i) {
       return chain.then(function () {
         var q = {}, one = job.one, r = job.r; Object.keys(one).forEach(function (k) { q[k] = one[k]; }); q.w = r.w;
-        var base = (x.prefix ? x.prefix + "-" : "") + p.code + "-" + B.slug(one.label) + "-" + B.slug(r.size) + "-" + String(S.q(r.w, 0.125)).replace(".", "_") + "in" + (x.mirror ? "-mirrored" : "");
+var base = (x.prefix ? x.prefix + "-" : "") + p.code + "-" + B.slug(one.label) + (one.side === "back" ? "-back" : "") + "-" + B.slug(r.size) + "-" + String(S.q(r.w, 0.125)).replace(".", "_") + "in" + (x.mirror ? "-mirrored" : "");
+        used[base] = (used[base] || 0) + 1; if (used[base] > 1) base += "-" + used[base];
         var raw = B.pieceSvg(q, x.mirror), s = frameSvg(raw.text, raw.w, raw.h, x.margin, x.white);
         lines.push("  " + r.size + ": " + S.inch(raw.w) + " wide by " + S.inch(raw.h) + " tall" + (x.margin ? ", on a sheet " + S.inch(s.w) + " by " + S.inch(s.h) : ""));
         $("dPrintSay").textContent = "Making " + x.name + "’s files… " + (i + 1) + " of " + jobs.length;
@@ -873,11 +973,12 @@
       });
     }, Promise.resolve()).then(function () {
       var vec = B.isVector(list[0]);
-      if (x.svg || x.pdf) lines.push("", vec ? "The " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " files are shapes, at the real size." : "This design came in as a picture, so the " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " carries the picture, not shapes.");
+      if (x.svg || x.pdf) lines.push("", vec ? "The " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " files are shapes, at the real size." : "This design came in as a picture, so the " + [x.svg ? "SVG" : "", x.pdf ? "PDF" : ""].filter(Boolean).join(" and ") + " carry the picture, not shapes.");
       if (x.png) lines.push(x.svg || x.pdf ? "The PNG files carry their own size." : "", x.svg || x.pdf ? "" : "The PNG files carry their own size, so they open at the real inches.");
       if (low) lines.push("Some PNG files are at " + low + " dots an inch, not " + x.dpi + ": at full size they were too big for this device. A computer can make bigger ones than a phone, and a PDF or SVG has no limit.");
-      files.unshift({ name: p.code + "-for-" + B.slug(x.name) + "-read-me.txt", bytes: enc.encode(lines.join("\r\n")) });
-      busy = false; B.hand(new Blob([zip(files, S.crc32)], { type: "application/zip" }), p.code + "-for-" + B.slug(x.name) + ".zip");
+      var who = B.slug(x.name) || "printer";
+      files.unshift({ name: p.code + "-for-" + who + "-read-me.txt", bytes: enc.encode(lines.join("\r\n")) });
+      busy = false; B.hand(new Blob([zip(files, S.crc32)], { type: "application/zip" }), p.code + "-for-" + who + ".zip");
       $("dPrintSay").textContent = "Downloaded one zip for " + x.name + ": " + made + (made === 1 ? " file" : " files") + " and a sheet with the sizes." + (low ? " Some PNGs came out at " + low + " dots an inch on this device; the sheet says so." : "") + (x.send ? " It goes to " + x.send + "." : "") + (p.status !== "approved" ? " Robert hasn’t approved this piece yet." : "");
     }).catch(function () { busy = false; $("dPrintSay").textContent = "The files didn’t come out. Try again, or use the buttons under “One file at a time”."; });
   });
@@ -889,13 +990,33 @@
     else if (what === "printer") { $("dPrintSec").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick the printer, then tap “Make their files”."); }
     else if (what === "place") { document.getElementById("h2").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick a spot under “Where”. Then drag it, or use the plus and minus."); }
     else if (what === "send") $("dSend").click();
+    else if (what === "unsend") act({ op: "unsend", id: p.id }, function () { say("Back with you. " + NAMES.owner + " isn’t waiting on it now. Send it again when you’re done."); });
     else if (what === "approve") $("dApprove").click();
     else if (what === "pack") $("dPack").click();
     else { $("dSendSec").scrollIntoView({ block: "start", behavior: "smooth" }); $("dNote").focus(); if (what === "ask") say("Type what to change, then tap “Ask for a change”."); }
   }
   $("dBarGo").addEventListener("click", function () { go($("dBarGo").dataset.act); });
   $("dBarAlt").addEventListener("click", function () { go($("dBarAlt").dataset.act); });
-  $("dAll").addEventListener("click", function () { flush(); cur = null; say(""); draw(); $("dSec").scrollIntoView({ block: "start" }); });
+  function shut() { flush(); cur = null; say(""); draw(); $("dSec").scrollIntoView({ block: "start" }); }
+  $("dAll").addEventListener("click", function () { if (history.state && history.state.piece) history.back(); else shut(); });
+  root.addEventListener("popstate", function (e) { var id = e.state && e.state.piece; if (id && pieces.some(function (p) { return p.id === id; })) open(id, true); else if (cur) shut(); });
+  /* what the other person did shows without a reload: the shelf is read again every half minute, and when the page is looked at again */
+  function refresh(force) {
+    if (!role || busy) return;
+    api({ op: "in" }).then(function (j) {
+      if (!j.ok) return;
+      var p = piece(), was = p && JSON.stringify([p.at, p.status, p.msgs.length, p.spec, p.art && p.art.at]);
+      pieces = j.pieces || []; sort();
+      var q = piece(); if (cur && !q) { cur = null; say("This piece was removed."); draw(); return; }
+      if (!q) { shelf(); return; }
+      var now = JSON.stringify([q.at, q.status, q.msgs.length, q.spec, q.art && q.art.at]); if (now === was && !force) { shelf(); return; }
+      var artNew = !p || (q.art && q.art.at) !== (p.art && p.art.at), layNew = !p || JSON.stringify(q.spec) !== JSON.stringify(p.spec) || q.status !== p.status;
+      if (artNew && q.art) { delete B.imgs[akey(q)]; delete dirty[q.id]; open(q.id, true); return; }
+      if (layNew && !dirty[q.id] && !saving) { siteSpec[q.id] = null; layFrom(q); }
+      shelf(); if (document.activeElement !== $("dNote")) panel(); else { thread(q); bar(q); }
+    });
+  }
+  setInterval(function () { if (!document.hidden) refresh(); }, 30000);
 
   /* Robert only: what people kept on the pop-up, to put on the shelf */
   function kept() {
@@ -914,7 +1035,7 @@
     Promise.all([api({ op: "in" }), popUp()]).then(function (r) {
       var j = r[0];
       if (!j.ok) {
-        if (!quiet) { $("dDoorSay").hidden = false; $("dDoorSay").textContent = j.error === "offline" ? "No connection. Try again." : "Robert: sign in on your dashboard first, then come back and tap Pieces. " + NAMES.designer + ": open the link Robert sent you."; $("dDoorLink").hidden = j.error === "offline"; }
+        if (!quiet) { $("dDoorSay").hidden = false; $("dDoorSay").textContent = j.error === "offline" ? "No connection. Try again." : linked ? "This link didn’t open the pieces. It may be old or cut short. Ask for a new one." : "This part is private. If you were sent a link, open that link. If it’s yours, sign in on your dashboard first, then come back."; $("dDoorLink").hidden = j.error === "offline" || linked; if (linked) { key = null; try { localStorage.removeItem(KEYNAME); } catch (e) {} } }
         return;
       }
       role = j.role; pieces = j.pieces || []; sort();
@@ -929,5 +1050,6 @@
     });
   }
   $("dOpen").addEventListener("click", function () { if (role) $("dSec").scrollIntoView({ block: "start", behavior: "smooth" }); else enter(false); });
-  if (want) enter(false); else if (key || wasOwner) enter(true);   /* a link to one piece is someone opening the pieces */
+  if (want || linked) enter(false); else if (key || wasOwner) enter(true);
+  root.addEventListener("hashchange", function () { if (/[#&](designer|piece)=/.test(location.hash)) location.reload(); });   /* a link to one piece is someone opening the pieces */
 })(typeof window !== "undefined" ? window : globalThis);

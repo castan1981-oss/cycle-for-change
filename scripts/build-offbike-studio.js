@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 10;
+const V = 11;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -126,6 +126,7 @@ const html = `<!DOCTYPE html>
         <p class="s-say d-wheresay" id="dWhereSay">Add the design first, in step 1. Then pick where it goes here.</p>
         <span class="s-lab">Where</span>
         <div class="s-chips" id="sPre"></div>
+        <button type="button" class="s-quiet" id="sMore">Add a second spot</button>
         <p class="s-say" id="sNone">Pick a spot and the art lands there at the size shops usually start from.</p>
 
         <div id="sPiece" hidden>
@@ -158,7 +159,7 @@ const html = `<!DOCTYPE html>
     <button type="button" class="s-btn s-btn--fill" id="dApprove" hidden>Approve it</button>
     <button type="button" class="s-btn" id="dBack" hidden>Ask for a change</button>
     <button type="button" class="s-btn" id="dSayBtn">Just leave the note</button>
-    <button type="button" class="s-btn" id="dPack">Download the print files</button>
+    <button type="button" class="s-btn" id="dPack" hidden>Download the print files</button>
     <button type="button" class="s-btn" id="dReopen" hidden>Open it again</button>
     <p class="s-say" id="dSay2" role="status"></p>
     <div class="s-acts"><button type="button" class="s-quiet" id="dRemove" hidden>Remove this piece</button></div>

@@ -1671,6 +1671,24 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     dots on a phone, 64 on a computer) and the read-me and the page say so. An approved piece's foot button is "Make
     the printer's files". Nothing is sent to a printer by the site. Not built: Illustrator or EPS files, Pantone or CMYK
     conversion, many pieces laid out on one roll. `V` 10.
+  - **Tested and fixed** (Dec 22, 2026; Robert: "make a couple agents that goes and use the systems and report any thing
+    that was not working", then "I would rather get this cleaned up and super usable"). Two testers walked the vote page
+    and the studio at phone size; what they found is fixed and held by "what the testers found on Dec 22 stays fixed" in
+    `tools/test/offbike-designer.test.js`. The rules that came out of it: **opening a piece puts the site's saved layout
+    on the garment**, never the one this device remembers, unless this device has a change still waiting to send
+    (`dirty`, kept in localStorage as `cfc-studio-unsent`); **the foot bar says Saved only when the site has what is on
+    screen** ("Not saved. Trying again…" on a failure, another try every few seconds, when the connection returns and
+    when the page closes); **an approved piece's controls are off** (`lock()`, `inert`); an empty garment is saved, so
+    "Take it off" stays off (`laid()` in `lib/studio.js` is the test for a layout that can be sent or approved); the
+    designer moving, recoloring or swapping a sent piece takes it back from Robert and says so, and "Take it back" does
+    it on purpose (`unsend`); Robert can add, place and approve a piece on his own; in an open piece a spot moves the
+    design (a second copy is "Add a second spot") and the design follows a change of garment (`B.onProd`); a vector
+    design's PNG is drawn from the SVG at the size asked; a heavy photo goes in as a JPEG that fits; the cut-out drops
+    sleeve-shadow specks at its edges and says when a hem label or second block was left out; the shelf is read again
+    every half minute, so the other person's note or change shows without a reload; the browser's Back closes a piece;
+    a code the vote page doesn't have is refused; the printers list is read again before one change is saved; Person 1
+    stays Person 1 in Results (`first` on a voter's record). "Download the print files" is gone: For the printer is
+    the one way to a zip. `V` 11. A second pass of the testers added: Robert approves the version his page read (`at` goes with approve; the site answers "changed" and he looks again), a waiting change is dropped when the piece has moved on since (`dirty` holds the piece's `at`), and the vote page's picture goes back on a piece with no design each time it opens.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
     picture), more than one designer,
     changing the shapes or the words inside a design (that is a new file).
@@ -2078,3 +2096,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Every studio piece opens on its shirt (Robert: "I want everytging perfect"): a piece with no drawn design shows its vote-page picture cut out, on the right color garment at the picture's size, for sizing only; the colors of a drawn design change in the studio.
 - 2026-12-22 — The studio makes the file (Robert: "push a button and it creates the file we use"): Make the file traces a piece's vote-page picture into an editable SVG in the browser and saves it on the piece; what it can't draw asks for a clean redraw, which a scheduled check picks up with a key of its own (`tools/offbike/redraw.js`).
 - 2026-12-22 — The studio's last step is For the printer (Robert: "it gives them specifically what those printers need"): pick a printer, get one zip made the way it asked (file types, dots an inch, mirrored, background, space, sizes, file names) with a sheet of the sizes; the printers are a short list both of them keep.
+- 2026-12-22 — The studio after two testers used it (Robert: "get this cleaned up and super usable"): the saved layout always shows, Saved means saved, approved pieces are locked for real, the printer step fills in on every path, photos and vector PNGs come out right, and about thirty smaller fixes.
