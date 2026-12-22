@@ -15,7 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
-const V = 8;
+const V = 9;
 const GATE = require("../netlify/functions/lib/offbike-gate.json");   // the pop-up's salt and count: public, the same the vote page carries
 const POP_V = require("./build-offbike.js").V;                       // the vote page's version: the locked art files' address carries it
 const ds = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
@@ -78,9 +78,13 @@ const html = `<!DOCTYPE html>
         <div class="d-refcode" id="dRefCode" hidden><label class="s-lab" for="dRefIn">The vote page’s code</label><div class="d-refrow"><input class="s-field" id="dRefIn" type="text" inputmode="numeric" autocomplete="off" maxlength="40"><button type="button" class="s-btn" id="dRefGo">Show the picture</button></div></div>
       </div>
       <h3 class="d-step"><b>1</b> The design</h3>
+      <div id="dMakeRow" hidden><button type="button" class="s-btn s-btn--fill" id="dMake">Make the file</button>
+        <p class="s-say">Draws the vote page’s picture as shapes you can edit, puts it on the shirt and saves it as an SVG. It’s a start, not a finished print file.</p></div>
       <div id="dFileRow"><label class="s-filebtn"><span id="dFileLab">Add the design</span><input id="dFile" type="file" accept="image/svg+xml,.svg,image/png,image/jpeg,image/webp"></label>
         <p class="s-say">The design file from your phone or computer. An SVG is best. A PNG works to get started.</p></div>
       <ul class="d-checks" id="dChecks"></ul>
+      <button type="button" class="s-btn" id="dGet" hidden>Download the design file</button>
+      <div id="dRedrawRow" hidden><p class="s-say" id="dRedrawSay"></p><button type="button" class="s-quiet" id="dRedraw">Ask for a clean redraw</button></div>
     </div>
     <p class="s-say" id="dSay" role="status"></p>
   </section>

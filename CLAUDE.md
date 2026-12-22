@@ -1636,8 +1636,30 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     cleanly (197 of 230 on Dec 21); a bone tee on a bone wall or a tiny mark gives nothing, and those keep the
     download-and-add path. **Colors of a drawn design change in the studio**: each color in an SVG design is a swatch
     under "The design"; a new color rewrites that fill or stroke (`recolor()`) and saves the design. `V` 8.
+  - **Make the file** (Dec 22, 2026; Robert: "push a button and it creates the file we use so that we can start to edit
+    it instead of you checking to see if anything's on the shelf"). A piece with no design has one button, in step 1 and
+    on the foot bar, for both of them: the vote page's picture is cut out (`cutout()`), drawn up to about 1,400 px and
+    traced in the browser (`trace()` in designer.js: up to six flat colors, a shade of the same ink and an ink-and-cloth
+    edge folded into their color, cloth in shadow dropped, each color's outline followed and smoothed into curves, one
+    path a color), saved as the piece's design (`art.made: "trace"`) and handed over as `<code>-design.svg`. It is a
+    start to edit and the page says so on the piece ("Made from the vote page's picture…"), never "Good file". **What it
+    can't draw it says plainly** (`TRICKY`: shading or more colors than flat shapes hold, crumbs, too much detail, a cut
+    that fails) and asks for a clean redraw instead of saving a bad file. It can't tell when the cut has lost part of a
+    design (a garment photographed at a tilt, a bone tee on a bone wall): the person checks it against the picture,
+    which sits above it. On the 218-piece catalog of Dec 21: 31 gave no cut, 11 were called tricky, the rest drew;
+    the newer sets draw well, the old photo-style archive pieces often don't. "Download the design file" hands over
+    any SVG design as it stands. `V` 9.
+  - **A clean redraw** (the same ask): "Ask for a clean redraw" on a piece with no design or a traced one (or the
+    button asks by itself, with the reason). The piece carries `redraw: { at, by, why }`, the shelf says "Waiting on a
+    clean redraw", and a file added by hand or "Take the ask back" ends it. **The redraw check** is a scheduled Claude
+    task with a key of its own (`DRAWER` in `lib/studio.js`, only its hash; the key lives in that task): it may list the
+    waiting pieces, read the design on one and put an SVG on one, nothing else, and never on an approved piece.
+    `tools/offbike/redraw.js` is its hands (`list`, `get <id> <folder outside the repo>`, `put <id> file.svg`): the
+    sheets it opens go to a folder outside the repo and never into git. A redrawn file is `art.made: "redraw"`, shapes
+    only (lettering as outlines), with a note on the thread marked "Claude"; the piece stays a draft for the two of
+    them to check. `/privacy/#studio` says all of it.
   - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
-    picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it),
+    picture), more than one designer,
     changing the shapes or the words inside a design (that is a new file).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
 
@@ -2041,3 +2063,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The studio hands over a piece's vote-page picture as a file (Robert: "He needs the files so he can edit"): "Download this picture" on every piece, so Benson has something to draw from.
 - 2026-12-21 — The studio shows one piece on the garment at a time; the first two designs (07, J01) drawn as vector files and loaded onto the shelf, so Benson adjusts them in the studio.
 - 2026-12-21 — Every studio piece opens on its shirt (Robert: "I want everytging perfect"): a piece with no drawn design shows its vote-page picture cut out, on the right color garment at the picture's size, for sizing only; the colors of a drawn design change in the studio.
+- 2026-12-22 — The studio makes the file (Robert: "push a button and it creates the file we use"): Make the file traces a piece's vote-page picture into an editable SVG in the browser and saves it on the piece; what it can't draw asks for a clean redraw, which a scheduled check picks up with a key of its own (`tools/offbike/redraw.js`).

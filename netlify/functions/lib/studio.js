@@ -8,26 +8,36 @@
 // /offbike/studio/#designer=<key>. The repo is public, so only the key's SHA-256 is here; the link is in Robert's hands
 // and never in the repo, a PR, an issue or a log. A new link is a new key and a new hash below.
 // Only Robert approves, reopens or removes a piece. An approved piece is locked until he reopens it.
+// A third key, the drawer's (Dec 22, 2026), is Claude's scheduled redraw check: it reads the pieces someone has asked a
+// clean redraw for and puts the redrawn SVG on exactly those. It opens nothing else and changes nothing else. Its hash
+// is below; the key lives in that scheduled task and nowhere in the repo, a PR, an issue or a log.
 //
 // What's stored (Netlify Blobs, store "studio"; deploy previews write to "studio-preview"):
 //   p/<id>   one piece: its code and name, where it stands, the saved layout (garment, size, color, each placement in
 //            inches), the notes the two of them have left on it (who, when, the words), whether it has master art,
 //            and when each last changed.
 //   a/<id>   that piece's master art: an SVG as text, or a picture (PNG, JPEG or WebP) as a data address, for sizing
-//            before the vector file exists. Read back only by Robert and the designer.
+//            before the vector file exists. Read back only by Robert and the designer (and, for a piece waiting on a
+//            clean redraw, by the redraw check).
 // Nothing about a person: no name, no email, no device.
 
 "use strict";
 const crypto = require("crypto");
 
 const DESIGNER = "29f0d4e7430ebcb8a0477049fdd69867e5ddf81198676a6b9c72106a8b1c5c0f";
+const DRAWER = "5fae08ba8d63935f6045d6415fefac0d327126cae5fd67e2e2e63489e0235219";
 const MAX_PIECES = 80;
 const MAX_ART = 1500000;                         // characters of SVG
 const MAX_PIC = 4000000;                         // characters of a picture's data address (about 3 MB of picture)
 const MAX_MSGS = 60;
 // draft: the designer has it. sent: waiting on Robert. back: Robert sent it back with something to change. approved: locked.
 const STATUS = { draft: 1, sent: 1, back: 1, approved: 1 };
-const KINDS = { note: 1, sent: 1, back: 1, approved: 1, reopened: 1 };
+const KINDS = { note: 1, sent: 1, back: 1, approved: 1, reopened: 1, redraw: 1 };
+// how a piece's design got there: traced from the vote page's picture by the page's own button, added as a file by
+// hand, or redrawn clean by the redraw check
+const MADE = { trace: 1, hand: 1, redraw: 1 };
+// why a clean redraw was asked for: someone tapped the button, or the page couldn't draw the picture itself
+const WHYS = { asked: 1, shaded: 1, crumbs: 1, busy: 1, heavy: 1, nocut: 1 };
 const PRODS = { tee: 1, crew: 1, hoodie: 1, bottle: 1, cap: 1 };
 const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
 const strip = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -41,6 +51,10 @@ function storeName(h) {
 function designerOk(key) {
   if (typeof key !== "string" || key.length < 24 || key.length > 200) return false;
   return crypto.timingSafeEqual(Buffer.from(sha(key), "hex"), Buffer.from(DESIGNER, "hex"));
+}
+function drawerOk(key) {
+  if (typeof key !== "string" || key.length < 24 || key.length > 200) return false;
+  return crypto.timingSafeEqual(Buffer.from(sha(key), "hex"), Buffer.from(DRAWER, "hex"));
 }
 const newId = () => crypto.randomBytes(5).toString("hex");
 const idOk = (id) => typeof id === "string" && /^[0-9a-f]{10}$/.test(id);
@@ -82,7 +96,7 @@ function cleanPic(text) {
 }
 // One note on a piece's thread: who left it (never a name: "robert" or "designer"), what kind, the words, when.
 function note(by, kind, text, now) {
-  return { by: by === "owner" || by === "robert" ? "robert" : "designer", kind: KINDS[kind] === 1 ? kind : "note", t: strip(text, 600), at: now };
+  return { by: by === "owner" || by === "robert" ? "robert" : by === "drawer" ? "drawer" : "designer", kind: KINDS[kind] === 1 ? kind : "note", t: strip(text, 600), at: now };
 }
 function addNote(rec, n) {
   const list = Array.isArray(rec.msgs) ? rec.msgs : [];
@@ -92,8 +106,8 @@ function addNote(rec, n) {
 }
 // what a list row carries: everything but the art itself
 function head(rec) {
-  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, at: rec.at || 0 };
+  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, redraw: rec.redraw && rec.redraw.at ? { at: rec.redraw.at, by: rec.redraw.by === "robert" ? "robert" : "designer", why: WHYS[rec.redraw.why] === 1 ? rec.redraw.why : "asked" } : null, at: rec.at || 0 };
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { DESIGNER, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+module.exports = { DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };

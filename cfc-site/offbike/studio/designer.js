@@ -117,6 +117,138 @@
       wide: bw / bodyW, off: ((bx0 + bx1) / 2 - center) / bodyW, drop: Math.max(0, (by0 - top) / bodyW - 0.1) };
   }
 
+  /* ---- "Make the file" (Dec 22, 2026; Robert: "push a button and it creates the file we use so that we can start to
+     edit it"). A cut-out design (RGBA, clear where the cloth was) drawn as flat shapes: its few colors found, each one's
+     outline followed and smoothed, one path a color. It is a start to edit, never a finished print file, and it says so.
+     A picture that isn't flat color (a photo, a texture, more colors than six) can't be drawn this way: `tricky` says
+     why, and the piece asks for a clean redraw instead. */
+  function trace(d, w, h, cloth) {
+    var n = w * h, i, j, x, y, k, ink = new Uint8Array(n), count = 0;
+    for (i = 0; i < n; i++) if (d[i * 4 + 3] >= 128) { ink[i] = 1; count++; }
+    if (count < 60) return { ok: false, why: "nothing" };
+    /* the colors, read from ink that has ink all round it (an edge pixel is half cloth) */
+    var core = [], step = Math.max(1, Math.round(count / 40000));
+    for (y = 1, k = 0; y < h - 1; y++) for (x = 1; x < w - 1; x++) { i = y * w + x; if (ink[i] && ink[i - 1] && ink[i + 1] && ink[i - w] && ink[i + w] && (k++ % step === 0)) core.push(i); }
+    if (core.length < 30) { core = []; for (i = 0; i < n; i++) if (ink[i]) core.push(i); }
+    var d2 = function (p, c) { var a = d[p * 4] - c[0], b = d[p * 4 + 1] - c[1], e = d[p * 4 + 2] - c[2]; return a * a + b * b + e * e; };
+    var pal = [[d[core[0] * 4], d[core[0] * 4 + 1], d[core[0] * 4 + 2]]], own = new Uint8Array(core.length), err = 0, round, MAXC = 6;
+    var settle = function () {
+      for (round = 0; round < 8; round++) {
+        var sum = pal.map(function () { return [0, 0, 0, 0]; }); err = 0;
+        for (j = 0; j < core.length; j++) { var best = 0, bd = 1e9; for (k = 0; k < pal.length; k++) { var q = d2(core[j], pal[k]); if (q < bd) { bd = q; best = k; } } own[j] = best; err += Math.sqrt(bd); var s = sum[best], p = core[j] * 4; s[0] += d[p]; s[1] += d[p + 1]; s[2] += d[p + 2]; s[3]++; }
+        pal = pal.map(function (c, q) { var s = sum[q]; return s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3], s[3]] : [c[0], c[1], c[2], 0]; });
+        err /= core.length;
+      }
+    };
+    settle();
+    while (err > 13 && pal.length < MAXC) {   /* one more color, started at the ink the colors so far fit worst */
+      var far = 0, fd = -1; for (j = 0; j < core.length; j += 3) { var q2 = d2(core[j], pal[own[j]]); if (q2 > fd) { fd = q2; far = core[j]; } }
+      pal.push([d[far * 4], d[far * 4 + 1], d[far * 4 + 2]]); settle();
+    }
+    /* a color with almost no ink, or one a hair from another, folds into its nearest */
+    var keep = pal.filter(function (c) { return c[3] >= core.length * 0.012; });
+    if (!keep.length) keep = pal.slice(0, 1);
+    var shade = null, cl = /^#[0-9a-fA-F]{6}$/.test(cloth || "") ? [parseInt(cloth.slice(1, 3), 16), parseInt(cloth.slice(3, 5), 16), parseInt(cloth.slice(5, 7), 16)] : null;
+    var gap = function (a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); };
+    var same = function (m, c) {
+      if (gap(m, c) < 30) return true;
+      /* the same ink in shade or in light */
+      var s = (m[0] * c[0] + m[1] * c[1] + m[2] * c[2]) / (c[0] * c[0] + c[1] * c[1] + c[2] * c[2] || 1);
+      if (s > 0.66 && s < 1.5 && gap(m, [c[0] * s, c[1] * s, c[2] * s]) < 20) return true;
+      /* ink and cloth mixed along an edge */
+      if (cl) for (var t = 0.2; t <= 0.8; t += 0.1) if (gap(c, [m[0] * (1 - t) + cl[0] * t, m[1] * (1 - t) + cl[1] * t, m[2] * (1 - t) + cl[2] * t]) < 24) return true;
+      return false;
+    };
+    /* cloth in deep shade (a fold, the shadow under a sleeve) is still cloth, not ink */
+    if (cl) { var real = keep.filter(function (c) { var s = (c[0] * cl[0] + c[1] * cl[1] + c[2] * cl[2]) / (cl[0] * cl[0] + cl[1] * cl[1] + cl[2] * cl[2] || 1); return !(s > 0.36 && s < 1.3 && gap(c, [cl[0] * s, cl[1] * s, cl[2] * s]) < 26); }); var shade = keep.filter(function (c) { return real.indexOf(c) < 0; }); if (real.length) keep = real; else shade = []; }
+    var merged = [], fold = [];
+    keep.sort(function (a, b) { return b[3] - a[3]; }).forEach(function (c) { var at = -1; merged.forEach(function (m, q) { if (at < 0 && same(m, c)) at = q; }); if (at < 0) { merged.push(c); fold.push([c]); } else fold[at].push(c); });
+    pal = merged;
+    var flat = [], to = []; fold.forEach(function (g, q) { g.forEach(function (c) { flat.push(c); to.push(q); }); });
+    (shade || []).forEach(function (c) { flat.push(c); to.push(-1); });
+    var lab = new Uint8Array(n);
+    for (i = 0; i < n; i++) if (ink[i]) { var b2 = 0, b3 = 1e9; for (k = 0; k < flat.length; k++) { var q3 = d2(i, flat[k]); if (q3 < b3) { b3 = q3; b2 = to[k]; } } lab[i] = b2 + 1; }
+    /* each color's outline: its ink softened a little, then the line where it crosses half */
+    var W = w + 4, H = h + 4, two = function (v) { return ("0" + Math.max(0, Math.min(255, Math.round(v))).toString(16)).slice(-2); };
+    var layers = [], nodes = 0, loopsAll = 0, specks = 0, r2 = function (v) { return Math.round(v * 100) / 100; };
+    for (k = 0; k < pal.length; k++) {
+      var f = new Float32Array(W * H), g = new Float32Array(W * H);
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (lab[y * w + x] === k + 1) f[(y + 2) * W + x + 2] = d[(y * w + x) * 4 + 3] / 255;
+      for (y = 0; y < H; y++) for (x = 1; x < W - 1; x++) g[y * W + x] = (f[y * W + x - 1] + 2 * f[y * W + x] + f[y * W + x + 1]) / 4;
+      for (y = 1; y < H - 1; y++) for (x = 0; x < W; x++) f[y * W + x] = (g[(y - 1) * W + x] + 2 * g[y * W + x] + g[(y + 1) * W + x]) / 4;
+      var loops = follow(f, W, H, 0.48), paths = [];
+      loops.forEach(function (lp) {
+        var a = 0; for (j = 0; j < lp.length; j++) { var p0 = lp[j], p1 = lp[(j + 1) % lp.length]; a += p0[0] * p1[1] - p1[0] * p0[1]; }
+        if (Math.abs(a) / 2 < 6) { specks++; return; }
+        var s = thin(lp, 0.32); if (s.length < 3) return;
+        nodes += s.length; loopsAll++; paths.push(curve(s, r2));
+      });
+      if (paths.length) layers.push({ color: "#" + (two(pal[k][0]) + two(pal[k][1]) + two(pal[k][2])).toUpperCase(), d: paths.join("") });
+    }
+    if (!layers.length) return { ok: false, why: "nothing" };
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '">' +
+      layers.map(function (l) { return '<path fill="' + l.color + '" fill-rule="evenodd" d="' + l.d + '"/>'; }).join("") + "</svg>";
+    /* is it flat color at all? colors that don't fit, ink in crumbs, or an outline with no end to it mean a photo or a texture */
+    var why = err > 17 ? "shaded" : specks > 40 + loopsAll * 2 ? "crumbs" : loopsAll > 420 ? "busy" : nodes > 9000 ? "busy" : svg.length > 1400000 ? "heavy" : null;
+    return { ok: true, svg: svg, colors: layers.map(function (l) { return l.color; }), loops: loopsAll, nodes: nodes, err: Math.round(err * 10) / 10, specks: specks, tricky: !!why, why: why };
+  }
+  /* the closed lines where a field crosses a level, each a list of [x, y] (marching squares, both ways round a saddle) */
+  function follow(f, W, H, lv) {
+    var link = {}, pt = {}, x, y;
+    var add = function (a, b) { (link[a] || (link[a] = [])).push(b); (link[b] || (link[b] = [])).push(a); };
+    var hk = function (x, y) { var k = (y * W + x) * 2, a = f[y * W + x], b = f[y * W + x + 1]; if (!pt[k]) pt[k] = [x + (lv - a) / (b - a) - 2, y - 2]; return k; };
+    var vk = function (x, y) { var k = (y * W + x) * 2 + 1, a = f[y * W + x], b = f[(y + 1) * W + x]; if (!pt[k]) pt[k] = [x - 2, y + (lv - a) / (b - a) - 2]; return k; };
+    for (y = 0; y < H - 1; y++) for (x = 0; x < W - 1; x++) {
+      var a = f[y * W + x] >= lv, b = f[y * W + x + 1] >= lv, c = f[(y + 1) * W + x + 1] >= lv, e = f[(y + 1) * W + x] >= lv, id = (a ? 1 : 0) | (b ? 2 : 0) | (c ? 4 : 0) | (e ? 8 : 0);
+      if (id === 0 || id === 15) continue;
+      var T = function () { return hk(x, y); }, R = function () { return vk(x + 1, y); }, Bm = function () { return hk(x, y + 1); }, L = function () { return vk(x, y); };
+      if (id === 1 || id === 14) add(T(), L()); else if (id === 2 || id === 13) add(T(), R()); else if (id === 4 || id === 11) add(R(), Bm()); else if (id === 8 || id === 7) add(Bm(), L());
+      else if (id === 3 || id === 12) add(L(), R()); else if (id === 6 || id === 9) add(T(), Bm());
+      else { var mid = (f[y * W + x] + f[y * W + x + 1] + f[(y + 1) * W + x + 1] + f[(y + 1) * W + x]) / 4 >= lv;
+        if ((id === 5) === mid) { add(T(), R()); add(Bm(), L()); } else { add(T(), L()); add(R(), Bm()); } }
+    }
+    var seen = {}, out = [];
+    Object.keys(link).forEach(function (s) {
+      if (seen[s]) return; var loop = [], prev = null, cur = s, guard = 0;
+      while (cur != null && !seen[cur] && guard++ < 4000000) { seen[cur] = 1; loop.push(pt[cur]); var nx = link[cur], next = null; for (var q = 0; q < nx.length; q++) if (String(nx[q]) !== String(prev) && !seen[nx[q]]) { next = nx[q]; break; } prev = cur; cur = next; }
+      if (loop.length >= 3) out.push(loop);
+    });
+    return out;
+  }
+  /* fewer points on a closed line without moving it more than tol (Douglas and Peucker, from the two ends furthest apart) */
+  function thin(lp, tol) {
+    var n = lp.length, far = 0, fd = -1, i; for (i = 1; i < n; i++) { var dx = lp[i][0] - lp[0][0], dy = lp[i][1] - lp[0][1]; if (dx * dx + dy * dy > fd) { fd = dx * dx + dy * dy; far = i; } }
+    var keep = new Uint8Array(n + 1), pts = lp.concat([lp[0]]); keep[0] = keep[far] = keep[n] = 1;
+    var stack = [[0, far], [far, n]];
+    while (stack.length) {
+      var s = stack.pop(), a = pts[s[0]], b = pts[s[1]], ux = b[0] - a[0], uy = b[1] - a[1], len = Math.sqrt(ux * ux + uy * uy) || 1, md = 0, mi = -1;
+      for (i = s[0] + 1; i < s[1]; i++) { var dd = Math.abs((pts[i][0] - a[0]) * uy - (pts[i][1] - a[1]) * ux) / len; if (dd > md) { md = dd; mi = i; } }
+      if (md > tol) { keep[mi] = 1; stack.push([s[0], mi], [mi, s[1]]); }
+    }
+    var out = []; for (i = 0; i < n; i++) if (keep[i]) out.push(lp[i]);
+    return out;
+  }
+  /* a closed line as one path: a true corner stays a corner, the rest runs as curves through its points */
+  function curve(p, r2) {
+    var n = p.length, i, corner = new Uint8Array(n);
+    for (i = 0; i < n; i++) {
+      var a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], ux = b[0] - a[0], uy = b[1] - a[1], vx = c[0] - b[0], vy = c[1] - b[1];
+      var cos = (ux * vx + uy * vy) / ((Math.sqrt(ux * ux + uy * uy) || 1) * (Math.sqrt(vx * vx + vy * vy) || 1));
+      if (cos < 0.5) corner[i] = 1;
+    }
+    var out = "M" + r2(p[0][0]) + " " + r2(p[0][1]);
+    for (i = 0; i < n; i++) {
+      var p0 = p[(i + n - 1) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+      if (corner[i] && corner[(i + 1) % n]) { out += "L" + r2(p2[0]) + " " + r2(p2[1]); continue; }
+      var seg = Math.sqrt((p2[0] - p1[0]) * (p2[0] - p1[0]) + (p2[1] - p1[1]) * (p2[1] - p1[1])) / 3;
+      var hand = function (ax, ay) { var l = Math.sqrt(ax * ax + ay * ay) || 1, m = Math.min(l / 6, seg) / l; return [ax * m, ay * m]; };
+      var h1 = hand(p2[0] - p0[0], p2[1] - p0[1]), h2 = hand(p3[0] - p1[0], p3[1] - p1[1]);
+      var c1 = corner[i] ? p1 : [p1[0] + h1[0], p1[1] + h1[1]], c2 = corner[(i + 1) % n] ? p2 : [p2[0] - h2[0], p2[1] - h2[1]];
+      out += "C" + r2(c1[0]) + " " + r2(c1[1]) + " " + r2(c2[0]) + " " + r2(c2[1]) + " " + r2(p2[0]) + " " + r2(p2[1]);
+    }
+    return out + "Z";
+  }
+
   /* ---- a zip with nothing squeezed (the PDFs and PNGs are already packed): files = [{ name, bytes }] */
   function zip(files, crc32, when) {
     var enc = new TextEncoder(), d = when || new Date(), parts = [], central = [], at = 0;
@@ -166,6 +298,7 @@
   var NAMES = { owner: "Robert", designer: "Benson" };
   function plain(p, role) {
     var me = role === "owner", them = me ? NAMES.designer : NAMES.owner;
+    if (p.redraw && p.status !== "approved") return "Waiting on a clean redraw";
     return p.status === "approved" ? "Approved. Ready to print."
       : p.status === "sent" ? (me ? "Your turn: say yes or ask for a change" : "Waiting on " + them)
       : p.status === "back" ? (me ? them + " is making your change" : "Your turn: " + them + " asked for a change")
@@ -173,9 +306,8 @@
   }
   function nextStep(p, role, placedCount, standIn) {
     var me = role === "owner";
-    if (!p.art && standIn && p.status !== "approved") return me
-      ? { say: "This is the vote page’s picture, so you can set the size and the spot. " + NAMES.designer + " still adds the print design.", btn: "Leave a note", act: "note" }
-      : { say: "This is the vote page’s picture, to set the size and the spot. Add the print design when it’s drawn.", btn: "Add the print design", act: "file" };
+    if (!p.art && p.redraw && p.status !== "approved") return { say: "A clean redraw is asked for. It lands here when it’s drawn.", btn: "Leave a note", act: "note" };
+    if (!p.art && standIn && p.status !== "approved") return { say: "This is the vote page’s picture, to set the size and the spot. Tap Make the file to get a design you can edit.", btn: "Make the file", act: "make" };
     if (p.status === "approved") return { say: "Approved. Ready to print.", btn: "Download the print files", act: "pack" };
     if (me) {
       if (p.status === "sent") return { say: NAMES.designer + " sent this for your yes.", btn: "Approve it", act: "approve", alt: "Ask for a change", altAct: "ask" };
@@ -187,7 +319,15 @@
     if (p.status === "back") return { say: NAMES.owner + " asked for a change. Fix it, then send it again.", btn: "Send it to " + NAMES.owner, act: "send" };
     return { say: "Move it and size it until it looks right. Then send it.", btn: "Send it to " + NAMES.owner, act: "send" };
   }
-  var CORE = { check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, recolor: recolor, cutout: cutout, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
+  /* what the page says when it can't draw a picture itself, by the reason trace() or the cut gave */
+  var TRICKY = {
+    shaded: "This one has shading or too many colors to draw as flat shapes.",
+    crumbs: "This one is too fine to draw from the picture: the small parts come out as crumbs.",
+    busy: "This one has too much detail to draw from the picture.",
+    heavy: "This one is too heavy to draw from the picture.",
+    nocut: "The design couldn’t be picked out of this picture."
+  };
+  var CORE = { trace: trace, TRICKY: TRICKY, check: check, zip: zip, hex: hex, WORD: WORD, WHY: WHY, rank: rank, garmentOf: garmentOf, crop: crop, recolor: recolor, cutout: cutout, when: when, plain: plain, nextStep: nextStep, NAMES: NAMES };
   if (typeof module !== "undefined" && module.exports) module.exports = CORE;
   if (typeof document === "undefined") return;
 
@@ -355,7 +495,9 @@
       return;
     }
     var c = t ? check(t) : { pictures: p.art.pictures, text: p.art.text, colors: [] };
-    if (!c.pictures && !c.text) ul.appendChild(el("li", "d-ok", "Good file. Ready for any printer."));
+    if (p.art.made === "trace") ul.appendChild(el("li", "d-no", "Made from the vote page’s picture. It’s a start to edit: check the edges and the lettering against the picture before it goes to print."));
+    else if (p.art.made === "redraw") ul.appendChild(el("li", "d-ok", "Redrawn clean from the picture. Check it against the picture before it goes to print."));
+    else if (!c.pictures && !c.text) ul.appendChild(el("li", "d-ok", "Good file. Ready for any printer."));
     if (c.pictures) ul.appendChild(el("li", "d-no", "There’s a picture inside this file. That part won’t stay sharp and can’t be cut. Redraw it as shapes if you can."));
     if (c.text) ul.appendChild(el("li", "d-no", "The lettering is still type. Turn it into outlines so the printer doesn’t need the font."));
     if (c.colors.length) ul.appendChild(el("li", "d-ok", (c.colors.length === 1 ? "One color" : c.colors.length + " colors") + " in it. Each color is one layer for vinyl or screen print."));
@@ -371,11 +513,11 @@
       li.appendChild(row); ul.appendChild(li);
     }
   }
-  var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again" };
+  var SAID = { sent: "sent it over", back: "asked for a change", approved: "approved it", reopened: "opened it again", redraw: "asked for a clean redraw" };
   function thread(p) {
     var ul = $("dThread"), now = Date.now(); ul.textContent = ""; ul.hidden = !p.msgs.length;
     p.msgs.forEach(function (x) {
-      var mine = (x.by === "robert") === (role === "owner"), li = el("li", mine ? "d-me" : "d-them"), who = mine ? "You" : x.by === "robert" ? NAMES.owner : NAMES.designer;
+      var mine = x.by !== "drawer" && (x.by === "robert") === (role === "owner"), li = el("li", mine ? "d-me" : "d-them"), who = mine ? "You" : x.by === "robert" ? NAMES.owner : x.by === "drawer" ? "Claude" : NAMES.designer;
       li.appendChild(el("b", null, who + (x.kind !== "note" ? " " + SAID[x.kind] : "") + " · " + when(x.at, now)));
       if (x.t) li.appendChild(el("span", null, x.t));
       ul.appendChild(li);
@@ -403,6 +545,7 @@
     document.body.classList.toggle("d-noart", !p.art && !standIn[p.id]);
     refPic(p); checks(p); thread(p); bar(p);
     $("dFileRow").hidden = locked; $("dPack").hidden = !(p.art && placed(p).length);
+    makeRows(p, locked);
     $("dSendH").textContent = owner ? (sent ? "Say yes, or ask for a change" : "Notes") : locked || sent ? "Notes" : "Send it";
     $("dNoteLab").textContent = "A note for " + them + (owner && sent ? " (say what to change)" : " (if you want)");
     $("dSend").hidden = locked || sent || owner; $("dSend").textContent = "Send it to " + NAMES.owner;
@@ -484,13 +627,62 @@
     if (isSvg) file.text().then(function (text) {
       if (!check(text).svg) { say(WHY["not-svg"]); return; }
       if (text.length > 1500000) { say(WHY.size); return; }
-      say("Adding the design…"); act({ op: "art", id: p.id, svg: text, name: name }, after({ svg: text }));
+      say("Adding the design…"); act({ op: "art", id: p.id, svg: text, name: name, made: "hand" }, after({ svg: text }));
     });
     else picData(file).then(function (data) {
       if (data.length > 4000000) { say(WHY.size); return; }
       say("Adding the picture…"); act({ op: "art", id: p.id, pic: data, name: name }, after({ pic: data }));
     }).catch(function () { say(WHY["not-pic"]); });
   });
+  /* ---- Make the file (Dec 22, 2026; Robert: "push a button and it creates the file we use so that we can start to edit
+     it instead of you checking to see if anything's on the shelf"). The vote page's picture of the piece, cut out and
+     drawn as flat shapes in this browser, saved as the piece's design and handed over as an SVG. A picture it can't draw
+     (a photo, a texture, a cut that fails) is said plainly and a clean redraw is asked for instead. */
+  function makeRows(p, locked) {
+    var can = !!(cat && design(p) && (design(p)[6] || [])[0]);
+    $("dMakeRow").hidden = locked || !!p.art || !can;
+    $("dGet").hidden = !(p.art && p.art.kind === "svg" && texts[p.id]);
+    var show = !locked && (p.redraw || !p.art || p.art.made === "trace");
+    $("dRedrawRow").hidden = !show; if (!show) return;
+    $("dRedraw").textContent = p.redraw ? "Take the ask back" : "Ask for a clean redraw";
+    $("dRedrawSay").textContent = p.redraw
+      ? (TRICKY[p.redraw.why] ? TRICKY[p.redraw.why] + " " : "") + "A clean redraw is asked for. It’s looked for a few times a day, and the redrawn file lands on this piece."
+      : p.art ? "If the file is rough or part of the design is missing, ask for a clean redraw." : "Or skip the button and ask for a clean redraw from the start.";
+  }
+  function askRedraw(p, why, said) { act({ op: "redraw", id: p.id, on: true, why: why }, function () { say(said); }); }
+  $("dRedraw").addEventListener("click", function () {
+    var p = piece(); if (!p) return;
+    if (p.redraw) act({ op: "redraw", id: p.id, on: false }, function () { say("Taken back. Nothing is waiting on a redraw."); });
+    else askRedraw(p, "asked", "Asked. The clean redraw lands on this piece when it’s drawn.");
+  });
+  $("dGet").addEventListener("click", function () { var p = piece(); if (!p || !texts[p.id]) return; B.hand(new Blob([texts[p.id]], { type: "image/svg+xml" }), p.code + "-design.svg"); say("Saved as " + p.code + "-design.svg. Open it in your design program to edit it, then add it back here."); });
+  $("dMake").addEventListener("click", function () {
+    var p = piece(), d = p && design(p); if (!p || !d || busy || p.art) return;
+    var v = d[6][0], board = cat.boards[v[0]], back = (d[6] || []).length > 1;
+    var cant = function (why) { askRedraw(p, why, TRICKY[why] + " A clean redraw is asked for instead. The picture above can be downloaded in the meantime."); };
+    say("Making the file…");
+    sheet(v[0]).then(function (u) { return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = u; }); })
+      .then(function (im) {
+        var q = im.naturalWidth / board[0], sw = v[3] * q, sh = v[4] * q, z = Math.min(1, 640 / sw), c = document.createElement("canvas"); c.width = Math.round(sw * z); c.height = Math.round(sh * z);
+        var x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, v[1] * q, v[2] * q, sw, sh, 0, 0, c.width, c.height);
+        var cut = cutout(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height); if (!cut) { cant("nocut"); return; }
+        /* the cut drawn up three or four times its size, so the outlines run smooth */
+        var o = document.createElement("canvas"); o.width = cut.w; o.height = cut.h; o.getContext("2d").putImageData(new ImageData(cut.rgba, cut.w, cut.h), 0, 0);
+        var k = Math.max(1, Math.min(4, 1400 / Math.max(cut.w, cut.h))), big = document.createElement("canvas"); big.width = Math.round(cut.w * k); big.height = Math.round(cut.h * k);
+        var bx = big.getContext("2d", { willReadFrequently: true }); bx.imageSmoothingEnabled = true; bx.imageSmoothingQuality = "high"; bx.drawImage(o, 0, 0, big.width, big.height);
+        var t = trace(bx.getImageData(0, 0, big.width, big.height).data, big.width, big.height, cut.cloth);
+        if (!t.ok) { cant("nocut"); return; }
+        if (t.tricky) { cant(t.why); return; }
+        var name = p.code + "-design.svg";
+        act({ op: "art", id: p.id, svg: t.svg, name: p.code + " from the picture", made: "trace" }, function () {
+          delete standIn[p.id]; placed(p).forEach(function (pl) { if (pl.label === "From the vote page") pl.label = "Front"; });
+          loadArt(p, { svg: t.svg }).then(function (key) { if (key) B.state.art = key; B.render(); panel(); });
+          B.hand(new Blob([t.svg], { type: "image/svg+xml" }), name);
+          say("Made, and saved as " + name + ". It’s on the shirt now. It’s a start to edit: check it against the picture." + (back ? " This is the front; the back is its own file." : ""));
+        });
+      }).catch(function () { say("The file didn’t come out. Try again."); });
+  });
+
   /* the layout saves itself a moment after anything on the garment changes: nobody has to remember to */
   function specOf(p) {
     var st = B.state, list = placed(p); if (!list.length) return null;
@@ -563,6 +755,7 @@
   function go(what) {
     var p = piece(); if (!p) return;
     if (what === "file") $("dFile").click();
+    else if (what === "make") $("dMake").click();
     else if (what === "place") { document.getElementById("h2").scrollIntoView({ block: "start", behavior: "smooth" }); say("Pick a spot under “Where”. Then drag it, or use the plus and minus."); }
     else if (what === "send") $("dSend").click();
     else if (what === "approve") $("dApprove").click();
