@@ -125,10 +125,11 @@ test("the printer pack is a zip a computer opens", () => {
 test("the page talks only to its own door, and only when someone opens the pieces", () => {
   const js = fs.readFileSync(path.join(dir, "designer.js"), "utf8"), html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   assert.deepStrictEqual(js.match(/fetch\(\s*"[^"]*"/g), ['fetch("/api/studio"', 'fetch("/offbike/art/"'], "its own door, and the pop-up's locked files");
-  for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!js.includes(bad), bad);
+  const plainJs = js.split('xmlns="http://www.w3.org/2000/svg"').join("");   // the one address in it is the name every SVG file carries, in the file "Make the file" writes
+  for (const bad of ["XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "https://", "http://"]) assert.ok(!plainJs.includes(bad), bad);
   assert.match(js, /if \(want\) enter\(false\); else if \(key \|\| wasOwner\) enter\(true\);/, "nothing is asked of the site until a link or a sign-in has opened it");
   assert.match(html, /id="dSec"[^>]* hidden/);
-  for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
+  for (const id of ["dShelf", "dFile", "dPack", "dSend", "dApprove", "dBack", "dReopen", "dRemove", "dOpen", "dThread", "dSayBtn", "dRefGo", "dBarGo", "dBarAlt", "dAll", "dNow", "dMake", "dGet", "dRedraw"]) assert.ok(html.includes('id="' + id + '"') && js.includes('$("' + id + '")'), id);
   assert.ok(html.includes("/offbike/studio/designer.js?v="));
   const toml = fs.readFileSync(path.join(__dirname, "../../netlify.toml"), "utf8");
   assert.match(toml, /from = "\/api\/studio"\n\s+to = "\/\.netlify\/functions\/studio"/);
@@ -200,11 +201,91 @@ test("the design is cut out of a picture of a shirt on a wall, with its size aga
   put(0, 0, w, h, [236, 230, 222]); assert.equal(D.cutout(d, w, h), null);                // no shirt at all
 });
 
-test("a piece with only its vote-page picture says so, and asks for the print design", () => {
+test("a piece with only its vote-page picture says so, and offers to make the file", () => {
   const D = require("../../cfc-site/offbike/studio/designer.js");
   const p = { status: "draft", art: null };
-  assert.equal(D.nextStep(p, "designer", 1, true).btn, "Add the print design");
-  assert.equal(D.nextStep(p, "owner", 1, true).act, "note");
+  for (const who of ["designer", "owner"]) assert.deepStrictEqual([D.nextStep(p, who, 1, true).btn, D.nextStep(p, who, 1, true).act], ["Make the file", "make"]);
   assert.equal(D.nextStep(p, "designer", 0, false).btn, "Add the design");
   assert.equal(D.nextStep({ status: "draft", art: { kind: "svg" } }, "designer", 1, true).act, "send");   // a drawn design wins
+  const asked = { status: "draft", art: null, redraw: { at: 1, by: "robert", why: "asked" } };
+  assert.match(D.nextStep(asked, "owner", 0, true).say, /clean redraw is asked for/);
+  assert.equal(D.plain(asked, "designer"), "Waiting on a clean redraw");
+  assert.equal(D.plain({ status: "approved", redraw: { at: 1 } }, "owner"), "Approved. Ready to print.");
+});
+
+// Robert, Dec 22, 2026: "push a button and it creates the file we use so that we can start to edit it".
+test("Make the file draws a cut-out as flat shapes the site will keep", () => {
+  const w = 300, h = 200, d = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const o = (y * w + x) * 4, a = Math.max(0, Math.min(1, 60 - Math.hypot(x - 80, y - 100)));
+    if (a > 0) d.set([240, 236, 228, Math.round(255 * a)], o);                              // a cream disc, soft at the edge
+    if (x > 170 && x < 280 && y > 70 && y < 130) d.set([194, 85, 127, 255], o);             // a pink bar
+  }
+  const t = D.trace(d, w, h, "#102A6D");
+  assert.deepStrictEqual([t.ok, t.tricky, t.colors.length, t.loops], [true, false, 2, 2]);
+  assert.ok(t.colors.includes("#C2557F"), "the bar keeps its color");
+  const art = L.cleanArt(t.svg);
+  assert.deepStrictEqual([art.ok, art.pictures, art.text], [true, 0, 0], "shapes only: no picture inside, no live lettering");
+  assert.deepStrictEqual(D.check(t.svg).colors.length, 2);
+  assert.match(t.svg, /viewBox="0 0 300 200"/);
+  assert.ok(t.svg.length < 6000, "a disc and a bar are a few curves, not a point a pixel");
+  // the disc's outline is the disc: every point of its path sits about 60 from the middle
+  const disc = t.svg.match(/<path fill="#F0ECE4"[^>]* d="([^"]+)"/)[1].split(/[MCLZ]/).filter(Boolean).map((c) => c.trim().split(" ").slice(-2).map(Number));
+  for (const [x, y] of disc) assert.ok(Math.abs(Math.hypot(x - 80, y - 100) - 59.5) < 1.5, x + "," + y);
+  assert.deepStrictEqual(D.trace(new Uint8ClampedArray(40 * 40 * 4), 40, 40, "#000000"), { ok: false, why: "nothing" });
+});
+
+test("Make the file knows what it can't draw: shading is not flat color, and a shadow is not ink", () => {
+  const w = 240, h = 160, d = new Uint8ClampedArray(w * h * 4);
+  // a photo-like patch: color that runs through every hue
+  for (let y = 20; y < 140; y++) for (let x = 20; x < 220; x++) d.set([(x * 9) % 256, (y * 13) % 256, ((x + y) * 5) % 256, 255], (y * w + x) * 4);
+  const t = D.trace(d, w, h, "#EFEDEA");
+  assert.deepStrictEqual([t.ok, t.tricky], [true, true]); assert.ok(D.TRICKY[t.why], t.why);
+  for (const why of Object.keys(D.TRICKY)) assert.strictEqual(L.WHYS[why], 1, why + " is a reason the site keeps");
+  // cream ink on a navy shirt, with a patch of the shirt's own color in shade beside it: one color comes out
+  const e = new Uint8ClampedArray(w * h * 4);
+  for (let y = 30; y < 130; y++) for (let x = 30; x < 120; x++) e.set([240, 236, 228, 255], (y * w + x) * 4);
+  for (let y = 30; y < 130; y++) for (let x = 160; x < 220; x++) e.set([9, 24, 62, 255], (y * w + x) * 4);
+  const u = D.trace(e, w, h, "#102A6D");
+  assert.deepStrictEqual([u.ok, u.colors], [true, ["#F0ECE4"]]);
+});
+
+test("a clean redraw is asked for on the piece, and the redraw check's key does that one job", async () => {
+  const d = door(), dkey = "the-redraw-check-key-for-this-test", was = L.drawerOk;
+  assert.match(L.DRAWER, /^[0-9a-f]{64}$/); assert.notStrictEqual(L.DRAWER, L.DESIGNER);
+  assert.strictEqual(L.drawerOk(dkey), false, "the real key is not in the repo");
+  L.drawerOk = (k) => k === dkey;
+  try {
+    const a = (await d.call({ op: "add", code: "J03", name: "Cobalt crew" }, "owner")).piece, b = (await d.call({ op: "add", code: "P02", name: "Tee" }, "owner")).piece;
+    assert.strictEqual(a.redraw, null);
+    // the page's own file: it says how it was made, and a recolor keeps that
+    assert.strictEqual((await d.call({ op: "art", id: a.id, svg: SVG, name: "J03 from the picture", made: "trace" }, "owner")).piece.art.made, "trace");
+    assert.strictEqual((await d.call({ op: "art", id: a.id, svg: SVG.replace("#EFEDEA", "#C2557F"), name: "J03" }, "owner")).piece.art.made, "trace");
+    assert.strictEqual((await d.call({ op: "art", id: a.id, svg: SVG, made: "redraw" }, "owner")).piece.art.made, "trace", "nobody but the redraw check marks a file as redrawn");
+    let j = await d.call({ op: "redraw", id: a.id, on: true, why: "shaded" }, "owner");
+    assert.deepStrictEqual([j.piece.redraw.by, j.piece.redraw.why, j.piece.msgs.slice(-1)[0].kind], ["robert", "shaded", "redraw"]);
+    assert.strictEqual((await d.call({ op: "redraw", id: a.id, on: true, why: "<b>" }, "owner")).piece.msgs.filter((m) => m.kind === "redraw").length, 1, "asking twice is one ask");
+    // the redraw check: the waiting pieces, the design on one, the redraw onto one. Nothing else.
+    const w = await d.call({ op: "wanted", key: dkey });
+    assert.deepStrictEqual([w.status, w.pieces.map((p) => p.code)], [200, ["J03"]]);
+    for (const body of [{ op: "in" }, { op: "add", code: "X1" }, { op: "kept" }, { op: "save", id: a.id, spec: SPEC }, { op: "remove", id: a.id }, { op: "say", id: a.id, text: "hi" }, { op: "approve", id: a.id }, { op: "redraw", id: b.id, on: true }])
+      assert.strictEqual((await d.call({ ...body, key: dkey })).status, 401, body.op);
+    assert.strictEqual((await d.call({ op: "getart", id: b.id, key: dkey })).status, 404, "a piece nobody asked about is not the check's to read");
+    assert.strictEqual((await d.call({ op: "art", id: b.id, svg: SVG, key: dkey })).status, 404, "or to write");
+    assert.match((await d.call({ op: "getart", id: a.id, key: dkey })).svg, /^<svg/);
+    assert.strictEqual((await d.call({ op: "art", id: a.id, svg: "<svg><script>1</script></svg>", key: dkey })).status, 400, "the same file rules as anyone");
+    j = await d.call({ op: "art", id: a.id, svg: SVG, name: "J03 redrawn", key: dkey });
+    assert.deepStrictEqual([j.status, j.piece.art.made, j.piece.redraw, j.piece.msgs.slice(-1)[0].by], [200, "redraw", null, "drawer"]);
+    assert.strictEqual((await d.call({ op: "art", id: a.id, svg: SVG, key: dkey })).status, 404, "once it's drawn the check is done with the piece");
+    assert.deepStrictEqual((await d.call({ op: "wanted", key: dkey })).pieces, []);
+    // a file added by hand answers the ask; taking the ask back clears it; an approved piece is left alone
+    await d.call({ op: "redraw", id: b.id, on: true }, "owner");
+    assert.strictEqual((await d.call({ op: "art", id: b.id, svg: SVG, name: "by hand", made: "hand" }, "owner")).piece.redraw, null);
+    await d.call({ op: "redraw", id: b.id, on: true }, "owner");
+    assert.strictEqual((await d.call({ op: "redraw", id: b.id, on: false }, "owner")).piece.redraw, null);
+    await d.call({ op: "redraw", id: b.id, on: true }, "owner"); await d.call({ op: "save", id: b.id, spec: SPEC }, "owner"); await d.call({ op: "approve", id: b.id }, "owner");
+    assert.deepStrictEqual((await d.call({ op: "wanted", key: dkey })).pieces, [], "an approved piece is locked for the check too");
+    assert.strictEqual((await d.call({ op: "art", id: b.id, svg: SVG, key: dkey })).status, 404);
+    assert.strictEqual((await d.call({ op: "redraw", id: b.id, on: true }, "owner")).status, 409);
+  } finally { L.drawerOk = was; }
 });

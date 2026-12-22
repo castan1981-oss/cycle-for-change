@@ -8,6 +8,11 @@
 //   say     { id, text }       a note on the piece's thread, from either of them, any time
 //   send    { id, note }       hand it to Robert
 //   approve { id } / back { id, note } / reopen { id } / remove { id }        Robert only
+//   redraw  { id, on, why }    ask for a clean redraw of the piece's design (or take the ask back)
+// The drawer (Claude's scheduled redraw check, its own key) has three and no others:
+//   wanted                     the pieces waiting on a clean redraw
+//   getart  { id }             the design on one of those, to draw from
+//   art     { id, svg, note }  the clean redraw, onto one of those; the ask is then done
 //   kept                       the pop-up's pieces with at least one Keep, most kept first. Robert only: the tally is his.
 "use strict";
 const L = require("./lib/studio");
@@ -44,9 +49,30 @@ exports.handler = async (event) => {
   try {
     let owner = false;
     try { const who = await T.whoIs(sessions, h, Date.now()); owner = !!(who && who.id === "robert"); } catch (_) { /* not signed in */ }
-    const role = owner ? "owner" : L.designerOk(body.key) ? "designer" : null;
+    const role = owner ? "owner" : L.designerOk(body.key) ? "designer" : L.drawerOk(body.key) ? "drawer" : null;
     if (!role) return json(401, { ok: false, error: "sign-in" });
     const op = body.op, now = Date.now();
+
+    if (role === "drawer") {
+      if (op === "wanted") return json(200, { ok: true, pieces: (await shelf(store)).filter((p) => p.redraw && p.status !== "approved") });
+      if ((op !== "getart" && op !== "art") || !L.idOk(body.id)) return json(401, { ok: false, error: "sign-in" });
+      const dkey = `p/${body.id}`, drec = await store.get(dkey, { type: "json" });
+      if (!drec || !drec.redraw || drec.status === "approved") return json(404, { ok: false, error: "gone" });
+      if (op === "getart") {
+        const text = drec.art ? await store.get(`a/${drec.id}`, { type: "text" }) : null;
+        if (!text) return json(404, { ok: false, error: "no-art" });
+        return json(200, text.startsWith("data:image/") ? { ok: true, pic: text } : { ok: true, svg: text });
+      }
+      const dart = L.cleanArt(body.svg);
+      if (!dart.ok) return json(400, { ok: false, error: "art", why: dart.why });
+      await store.set(`a/${drec.id}`, dart.svg);
+      drec.art = { name: L.strip(body.name, 60) || drec.code, kind: "svg", pictures: dart.pictures, text: dart.text, made: "redraw", at: now };
+      drec.redraw = null;
+      L.addNote(drec, L.note("drawer", "note", body.note || "The clean redraw is on this piece now. Check it against the picture.", now));
+      drec.at = now; if (drec.status === "sent") drec.status = "draft";
+      await store.setJSON(dkey, drec);
+      return json(200, { ok: true, piece: L.head(drec) });
+    }
 
     if (op === "in") return json(200, { ok: true, role, pieces: await shelf(store) });
 
@@ -113,13 +139,24 @@ exports.handler = async (event) => {
     }
     if (op === "art") {
       const isPic = typeof body.pic === "string";
-      const art = isPic ? L.cleanPic(body.pic) : L.cleanArt(body.svg);
+      const art = isPic ? L.cleanPic(body.pic) : L.cleanArt(body.svg), had = rec.art;
       if (!art.ok) return json(400, { ok: false, error: "art", why: art.why });
       await store.set(`a/${rec.id}`, isPic ? art.pic : art.svg);
       rec.art = isPic ? { name: L.strip(body.name, 60), kind: "pic", at: now } : { name: L.strip(body.name, 60), kind: "svg", pictures: art.pictures, text: art.text, at: now };
+      /* how it got here stays with it: a recolor keeps what the design was; a file added by hand answers a redraw ask */
+      const made = L.MADE[body.made] === 1 && body.made !== "redraw" ? body.made : !isPic && had && had.kind === "svg" && L.MADE[had.made] === 1 && body.made !== "hand" ? had.made : null;
+      if (made) rec.art.made = made;
+      if (body.made === "hand") rec.redraw = null;
       rec.at = now;
       if (rec.status === "sent") rec.status = "draft";
       await store.setJSON(key, rec);
+      return json(200, { ok: true, piece: L.head(rec) });
+    }
+    if (op === "redraw") {
+      if (body.on === false) { rec.redraw = null; rec.at = now; await store.setJSON(key, rec); return json(200, { ok: true, piece: L.head(rec) }); }
+      if (!rec.redraw) L.addNote(rec, L.note(role, "redraw", "", now));
+      rec.redraw = { at: now, by: role === "owner" ? "robert" : "designer", why: L.WHYS[body.why] === 1 ? body.why : "asked" };
+      rec.at = now; await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (op === "send") {
