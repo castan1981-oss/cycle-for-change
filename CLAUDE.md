@@ -1543,7 +1543,8 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
 - **A private tool, not a page of the site**: `node scripts/build-offbike-studio.js` → `cfc-site/offbike/studio/index.html`
   (its own `studio.css` / `studio.js`, no site chrome; `V` in the build script). noindex by meta and by `/offbike/*`'s
   header, never in a sitemap, the nav or llms.txt. **No code to get in**: it holds nothing private (the mark, and
-  whatever file he adds, which stays on his phone). The off-bike artwork stays locked on `/offbike/`; never unlock it here.
+  whatever file he adds, which stays on his phone). The off-bike artwork stays locked on `/offbike/`; the studio opens
+  it only inside the designer side, in the browser, with the pop-up's own code (below).
 - **What it does**: pick a tee, sweatshirt, hoodie, bottle or cap, a size and a color (or type the two measurements);
   drop the mark (one line or stacked) or his own file on a usual spot (left chest, center chest, full front, hem tag,
   back neck, full back; one side, both sides or all the way around a bottle; a cap's front panel); drag, pinch or step
@@ -1588,8 +1589,24 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
     pop-up catalog still never comes here: a shelf piece is a code and a name someone typed, and art the designer drew.
   - `/privacy/#studio` says what the designer side keeps; keep the two in step. Tests:
     `tools/test/offbike-designer.test.js`.
-  - Not built: telling Robert a piece is waiting anywhere but this page (the dashboard doesn't list them yet), AI or
-    PDF files as master art (SVG only), more than one designer, comments on a piece beyond the one note and reply.
+  - **Made easy for two** (the same evening; Robert: "We work really close together so i want everything fixed and
+    easy to use for both thats tye goal easy colaberation"). **From the vote page in one tap**: a piece's pop-up on
+    `/offbike/` has "Size it in the studio" (`#oStudio`, shown only to him signed in and to a browser holding the
+    designer's link, never to a voter); it puts the piece on the shelf (a code already there is that piece, never a
+    second one) and opens `/offbike/studio/#piece=<id>` on it. **The pop-up's picture shows on the piece**, front and
+    back, with its garment and note: opened in the browser from the locked files in `/offbike/art/` with the pop-up's
+    own code (kept by that browser once the vote page has been opened, else asked for once; `window.OFFBIKE` on the
+    studio page is the pop-up's public salt). This is the one place the studio opens the pop-up's art, only inside
+    the designer side; nothing readable goes to the server, the repo or a log. A piece with no layout starts on the
+    garment the pop-up names. **Notes are one thread** on each piece (`msgs`: "robert" or "designer", the kind, the
+    words, when; 60 kept): either of them adds a note any time (`say`), and send, send back and approve write into
+    it; sending back needs a note and sets the piece to "Back with changes". **A picture works as art** (PNG, JPEG or
+    WebP, about 3 MB, drawn down in the browser if heavier) so sizing can start before the vector exists; the page
+    says it is a picture and gives its dots an inch at the width set. **Whose move it is** leads the shelf ("Your
+    move"), and "Pieces" in the header is the door and carries the count. **The dashboard** counts pieces waiting on
+    him in Content approval and lists them ("Apparel pieces from the designer"), each a link that opens the piece.
+  - Not built: an alert off the site when a piece moves (the site sends no email), AI or PDF files as art (SVG or a
+    picture), more than one designer, a piece's vector drawn from its pop-up picture by itself (a person redraws it).
 - Not built: sleeves, socks and bike kit panels, gang sheets for a transfer printer's roll. Each waits for Robert's word.
 
 ## 9. Kit
@@ -1987,3 +2004,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.
 - 2026-12-21 — Off-bike 2027 asks about every piece again (Robert: "Everything", without losing votes or comments): all 230 in the vote, no Archive tab; answers and notes kept by piece id.
 - 2026-12-21 — The off-bike studio gets a designer side (Robert: "What if I want my designer to be able use the website like a tool … Its benson"): a shelf of kept pieces, master art as SVG with checks, the layout saved to the piece, a printer pack of every size, and a send to Robert, who approves or sends back. A private link for the designer; `/privacy/#studio` follows.
+- 2026-12-21 — The designer side made easy for two (Robert: "easy colaberation"): "Size it in the studio" on a piece in the vote page (him and the designer only), the pop-up's picture on the piece, one notes thread, a picture as art until the vector exists, whose move it is on the shelf, "Pieces" in the header, and waiting pieces on the dashboard.

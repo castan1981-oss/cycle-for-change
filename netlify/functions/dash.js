@@ -29,6 +29,7 @@ const T = require("./lib/training");
 const Q = require("./lib/review-queue");
 const O = require("./lib/ok-queue");
 const I = require("./lib/inbox");
+const SD = require("./lib/studio");
 const blobs = require("./lib/blobs");
 
 const HEAD = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Content-Type": "application/json; charset=utf-8" };
@@ -96,7 +97,13 @@ exports.handler = async (event) => {
       for (const k of Object.keys(I.KINDS)) {
         try { inbox += (await I.list(blobs.store(I.storeName(k, h)))).filter((it) => it.state === "new").length; } catch (_) { /* same */ }
       }
-      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null, reviews, oks, inbox,
+      // apparel pieces the designer has sent him (the off-bike studio, lib/studio.js): the count only; the studio lists them
+      let pieces = 0;
+      try {
+        const st = blobs.store(SD.storeName(h));
+        for (const b of (((await st.list({ prefix: "p/" })) || {}).blobs || []).slice(0, SD.MAX_PIECES)) { const rec = await st.get(b.key, { type: "json" }); if (rec && rec.status === "sent") pieces++; }
+      } catch (_) { /* same */ }
+      return json(200, { ok: true, name: me.name, made: L.counts(await readIndex(store)), master: doc ? { t: doc.t } : null, reviews, oks, inbox, pieces,
         blocks: Array.isArray(blocks) && blocks.length ? blocks : L.DEFAULT_BLOCKS });
     }
 

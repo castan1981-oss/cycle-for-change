@@ -2,11 +2,12 @@
 // 2026); the rules and what is stored are in lib/studio.js. POSTs carry JSON { op, key?, … } from the page itself.
 // Who: "owner" is Robert (the /training/ cookie); "designer" is whoever holds the private link's key.
 //   in                         who you are and every piece on the shelf (no art)
-//   add     { code, name }     a new piece on the shelf
+//   add     { code, name }     a piece on the shelf; a code already there answers with that piece, never a second one
 //   save    { id, spec }       the layout: garment, size, color and each placement in inches
-//   art     { id, svg, name }  the piece's master art, an SVG                 getart { id } reads it back
+//   art     { id, svg | pic, name }  the piece's master art: an SVG, or a picture to size with      getart { id } reads it back
+//   say     { id, text }       a note on the piece's thread, from either of them, any time
 //   send    { id, note }       hand it to Robert
-//   approve { id } / back { id, reply } / reopen { id } / remove { id }       Robert only
+//   approve { id } / back { id, note } / reopen { id } / remove { id }        Robert only
 //   kept                       the pop-up's pieces with at least one Keep, most kept first. Robert only: the tally is his.
 "use strict";
 const L = require("./lib/studio");
@@ -34,7 +35,7 @@ exports.handler = async (event) => {
   const h = lower(event.headers);
   if (event.httpMethod !== "POST") return json(405, { ok: false, error: "method" });
   if (!T.originOk(h)) return json(403, { ok: false, error: "origin" });
-  if ((event.body || "").length > L.MAX_ART + 4000) return json(413, { ok: false, error: "size" });
+  if ((event.body || "").length > L.MAX_PIC + 4000) return json(413, { ok: false, error: "size" });
   let body;
   try { body = JSON.parse(event.body || "{}"); } catch (_) { return json(400, { ok: false, error: "json" }); }
   let store, sessions;
@@ -66,8 +67,10 @@ exports.handler = async (event) => {
       const hd = L.cleanHead(body);
       if (!hd) return json(400, { ok: false, error: "code" });
       const all = await shelf(store);
+      const same = all.find((p) => p.code === hd.code);
+      if (same) return json(200, { ok: true, piece: same, existing: true });
       if (all.length >= L.MAX_PIECES) return json(429, { ok: false, error: "full" });
-      const rec = { id: L.newId(), code: hd.code, name: hd.name, status: "draft", spec: null, note: "", reply: "", art: null, at: now };
+      const rec = { id: L.newId(), code: hd.code, name: hd.name, status: "draft", spec: null, msgs: [], art: null, at: now };
       await store.setJSON(`p/${rec.id}`, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
@@ -77,8 +80,9 @@ exports.handler = async (event) => {
     if (!rec) return json(404, { ok: false, error: "gone" });
 
     if (op === "getart") {
-      const svg = rec.art ? await store.get(`a/${rec.id}`, { type: "text" }) : null;
-      return svg ? json(200, { ok: true, svg }) : json(404, { ok: false, error: "no-art" });
+      const body = rec.art ? await store.get(`a/${rec.id}`, { type: "text" }) : null;
+      if (!body) return json(404, { ok: false, error: "no-art" });
+      return json(200, body.startsWith("data:image/") ? { ok: true, pic: body } : { ok: true, svg: body });
     }
     if (op === "remove") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
@@ -88,12 +92,18 @@ exports.handler = async (event) => {
     if (op === "approve" || op === "back" || op === "reopen") {
       if (!owner) return json(401, { ok: false, error: "sign-in" });
       if (op === "approve" && !(rec.art && rec.spec)) return json(409, { ok: false, error: "unfinished" });
-      rec.status = op === "approve" ? "approved" : "draft";
-      if (op === "back") rec.reply = L.strip(body.reply, 600);
+      rec.status = op === "approve" ? "approved" : op === "back" ? "back" : "draft";
+      L.addNote(rec, L.note("robert", op === "approve" ? "approved" : op === "back" ? "back" : "reopened", op === "reopen" ? "" : body.note, now));
       rec.at = now; await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
 
+    if (op === "say") {
+      const n = L.note(role, "note", body.text, now);
+      if (!n.t) return json(400, { ok: false, error: "empty" });
+      L.addNote(rec, n); rec.at = now; await store.setJSON(key, rec);
+      return json(200, { ok: true, piece: L.head(rec) });
+    }
     if (rec.status === "approved") return json(409, { ok: false, error: "locked" });
     if (op === "save") {
       const spec = L.cleanSpec(body.spec);
@@ -102,17 +112,19 @@ exports.handler = async (event) => {
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (op === "art") {
-      const art = L.cleanArt(body.svg);
+      const isPic = typeof body.pic === "string";
+      const art = isPic ? L.cleanPic(body.pic) : L.cleanArt(body.svg);
       if (!art.ok) return json(400, { ok: false, error: "art", why: art.why });
-      await store.set(`a/${rec.id}`, art.svg);
-      rec.art = { name: L.strip(body.name, 60), pictures: art.pictures, text: art.text, at: now }; rec.at = now;
+      await store.set(`a/${rec.id}`, isPic ? art.pic : art.svg);
+      rec.art = isPic ? { name: L.strip(body.name, 60), kind: "pic", at: now } : { name: L.strip(body.name, 60), kind: "svg", pictures: art.pictures, text: art.text, at: now };
+      rec.at = now;
       if (rec.status === "sent") rec.status = "draft";
       await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
     if (op === "send") {
       if (!(rec.art && rec.spec)) return json(409, { ok: false, error: "unfinished" });
-      rec.status = "sent"; rec.note = L.strip(body.note, 600); rec.reply = ""; rec.at = now; await store.setJSON(key, rec);
+      rec.status = "sent"; L.addNote(rec, L.note(role, "sent", body.note, now)); rec.at = now; await store.setJSON(key, rec);
       return json(200, { ok: true, piece: L.head(rec) });
     }
     return json(400, { ok: false, error: "op" });

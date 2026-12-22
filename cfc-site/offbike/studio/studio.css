@@ -112,12 +112,27 @@ details.s-fold>div{padding:0 0 16px}
 .d-checks li.d-no{font-weight:700}
 .d-note{display:block;width:100%;font:400 16px/1.4 Overpass,sans-serif;padding:12px 10px 9px;border:2px solid var(--paper);background:var(--tar);color:var(--paper);border-radius:0;resize:vertical}
 .d-sec input[type="text"].s-field{text-align:left;font-size:16px}
-.d-door{margin-top:0;border-top:0;padding-top:0}
-.d-door span{display:block;margin-top:8px}
+.s-nav{display:flex;gap:6px;align-items:center}
+.s-nav .s-back{padding:12px 0 12px 12px}
+.d-doorsay{padding:0 16px;font-weight:700}
+.d-doorsay a{color:var(--paper)}
+.d-ref{margin-top:14px;max-width:420px}
+.d-refpic{display:block;width:100%;background-color:var(--wall);background-repeat:no-repeat}
+.d-reffb{margin-top:8px}
+.d-refrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.d-refrow .s-btn{margin-top:0;width:auto}
+.d-yours{color:var(--lift)!important;font-weight:700}
+.d-thread{margin-top:12px;display:grid;gap:8px;max-width:38em}
+.d-thread li{padding:10px 12px 8px;border:1px solid var(--line);font-size:15px}
+.d-thread li.d-me{border-left:3px solid var(--plate)}
+.d-thread li.d-them{background:var(--tar)}
+.d-thread b{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.d-thread span{display:block;margin-top:2px;overflow-wrap:anywhere}
 
 @media (min-width:900px){
   body{font-size:17px}
   .s-head,.s-open,.s-sec,.s-end{padding-left:max(32px,calc(50vw - 560px));padding-right:max(32px,calc(50vw - 560px))}
+  .d-doorsay{padding-left:max(32px,calc(50vw - 560px));padding-right:max(32px,calc(50vw - 560px))}
   .s-stage{margin:0}
   .s-work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start}
   .s-work>.s-left{position:sticky;top:16px}

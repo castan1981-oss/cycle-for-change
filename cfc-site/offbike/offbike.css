@@ -166,3 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #oPacts button.cur{outline:4px solid var(--asphalt)}
 .o-note{padding:0 14px 30px}
 .o-note textarea{display:block;width:100%;margin-top:6px;min-height:70px;font:400 16px/1.35 Overpass,sans-serif;border:2px solid var(--asphalt);background:#fff;padding:10px;color:var(--asphalt);border-radius:0}
+/* the piece's way to the studio (Robert and the designer only) */
+.o-studio{padding:6px 14px 22px}
+.o-studio button{display:block;width:100%;min-height:52px;border:2px solid var(--asphalt);color:var(--asphalt);font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:4px 16px 0}
+.o-studio span{display:block;margin-top:8px;font-size:14px;font-weight:700}

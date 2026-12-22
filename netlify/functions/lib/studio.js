@@ -11,8 +11,10 @@
 //
 // What's stored (Netlify Blobs, store "studio"; deploy previews write to "studio-preview"):
 //   p/<id>   one piece: its code and name, where it stands, the saved layout (garment, size, color, each placement in
-//            inches), the note sent with it and Robert's reply, whether it has master art, and when each last changed.
-//   a/<id>   that piece's master art: the SVG as text. Read back only by Robert and the designer.
+//            inches), the notes the two of them have left on it (who, when, the words), whether it has master art,
+//            and when each last changed.
+//   a/<id>   that piece's master art: an SVG as text, or a picture (PNG, JPEG or WebP) as a data address, for sizing
+//            before the vector file exists. Read back only by Robert and the designer.
 // Nothing about a person: no name, no email, no device.
 
 "use strict";
@@ -21,7 +23,11 @@ const crypto = require("crypto");
 const DESIGNER = "29f0d4e7430ebcb8a0477049fdd69867e5ddf81198676a6b9c72106a8b1c5c0f";
 const MAX_PIECES = 80;
 const MAX_ART = 1500000;                         // characters of SVG
-const STATUS = { draft: 1, sent: 1, approved: 1 };
+const MAX_PIC = 4000000;                         // characters of a picture's data address (about 3 MB of picture)
+const MAX_MSGS = 60;
+// draft: the designer has it. sent: waiting on Robert. back: Robert sent it back with something to change. approved: locked.
+const STATUS = { draft: 1, sent: 1, back: 1, approved: 1 };
+const KINDS = { note: 1, sent: 1, back: 1, approved: 1, reopened: 1 };
 const PRODS = { tee: 1, crew: 1, hoodie: 1, bottle: 1, cap: 1 };
 const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
 const strip = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
@@ -69,10 +75,25 @@ function cleanArt(text) {
   if (/(?:href|src)\s*=\s*["']\s*(?:https?:)?\/\//i.test(body) || /url\(\s*["']?\s*(?:https?:)?\/\//i.test(body) || /@import/i.test(body)) return { ok: false, why: "outside" };
   return { ok: true, svg: body, pictures: (body.match(/<image\b/gi) || []).length, text: (body.match(/<(text|tspan)\b/gi) || []).length };
 }
+// A picture as master art, for sizing before the vector exists: a PNG, JPEG or WebP data address and nothing else.
+function cleanPic(text) {
+  if (typeof text !== "string" || text.length < 40 || text.length > MAX_PIC) return { ok: false, why: "size" };
+  return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(text) ? { ok: true, pic: text } : { ok: false, why: "not-pic" };
+}
+// One note on a piece's thread: who left it (never a name: "robert" or "designer"), what kind, the words, when.
+function note(by, kind, text, now) {
+  return { by: by === "owner" || by === "robert" ? "robert" : "designer", kind: KINDS[kind] === 1 ? kind : "note", t: strip(text, 600), at: now };
+}
+function addNote(rec, n) {
+  const list = Array.isArray(rec.msgs) ? rec.msgs : [];
+  if (n.kind === "note" && !n.t) return rec;
+  rec.msgs = list.concat([n]).slice(-MAX_MSGS);
+  return rec;
+}
 // what a list row carries: everything but the art itself
 function head(rec) {
-  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, note: rec.note || "", reply: rec.reply || "", art: rec.art || null, at: rec.at || 0 };
+  return { id: rec.id, code: rec.code, name: rec.name, status: STATUS[rec.status] === 1 ? rec.status : "draft", spec: rec.spec || null, msgs: Array.isArray(rec.msgs) ? rec.msgs.slice(-MAX_MSGS) : [], art: rec.art || null, at: rec.at || 0 };
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { DESIGNER, MAX_PIECES, MAX_ART, STATUS, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+module.exports = { DESIGNER, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
