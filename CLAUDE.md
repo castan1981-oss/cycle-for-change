@@ -478,6 +478,11 @@ road cut without the three shots §10 flags in road-film-2, the group ride; the 
   reads every line over every frame at nine sizes (exits 1 on a fail): run it after a recut or a change to the hero's words,
   layout or scrim. The drone loop (`home-b-hero-1.*`) stays in the repo, unused.
 - **The first screen is the one take** (the evening of Dec 13, 2026; Robert, asked which hero should be live: "One-take film"): `hero-phone-13` (608 × 1080, 5.2 s: him riding at the camera on a desert road, teal jersey, a cloud sky; phones and portrait screens) and `hero-wide-11` (1620 × 960: wide 9's left panel beside the same take; landscape 760 and up), cut by `tools/hero-one-take.py` for #283 on Dec 9 (his pick "A"; brand gate and critic in `research/brand/2026-12-09-hero-one-take.md` and `research/design/2026-12-09-hero-one-take/`). The sky is bright behind the header, so the phone scrim holds .68 to .62 over the top 60px and is gone by 110px; `tools/home-b/contrast.py` passes at nine sizes. `hero-phone-8` / `hero-wide-9` stay in `/film/` (wide 9 feeds wide 11; version A still uses both).
+- **Two films, not three** (Dec 22, 2026; Robert: "the home page seems like to many videos"): the hero and the dirt-road
+  follow shot (`home-b-alone-1`) are the page's films. The road cut (`home-b-road-1`) came off: it opened on the same take
+  as the hero and ran right under the other film on a phone. Its place in `.pair` is a still from that cut, the overhead
+  gravel shot (`img/home-b/shadow-1.*`, a frame of his own footage, nothing added). The road cut's files stay in `/film/`, unused.
+  Don't add a third film to this page without his word.
 - **Not his words yet:** the sentence under "Learning to race." was drafted from his 2027 list. It went live as drafted on his
   "Merge"; it is still his to rewrite (§4). The third org reads "To be determined" on his word.
 - Analytics: every event from the page carries `home_variant: "b"` (`home_variant_view`, `org_ride_click`,
