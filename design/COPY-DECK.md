@@ -72,6 +72,30 @@ They are not brand copy and nothing here edits them.
 | The miles, the rides, where I went. They go up on Instagram. @cyclefor_ | Live, carried |
 | If it's now: 988, call or text, any hour. Trevor Project 1-866-488-7386. | **Required.** Safety copy; never comes off |
 
+## Taglines (Robert, Dec 22, 2026)
+
+His four, in his words: "Cfc new taglines are all on the bike / Watch it happen / It changed me / A ride can be more than
+a ride". Shown the supporting lines he said "Love all these" and "add them". Approved for brand copy, social, film and
+print. Where a line sits on a page is still the composition's call; this list places nothing.
+
+| Line | Status |
+|---|---|
+| All on the bike. | **Approved**, front line |
+| Watch it happen. | **Approved**, front line (the shared close, 002-C) |
+| It changed me. | **Approved**, front line |
+| A ride can be more than a ride. | **Approved**, front line |
+| Forward motion. | **Approved**, supporting (his, Directive 012) |
+| The best part is who rides beside you. | **Approved**, supporting (live on screen 6) |
+| Learning to race. | **Approved**, supporting (live on screen 5) |
+| Back tomorrow. | **Approved**, supporting |
+| Ride with me. | **Approved**, supporting (already the site's button) |
+| Ask me in December. | **Approved**, supporting |
+| Nothing but the bike. | **Approved**, supporting |
+| Still riding. | **Approved**, supporting |
+| The road does the talking. | **Approved**, supporting |
+| Quiet confidence. | **Approved**, supporting (from his 2027 line, Nov 15, 2026) |
+| See you out there. | **Approved**, supporting |
+
 ## Rules any new copy is held to
 
 - No pledging, voting, picks, boards or payments through the site.
