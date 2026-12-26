@@ -106,7 +106,7 @@ test("final picks: Robert's selections sit over the All view, locked, and are no
   const art = fs.readdirSync(path.join(dir, "art")).filter((f) => /^f-/.test(f)).sort();
   assert.ok(art.includes("f-picks.bin"));
   const keys = art.filter((f) => /^f-[a-z0-9]+\.bin$/.test(f) && f !== "f-picks.bin").map((f) => f.slice(2, -4));
-  assert.strictEqual(keys.length, 2, "two picks, no duplicates");
+  assert.ok(keys.length >= 2 && new Set(keys).size === keys.length, "the picks, each once");
   for (const k of keys) for (const f of [`f-${k}-640.bin`, `f-${k}-1254.bin`, `f-${k}-src.bin`]) assert.ok(art.includes(f), f);
   assert.strictEqual(art.length, 1 + keys.length * 4);
   assert.match(page, /id="oSave" hidden>Download this picture</, "the viewer hands over a final pick's original");

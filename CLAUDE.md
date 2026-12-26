@@ -1559,6 +1559,11 @@ be made.
   its own copy of the vote page's list (`finals()` in `designer.js`, each on a sheet of its own), so a final pick is a
   piece like any other there: its picture, the download, the cut-out on the right garment, Make the file, the printer
   step. The codes are in no catalog, so nothing can be answered about them. Vote page `V` 9, studio `V` 14.
+- **Four final picks** (later the same day; Robert, sending two more mockups: "These two need to go to the final page
+  for benson"): F03, the helmet tee, and F04, the rider crewneck, after F01 and F02, the same card and the same files.
+  Their originals are 2,508 px, so the list carries each original's own size (`srcSize`, read off the PNG by
+  `picks.js`) and the studio lays the pick's sheet out by it; the page's pictures are still 640 and 1254. All four are
+  on the studio shelf as "FINAL to order" with his note. Vote page `V` 10, studio `V` 15.
 
 ### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
 Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
@@ -2124,7 +2129,7 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-21 — The studio saves each piece as SVG, PDF and PNG (Robert: "I just need a vector file for each graphic"): vector when the art is vector, at the size set, mirrored on ask; the PDF is made in the browser.
 - 2026-12-21 — Off-bike 2027 gets the twelve CFC × HAÜS collaboration pieces (J01 to J12) as their own set, first on the page: 230 in the catalog, 48 asked about, 182 in the Archive; answers and the code unchanged.
 - 2026-12-21 — Off-bike 2027 asks about every piece again (Robert: "Everything", without losing votes or comments): all 230 in the vote, no Archive tab; answers and notes kept by piece id.
-- 2026-12-26 — Off-bike 2027 gets "Final picks" over the All view: Robert's two approved mockups, locked like the rest and kept out of the vote (`tools/offbike/picks.js`); every answer, note and saved place unchanged. Live the same day on his "Yes", with the files for Benson: the original picture as a download and each pick as a studio piece (F01, F02).
+- 2026-12-26 — Off-bike 2027 gets "Final picks" over the All view: Robert's two approved mockups, locked like the rest and kept out of the vote (`tools/offbike/picks.js`); every answer, note and saved place unchanged. Live the same day on his "Yes", with the files for Benson: the original picture as a download and each pick as a studio piece (F01, F02). Two more that afternoon on his word (F03 the helmet tee, F04 the rider crewneck).
 - 2026-12-21 — The off-bike studio gets a designer side (Robert: "What if I want my designer to be able use the website like a tool … Its benson"): a shelf of kept pieces, master art as SVG with checks, the layout saved to the piece, a printer pack of every size, and a send to Robert, who approves or sends back. A private link for the designer; `/privacy/#studio` follows.
 - 2026-12-21 — The designer side made easy for two (Robert: "easy colaberation"): "Size it in the studio" on a piece in the vote page (him and the designer only), the pop-up's picture on the piece, one notes thread, a picture as art until the vector exists, whose move it is on the shelf, "Pieces" in the header, and waiting pieces on the dashboard.
 - 2026-12-21 — The designer side in plain words (Robert: "extremly intuitive like for like just a normal person"): picture cards, whose turn it is, numbered steps, one next button at the foot of the screen, no save button (it saves itself), and everyday words throughout.

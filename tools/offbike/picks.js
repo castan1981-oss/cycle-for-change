@@ -40,7 +40,10 @@ for (const p of list) {
   for (const f of ["name", "caption", "alt"]) if (typeof p[f] !== "string" || !p[f].trim()) { console.error(p.key + " needs " + f); process.exit(1); }
   const read = (rel, want) => { const b = fs.readFileSync(path.join(src, rel)); if (kind(b) !== want) { console.error(rel + " is not a " + want); process.exit(1); } return b; };
   files.push([`f-${p.key}-640.bin`, read(p.webp["640"], "webp")], [`f-${p.key}-1254.bin`, read(p.webp["1254"], "webp")], [`f-${p.key}.bin`, read(p.jpg, "jpg")], [`f-${p.key}-src.bin`, read(p.png, "png")]);
-  out.push({ key: p.key, code: p.code, name: p.name.trim(), caption: p.caption.trim(), alt: p.alt.trim(), size: +p.size || 1254 });
+  // the original's own size, read off the file: the studio lays its sheet out by it (an original can be bigger than the page's pictures)
+  const png = files[files.length - 1][1], srcSize = png.readUInt32BE(16);
+  if (srcSize !== png.readUInt32BE(20)) { console.error(p.key + ": the original has to be square"); process.exit(1); }
+  out.push({ key: p.key, code: p.code, name: p.name.trim(), caption: p.caption.trim(), alt: p.alt.trim(), size: +p.size || 1254, srcSize });
 }
 const art = path.join(root, "cfc-site", "offbike", "art");
 for (const f of fs.readdirSync(art)) if (/^f-.*\.bin$/.test(f)) fs.unlinkSync(path.join(art, f));
