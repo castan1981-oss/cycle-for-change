@@ -60,6 +60,67 @@
   var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }); }, { rootMargin: "600px" }) : null;
   function paint(root, now) { root.querySelectorAll(".cb[data-b]").forEach(function (el) { if (now || !io) fill(el); else io.observe(el); }); }
 
+  /* ---------- final picks (Dec 26, 2026) ----------
+     Robert's own two selections, shown over the All view. Not the result of a vote and no part of it: they are not in
+     the catalog, have no id, and nothing can be answered or noted about them, so no count, answer or saved place moves.
+     The list and the pictures are locked like the rest (tools/offbike/picks.js → art/f-*.bin). Each card asks for one
+     picture: the small WebP or the full one by the card's real size, and the JPEG if this browser can't show WebP. */
+  var F = [], fin = -1, fpics = {};
+  function finals() {
+    return unlock("/offbike/art/f-picks.bin?v=" + G.v).then(function (buf) {
+      var j = JSON.parse(new TextDecoder().decode(buf)); F = Array.isArray(j.picks) ? j.picks : [];
+    }).catch(function () { F = []; });
+  }
+  function fpic(key, kind) {
+    var id = key + (kind === "jpg" ? "" : "-" + kind);
+    if (!fpics[id]) fpics[id] = unlock("/offbike/art/f-" + id + ".bin?v=" + G.v).then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: kind === "jpg" ? "image/jpeg" : "image/webp" })); })
+      .catch(function (e) { delete fpics[id]; throw e; });
+    return fpics[id];
+  }
+  function fshow(im, key, kind) {
+    im.onerror = kind === "jpg" ? null : function () { fshow(im, key, "jpg"); };
+    fpic(key, kind).then(function (u) { im.src = u; }).catch(function () { if (kind !== "jpg") fshow(im, key, "jpg"); });
+  }
+  function drawFinals() {
+    var el = $("oFinal"), on = view === "gal" && F.length > 0; el.hidden = !on; if (!on) return;
+    var grid = $("oFinalGrid");
+    if (grid.childElementCount !== F.length) {
+      grid.innerHTML = F.map(function (p, k) {
+        return '<button type="button" class="o-p o-fin" data-f="' + k + '" aria-label="Open ' + esc(p.name) + '"><span class="ph"><img alt="' + esc(p.alt) + '" width="' + (+p.size || 1254) + '" height="' + (+p.size || 1254) + '" decoding="async"></span>' +
+          '<span class="tx"><b>' + esc(p.name) + "</b><span>" + esc(p.caption) + "</span></span></button>";
+      }).join("");
+    }
+    grid.querySelectorAll("img").forEach(function (im, k) {
+      if (im.dataset.on) return; im.dataset.on = "1";
+      var px = im.getBoundingClientRect().width * (window.devicePixelRatio || 1);
+      fshow(im, F[k].key, px > 700 ? "1254" : "640");
+    });
+  }
+  function openFinal(k) {
+    fin = k; var p = F[k], im = new Image();
+    im.alt = p.alt; im.width = im.height = +p.size || 1254; fshow(im, p.key, "1254");
+    $("oVn").textContent = "Final pick"; $("oZin").innerHTML = ""; $("oZin").appendChild(im); $("oZoom").classList.remove("z"); $("oZhint").textContent = "Tap the picture to zoom";
+    $("oVd").textContent = p.name; $("oVs").textContent = p.caption; $("oVflags").innerHTML = "";
+    $("oSheet").hidden = true; $("oPfb").hidden = true; $("oPacts").hidden = true; $("oNote").parentNode.hidden = true;
+    $("oSave").hidden = false; $("oSaveSay").textContent = "";
+    $("oStudio").hidden = !(p.code && (owner || designerKey())); $("oStudioSay").textContent = "";
+    $("oPrev").hidden = $("oNext").hidden = F.length < 2;
+    $("oPop").hidden = false; $("oShade").hidden = false; $("oPop").scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+
+  /* Dec 26, 2026 (Robert: "make it easy for benson to get the files he needs"): the pick's original picture, lossless,
+     handed over as a file. Opened in this browser from its locked file; nothing is sent. */
+  function saveFinal() {
+    var p = F[fin]; if (!p) return;
+    var name = (p.code ? p.code + "-" : "") + p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+    $("oSaveSay").textContent = "Getting the picture…";
+    unlock("/offbike/art/f-" + p.key + "-src.bin?v=" + G.v).then(function (buf) {
+      var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "image/png" }));
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      $("oSaveSay").textContent = "Saved as " + name + ".";
+    }).catch(function () { $("oSaveSay").textContent = "That didn’t come through. Try again."; });
+  }
+
   /* ---------- the door ---------- */
   function api(op, extra) {
     var body = { op: op, tok: tok, who: name }; for (var k in (extra || {})) body[k] = extra[k];
@@ -78,6 +139,7 @@
       var cat = JSON.parse(new TextDecoder().decode(buf));
       D = cat.designs; B = cat.boards; N = D.length; NN = D.filter(isNew).length; ID = {}; D.forEach(function (d, i) { ID[d[0]] = i; });
       try { localStorage.setItem(KEEP, JSON.stringify({ bits: hex(bits) })); } catch (e) { /* private mode */ }
+      finals().then(function () { if (aes) drawFinals(); });
       var mine = local(); me = clean(mine); dirty = !!(mine && mine.dirty);
       $("oGate").hidden = true; $("oApp").hidden = false; $("oOut").hidden = false; $("oPw").value = "";
       ["J01", "J05", "J09"].forEach(function (id, k) { if (id in ID) $("oH" + (k + 1)).innerHTML = box(D[ID[id]][6][0]); });
@@ -102,7 +164,7 @@
       showGate();
     });
   }
-  function signOut() { try { localStorage.removeItem(KEEP); } catch (e) { /* none */ } aes = null; tok = ""; owner = false; res = null; showGate(); }
+  function signOut() { try { localStorage.removeItem(KEEP); } catch (e) { /* none */ } F = []; $("oFinalGrid").innerHTML = ""; $("oFinal").hidden = true; aes = null; tok = ""; owner = false; res = null; showGate(); }
   function status() {
     $("oStat").textContent = !online ? "Can’t reach the site right now. Your answers are held on this phone and will send when it’s back."
       : dirty || saving ? "Saving…" : "Saved. Your place is kept on this phone.";
@@ -169,7 +231,7 @@
     $("oTally").innerHTML = "<b>" + voted + "</b> of " + NN + " done · <b>" + kept + "</b> kept";
   }
   function draw() {
-    frame();
+    frame(); drawFinals();
     $("oVote").hidden = view !== "vote"; $("oRails").hidden = view !== "gal" && view !== "arc"; $("oResults").hidden = view !== "res"; $("oNone").hidden = true;
     if (view === "vote") { if (at < 0 || !inColl(D[at]) || (me.v[D[at][0]] && !trail.length)) first(); else showVote(); return; }
     if (view === "gal" || view === "arc") {
@@ -209,6 +271,7 @@
   }
   function popState() { var v = me.v[D[pcur][0]]; $("oPacts").querySelectorAll("button").forEach(function (b) { b.classList.toggle("cur", b.dataset.v === v); }); }
   function open(i, s) {
+    fin = -1; $("oSheet").hidden = false; $("oSave").hidden = true; $("oSaveSay").textContent = ""; $("oPrev").hidden = $("oNext").hidden = false;
     pcur = i; pside = s || 0; var d = D[i];
     $("oVn").textContent = d[0]; popPic(); $("oVd").textContent = d[3]; $("oVs").textContent = CN[d[1]] + " · " + d[2] + (d[4] ? " · " + d[4] : "");
     $("oVflags").innerHTML = flags(d, true); $("oNote").value = me.n[d[0]] || ""; popState();
@@ -221,14 +284,14 @@
      designer (whose browser holds the studio's private link); nobody else sees the button. */
   function designerKey() { try { return localStorage.getItem("cfc-designer") || ""; } catch (e) { return ""; } }
   function toStudio() {
-    var d = D[pcur], body = { op: "add", code: d[0], name: [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) }, k = designerKey(); if (k) body.key = k;
+    var d = D[pcur], body = fin >= 0 ? { op: "add", code: F[fin].code, name: F[fin].name.slice(0, 60) } : { op: "add", code: d[0], name: [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) }, k = designerKey(); if (k) body.key = k;
     $("oStudioSay").textContent = "Sending it to the studio…";
     fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.ok && j.piece) location.href = "/offbike/studio/#piece=" + j.piece.id; else $("oStudioSay").textContent = j && j.error === "sign-in" ? "Sign in on the dashboard first, or open your studio link again." : "That didn’t go through. Try again."; })
       .catch(function () { $("oStudioSay").textContent = "No connection. Try again."; });
   }
-  function shut() { $("oPop").hidden = true; $("oShade").hidden = true; document.body.style.overflow = ""; if (view === "vote") { frame(); showVote(); } else if (view === "gal" || view === "arc") draw(); else frame(); }
+  function shut() { fin = -1; $("oPop").hidden = true; $("oShade").hidden = true; document.body.style.overflow = ""; if (view === "vote") { frame(); showVote(); } else if (view === "gal" || view === "arc") draw(); else frame(); }
 
   /* ---------- wiring ---------- */
   $("oForm").addEventListener("submit", function (e) {
@@ -255,14 +318,16 @@
   $("oBox").onclick = function () { if (at >= 0) open(at, side); };
   $("oDoneGal").onclick = function () { view = "gal"; draw(); document.querySelector(".o-nav").scrollIntoView(); };
   $("oRails").onclick = function (e) { var p = e.target.closest(".o-p"); if (p) open(+p.dataset.i); };
+  $("oFinalGrid").onclick = function (e) { var p = e.target.closest(".o-fin"); if (p) openFinal(+p.dataset.f); };
   $("oResults").onclick = function (e) { var p = e.target.closest("[data-i]"); if (p) open(+p.dataset.i); };
   $("oPacts").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; cast(D[pcur][0], b.dataset.v, true); popState(); frame(); };
   $("oPfb").onclick = function (e) { var b = e.target.closest("button"); if (b) { pside = +b.dataset.s; popPic(); } };
   $("oClose").onclick = shut; $("oShade").onclick = shut;
   $("oStudio").onclick = toStudio;
+  $("oSave").onclick = saveFinal;
   function order() { if (view === "gal" || view === "arc") return Array.prototype.map.call(document.querySelectorAll("#oRails .o-p"), function (p) { return +p.dataset.i; }); return queue(); }
-  $("oPrev").onclick = function () { var o = order(), k = Math.max(0, o.indexOf(pcur)); open(o[(k + o.length - 1) % o.length]); };
-  $("oNext").onclick = function () { var o = order(), k = o.indexOf(pcur); open(o[(k + 1) % o.length]); };
+  $("oPrev").onclick = function () { if (fin >= 0) { openFinal((fin + F.length - 1) % F.length); return; } var o = order(), k = Math.max(0, o.indexOf(pcur)); open(o[(k + o.length - 1) % o.length]); };
+  $("oNext").onclick = function () { if (fin >= 0) { openFinal((fin + 1) % F.length); return; } var o = order(), k = o.indexOf(pcur); open(o[(k + 1) % o.length]); };
   $("oZin").onclick = function (e) {
     var z = $("oZoom"), r = $("oZin").getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
     z.classList.toggle("z");
