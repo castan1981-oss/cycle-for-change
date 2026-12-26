@@ -447,7 +447,7 @@
       var j = JSON.parse(new TextDecoder().decode(buf));
       (Array.isArray(j.picks) ? j.picks : []).forEach(function (p) {
         if (!/^F\d\d$/.test(p.code || "") || !/^[a-z0-9]{2,16}$/.test(p.key || "")) return;
-        var n = +p.size || 1254, i = cat.boards.length;
+        var n = +p.srcSize || +p.size || 1254, i = cat.boards.length;
         cat.boards.push([n, n]); (cat.fsrc = cat.fsrc || {})[i] = p.key;
         cat.designs.push([p.code, "final", "CFC × HAÜS", String(p.name || ""), "Final pick", 0, [[i, 0, 0, n, n]]]);
       });
