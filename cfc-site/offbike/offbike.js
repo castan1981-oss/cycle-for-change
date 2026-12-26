@@ -101,9 +101,24 @@
     im.alt = p.alt; im.width = im.height = +p.size || 1254; fshow(im, p.key, "1254");
     $("oVn").textContent = "Final pick"; $("oZin").innerHTML = ""; $("oZin").appendChild(im); $("oZoom").classList.remove("z"); $("oZhint").textContent = "Tap the picture to zoom";
     $("oVd").textContent = p.name; $("oVs").textContent = p.caption; $("oVflags").innerHTML = "";
-    $("oSheet").hidden = true; $("oPfb").hidden = true; $("oPacts").hidden = true; $("oNote").parentNode.hidden = true; $("oStudio").hidden = true; $("oStudioSay").textContent = "";
+    $("oSheet").hidden = true; $("oPfb").hidden = true; $("oPacts").hidden = true; $("oNote").parentNode.hidden = true;
+    $("oSave").hidden = false; $("oSaveSay").textContent = "";
+    $("oStudio").hidden = !(p.code && (owner || designerKey())); $("oStudioSay").textContent = "";
     $("oPrev").hidden = $("oNext").hidden = F.length < 2;
     $("oPop").hidden = false; $("oShade").hidden = false; $("oPop").scrollTop = 0; document.body.style.overflow = "hidden";
+  }
+
+  /* Dec 26, 2026 (Robert: "make it easy for benson to get the files he needs"): the pick's original picture, lossless,
+     handed over as a file. Opened in this browser from its locked file; nothing is sent. */
+  function saveFinal() {
+    var p = F[fin]; if (!p) return;
+    var name = (p.code ? p.code + "-" : "") + p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+    $("oSaveSay").textContent = "Getting the picture…";
+    unlock("/offbike/art/f-" + p.key + "-src.bin?v=" + G.v).then(function (buf) {
+      var a = document.createElement("a"), u = URL.createObjectURL(new Blob([buf], { type: "image/png" }));
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+      $("oSaveSay").textContent = "Saved as " + name + ".";
+    }).catch(function () { $("oSaveSay").textContent = "That didn’t come through. Try again."; });
   }
 
   /* ---------- the door ---------- */
@@ -256,7 +271,7 @@
   }
   function popState() { var v = me.v[D[pcur][0]]; $("oPacts").querySelectorAll("button").forEach(function (b) { b.classList.toggle("cur", b.dataset.v === v); }); }
   function open(i, s) {
-    fin = -1; $("oSheet").hidden = false; $("oPrev").hidden = $("oNext").hidden = false;
+    fin = -1; $("oSheet").hidden = false; $("oSave").hidden = true; $("oSaveSay").textContent = ""; $("oPrev").hidden = $("oNext").hidden = false;
     pcur = i; pside = s || 0; var d = D[i];
     $("oVn").textContent = d[0]; popPic(); $("oVd").textContent = d[3]; $("oVs").textContent = CN[d[1]] + " · " + d[2] + (d[4] ? " · " + d[4] : "");
     $("oVflags").innerHTML = flags(d, true); $("oNote").value = me.n[d[0]] || ""; popState();
@@ -269,7 +284,7 @@
      designer (whose browser holds the studio's private link); nobody else sees the button. */
   function designerKey() { try { return localStorage.getItem("cfc-designer") || ""; } catch (e) { return ""; } }
   function toStudio() {
-    var d = D[pcur], body = { op: "add", code: d[0], name: [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) }, k = designerKey(); if (k) body.key = k;
+    var d = D[pcur], body = fin >= 0 ? { op: "add", code: F[fin].code, name: F[fin].name.slice(0, 60) } : { op: "add", code: d[0], name: [d[3], d[4]].filter(Boolean).join(", ").slice(0, 60) }, k = designerKey(); if (k) body.key = k;
     $("oStudioSay").textContent = "Sending it to the studio…";
     fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
@@ -309,6 +324,7 @@
   $("oPfb").onclick = function (e) { var b = e.target.closest("button"); if (b) { pside = +b.dataset.s; popPic(); } };
   $("oClose").onclick = shut; $("oShade").onclick = shut;
   $("oStudio").onclick = toStudio;
+  $("oSave").onclick = saveFinal;
   function order() { if (view === "gal" || view === "arc") return Array.prototype.map.call(document.querySelectorAll("#oRails .o-p"), function (p) { return +p.dataset.i; }); return queue(); }
   $("oPrev").onclick = function () { if (fin >= 0) { openFinal((fin + F.length - 1) % F.length); return; } var o = order(), k = Math.max(0, o.indexOf(pcur)); open(o[(k + o.length - 1) % o.length]); };
   $("oNext").onclick = function () { if (fin >= 0) { openFinal((fin + 1) % F.length); return; } var o = order(), k = o.indexOf(pcur); open(o[(k + 1) % o.length]); };

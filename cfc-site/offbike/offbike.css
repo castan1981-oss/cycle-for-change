@@ -163,6 +163,8 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #oZin img{display:block;width:100%;height:auto}
 .o-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 14px 0;font-size:13px;font-weight:700}
 .o-tools button{text-decoration:underline;text-underline-offset:4px;font-weight:700;min-height:44px}
+.o-savesay{padding:0 14px;font-size:14px;font-weight:700}
+.o-savesay:empty{display:none}
 .o-pop .o-fb{padding:0 14px;margin-top:2px}
 .o-pop .o-fb button{border-color:var(--asphalt)}
 .o-pop .o-fb button[aria-pressed=true]{background:var(--asphalt);color:var(--paper)}

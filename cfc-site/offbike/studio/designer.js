@@ -435,8 +435,24 @@
   }
   function openCatalog(bits) {
     return crypto.subtle.importKey("raw", bits.slice(0, 32), "AES-GCM", false, ["decrypt"]).then(function (k) { aes = k; return unlock("catalog.bin"); })
-      .then(function (buf) { cat = JSON.parse(new TextDecoder().decode(buf)); try { localStorage.setItem(POP, JSON.stringify({ bits: tohex(bits) })); } catch (e) {} return true; })
+      .then(function (buf) { cat = JSON.parse(new TextDecoder().decode(buf)); try { localStorage.setItem(POP, JSON.stringify({ bits: tohex(bits) })); } catch (e) {} return finals(); })
       .catch(function () { aes = null; cat = null; return false; });
+  }
+  /* Dec 26, 2026 (Robert: "make it easy for benson to get the files he needs"): the vote page's two final picks (F01,
+     F02) join this browser's copy of the list, each as a piece on a sheet of its own (its lossless original), so a
+     final pick gets everything any piece gets here: its picture, the download, the cut-out on the garment, Make the
+     file. They are in no catalog and nothing is answered about them; a missing list changes nothing. */
+  function finals() {
+    return unlock("f-picks.bin").then(function (buf) {
+      var j = JSON.parse(new TextDecoder().decode(buf));
+      (Array.isArray(j.picks) ? j.picks : []).forEach(function (p) {
+        if (!/^F\d\d$/.test(p.code || "") || !/^[a-z0-9]{2,16}$/.test(p.key || "")) return;
+        var n = +p.size || 1254, i = cat.boards.length;
+        cat.boards.push([n, n]); (cat.fsrc = cat.fsrc || {})[i] = p.key;
+        cat.designs.push([p.code, "final", "CFC × HAÜS", String(p.name || ""), "Final pick", 0, [[i, 0, 0, n, n]]]);
+      });
+      return true;
+    }).catch(function () { return true; });
   }
   function popUp() {
     if (cat || !(root.crypto && crypto.subtle) || !G.salt) return Promise.resolve(!!cat);
@@ -445,7 +461,8 @@
   }
   function sheet(i) {
     var n = (i < 10 ? "0" : "") + i;
-    return sheets[i] || (sheets[i] = unlock("b-" + n + ".bin").then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: "image/jpeg" })); }).catch(function (e) { delete sheets[i]; throw e; }));
+    var f = cat && cat.fsrc && cat.fsrc[i];
+    return sheets[i] || (sheets[i] = unlock(f ? "f-" + f + "-src.bin" : "b-" + n + ".bin").then(function (buf) { return URL.createObjectURL(new Blob([buf], { type: f ? "image/png" : "image/jpeg" })); }).catch(function (e) { delete sheets[i]; throw e; }));
   }
   function refPic(p) {
     var box = $("dRef"), d = design(p); box.hidden = false; $("dRefPic").textContent = ""; $("dRefFb").hidden = true; $("dRefSaveRow").hidden = true;

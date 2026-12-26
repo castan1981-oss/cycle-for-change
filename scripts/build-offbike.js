@@ -12,7 +12,7 @@ const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 8;
+const V = 9;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -100,7 +100,8 @@ const html = `<!DOCTYPE html>
 <section class="o-pop" id="oPop" hidden aria-label="One piece">
   <div class="o-pop-top"><b id="oVn"></b><span><button type="button" id="oPrev">Back one</button><button type="button" id="oNext">Next</button><button type="button" id="oClose">Close</button></span></div>
   <div class="o-zoom" id="oZoom"><div id="oZin"></div></div>
-  <div class="o-tools"><span id="oZhint">Tap the picture to zoom</span><button type="button" id="oSheet">See the full sheet</button></div>
+  <div class="o-tools"><span id="oZhint">Tap the picture to zoom</span><button type="button" id="oSheet">See the full sheet</button><button type="button" id="oSave" hidden>Download this picture</button></div>
+  <p class="o-savesay" id="oSaveSay" role="status" aria-live="polite"></p>
   <div class="o-fb" id="oPfb" hidden><button type="button" data-s="0">Front</button><button type="button" data-s="1">Back</button></div>
   <div class="o-pop-meta"><p id="oVd"></p><p id="oVs"></p><div id="oVflags"></div></div>
   <div class="o-acts" id="oPacts"><button type="button" data-v="p">Pass</button><button type="button" data-v="m">Maybe</button><button type="button" data-v="k">Keep</button></div>

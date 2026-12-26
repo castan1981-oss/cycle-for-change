@@ -44,11 +44,12 @@ test("the page and the repo carry no design in the clear, and no password", () =
   const dir = path.join(root, "cfc-site", "offbike");
   const art = fs.readdirSync(path.join(dir, "art"));
   assert.ok(art.includes("catalog.bin"));
-  assert.ok(art.every((f) => /^(catalog|b-\d\d|f-picks|f-[a-z0-9]{2,16}(-640|-1254)?)\.bin$/.test(f)), "only locked files in /offbike/art/");
+  assert.ok(art.every((f) => /^(catalog|b-\d\d|f-picks|f-[a-z0-9]{2,16}(-640|-1254|-src)?)\.bin$/.test(f)), "only locked files in /offbike/art/");
   for (const f of art) {
     const head = fs.readFileSync(path.join(dir, "art", f)).subarray(12, 16).toString("hex");
     assert.notStrictEqual(head.slice(0, 6), "ffd8ff", f + " is a readable JPEG");
     assert.notStrictEqual(Buffer.from(head, "hex").toString(), "RIFF", f + " is a readable WebP");
+    assert.notStrictEqual(fs.readFileSync(path.join(dir, "art", f)).subarray(0, 4).toString("hex"), "89504e47", f + " is a readable PNG");
     assert.notStrictEqual(fs.readFileSync(path.join(dir, "art", f)).subarray(0, 4).toString("hex"), "52494646", f + " is a readable WebP");
     assert.notStrictEqual(fs.readFileSync(path.join(dir, "art", f)).subarray(0, 3).toString("hex"), "ffd8ff", f + " is a readable JPEG");
   }
@@ -106,8 +107,13 @@ test("final picks: Robert's selections sit over the All view, locked, and are no
   assert.ok(art.includes("f-picks.bin"));
   const keys = art.filter((f) => /^f-[a-z0-9]+\.bin$/.test(f) && f !== "f-picks.bin").map((f) => f.slice(2, -4));
   assert.strictEqual(keys.length, 2, "two picks, no duplicates");
-  for (const k of keys) for (const f of [`f-${k}-640.bin`, `f-${k}-1254.bin`]) assert.ok(art.includes(f), f);
-  assert.strictEqual(art.length, 1 + keys.length * 3);
+  for (const k of keys) for (const f of [`f-${k}-640.bin`, `f-${k}-1254.bin`, `f-${k}-src.bin`]) assert.ok(art.includes(f), f);
+  assert.strictEqual(art.length, 1 + keys.length * 4);
+  assert.match(page, /id="oSave" hidden>Download this picture</, "the viewer hands over a final pick's original");
+  assert.match(js, /\$\("oStudio"\)\.hidden = !\(p\.code && \(owner \|\| designerKey\(\)\)\)/, "the way to the studio shows only to him and the designer");
+  const studio = fs.readFileSync(path.join(dir, "studio", "designer.js"), "utf8");
+  assert.match(studio, /unlock\("f-picks\.bin"\)/, "the studio reads the final picks, so each opens as a piece");
+  assert.match(studio, /"final", "CFC × HAÜS"/);
   const pack = fs.readFileSync(path.join(root, "tools", "offbike", "pack.js"), "utf8");
   assert.match(pack, /\^\(catalog\|b-\\d\\d\)\\\.bin\$/, "a repack of the catalog leaves the final picks in place");
 });
