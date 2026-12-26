@@ -4,13 +4,15 @@
 // tallies open only with his own sign-in. Rules and storage: netlify/functions/lib/apparel.js. Nothing about the designs
 // is built in: the artwork and its list are locked in cfc-site/offbike/art/ (tools/offbike/pack.js) and open in the
 // browser with the password, because the repo is public. Bump V when offbike.css or offbike.js changes.
+// Dec 26, 2026: "Final picks" (#oFinal) sits over the All view's rows: Robert's own two selections, locked like the rest
+// (tools/offbike/picks.js → art/f-*.bin). The section is empty here; the page fills it once the code has opened it.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const C = require("./chrome.js");
 const M = require("./mark-2027.js");
 const GATE = require("../netlify/functions/lib/offbike-gate.json");
-const V = 7;
+const V = 8;
 const TICK = "All on the bike. &nbsp;●&nbsp; Watch it happen. &nbsp;●&nbsp; 10,000 miles. &nbsp;●&nbsp; Learning to race. &nbsp;●&nbsp; ";
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -80,6 +82,11 @@ const html = `<!DOCTYPE html>
         <div class="o-sm"><button type="button" id="oUndo">← Back to the last one</button><button type="button" id="oSkip">Skip for now →</button></div>
       </div>
       <div class="o-done" id="oDone" hidden><b>That’s the lot.</b><p id="oDoneP"></p><button type="button" class="o-btn o-btn--line" id="oDoneGal">Look through them all</button></div>
+    </section>
+    <section id="oFinal" class="o-final" hidden aria-labelledby="oFinalH">
+      <h2 id="oFinalH">Final picks</h2>
+      <p class="sub">Robert’s picks. Design mockups, not part of the vote.</p>
+      <div class="o-final-grid" id="oFinalGrid"></div>
     </section>
     <section id="oRails" hidden></section>
     <p class="o-none" id="oNone" hidden>Nothing here yet.</p>
