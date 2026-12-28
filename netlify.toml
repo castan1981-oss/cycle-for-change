@@ -102,6 +102,17 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 27, 2026: /kit-2027/, the 2027 kit's process page and its files for the designer. Unlisted: no link to it on the
+# site, in no sitemap. The files download instead of opening in the tab.
+[[headers]]
+  for = "/kit-2027/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/kit-2027/files/*"
+  [headers.values]
+    Content-Disposition = "attachment"
+
 # Dec 21, 2026: /offbike/, the private apparel page (one password and a first name; netlify/functions/apparel.js).
 # The artwork in /offbike/art/ is locked and opens in the browser with the password.
 [[headers]]
