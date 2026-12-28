@@ -1758,9 +1758,11 @@ Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put
 volt whip, "YOU DECIDE" hem line) are retired. Packs and working files live in `kit-handoff/`
 (local); treat anything there that predates Oct 5, 2026 as the previous state.
 
-### The 2027 kit's process page (`/kit-2027/`, Dec 27, 2026)
+### The 2027 kit page (`/kit-2027/`, Dec 27, 2026)
 Robert, Dec 27, 2026, on the page that shows Benson how the 2027 kit got to two colourways: "does it go CFC website so
 this all lives with us but he can download anything he wants".
+- **It shows the result, never the process** (Robert, the same evening: "Dont show my process"): the two kits, the
+  files and what still needs real artwork. No rounds, no quotes from the chat, no references and no other brand named.
 - **A hand page, unlisted**: `cfc-site/kit-2027/index.html`, no site chrome, no script, its own styles in the page,
   Overpass from `/fonts/`. noindex by meta and header (`netlify.toml`), in no sitemap, the nav, the footer or llms.txt,
   and nothing on the site links to it. No code to get in: it is a link he hands over.
@@ -2176,3 +2178,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-22 — The studio after the second tester's read: a design is no longer carried to a bottle or a cap (it broke the layout and the printer's files), a spot tap moves the design on that side only, buttons aren't swapped out under a finger, Saved shows only when the site has a layout. `V` 13.
 - 2026-12-22 — Ranking tune-up (second versions of two Broken changes): an event page's description says what the event is first, from the first sentence of its summary, then the date (`answerFirst()` in build-events.js); the gravel calendar page's description names Unbound Gravel, SBT GRVL and Belgian Waffle Ride (`GRAVEL_NAMES`); every hub and area facet and day page's title carries its ride count, "No-drop group rides in Arizona (37 rides)" (the 225 list pages that drew no impressions in 60 days, group 2); the Seattle to Portland and Tour de Palm Springs calendar rows carry the dates and prices their organizers' pages give today.
 - 2026-12-27 — `/kit-2027/`: the 2027 kit's process page for Benson on the site (Robert: "so this all lives with us but he can download anything he wants"): where the two kits landed, the path there, what still needs real artwork, and the ten vector files plus a zip as downloads. Unlisted and noindex; staged as a draft PR.
+- 2026-12-27 (later) — `/kit-2027/` shows the kits and the files only (Robert: "Dont show my process"): the path, the reference pictures and the references note came off.
