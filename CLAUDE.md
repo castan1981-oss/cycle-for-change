@@ -1575,7 +1575,10 @@ be made.
   studies, "3 is it now apply our font", then "apply this to helmit shirt"): the c and f lifted from the mark's own
   traced letters (the c twice), a shade up from the cloth, with a small plate in the tee's own coral, running up the
   left chest where cycle for ran. It is a study on a mockup: the mark on the site still only spells cycle for (§3).
-  Vote page `V` 14.
+  Vote page `V` 14. **Layout 5, no tag** (later that evening; shown ten rearrangements of the same four pieces with the
+  salmon swapped for mint, Robert: "5 is good no watch it happen"): front, HAÜS over the helmet; back, the tonal cfc
+  running up the spine with a mint plate (#9CF09A, the 2027 look's mint, in place of the tee's coral); the "Watch it
+  happen." tag is off the tee. Same four-piece source, same method. Vote page `V` 15.
 
 ### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
 Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
