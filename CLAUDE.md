@@ -1571,7 +1571,11 @@ be made.
   with both views, made from his own mockup (the prints and the tag are the mockup's own pixels, moved or turned; the
   cloth under them filled from the shirt's own cloth; the back is the same shirt mirrored with the neck closed). It is
   a mockup of where things go, not print art. Only F03's picture and words changed; the other three picks were
-  re-sealed as they were. Vote page `V` 13.
+  re-sealed as they were. **The chest logo is cfc** (the same evening; Robert picked a tonal cfc from a round of logo
+  studies, "3 is it now apply our font", then "apply this to helmit shirt"): the c and f lifted from the mark's own
+  traced letters (the c twice), a shade up from the cloth, with a small plate in the tee's own coral, running up the
+  left chest where cycle for ran. It is a study on a mockup: the mark on the site still only spells cycle for (§3).
+  Vote page `V` 14.
 
 ### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
 Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
