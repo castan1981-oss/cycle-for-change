@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Style pages — Cycle for Change</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /style/ (Dec 27, 2026): one list of the working style pages, each with its link to open or copy. Unlisted. */
+@font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/overpass-latin.woff2) format("woff2")}
+:root{--asphalt:#1C1A22;--tar:#141218;--paper:#EFEDEA;--lift:#E3ABC0;--mute:#B9B5B0;--line:#EFEDEA33}
+*{box-sizing:border-box;margin:0}
+body{background:var(--asphalt);color:var(--paper);font:400 17px/1.45 Overpass,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:36px 18px 72px}
+h1{font-size:clamp(40px,12vw,72px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.lede{margin-top:14px;color:var(--mute)}
+ul{list-style:none;padding:0;margin-top:32px}
+li{padding:22px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+h2{font-size:26px;font-weight:800;line-height:1.1}
+li p{color:var(--mute);font-size:16px}
+li p.u{color:var(--paper);font-weight:700;overflow-wrap:anywhere}
+.b{display:flex;gap:10px;margin-top:6px}
+.go,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;font:800 15px/1 Overpass,system-ui,sans-serif;border-radius:0;cursor:pointer;text-decoration:none}
+.go{background:var(--lift);color:var(--tar);border:0}
+button{background:none;color:var(--paper);border:1px solid var(--paper)}
+:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Style pages.</h1>
+<p class="lede">The working pages for the clothing, the kit and the look. Open one, or copy its link to send.</p>
+<ul>
+<li><h2>Off-bike 2027</h2><p>The shirts and sweatshirts: every concept, the vote and the final picks. Opens with the code 2027.</p><p class="u">cycleforchange.org/offbike/</p><div class="b"><a class="go" href="/offbike/">Open</a><button type="button" data-u="https://cycleforchange.org/offbike/">Copy link</button></div></li>
+<li><h2>Off-bike studio</h2><p>Size a design on a tee, sweatshirt, hoodie, bottle or cap and make the print files. Benson’s own link opens the pieces; that one isn’t listed here.</p><p class="u">cycleforchange.org/offbike/studio/</p><div class="b"><a class="go" href="/offbike/studio/">Open</a><button type="button" data-u="https://cycleforchange.org/offbike/studio/">Copy link</button></div></li>
+<li><h2>The 2027 kit</h2><p>The two jersey and bib kits, with the vector files to download.</p><p class="u">cycleforchange.org/kit-2027/</p><div class="b"><a class="go" href="/kit-2027/">Open</a><button type="button" data-u="https://cycleforchange.org/kit-2027/">Copy link</button></div></li>
+<li><h2>The 2027 look</h2><p>The preview of the 2027 colors and type on the homepage.</p><p class="u">cycleforchange.org/try/2027-look/</p><div class="b"><a class="go" href="/try/2027-look/">Open</a><button type="button" data-u="https://cycleforchange.org/try/2027-look/">Copy link</button></div></li>
+<li><h2>Components</h2><p>Every button, row, card and form on the site as it looks today.</p><p class="u">cycleforchange.org/try/components/</p><div class="b"><a class="go" href="/try/components/">Open</a><button type="button" data-u="https://cycleforchange.org/try/components/">Copy link</button></div></li>
+</ul>
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-u]');if(!b)return;var t=b.textContent;function ok(){b.textContent='Copied';setTimeout(function(){b.textContent=t},1800)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(b.dataset.u).then(ok,function(){window.prompt('Copy this link',b.dataset.u)})}else{window.prompt('Copy this link',b.dataset.u)}});
+</script>
+</body>
+</html>

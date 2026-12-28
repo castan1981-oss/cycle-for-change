@@ -102,6 +102,12 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 27, 2026: /style/, Robert's list of the working style pages with their links. Unlisted.
+[[headers]]
+  for = "/style/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Dec 27, 2026: /kit-2027/, the 2027 kit's process page and its files for the designer. Unlisted: no link to it on the
 # site, in no sitemap. The files download instead of opening in the tab.
 [[headers]]
