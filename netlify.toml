@@ -102,6 +102,13 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 28, 2026: /finals/, the finished 2027 pieces on one page for someone outside. Unlisted.
+[[headers]]
+  for = "/finals/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+
 # Dec 27, 2026: /style/, Robert's list of the working style pages with their links. Unlisted.
 [[headers]]
   for = "/style/*"
