@@ -1564,6 +1564,12 @@ be made.
   Their originals are 2,508 px, so the list carries each original's own size (`srcSize`, read off the PNG by
   `picks.js`) and the studio lays the pick's sheet out by it; the page's pictures are still 640 and 1254. All four are
   on the studio shelf as "FINAL to order" with his note. Vote page `V` 10, studio `V` 15.
+- **F03 shows front and back** (Dec 27, 2026; Robert, on the helmet tee: "This needs the haus on the back and watch it
+  happen on the sleeve"). HAÜS came off the front and sits across the back; the "Watch it happen." tag left the hem for
+  the left sleeve; cycle for and the helmet stay where they were. The picture is one square with both views, made from
+  his own mockup (the print and the tag are the mockup's own pixels, moved; the cloth under them filled from the
+  shirt's own cloth; the back is the same shirt mirrored with the neck closed). It is a mockup of where things go, not
+  print art. Only F03's picture and words changed; the other three picks were re-sealed as they were. Vote page `V` 12.
 
 ### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
 Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
