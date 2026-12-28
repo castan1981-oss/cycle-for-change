@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "chicago-il-bff-bikes-thursday-wtf-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "BFF Bikes events calendar (fetched Dec 28) shows only indoor interval training and running club through January 2027; no outdoor Thursday WTF rides are listed. Shop closes Dec 21–Jan 4, 2027. Check @bffbikes on Instagram or call 773-666-5153 for the ride's return date in spring."
+  },
+  {
+    "slug": "eugene-or-gears-wtnb-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "GEARs now publishes its monthly ride schedule as a PDF; the December 2026 PDF exists at eugenegears.org but is not machine-readable and shows no inline ride listings. The club is active (nearly 200 rides annually). Check the December 2026 PDF at eugenegears.org/ride-schedules/ or the Gatherist sign-up link for the WTNB Wednesday ride."
+  },
+  {
+    "slug": "harrisburg-pa-hbc-owens-sunday-sociable",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Owen's Sunday Sociable does not appear on the HBC ClubExpress calendar for November or December 2026; other HBC rides (Carlisle Flex, Silver Spokes, West Shore Flex) continue through December. Last confirmed Oct 25, 2026. Check harrisburgbicycleclub.org/content.aspx?page_id=4001&club_id=750678 for January 2027 postings."
+  },
+  {
+    "slug": "london-gb-richmond-park-rouleurs-sunday-club-rides",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-20",
+    "evidence": "The Meetup group showed a 'Santa Ride to The Dabbling Duck in Shere, All Levels 9:20 for 9:30 Start' on Sun Dec 20, 2026 with 13 attendees; the club website (fetched Dec 28, 2026) states the winter start for main groups is 9:30 am.",
+    "sources": ["https://www.meetup.com/richmond-park-rouleurs/", "https://rprouleurs.co.uk/"],
+    "changes": {
+      "schedule": "Every Sunday from Richmond Park. Early groups leave at 8:00 am; the main groups leave at 9:00 am in summer and 9:30 am in winter. Routes into the Surrey hills, 40 to 80 miles, usually ending at a local pub.",
+      "time_local": "9:30 am",
+      "start_hhmm": "09:30"
+    }
+  },
+  {
+    "slug": "los-gatos-ca-los-gatos-bicycle-racing-club-sunday-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Los Gatos BRC events calendar (fetched Dec 28) shows no upcoming events; the most recent was Sep 20, 2026. All 35 events in the system are past. No October through January rides are posted. Check losgatosbicycleracing.org/events/month/ for new postings, or email the webmaster listed on that page."
+  },
+  {
+    "slug": "maui-hi-maui-bicycling-league-monthly-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "mauibike.org has been unreachable by the watcher since Dec 7 (socket error). The site loaded via WebFetch and shows no rides listed for October, November, December 2026 or January 2027; the last listed upcoming ride was Sep 12 (Ride to Lahaina). Check mauibike.org directly when accessible, or Instagram @mblridealoha for the next ride announcement."
+  },
+  {
+    "slug": "mckinney-tx-bike-mart-saturday-abc-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Bike Mart group rides page (bikemart.com/pages/group-rides) loads its ride listings via a JavaScript widget that cannot be read by automated fetch; McKinney – Stonebridge is listed as an active store. Call the McKinney store at 469-625-1700 or visit the page and use the Venue filter to check current Saturday ride listings."
+  },
+  {
+    "slug": "mexico-city-mx-chirimixquics-bike-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The watch URL (lasillarota.com movilizaciones page) has returned 403 for 11 consecutive runs since Nov 2. WebFetch of the page showed only articles from Oct–Nov 2026 with no mention of Chirimixquic or the Tecómitl Friday ride. Search 'Chirimixquic' on lasillarota.com or look for the host's social media channels (Instagram or Facebook)."
+  }
+]

@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cycle for Change//Group Rides//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:katy-tx-motherland-cycling-katy-morning-rides@cycleforchange.org
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/Chicago:20261229T063000
+DTEND;TZID=America/Chicago:20261229T083000
+RRULE:FREQ=WEEKLY;BYDAY=TU,TH;UNTIL=20270527T235959Z
+SUMMARY:Katy Morning Rides (Motherland Cycling Club) — Katy\, TX
+LOCATION:Motherland Cycling Club\, Sugar Land\, 18725 University Blvd\, S
+ ugar Land\, TX
+DESCRIPTION:Pace: Tuesday Zone 2\, about 19 mph; Thursday Habanero\, abou
+ t 20 mph with A\, B and C groups.\nSchedule: Every Tuesday and Thursday\
+ , 6:30 am from 18725 University Blvd\, Sugar Land. Tuesday Zone 2 ride\,
+  about 27 miles at around 19 mph. Thursday Habanero ride\, about 27 mile
+ s at around 20 mph\, with A\, B and C groups.\nConfirm with the host bef
+ ore you go.\nhttps://cycleforchange.org/rides/katy-tx-motherland-cycling
+ -katy-morning-rides/
+URL:https://cycleforchange.org/rides/katy-tx-motherland-cycling-katy-morn
+ ing-rides/
+END:VEVENT
+END:VCALENDAR

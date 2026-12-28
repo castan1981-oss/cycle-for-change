@@ -5,16 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:indianapolis-in-bikeparty-indianapolis@cycleforchange.org
-DTSTAMP:20260918T000000Z
-DTSTART;TZID=America/New_York:20270108T193000
-DTEND;TZID=America/New_York:20270108T213000
-RRULE:FREQ=MONTHLY;BYDAY=2FR;UNTIL=20270215T235959Z
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20270108T190000
+DTEND;TZID=America/New_York:20270108T210000
+RRULE:FREQ=MONTHLY;BYDAY=2FR;UNTIL=20270527T235959Z
 SUMMARY:BikeParty Indianapolis — Indianapolis\, IN
 LOCATION:Indianapolis\, IN
-DESCRIPTION:Pace: moderate.\nSchedule: Second Friday of the month\, rolls
-  7:30 pm. Start location rotates.\nConfirm with the host before you go.\
- nhttps://cycleforchange.org/rides/indianapolis-in-bikeparty-indianapolis
- /
+DESCRIPTION:Pace: moderate.\nSchedule: Second Friday of the month\, 7:00 
+ pm. Start location rotates.\nConfirm with the host before you go.\nhttps
+ ://cycleforchange.org/rides/indianapolis-in-bikeparty-indianapolis/
 URL:https://cycleforchange.org/rides/indianapolis-in-bikeparty-indianapol
  is/
 END:VEVENT

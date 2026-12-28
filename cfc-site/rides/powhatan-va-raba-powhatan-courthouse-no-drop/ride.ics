@@ -5,16 +5,18 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:powhatan-va-raba-powhatan-courthouse-no-drop@cycleforchange.org
-DTSTAMP:20261001T000000Z
-DTSTART;TZID=America/New_York:20261227T090000
-DTEND;TZID=America/New_York:20261227T110000
-RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270228T235959Z
+DTSTAMP:20261228T000000Z
+DTSTART;TZID=America/New_York:20270103T130000
+DTEND;TZID=America/New_York:20270103T150000
+RRULE:FREQ=WEEKLY;BYDAY=SU;UNTIL=20270527T235959Z
 SUMMARY:Powhatan Courthouse No Drop (RABA) — Powhatan\, VA
 LOCATION:Citizens Bank & Trust\, Flatrock\, 2501 Anderson Hwy\, Powhatan\
  , VA 23139
-DESCRIPTION:Pace: C/D pace.\nNo-drop.\nSchedule: Sundays\, 9:00 am depart
- ure.\nConfirm with the host before you go.\nhttps://cycleforchange.org/r
- ides/powhatan-va-raba-powhatan-courthouse-no-drop/
+DESCRIPTION:Pace: C/D pace.\nNo-drop.\nSchedule: Sundays\, 1:00 pm depart
+ ure (RABA posts monthly schedules; times may vary seasonally — check t
+ he weekly-rides page for the current month).\nConfirm with the host befo
+ re you go.\nhttps://cycleforchange.org/rides/powhatan-va-raba-powhatan-c
+ ourthouse-no-drop/
 URL:https://cycleforchange.org/rides/powhatan-va-raba-powhatan-courthouse
  -no-drop/
 END:VEVENT

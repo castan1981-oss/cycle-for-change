@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "reno-nv-bike-night-reno",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Reno Wheelmen's ICS calendar feed lists Bike Night Reno for Wed Dec 30, 2026 at 7:45 pm from City Plaza, 10 N Virginia St, same time and location; the previous watch URL was a past single-event page that now returns 403 (fetched Dec 28, 2026).",
+    "sources": ["https://renowheelmen.org/events/", "https://renowheelmen.org/events/?ical=1"],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://renowheelmen.org/events/",
+        "feed_url": "https://renowheelmen.org/events/?ical=1",
+        "notes": "Specific single-event pages on this site return 403. Use the calendar page or ICS feed instead."
+      }
+    },
+    "promote_feed": "https://renowheelmen.org/events/?ical=1"
+  },
+  {
+    "slug": "richardson-tx-bike-mart-saturday-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Bike Mart's group-rides page loads but the Saturday ride schedule is in an Elfsight JavaScript widget; no ride details appear in the HTML. Call the Richardson store (972-231-3993) or view bikemart.com/pages/group-rides in a JavaScript-enabled browser."
+  },
+  {
+    "slug": "richmond-va-blue-ridge-cyclery-full-spectrum-racing-a-plus-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Blue Ridge Cyclery's Richmond group rides page (fetched Dec 28, 2026) now reads 'SATURDAY WINTER ROAD RIDES!' and lists only the Bridge Ride from 9:00 am; the A+ Full Spectrum Racing ride is not mentioned.",
+    "sources": ["https://www.blueridgecyclery.com/articles/events-richmond-group-rides-pg334.htm"],
+    "status_note": "Only the Bridge Ride is in Blue Ridge Cyclery's winter Saturday schedule. The A+ Full Spectrum Racing ride ran during the 2026 summer season; the page says rides will be added and updated, suggesting it may return in spring 2027, but no return date is posted."
+  },
+  {
+    "slug": "richmond-va-blue-ridge-cyclery-saturday-bridge-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Blue Ridge Cyclery's Richmond group rides page (fetched Dec 28, 2026) says the Saturday winter Bridge Ride runs every Saturday, 8:45 am arrival for 9:00 am, on a shorter winter route with coffee at RVA Bakehouse.",
+    "sources": ["https://www.blueridgecyclery.com/articles/events-richmond-group-rides-pg334.htm"],
+    "changes": {
+      "schedule": "Saturdays, arrive 8:45 am, roll 9:00 am (winter schedule; summer route and times may differ)",
+      "time_local": "9:00 am",
+      "start_hhmm": "09:00",
+      "description": "An intermediate road ride on a shorter winter route for riders who can hold about 16 mph. Run with BikeFitRVA Racing and Blue Ridge Cyclery. Post-ride coffee at RVA Bakehouse. Helmet required.",
+      "links": {
+        "other": ["https://ridewithgps.com/routes/57732877"]
+      }
+    }
+  },
+  {
+    "slug": "richmond-va-raba-beer-and-buddies-ride-west-creek",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "RABA's December 2026 weekly rides page (fetched Dec 28, 2026) is titled 'Weekly Rides for December, 2026' and does not list Paul Z's Beer and Buddies Ride at West Creek; the only Wednesday entry is the Bud Vye Retiree's Midweek Ride.",
+    "sources": ["https://www.raba.org/weekly-rides/"],
+    "status_note": "Not in RABA's December 2026 weekly schedule. RABA reposts the full ride table each month; this ride likely runs in warmer months but no return date is posted."
+  },
+  {
+    "slug": "ridgewood-nj-btcnj-crack-o-dawn-friday-frolic",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "BTCNJ's public schedule shows five rides between Dec 29 and Jan 3, 2027; no Friday Frolic or Ridgewood Starbucks ride appears. A New Year's Day Friday ride posts from Fair Lawn with no Ridgewood ride alongside it. Contact BTCNJ at btcnj.com or ask about the one-month trial to check the full member schedule."
+  }
+]

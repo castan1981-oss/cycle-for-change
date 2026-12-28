@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "tampa-fl-critical-mass-tampa-bay",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "criticalmasstampa.com now redirects to criticalmasstampabay.com, which states the ride meets the last Friday of every month from Curtis Hixon Waterfront Park, meet 7:45 pm, roll 8:00 pm; copyright © 2026 Critical Mass Tampa Bay (fetched Dec 28, 2026).",
+    "sources": ["https://criticalmasstampabay.com/"],
+    "changes": {
+      "links": { "website": "https://criticalmasstampabay.com/" },
+      "refresh": { "watch_url": "https://criticalmasstampabay.com/" }
+    }
+  },
+  {
+    "slug": "albany-ny-mhcc-sunday-morning-wake-up-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "MHCC's public ride schedule (fetched Dec 28, 2026) shows only one upcoming ride, a Saturday Jan 9, 2027 event; no Sunday Morning Wake Up Ride is listed and the 8:00 am time is absent. The schedule posts about two weeks ahead; the ride may resume in spring."
+  },
+  {
+    "slug": "albany-ny-mhcc-women-on-wheels-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "MHCC's public ride schedule (fetched Dec 28, 2026) shows only one upcoming ride, a Saturday Jan 9, 2027 event; no Women on Wheels ride is listed. The schedule posts rides one at a time about two weeks out; no WOW ride is visible for the coming weeks."
+  },
+  {
+    "slug": "auburn-al-camp-super-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Trek Bicycle Auburn's events page (fetched Dec 28, 2026) shows December CAMP events (Ladies Ride, Tuesday Night Ride, Thursday Night Dirtbags) but no Super Sunday Ride; Dec 13 shows a 'Second Sunday Ride (SSR)' at 5:00 pm, a different event. CAMP's own site (camp-sorba.org) lists its recurring rides but not the Super Sunday Ride."
+  },
+  {
+    "slug": "bentonville-ar-peel-compton-womens-monthly-social-mtb-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "peelcompton.org returns 403 on all pages and API endpoints (Cloudflare WAF), 13 weeks running. The last confirmed dates (Oct 13, Nov 10, Dec 8, 2026) have all passed; no 2027 dates are visible anywhere. Check Peel Compton Foundation's Instagram for the 2027 schedule."
+  },
+  {
+    "slug": "cambridge-wi-corp-trails-thursday-camrock-group-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "CORP Trails events page (fetched Dec 28, 2026) shows no upcoming Camrock Thursday rides; the last one listed was Sept 24, 2026. Since October, Thursday group rides have been at New Glarus Woods State Park, a different trail about 20 miles away. No Camrock rides appear in upcoming events for January 2027 or later."
+  },
+  {
+    "slug": "charlotte-nc-bicycle-sport-monday-night-shop-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": null,
+    "evidence": "Bicycle Sport's Rides & Events page now titles the ride 'Monday Night Ride — Bicycle Sport Uptown', dropping 'Shop' from the name; all other details are unchanged (Mondays, 6:00 pm, spring to fall during daylight saving time, Uptown store, A group 21–23 mph, B group 18–19 mph, ~30 miles) (fetched Dec 28, 2026).",
+    "sources": ["https://www.bicyclesport.com/articles/rides-events-pg195.htm"],
+    "changes": {
+      "name": "Monday Night Ride (Uptown)"
+    }
+  },
+  {
+    "slug": "chicago-il-bff-bikes-beginner-intermediate-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "BFF Bikes events calendar (fetched Dec 28, 2026) shows the shop closed for holiday break through Jan 4, 2027, then Endurance Rides on Jan 10 and 17; no Beginner/Intermediate ride is listed. Check bffbikes.com/events after mid-January for new dates, or the shop's Instagram @bffbikes."
+  }
+]

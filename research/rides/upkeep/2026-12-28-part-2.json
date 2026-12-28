@@ -1,0 +1,76 @@
+[
+  {
+    "slug": "washington-dc-dc-queer-bike-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-26",
+    "evidence": "dcqueerbikes.neocities.org shows a full 2027 ride schedule through December, with the first 2027 ride listed as Sat Jan 9 at 12:00 pm; the page was updated Dec 26, 2026; 'Our final ride of 2026' refers only to the Dec 28 year-end ride, not the end of the series (fetched Dec 28, 2026).",
+    "sources": ["https://dcqueerbikes.neocities.org/"]
+  },
+  {
+    "slug": "washington-dc-fabulosity-bike-rides-third-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Meetup group at meetup.com/fabulosity-bike-rides/ shows 'Group not found' (confirmed Dec 28, 2026); the ICS feed is also 404 since Dec 7. No other platform or website found for the ride. Last confirmed event was Dec 19 from the feed (last seen Nov 30). Check Instagram or Facebook for the organizer to find whether the group moved platforms."
+  },
+  {
+    "slug": "woodbury-mn-freewheel-bike-monday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Strava event page (clubs/470025/group_events/3480957573192654492) was deleted in October 2026 and now redirects to the club page. The Freewheel shop website says 'Find our rides on Strava' but lists no specific ride schedule. The Strava club (strava.com/clubs/470025) shows 'Upcoming Club Event' behind a login wall. To confirm: check the Freewheel Strava club when signed in, or call the Woodbury shop."
+  },
+  {
+    "slug": "redmond-wa-cascade-road-ride-on-after-dark",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "cascade.org/rides-events/ride-event-search shows four pace groups of ROAD: Ride On After Dark (Brisk, Moderate, Steady, Vigorous) listed for Wed Dec 30, 2026 at 6:00–8:30 pm from Redmond with 'Registration Now Open'; the 'last ride' end-word is from a separate event ('Last Ride!!! 2026 Edition') on Thu Dec 31 from Bellevue, not part of the ROAD series (fetched Dec 28, 2026).",
+    "sources": ["https://cascade.org/rides-events/ride-event-search"]
+  },
+  {
+    "slug": "etowah-nc-brbc-etowah-training-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "BRBC calendar shows 'Etowah Tuesday Training Ride' at Etowah Park every Tuesday at 12:00 pm with dates through January 2027; Thursdays moved to 'Mills River Brewing Thursday Training Ride' at Mills River Brewing; a single Dec 29 instance is cancelled (fetched Dec 28, 2026).",
+    "sources": ["https://brbcnc.clubexpress.com/content.aspx?page_id=4001&club_id=285841"],
+    "changes": {
+      "name": "Etowah Tuesday Training Ride",
+      "days": ["tue"],
+      "schedule": "Tuesdays, 12:00 pm, from Etowah Park. Same route through Mills River and Etowah each week.",
+      "description": "A Tuesday training ride from Etowah Park run by Blue Ridge Bicycle Club. Riders split into groups by pace on a route through Mills River and Etowah. The club also runs a Thursday training ride from Mills River Brewing on the same route, listed separately. Individual dates may be cancelled; registration is encouraged for cancellation notices."
+    }
+  },
+  {
+    "slug": "hendersonville-nc-brbc-jackson-park-training-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "BRBC calendar lists 'Jackson Park Saturday Training Ride' at Jackson Park every Saturday at 12:00 pm, with entries for Jan 2, Jan 9, Jan 16 and Jan 23, 2027; the 'cancelled' end-word is from the Etowah ride's Dec 29 cancellation, not Jackson Park; the time-missing flag is expected since the start moved to noon on Nov 7 per the existing start_times entry (fetched Dec 28, 2026).",
+    "sources": ["https://brbcnc.clubexpress.com/content.aspx?page_id=4001&club_id=285841"]
+  },
+  {
+    "slug": "cleveland-tn-scotts-thursday-night-road-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "scottsbikes.com/articles/rides-and-events-pg37.htm lists 'Every Thursday evening 6:00 PM Thursday Night Road Rides' as a regular weekly event without any seasonal break notice; the old watch URL (thursday-night-road-bike-ride-pg196.htm) is 404 since Dec 21 (fetched Dec 28, 2026).",
+    "sources": ["https://www.scottsbikes.com/articles/rides-and-events-pg37.htm"],
+    "changes": {
+      "links": {
+        "website": "https://www.scottsbikes.com/articles/rides-and-events-pg37.htm"
+      },
+      "refresh": {
+        "watch_url": "https://www.scottsbikes.com/articles/rides-and-events-pg37.htm"
+      }
+    }
+  },
+  {
+    "slug": "brooklyn-ny-non-binary-bike-club-wednesday",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "nb.bike states 'Our regular group rides currently meet Wednesdays at 7:00 pm, starting at Fort Greene Park' and lists the next ride as Dec 30, 2026 described as a year-end party; 'one last ride in for the year' refers to the last 2026 ride, not the end of the club (fetched Dec 28, 2026).",
+    "sources": ["https://nb.bike/"]
+  }
+]

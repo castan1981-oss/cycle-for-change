@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "roswell-ga-rambo-free-flite-big-creek-group-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "RAMBO's events page shows the New Years Day Party and Freeflite Group Night Ride on Fri Jan 1, 2027 (3:00–8:00 pm, Northwood Elementary, Roswell GA) as an upcoming event, confirming the monthly first-Friday Freeflite pattern continues; watch_url updated from the Dec 4, 2026 event page (now past) to the main events page (fetched Dec 28, 2026).",
+    "sources": ["https://www.rambo-mtb.org/events", "https://www.rambo-mtb.org/events/2027/1/1/new-years-day-freeflite-group-night-ride"],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://www.rambo-mtb.org/events",
+        "notes": "Squarespace events page; individual event URLs for each occurrence. Main events page stays current and always shows upcoming Freeflite rides. Jan 1, 2027 event is a special New Year's Day night ride at Northwood Elementary rather than the usual Big Creek Park afternoon ride."
+      }
+    }
+  },
+  {
+    "slug": "oakland-ca-air-cc-wxmns-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "AIR cc's website still describes the WXMNS ride as an active program but directs to Strava for dates. The Strava event from Apr 9, 2026 is past; the club page requires login to see upcoming events. No specific upcoming WXMNS date available from public sources."
+  },
+  {
+    "slug": "pittsburgh-pa-pittsburgh-critical-mass-second-friday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Ike's Basement Bike Shop page has not listed Critical Mass dates past May 8, 2026. Pittsburgh Babes on Bikes lists it under repeating events but that page has not been updated since before August 2026. No confirmed upcoming dates found from either source."
+  },
+  {
+    "slug": "san-francisco-ca-hummingbird-fuels-all-watts-welcome-intervals",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Strava event (watch_url) shows Oct 6, 2026 as the date, now nearly three months past with no updated date. The Strava club page returns a 403. No newer Tuesday interval ride events found from public sources."
+  },
+  {
+    "slug": "austin-tx-queer-ride-wednesday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "do512's listing shows the ride description ('Every Wednesday, 7:00 pm from the South Capitol') but marks the event as past (Aug 28, 2019) — a static old entry, not a live calendar. queerride.org still returns an SSL error. No recent post or calendar entry found confirming the ride is currently running."
+  },
+  {
+    "slug": "auckland-nz-over-60-peddlers-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Meetup events page shows no upcoming events. The ICS feed lists a Jan 23 special trail ride and a Jan 29 members meeting — neither is the weekly Thursday ride. Last feed match was Dec 10. The group is active but no Thursday rides are posted for the near future."
+  },
+  {
+    "slug": "bowie-md-jafe-cycling-fastchix-thursday-morning-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Jafe Cycling's Meetup page no longer lists the Fastchix Thursday Morning Ride; the three upcoming events are all 2027 special occasions (Apr, May, Jul). The ICS feed has no Fastchix rides. The page changed on Dec 15, 2026 and the 8:30 am start time is no longer shown. Last listed appearances were Dec 10 and Dec 17."
+  },
+  {
+    "slug": "dublin-ie-dublin-easy-wheelers-sunday-wicklow-loop",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Meetup events page shows no upcoming events. The ICS feed lists a Jan 1 Howth Social Cycle and a Mar 29 Cycle Morocco trip — neither is the Sunday Wicklow loop. Last feed match was Dec 13. The group is active but the Sunday Wicklow loop is not posted for the near future."
+  }
+]

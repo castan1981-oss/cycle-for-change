@@ -8148,11 +8148,12 @@
   "sources": [
    "https://triscottsdale.com/group-workouts",
    "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/edit?usp=sharing",
-   "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/export?format=csv"
+   "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/export?format=csv",
+   "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/edit"
   ],
-  "verified_on": "2026-12-17",
-  "last_seen": "2026-12-17",
-  "evidence": "TriScottsdale's 2026 Saturday ride calendar (read Dec 17, 2026) lists Sat Dec 19 (9 mile clockwise) and Sat Dec 26 (special) at 7:30 am and nothing after Dec 26; the club's group workouts page puts the Saturday ride at Village Tavern, 8787 N. Scottsdale, with a start time that varies.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-26",
+  "evidence": "TriScottsdale's group workouts page lists the Saturday ride as an ongoing weekly event at Village Tavern, 8787 N. Scottsdale; the 2026 Saturday ride calendar shows Dec 26 at 7:30 am as the last posted entry, with no 2027 dates published yet (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -9005,12 +9006,12 @@
    "mtb",
    "gravel"
   ],
-  "schedule": "Every other Saturday, 7:00 am. The start moves each time and is posted on the Meetup event. Oct 10: Sun Valley Trailhead, Surprise. Oct 24: Apache Wash Trailhead, Phoenix. The Sept 26 ride was at Tres Rios Wetlands.",
+  "schedule": "Every other Saturday, 8:00 am. The start moves each ride and is posted on the Meetup event.",
   "days": [
    "sat"
   ],
-  "time_local": "7:00 am",
-  "start_hhmm": "07:00",
+  "time_local": "8:00 am",
+  "start_hhmm": "08:00",
   "frequency": "biweekly",
   "monthly_rule": null,
   "season": "Dirty season: every 2 weeks from Aug 29, 2026. Meetup series runs to June 26, 2027",
@@ -9052,11 +9053,12 @@
   },
   "inclusive_focus": [],
   "sources": [
-   "https://www.meetup.com/west-valley-casual-bike-rides/events/"
+   "https://www.meetup.com/west-valley-casual-bike-rides/events/",
+   "https://www.meetup.com/west-valley-casual-bike-rides/events/ical/"
   ],
-  "verified_on": "2026-09-30",
-  "last_seen": "2026-09-26",
-  "evidence": "The group's Meetup events page lists the Sept 26 ride (Tres Rios Wetlands) as past and the next two, Sat Oct 10 (Sun Valley Trailhead, Surprise) and Sat Oct 24 (Apache Wash Trailhead), both at 7:00 am (fetched Sept 30, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "West Valley Casual Bike Rides Meetup iCal feed lists the Dirty Gravel/MTB Rides on Saturday, January 2, 2027 at 8:00 am; a previous occurrence on December 19 also ran at 8:00 am, confirming the winter start time has shifted from 7:00 am (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "meetup",
@@ -12115,9 +12117,9 @@
    "https://marincyclists.com/content.aspx?page_id=4001&club_id=525458",
    "https://marincyclists.com/content.aspx?page_id=4091&club_id=525458&item_id=3058093"
   ],
-  "verified_on": "2026-11-20",
-  "last_seen": "2026-11-20",
-  "evidence": "Marin Cyclists' calendar (fetched Nov 20, 2026) lists China Camp Loop at 9:00 am on Nov 18, 25 and Dec 2; the 'CANCELED' label nearby is for 'Fridays on Paradise' (a different ride on a different day).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Marin Cyclists' December 2026 calendar lists 'China Camp Loop 9AM Start 27miles/Social Pace/+1,500/Rolling' on Wednesdays Dec 2, 9, 16, 23 and 30; the 'RAIN CANCELLATION' and 'CANCELED' note on the same page refers to the Merry Novato Loop (a Friday ride on Dec 26), not China Camp Loop (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -13213,9 +13215,9 @@
    "https://marincyclists.com/content.aspx?page_id=4001&club_id=525458",
    "https://marincyclists.com/content.aspx?page_id=4091&club_id=525458&item_id=3014937"
   ],
-  "verified_on": "2026-11-23",
-  "last_seen": "2026-11-23",
-  "evidence": "Marin Cyclists' calendar (opened Nov 23, 2026) lists the Fairfax to Pt Reyes Station recurring ride on Saturday Nov 28 and Saturday Dec 5, 2026, from 8:45 am: 38 miles, leaderless, any pace.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Marin Cyclists' December 2026 calendar lists 'Fairfax to Pt Reyes Station Recurring Ride (38/any pace)' on Saturdays Dec 5, 12, 19 and 26; on Dec 26 it appears as a separate listing from the 'RAIN CANCELLATION Merry Novato Loop' (a different ride) (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -21194,11 +21196,12 @@
   "sources": [
    "https://www.gravelstoke.com/events",
    "https://www.gravelstoke.com/calendar/sept-2026-gravelstoke-ride-8lw7p",
-   "https://ridewithgps.com/organizations/4002-gravelstoke/calendar.ics"
+   "https://ridewithgps.com/organizations/4002-gravelstoke/calendar.ics",
+   "https://www.gravelstoke.com/calendar/rancho-rendezvous-2027"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-09-26",
-  "evidence": "Gravelstoke's events page lists the December Gravelstoke Ride for Sat Dec 5, 2026 and says \"This year we're hosting monthly rides all around Southern California\"; its Ride with GPS calendar shows the Sept 26 and Aug 22, 2026 rides (fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Gravelstoke's event page lists the Rancho Rendezvous on Saturday, January 23, 2027 at 8:00 am from Regal Edwards Rancho San Diego (El Cajon, CA), and Pie in the Sky on February 20, 2027, confirming the monthly series continues in 2027 (fetched Dec 28, 2026).",
   "confidence": "medium",
   "refresh": {
    "method": "calendar-page",
@@ -22861,9 +22864,9 @@
    "https://marincyclists.com/content.aspx?page_id=4001&club_id=525458",
    "https://marincyclists.com/content.aspx?page_id=4091&club_id=525458&item_id=3014905"
   ],
-  "verified_on": "2026-11-20",
-  "last_seen": "2026-11-15",
-  "evidence": "Marin Cyclists' November 2026 calendar at marincyclists.com lists 'Easy Like Sunday Morning--aka. Red Whale--Participant Led/Leaderless' on Nov 1, 8, 15, 22 and 29; the 'CANCELED' in the same calendar refers to 'Fridays on Paradise' on Nov 13, a different ride on a different day (fetched Nov 20, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Marin Cyclists' December 2026 calendar lists 'Easy Like Sunday Morning--aka. Red Whale--Participant Led/Leaderless' on Sundays Nov 29 through Dec 27; the event page confirms meet 9:45 am, roll 10:00 am from the Redwood Cafe lot at 175 Paul Dr; the 'CANCELED' on the calendar page is for the Merry Novato Loop on Dec 26, a different ride (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -29745,9 +29748,9 @@
   "sources": [
    "https://dcqueerbikes.neocities.org/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "The group's 2026 schedule page lists Sat Oct 10 at 12 PM (Smithsonian Metro to Hains Point) and Thu Oct 22 at 6:30 PM (Fort Totten Metro to Union Market); an announcement on the page is dated July 8, 2026. It also says the rides are sober, queer-only and 5-8 miles.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-26",
+  "evidence": "dcqueerbikes.neocities.org shows a full 2027 ride schedule through December, with the first 2027 ride listed as Sat Jan 9 at 12:00 pm; the page was updated Dec 26, 2026; 'Our final ride of 2026' refers only to the Dec 28 year-end ride, not the end of the series (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -34017,9 +34020,9 @@
    "https://cccyclists.clubexpress.com/content.aspx?page_id=4001&club_id=105555",
    "https://cccyclists.clubexpress.com/content.aspx?page_id=4091&club_id=105555&item_id=2853185"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-09-29",
-  "evidence": "Capital City Cyclists' ride calendar lists the Wacissa Gravel/Dirt Road Ride for Tuesdays Sept 29 and Oct 6, 13, 20 and 27, 2026 at 9:00 AM; the event page says all paces welcome, 24 miles, no one dropped (fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Capital City Cyclists' ClubExpress calendar lists the Wacissa Gravel/Dirt Road Ride every Monday at 9:00 am, with dates through Dec 29, 2026; the end-words flag was triggered by cancellation notes for unrelated rides on the same calendar page (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -34086,7 +34089,7 @@
   "visitor_notes": null,
   "description": "Tampa's monthly mass ride from the downtown waterfront. It leaves at 8 pm sharp. Bring lights, and plenty of them. The organizers' line is that more riders means a safer ride.",
   "links": {
-   "website": "https://criticalmasstampa.com/",
+   "website": "https://criticalmasstampabay.com/",
    "instagram": "https://www.instagram.com/criticalmass_tampabay",
    "facebook": "https://www.facebook.com/groups/criticalmasstampabay",
    "strava": null,
@@ -34095,15 +34098,16 @@
   },
   "inclusive_focus": [],
   "sources": [
-   "https://criticalmasstampa.com/"
+   "https://criticalmasstampa.com/",
+   "https://criticalmasstampabay.com/"
   ],
-  "verified_on": "2026-09-18",
-  "last_seen": null,
-  "evidence": null,
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "criticalmasstampa.com now redirects to criticalmasstampabay.com, which states the ride meets the last Friday of every month from Curtis Hixon Waterfront Park, meet 7:45 pm, roll 8:00 pm; copyright © 2026 Critical Mass Tampa Bay (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
-   "watch_url": "https://criticalmasstampa.com/",
+   "watch_url": "https://criticalmasstampabay.com/",
    "feed_url": null,
    "notes": null
   }
@@ -36065,17 +36069,18 @@
    "https://www.rambo-mtb.org/events/2026/10/2/freeflite-group-ride-at-big-creek",
    "https://www.rambo-mtb.org/rides",
    "https://www.rambo-mtb.org/events",
-   "https://www.rambo-mtb.org/events/2026/12/4/freeflite-group-ride"
+   "https://www.rambo-mtb.org/events/2026/12/4/freeflite-group-ride",
+   "https://www.rambo-mtb.org/events/2027/1/1/new-years-day-freeflite-group-night-ride"
   ],
-  "verified_on": "2026-11-20",
-  "last_seen": "2026-11-20",
-  "evidence": "RAMBO's events page and the Dec 4 event page both list the Freeflite Group Ride for Fri Dec 4, 2026, 6:00 to 8:00 pm at Big Creek Park, 1600 Old Alabama Rd, Roswell, GA — same day, time and location as before (fetched Nov 20, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "RAMBO's events page shows the New Years Day Party and Freeflite Group Night Ride on Fri Jan 1, 2027 (3:00–8:00 pm, Northwood Elementary, Roswell GA) as an upcoming event, confirming the monthly first-Friday Freeflite pattern continues; watch_url updated from the Dec 4, 2026 event page (now past) to the main events page (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
-   "watch_url": "https://www.rambo-mtb.org/events/2026/12/4/freeflite-group-ride",
+   "watch_url": "https://www.rambo-mtb.org/events",
    "feed_url": null,
-   "notes": "Squarespace events page; each event has its own URL. The ride lands on the first Friday of each month. Update watch_url to the current month's event after each re-check."
+   "notes": "Squarespace events page; individual event URLs for each occurrence. Main events page stays current and always shows upcoming Freeflite rides. Jan 1, 2027 event is a special New Year's Day night ride at Northwood Elementary rather than the usual Big Creek Park afternoon ride."
   }
  },
  {
@@ -37678,7 +37683,7 @@
   "visitor_notes": null,
   "description": "A casual no-drop ride north on Highway 19 from the Target lot in Kona, with turnarounds at Kua Bay, the scenic overlook or the Waikoloa shops. E-bikes welcome. The Hawaii Cycling Club lists it as a courtesy; it is an informal meet-up with no ride leader.",
   "links": {
-   "website": "http://www.hawaiicyclingclub.com/weekly-rides.html",
+   "website": "https://www.hawaiicyclingclub.com/public-service-announcements.html",
    "instagram": "https://www.instagram.com/hawaiicyclingclub/",
    "facebook": "https://www.facebook.com/groups/hawaiicyclingclub",
    "strava": null,
@@ -37691,15 +37696,16 @@
   ],
   "sources": [
    "http://www.hawaiicyclingclub.com/weekly-rides.html",
-   "http://www.hawaiicyclingclub.com/"
+   "http://www.hawaiicyclingclub.com/",
+   "https://www.hawaiicyclingclub.com/public-service-announcements.html"
   ],
-  "verified_on": "2026-09-15",
-  "last_seen": null,
-  "evidence": null,
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Hawaii Cycling Club's public-service-announcements page lists the Saturday Recreational ride: 7:00 am from the Kailua-Kona Target NW corner, north with options for 24, 35 and 50 miles round trip, no drop, 13–20 mph, e-bikes welcome; the old weekly-rides.html page now returns 404 (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
-   "watch_url": "http://www.hawaiicyclingclub.com/weekly-rides.html",
+   "watch_url": "https://www.hawaiicyclingclub.com/public-service-announcements.html",
    "feed_url": null,
    "notes": null
   }
@@ -45070,12 +45076,12 @@
   "discipline": [
    "social"
   ],
-  "schedule": "Second Friday of the month, rolls 7:30 pm. Start location rotates.",
+  "schedule": "Second Friday of the month, 7:00 pm. Start location rotates.",
   "days": [
    "fri"
   ],
-  "time_local": "7:30 pm",
-  "start_hhmm": "19:30",
+  "time_local": "7:00 pm",
+  "start_hhmm": "19:00",
   "frequency": "monthly",
   "monthly_rule": [
    {
@@ -45116,9 +45122,9 @@
   "sources": [
    "https://centralincycling.org/rides/neighborhood-rides/"
   ],
-  "verified_on": "2026-09-18",
-  "last_seen": null,
-  "evidence": null,
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Central Indiana Cycling's neighborhood rides page lists BikeParty as a partner ride on the 2nd Friday of the month at 7:00 pm, 8–12 miles (fetched Dec 28, 2026).",
   "confidence": "medium",
   "refresh": {
    "method": "static-page",
@@ -60979,7 +60985,7 @@
  },
  {
   "slug": "charlotte-nc-bicycle-sport-monday-night-shop-ride",
-  "name": "Monday Night Shop Ride (Uptown)",
+  "name": "Monday Night Ride (Uptown)",
   "name_en": null,
   "kind": "group-ride",
   "status": "active",
@@ -61044,9 +61050,9 @@
   "sources": [
    "https://www.bicyclesport.com/articles/rides-events-pg195.htm"
   ],
-  "verified_on": "2026-10-01",
+  "verified_on": "2026-12-28",
   "last_seen": null,
-  "evidence": "Bicycle Sport's Rides & Events page lists the Monday Night Shop Ride, 6:00 pm, spring to fall (summer time daylight savings period), from the Uptown store; its only date is a 2026 copyright footer (fetched Oct 1, 2026).",
+  "evidence": "Bicycle Sport's Rides & Events page now titles the ride 'Monday Night Ride — Bicycle Sport Uptown', dropping 'Shop' from the name; all other details are unchanged (Mondays, 6:00 pm, spring to fall during daylight saving time, Uptown store, A group 21–23 mph, B group 18–19 mph, ~30 miles) (fetched Dec 28, 2026).",
   "confidence": "medium",
   "refresh": {
    "method": "static-page",
@@ -62315,7 +62321,7 @@
  },
  {
   "slug": "etowah-nc-brbc-etowah-training-ride",
-  "name": "Trevor's Etowah Training Ride",
+  "name": "Etowah Tuesday Training Ride",
   "name_en": null,
   "kind": "group-ride",
   "status": "active",
@@ -62333,10 +62339,9 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Tuesdays and Thursdays, 12:00 pm, from Etowah Park. The same out-and-back route into Pisgah Forest each time; riders sort into pace groups.",
+  "schedule": "Tuesdays, 12:00 pm, from Etowah Park. Same route through Mills River and Etowah each week.",
   "days": [
-   "tue",
-   "thu"
+   "tue"
   ],
   "time_local": "12:00 pm",
   "start_hhmm": "12:00",
@@ -62365,7 +62370,7 @@
    "en"
   ],
   "visitor_notes": "Registration is encouraged: you get a cancellation email if the ride is called off. If you are not a club member, sign the BRBC waiver first.",
-  "description": "A weekly training ride from Etowah Park on Tuesdays and Thursdays. As of October 2026 the club updated the route: rides now follow a course through Mills River and Etowah at a variety of paces and distances. It is a training series, not a guided ride, and riders split into groups by pace.",
+  "description": "A Tuesday training ride from Etowah Park run by Blue Ridge Bicycle Club. Riders split into groups by pace on a route through Mills River and Etowah. The club also runs a Thursday training ride from Mills River Brewing on the same route, listed separately. Individual dates may be cancelled; registration is encouraged for cancellation notices.",
   "links": {
    "website": "https://brbcnc.clubexpress.com/",
    "instagram": null,
@@ -62383,9 +62388,9 @@
    "https://brbcnc.clubexpress.com/content.aspx?page_id=4002&club_id=285841&item_id=2835131",
    "https://brbcnc.clubexpress.com/content.aspx?page_id=4002&club_id=285841&item_id=2835071"
   ],
-  "verified_on": "2026-10-21",
-  "last_seen": "2026-10-21",
-  "evidence": "Blue Ridge Bicycle Club's calendar lists Trevor's Etowah Training Ride on Tue Oct 27, Thu Oct 29, and Tuesdays and Thursdays through November at 12:00 pm from Etowah Park; calendar notes say the route changed to go through Mills River and Etowah, replacing the Pisgah Forest out-and-back; the end-words flag was from the Jackson Park ride's Oct 24 cancellation, not this ride (fetched Oct 21, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "BRBC calendar shows 'Etowah Tuesday Training Ride' at Etowah Park every Tuesday at 12:00 pm with dates through January 2027; Thursdays moved to 'Mills River Brewing Thursday Training Ride' at Mills River Brewing; a single Dec 29 instance is cancelled (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -62710,9 +62715,9 @@
    "https://brbcnc.clubexpress.com/content.aspx?page_id=4001&club_id=285841",
    "https://brbcnc.clubexpress.com/content.aspx?page_id=4002&club_id=285841&item_id=2835003"
   ],
-  "verified_on": "2026-10-21",
-  "last_seen": "2026-10-21",
-  "evidence": "Blue Ridge Bicycle Club's calendar lists Trevor's Jackson Park Training Ride for Sat Oct 31 at 10:00 am and every Saturday from Nov 7 at 12:00 pm from Jackson Park; Oct 24 was cancelled for the Cookie Ride event; the calendar consistently shows 10:00 am (not 9:30 am) as the current start time (fetched Oct 21, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "BRBC calendar lists 'Jackson Park Saturday Training Ride' at Jackson Park every Saturday at 12:00 pm, with entries for Jan 2, Jan 9, Jan 16 and Jan 23, 2027; the 'cancelled' end-word is from the Etowah ride's Dec 29 cancellation, not Jackson Park; the time-missing flag is expected since the start moved to noon on Nov 7 per the existing start_times entry (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -63110,9 +63115,9 @@
   "sources": [
    "https://oaksandspokes.org/events/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "Oaks & Spokes' events page (fetched Oct 1, 2026) lists Raleigh Critical Mass for Oct 30, 2026, 7:00 PM at the NCSU Memorial Belltower, 2011 Hillsborough St.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-25",
+  "evidence": "Oaks & Spokes events page lists Raleigh Critical Mass on the last Friday of each month through December 2026; the Dec 25 entry notes that organized ride support will not be provided on Christmas Day but riders are welcome to show up — a one-off holiday note, not a cancellation of the series (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -66380,9 +66385,9 @@
    "https://mafw.org/ride-schedule/",
    "https://mafw.org/7-day-ride-schedule-2/"
   ],
-  "verified_on": "2026-12-15",
-  "last_seen": "2026-12-15",
-  "evidence": "MAF's ride-schedule page lists rides for Wed Dec 16 (two rides) and Thu Dec 17, 2026, each with sign-up links and rider counts; a Liberty Corner Express ride on Dec 18 is individually cancelled but the club's other rides are on schedule (fetched Dec 15, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "MAF's ride-schedule page lists four active rides through Dec 31, 2026: two on Dec 29 (10:30 am C and D+, with tour 336's D+ variant rerouted to follow the C ride) and two on Dec 31 (10:30 am C and D+, both fully scheduled); the end-words flag is for a single cancelled D+ tour variant, not the club schedule (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -68389,17 +68394,18 @@
    "https://renowheelmen.org/event/bike-night-reno/2026-09-16/",
    "https://renowheelmen.org/",
    "https://renowheelmen.org/events/?ical=1",
-   "https://renowheelmen.org/event/bike-night-reno/2026-10-07/"
+   "https://renowheelmen.org/event/bike-night-reno/2026-10-07/",
+   "https://renowheelmen.org/events/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "Reno Wheelmen's calendar feed (fetched Oct 1, 2026) lists Bike Night Reno for Wed Oct 7, 14, 21 and 28 at 7:45 pm from City Plaza, 10 N Virginia St; the entry says show up 7:45 and roll about 8:15.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Reno Wheelmen's ICS calendar feed lists Bike Night Reno for Wed Dec 30, 2026 at 7:45 pm from City Plaza, 10 N Virginia St, same time and location; the previous watch URL was a past single-event page that now returns 403 (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
-   "watch_url": "https://renowheelmen.org/event/bike-night-reno/2026-09-16/",
-   "feed_url": null,
-   "notes": null
+   "watch_url": "https://renowheelmen.org/events/",
+   "feed_url": "https://renowheelmen.org/events/?ical=1",
+   "notes": "Specific single-event pages on this site return 403. Use the calendar page or ICS feed instead."
   }
  },
  {
@@ -69428,9 +69434,9 @@
   "sources": [
    "https://nb.bike/"
   ],
-  "verified_on": "2026-11-16",
-  "last_seen": "2026-11-10",
-  "evidence": "nb.bike states 'Our regular group rides currently meet Wednesdays at 7:00 pm, starting at Fort Greene Park, just inside the park near the Willoughby Av / Washington Pk entrance' and lists the next ride as 2026-11-18; a Nov 10 site update shows the page is current; the schedule-text-changed flag is from that update (dark mode added), not a schedule change (fetched Nov 16, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "nb.bike states 'Our regular group rides currently meet Wednesdays at 7:00 pm, starting at Fort Greene Park' and lists the next ride as Dec 30, 2026 described as a year-end party; 'one last ride in for the year' refers to the last 2026 ride, not the end of the club (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -77312,9 +77318,9 @@
   "name": "RCB Weekly Intermediate Road Ride",
   "name_en": null,
   "kind": "group-ride",
-  "status": "active",
-  "status_note": null,
-  "status_since": null,
+  "status": "seasonal-break",
+  "status_note": "River City Bicycles says the 2026 group ride season is wrapped and weekly rides are taking a winter break. The 2026 Wednesday series ran April 8 through October 14. No 2027 dates are posted yet (fetched Dec 28, 2026).",
+  "status_since": "2026-12-28",
   "city": "Portland",
   "neighborhood": "Buckman",
   "region": "Oregon",
@@ -77374,9 +77380,9 @@
   "sources": [
    "https://www.rivercitybicycles.com/articles/events-shop-rides-pg140.htm"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "River City Bicycles' '2026 Group Rides' page lists 'Wednesdays, April 8 - May 27 & Sept 2 - October 14, Meet 5PM w/5:15 Rollout' (fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-10-14",
+  "evidence": "River City Bicycles' group rides page (fetched Dec 28, 2026) says 'That's a wrap on our 2026 group ride season' and 'while our weekly rides are taking a break for the winter'; the Wednesday listing says 'Finished for the 2026 season.' No 2027 dates are posted.",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -77617,9 +77623,9 @@
    "https://www.sorellaforte.com/",
    "https://www.rivercitybicycles.com/articles/events-shop-rides-pg140.htm"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": null,
-  "evidence": "River City Bicycles' '2026 Group Rides' page (fetched Oct 1, 2026) lists 'Saturdays, All Year! Meet 9AM Weekly Sorella Womens Road Ride', no-drop, 30-40 miles, 14-19 mph, from the RCB lot; sorellaforte.com's home page (metadata modified June 26, 2026) says every Saturday at 9 am at River City Bikes.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Sorella Forte's website (fetched Dec 28, 2026) states 'RIDE WITH US EVERY SATURDAY — 9AM @ RCB — We ride 25-40 miles at approximately 11-16 mph every Saturday at 9 a.m., from the parking lot of River City Bikes at 706 SE Martin Luther King Jr Blvd, Portland, Oregon' — the same schedule, year-round.",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -80265,7 +80271,7 @@
   "name_en": null,
   "kind": "group-ride",
   "status": "seasonal-break",
-  "status_note": "The 2026 series ran the first six Sundays, Jan 4 to Feb 8, ahead of Frigid Witch on Feb 14. The events page lists no 2027 dates yet.",
+  "status_note": "No 2027 Frigid Witch dates posted yet; the site has been behind a bot wall since late October. The ride is the first six Sundays of the year — check pghbabesonbikes.com in January for 2027 dates.",
   "status_since": "2026-02-08",
   "city": "Pittsburgh",
   "neighborhood": "Garfield",
@@ -80330,9 +80336,9 @@
    "https://www.bikepgh.org/events/events-calendar/local-cycling-calendars/",
    "https://pghbabesonbikes.com/events"
   ],
-  "verified_on": "2026-10-01",
+  "verified_on": "2026-12-28",
   "last_seen": "2026-02-08",
-  "evidence": "Pittsburgh Babes on Bikes' events page (read Oct 1, 2026) lists Frigid Witch Training Rides #1 to #6 for Jan 4 to Feb 8, 2026 under previous events; its upcoming list is other rides.",
+  "evidence": "WebFetch of pghbabesonbikes.com (Dec 28, 2026) confirms the site's most recent content is the Dec 22, 2025 Frigid Witch Training Rides post for the first six Sundays of 2026 (Jan 4 to Feb 8); no 2027 dates are posted yet. The site has been behind a bot wall since late October.",
   "confidence": "medium",
   "refresh": {
    "method": "static-page",
@@ -81359,9 +81365,9 @@
   "name": "Dash Bicycle First Sunday Ride",
   "name_en": null,
   "kind": "group-ride",
-  "status": "active",
-  "status_note": null,
-  "status_since": null,
+  "status": "seasonal-break",
+  "status_note": "Dash Bicycle says both the First Sunday and Wednesday rides return in the spring (fetched Dec 28, 2026).",
+  "status_since": "2026-12-28",
   "city": "Providence",
   "neighborhood": "Federal Hill",
   "region": "Rhode Island",
@@ -81422,11 +81428,12 @@
   "inclusive_focus": [],
   "sources": [
    "https://www.dashbicycle.com/service/group-rides/",
-   "https://www.instagram.com/dashbicycle/"
+   "https://www.instagram.com/dashbicycle/",
+   "https://www.dashbicycle.com/pages/group-rides"
   ],
-  "verified_on": "2026-10-01",
+  "verified_on": "2026-12-28",
   "last_seen": null,
-  "evidence": "Dash Bicycle's group-rides page lists the first-Sunday 10 am road ride from the shop (next: Oct 4, 2026) and says its Wednesday rides return in spring, on a page with a 2026 copyright (fetched Oct 1, 2026).",
+  "evidence": "Dash Bicycle's group rides page (fetched Dec 28, 2026) says 'Rides return in the spring — Be the first to know when the Wednesday no-drop and First Sunday rides start back up.'",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -81441,8 +81448,8 @@
   "name_en": null,
   "kind": "group-ride",
   "status": "seasonal-break",
-  "status_note": null,
-  "status_since": null,
+  "status_note": "Dash Bicycle says both the Wednesday no-drop and First Sunday rides return in the spring (fetched Dec 28, 2026).",
+  "status_since": "2026-12-28",
   "city": "Providence",
   "neighborhood": null,
   "region": "Rhode Island",
@@ -81502,11 +81509,12 @@
    "no-drop"
   ],
   "sources": [
-   "https://www.dashbicycle.com/service/group-rides/"
+   "https://www.dashbicycle.com/service/group-rides/",
+   "https://www.dashbicycle.com/pages/group-rides"
   ],
-  "verified_on": "2026-10-01",
+  "verified_on": "2026-12-28",
   "last_seen": null,
-  "evidence": "Dash Bicycle's group-rides page says the Wednesday 7 am no-drop recovery rides will be back in the spring, on a page with a 2026 copyright (fetched Oct 1, 2026).",
+  "evidence": "Dash Bicycle's group rides page (fetched Dec 28, 2026) says 'Rides return in the spring — Be the first to know when the Wednesday no-drop and First Sunday rides start back up.'",
   "confidence": "medium",
   "refresh": {
    "method": "static-page",
@@ -83964,9 +83972,9 @@
   "name": "Scott's Thursday Night Road Ride",
   "name_en": null,
   "kind": "group-ride",
-  "status": "seasonal-break",
-  "status_note": "Scott's Bikes has paused the Thursday Night Road Rides for the winter. Back in spring, the shop says.",
-  "status_since": "2026-10-26",
+  "status": "active",
+  "status_note": null,
+  "status_since": null,
   "city": "Cleveland",
   "neighborhood": null,
   "region": "Tennessee",
@@ -84012,7 +84020,7 @@
   "visitor_notes": null,
   "description": "A shop road ride with several groups. The shortest is 18 miles at 13 mph and the longest is 45 miles at 20 mph, with options in between. Everyone is welcome. They do not ride if the roads are wet.",
   "links": {
-   "website": "https://www.scottsbikes.com/news/thursday-night-road-bike-ride-pg196.htm",
+   "website": "https://www.scottsbikes.com/articles/rides-and-events-pg37.htm",
    "instagram": null,
    "facebook": "https://www.facebook.com/scottsbicyclecentre/",
    "strava": null,
@@ -84026,13 +84034,13 @@
    "https://www.scottsbikes.com/news/thursday-night-road-bike-ride-pg196.htm",
    "https://www.scottsbikes.com/articles/rides-and-events-pg37.htm"
   ],
-  "verified_on": "2026-10-26",
-  "last_seen": "2026-10-26",
-  "evidence": "scottsbikes.com/news/thursday-night-road-bike-ride-pg196.htm shows: 'Road Ride Paused — It's dark! We have paused the Thursday Night Road Rides for the rest of the year. Check back in the Spring!' (fetched Oct 26, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "scottsbikes.com/articles/rides-and-events-pg37.htm lists 'Every Thursday evening 6:00 PM Thursday Night Road Rides' as a regular weekly event without any seasonal break notice; the old watch URL (thursday-night-road-bike-ride-pg196.htm) is 404 since Dec 21 (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
-   "watch_url": "https://www.scottsbikes.com/news/thursday-night-road-bike-ride-pg196.htm",
+   "watch_url": "https://www.scottsbikes.com/articles/rides-and-events-pg37.htm",
    "feed_url": null,
    "notes": null
   }
@@ -92652,14 +92660,14 @@
   "region": "Texas",
   "state": "TX",
   "country": "US",
-  "lat": 29.78579,
-  "lng": -95.8244,
+  "lat": 29.619,
+  "lng": -95.635,
   "geo_precision": "city",
   "tz": "America/Chicago",
   "discipline": [
    "road"
   ],
-  "schedule": "Every Tuesday and Thursday, roll out 6:30 am, from Handlebar Cyclery. Typically 15-20 miles.",
+  "schedule": "Every Tuesday and Thursday, 6:30 am from 18725 University Blvd, Sugar Land. Tuesday Zone 2 ride, about 27 miles at around 19 mph. Thursday Habanero ride, about 27 miles at around 20 mph, with A, B and C groups.",
   "days": [
    "tue",
    "thu"
@@ -92671,14 +92679,14 @@
   "season": "year-round",
   "season_months": null,
   "start_location": {
-   "name": "Handlebar Cyclery",
-   "address": "24948 FM 1093, Suite 220, Katy, TX 77494"
+   "name": "Motherland Cycling Club, Sugar Land",
+   "address": "18725 University Blvd, Sugar Land, TX"
   },
-  "distance_km": 27,
-  "distance_miles": 17,
+  "distance_km": 43,
+  "distance_miles": 27,
   "duration": null,
   "duration_min": null,
-  "pace": "Usually two groups: A 18-20 mph, B/C 15-17 mph",
+  "pace": "Tuesday Zone 2, about 19 mph; Thursday Habanero, about 20 mph with A, B and C groups",
   "drop_policy": "groups",
   "host": {
    "name": "Motherland Cycling Club",
@@ -92693,7 +92701,7 @@
   "visitor_notes": "Sign up to ride is linked on the club's event page. New club riders are asked to read the club's beginner orientation page first. Lights for early starts.",
   "description": "Motherland Cycling Club's early-morning ride from the Handlebar Cyclery shop in Katy, Tuesdays and Thursdays, 15 to 20 miles. The pace follows who shows up. The club's Sugar Land group rides at the same time, and the two groups join for a Saturday ride.",
   "links": {
-   "website": "https://motherlandcycling.org/events/mcc-katy-tuesday-morning-ride/",
+   "website": "https://motherlandcycling.org/ride-schedule/",
    "instagram": null,
    "facebook": "https://www.facebook.com/motherland.cycling",
    "strava": null,
@@ -92703,17 +92711,18 @@
   "inclusive_focus": [],
   "sources": [
    "https://motherlandcycling.org/events/mcc-katy-tuesday-morning-ride/",
-   "https://motherlandcycling.org/events/mcc-katy-thursday-morning-ride/"
+   "https://motherlandcycling.org/events/mcc-katy-thursday-morning-ride/",
+   "https://motherlandcycling.org/"
   ],
-  "verified_on": "2026-12-07",
-  "last_seen": "2026-12-07",
-  "evidence": "motherlandcycling.org shows the Tuesday ride on Dec 8, 2026 at 6:30 am and the Thursday ride on Dec 10, 2026 at 6:30 am, both from Handlebar Cyclery; the schedule-text-changed flag was from a site navigation redesign, not a schedule change (fetched Dec 7, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Motherland Cycling Club's homepage states the club now runs from 18725 University Blvd, Sugar Land: Tuesday Zone 2 ride at 6:30 am (~27 miles at ~19 mph) and Thursday Habanero ride at 6:30 am (~27 miles at ~20 mph with A, B and C groups); both old Katy event pages return 404 (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
-   "watch_url": "https://motherlandcycling.org/events/mcc-katy-tuesday-morning-ride/",
+   "watch_url": "https://motherlandcycling.org/ride-schedule/",
    "feed_url": null,
-   "notes": "Each event page shows the next date and repeats weekly. The Thursday page is /events/mcc-katy-thursday-morning-ride/."
+   "notes": "Club ride schedule page. Former Katy-specific event pages are gone; homepage states times and new Sugar Land start location."
   }
  },
  {
@@ -97886,12 +97895,12 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Sundays, 9:00 am departure",
+  "schedule": "Sundays, 1:00 pm departure (RABA posts monthly schedules; times may vary seasonally — check the weekly-rides page for the current month)",
   "days": [
    "sun"
   ],
-  "time_local": "9:00 am",
-  "start_hhmm": "09:00",
+  "time_local": "1:00 pm",
+  "start_hhmm": "13:00",
   "frequency": "weekly",
   "monthly_rule": null,
   "season": null,
@@ -97935,9 +97944,9 @@
   "sources": [
    "https://www.raba.org/weekly-rides/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "RABA's weekly rides page, headed Weekly Rides for October 2026, lists Sunday Powhatan Courthouse No Drop at 9:00 am, 31 miles, from the Citizens Bank & Trust in Flatrock.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "RABA's December 2026 weekly rides page (fetched Dec 28, 2026) lists Sunday Powhatan Courthouse No Drop at C/D pace, 1:00 pm departure, 31 miles, from Citizens Bank & Trust at 2501 Anderson Hwy, Powhatan — time changed from 9:00 am (October schedule) to 1:00 pm (December schedule).",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -98027,9 +98036,9 @@
   "name": "A+ Pace Road Ride with Full Spectrum Racing",
   "name_en": null,
   "kind": "group-ride",
-  "status": "active",
-  "status_note": null,
-  "status_since": null,
+  "status": "seasonal-break",
+  "status_note": "Only the Bridge Ride is in Blue Ridge Cyclery's winter Saturday schedule. The A+ Full Spectrum Racing ride ran during the 2026 summer season; the page says rides will be added and updated, suggesting it may return in spring 2027, but no return date is posted.",
+  "status_since": "2026-12-28",
   "city": "Richmond",
   "neighborhood": null,
   "region": "Virginia",
@@ -98088,9 +98097,9 @@
   "sources": [
    "https://www.blueridgecyclery.com/articles/events-richmond-group-rides-pg334.htm"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": null,
-  "evidence": "Blue Ridge Cyclery's Richmond group rides page says 'NEW for the 2026 season' and lists the Saturday road rides every Saturday, 8:15 am arrival for 8:30 am (page fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Blue Ridge Cyclery's Richmond group rides page (fetched Dec 28, 2026) now reads 'SATURDAY WINTER ROAD RIDES!' and lists only the Bridge Ride from 9:00 am; the A+ Full Spectrum Racing ride is not mentioned.",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -98104,9 +98113,9 @@
   "name": "Paul Z's Beer and Buddies Ride at West Creek",
   "name_en": null,
   "kind": "group-ride",
-  "status": "active",
-  "status_note": null,
-  "status_since": null,
+  "status": "seasonal-break",
+  "status_note": "Not in RABA's December 2026 weekly schedule. RABA reposts the full ride table each month; this ride likely runs in warmer months but no return date is posted.",
+  "status_since": "2026-12-28",
   "city": "Richmond",
   "neighborhood": null,
   "region": "Virginia",
@@ -98166,9 +98175,9 @@
   "sources": [
    "https://www.raba.org/weekly-rides/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "RABA's weekly rides page, titled Weekly Rides for October 2026, lists Paul Z's Beer and Buddies Ride at West Creek on Wednesdays, 5 pm, all paces (page fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "RABA's December 2026 weekly rides page (fetched Dec 28, 2026) is titled 'Weekly Rides for December, 2026' and does not list Paul Z's Beer and Buddies Ride at West Creek; the only Wednesday entry is the Bud Vye Retiree's Midweek Ride.",
   "confidence": "high",
   "refresh": {
    "method": "static-page",
@@ -98276,12 +98285,12 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Saturdays, arrive 8:15 am, roll 8:30 am (Bridge Ride leaves 5–10 minutes after the A+ group)",
+  "schedule": "Saturdays, arrive 8:45 am, roll 9:00 am (winter schedule; summer route and times may differ)",
   "days": [
    "sat"
   ],
-  "time_local": "8:30 am",
-  "start_hhmm": "08:30",
+  "time_local": "9:00 am",
+  "start_hhmm": "09:00",
   "frequency": "weekly",
   "monthly_rule": null,
   "season": null,
@@ -98307,7 +98316,7 @@
    "en"
   ],
   "visitor_notes": null,
-  "description": "An intermediate road ride to Ashland and back for anyone who can hold about 16 mph on their own. It follows the same route as the shop's A+ race-pace ride, so you can start fast and drop back if you need to. Coffee stop at Classic Coffee, Tea and Books in Ashland. Helmet required.",
+  "description": "An intermediate road ride on a shorter winter route for riders who can hold about 16 mph. Run with BikeFitRVA Racing and Blue Ridge Cyclery. Post-ride coffee at RVA Bakehouse. Helmet required.",
   "links": {
    "website": "https://www.blueridgecyclery.com/articles/events-richmond-group-rides-pg334.htm",
    "instagram": null,
@@ -98315,16 +98324,16 @@
    "strava": null,
    "meetup": null,
    "other": [
-    "https://ridewithgps.com/routes/54595555"
+    "https://ridewithgps.com/routes/57732877"
    ]
   },
   "inclusive_focus": [],
   "sources": [
    "https://www.blueridgecyclery.com/articles/events-richmond-group-rides-pg334.htm"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": null,
-  "evidence": "Blue Ridge Cyclery's Richmond group rides page says the two Saturday road rides are new for the 2026 season and run every Saturday, arrive 8:15 am for 8:30 am; the Bridge Ride leaves 5 to 10 minutes after the A+ group.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "Blue Ridge Cyclery's Richmond group rides page (fetched Dec 28, 2026) says the Saturday winter Bridge Ride runs every Saturday, 8:45 am arrival for 9:00 am, on a shorter winter route with coffee at RVA Bakehouse.",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -100889,9 +100898,9 @@
    "https://cascade.org/rides-events/welcome-free-group-rides/ride-series",
    "https://cascade.org/rides-events/ride-after-dark-road/89097"
   ],
-  "verified_on": "2026-10-03",
-  "last_seen": null,
-  "evidence": null,
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "evidence": "cascade.org/rides-events/ride-event-search shows four pace groups of ROAD: Ride On After Dark (Brisk, Moderate, Steady, Vigorous) listed for Wed Dec 30, 2026 at 6:00–8:30 pm from Redmond with 'Registration Now Open'; the 'last ride' end-word is from a separate event ('Last Ride!!! 2026 Edition') on Thu Dec 31 from Bellevue, not part of the ROAD series (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "calendar-page",
@@ -105352,13 +105361,13 @@
   "discipline": [
    "social"
   ],
-  "schedule": "Every second Sunday, 8:15 am from 72 Spring St, Bondi Junction; back about 11:30 am. Listed for Oct 4 and 18, Nov 1, 15 and 29, 2026.",
+  "schedule": "One Sunday a month, mornings, from Bondi Junction; Bondi Junction to La Perouse and back, 35 km, cruisy pace, led by Mark Worthington.",
   "days": [
    "sun"
   ],
   "time_local": "8:15 am",
   "start_hhmm": "08:15",
-  "frequency": "biweekly",
+  "frequency": "monthly",
   "monthly_rule": null,
   "season": "year-round",
   "season_months": null,
@@ -105398,15 +105407,15 @@
    "https://www.meetup.com/bikeast/events/316396524/",
    "https://www.meetup.com/bikeast/events/ical/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-09-06",
-  "evidence": "BIKEast's Meetup feed lists the ride for Sun Oct 4, Oct 18, Nov 1, Nov 15 and Nov 29, 2026, 8:15 am, and the group page shows Sept 6 (fetched Oct 1, 2026); the series is marked every 2 weeks to Dec 20, 2026.",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-20",
+  "evidence": "BIKEast's rides page lists 'Monthly Sunday mornings - Cruisy Coastal Ride - Bondi Junction to La Perouse and back (35 km) - cruisy pace - led by Mark Worthington' as a current regular ride; the fortnightly Meetup series ended Dec 20, 2026 and no 2027 events appear on the BIKEast Meetup page (fetched Dec 28, 2026).",
   "confidence": "high",
   "refresh": {
    "method": "meetup",
-   "watch_url": "https://www.meetup.com/bikeast/events/",
-   "feed_url": "https://www.meetup.com/bikeast/events/ical/",
-   "notes": "The route name on the BIKEast site (Cruisy Coastal Ride, monthly) differs from Meetup (every second Sunday); trust the Meetup dates."
+   "watch_url": "https://www.bikeast.org.au/rides/",
+   "feed_url": null,
+   "notes": "BIKEast calls this the Cruisy Coastal Ride on its rides page; the fortnightly Meetup series ended Dec 20, 2026 and no 2027 events are listed on the BIKEast Meetup."
   }
  },
  {
@@ -113602,12 +113611,12 @@
   "discipline": [
    "road"
   ],
-  "schedule": "Every Sunday from Richmond Park. Early groups leave at 8:00 am; the main groups leave at 9:00 am in summer and 9:30 am in winter. Meetup lists the Sun Oct 4, 2026 rides (Steadies, Steadies+, Inters) at 9:20 am. 40 to 80 miles into the Surrey hills, usually ending at a pub.",
+  "schedule": "Every Sunday from Richmond Park. Early groups leave at 8:00 am; the main groups leave at 9:00 am in summer and 9:30 am in winter. Routes into the Surrey hills, 40 to 80 miles, usually ending at a local pub.",
   "days": [
    "sun"
   ],
-  "time_local": "9:20 am",
-  "start_hhmm": "09:20",
+  "time_local": "9:30 am",
+  "start_hhmm": "09:30",
   "frequency": "weekly",
   "monthly_rule": null,
   "season": "year-round",
@@ -113649,9 +113658,9 @@
    "https://rprouleurs.co.uk/",
    "https://www.meetup.com/richmond-park-rouleurs/"
   ],
-  "verified_on": "2026-10-01",
-  "last_seen": "2026-10-01",
-  "evidence": "Richmond Park Rouleurs' Meetup page lists three Sunday rides for Oct 4, 2026 at 9:20 am, and the club site's home page (© 2026) describes the Sunday club rides and the winter 9:30 start (fetched Oct 1, 2026).",
+  "verified_on": "2026-12-28",
+  "last_seen": "2026-12-20",
+  "evidence": "The Meetup group showed a 'Santa Ride to The Dabbling Duck in Shere, All Levels 9:20 for 9:30 Start' on Sun Dec 20, 2026 with 13 attendees; the club website (fetched Dec 28, 2026) states the winter start for main groups is 9:30 am.",
   "confidence": "high",
   "refresh": {
    "method": "meetup",

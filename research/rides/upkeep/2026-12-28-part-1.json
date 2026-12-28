@@ -1,0 +1,70 @@
+[
+  {
+    "slug": "tallahassee-fl-ccc-wacissa-gravel-dirt-road-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Capital City Cyclists' ClubExpress calendar lists the Wacissa Gravel/Dirt Road Ride every Monday at 9:00 am, with dates through Dec 29, 2026; the end-words flag was triggered by cancellation notes for unrelated rides on the same calendar page (fetched Dec 28, 2026).",
+    "sources": [
+      "https://cccyclists.clubexpress.com/content.aspx?page_id=4001&club_id=105555"
+    ]
+  },
+  {
+    "slug": "raleigh-nc-critical-mass",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-25",
+    "evidence": "Oaks & Spokes events page lists Raleigh Critical Mass on the last Friday of each month through December 2026; the Dec 25 entry notes that organized ride support will not be provided on Christmas Day but riders are welcome to show up — a one-off holiday note, not a cancellation of the series (fetched Dec 28, 2026).",
+    "sources": [
+      "https://oaksandspokes.org/events/"
+    ]
+  },
+  {
+    "slug": "kailua-kona-hi-saturday-recreational-north-ride",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Hawaii Cycling Club's public-service-announcements page lists the Saturday Recreational ride: 7:00 am from the Kailua-Kona Target NW corner, north with options for 24, 35 and 50 miles round trip, no drop, 13–20 mph, e-bikes welcome; the old weekly-rides.html page now returns 404 (fetched Dec 28, 2026).",
+    "sources": [
+      "https://www.hawaiicyclingclub.com/public-service-announcements.html"
+    ],
+    "changes": {
+      "refresh": {
+        "watch_url": "https://www.hawaiicyclingclub.com/public-service-announcements.html"
+      },
+      "links": {
+        "website": "https://www.hawaiicyclingclub.com/public-service-announcements.html"
+      }
+    }
+  },
+  {
+    "slug": "indianapolis-in-bike-line-tuesday-thursday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Bike Line's group-rides page (pg439.htm) returned 404 after the shop migrated platforms; the new site at thebikeline.com/pages/local-rides shows RideWithGPS route maps only, with no Tuesday or Thursday schedule. Check @bikelineindiana on Instagram or call the shop to confirm whether group rides continue."
+  },
+  {
+    "slug": "grand-rapids-mi-wednesday-evening-rides",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The ExperienceGR event page returned 410 (permanent deletion, not a temporary 404); the Facebook group at facebook.com/groups/WERGR/ requires a login; no 2026 source found confirming the ride is running. Someone with a Facebook account could check the group, or search ExperienceGR for a new listing."
+  },
+  {
+    "slug": "south-bend-in-bikes-and-brews",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Connect 574's Bikes and Brews page at connect574.com/bikes-and-brews/ returned 404; their current upcoming events (bowling night, burger competition, scavenger hunt) show no cycling activity; the ride is in its off-season (May–Aug) so a return in 2027 is unconfirmed. Check @connect.574 on Instagram or the South Bend Bike Garage for plans."
+  },
+  {
+    "slug": "washington-dc-dc-bike-party",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The host site touchgrassdc.com has had DNS failures since Oct 26, 2026; dcbikeparty.com also returned no response; no 2026 source confirms the monthly ride is running. Check @dcbikeparty on Instagram or the Facebook page at facebook.com/DCBikeParty/ to see whether the ride is still organized."
+  },
+  {
+    "slug": "vinings-ga-atlptn-beyond-six-flags",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The host domain atlptn.com has been dead since Nov 9, 2026; Atlanta Cycling's page for the ride returns 404; sadlebred.com/rides/ lists the Saturday 9:00 am ride but that listing is undated and unverified. Check @theatlantapeloton on Instagram or the Atlanta Cycling Vinings shop to confirm whether the ride still runs."
+  }
+]

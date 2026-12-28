@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "park-city-ut-slcmtb-tuesday-social-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "No upcoming Tuesday social rides on SLCMTB's Meetup page as of Dec 28, 2026. The ICS feed shows only a May 2027 camping event with 0 matched Tuesday rides. The last Tuesday events were labeled 'Late Season Weekly Social Ride' on Oct 20 and 27. SLCMTB's website says the club continues riding through winter but Tuesday-specific events are not currently scheduled. Check the Meetup group (meetup.com/salt-lake-city-mountain-biking/) in spring for the return of Tuesday evening social rides."
+  },
+  {
+    "slug": "pittsburgh-pa-pgh-babes-on-bikes-frigid-witch-training-rides",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-02-08",
+    "evidence": "WebFetch of pghbabesonbikes.com (Dec 28, 2026) confirms the site's most recent content is the Dec 22, 2025 Frigid Witch Training Rides post for the first six Sundays of 2026 (Jan 4 to Feb 8); no 2027 dates are posted yet. The site has been behind a bot wall since late October.",
+    "sources": ["https://pghbabesonbikes.com/"],
+    "status_note": "No 2027 Frigid Witch dates posted yet; the site has been behind a bot wall since late October. The ride is the first six Sundays of the year — check pghbabesonbikes.com in January for 2027 dates."
+  },
+  {
+    "slug": "portland-or-river-city-bicycles-wednesday-intermediate-road-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-10-14",
+    "evidence": "River City Bicycles' group rides page (fetched Dec 28, 2026) says 'That's a wrap on our 2026 group ride season' and 'while our weekly rides are taking a break for the winter'; the Wednesday listing says 'Finished for the 2026 season.' No 2027 dates are posted.",
+    "sources": ["https://www.rivercitybicycles.com/articles/events-shop-rides-pg140.htm"],
+    "status_note": "River City Bicycles says the 2026 group ride season is wrapped and weekly rides are taking a winter break. The 2026 Wednesday series ran April 8 through October 14. No 2027 dates are posted yet (fetched Dec 28, 2026)."
+  },
+  {
+    "slug": "portland-or-sorella-forte-saturday-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Sorella Forte's website (fetched Dec 28, 2026) states 'RIDE WITH US EVERY SATURDAY — 9AM @ RCB — We ride 25-40 miles at approximately 11-16 mph every Saturday at 9 a.m., from the parking lot of River City Bikes at 706 SE Martin Luther King Jr Blvd, Portland, Oregon' — the same schedule, year-round.",
+    "sources": ["https://www.sorellaforte.com/"]
+  },
+  {
+    "slug": "powhatan-va-raba-powhatan-courthouse-no-drop",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "RABA's December 2026 weekly rides page (fetched Dec 28, 2026) lists Sunday Powhatan Courthouse No Drop at C/D pace, 1:00 pm departure, 31 miles, from Citizens Bank & Trust at 2501 Anderson Hwy, Powhatan — time changed from 9:00 am (October schedule) to 1:00 pm (December schedule).",
+    "sources": ["https://www.raba.org/weekly-rides/"],
+    "changes": {
+      "schedule": "Sundays, 1:00 pm departure (RABA posts monthly schedules; times may vary seasonally — check the weekly-rides page for the current month)",
+      "time_local": "1:00 pm",
+      "start_hhmm": "13:00"
+    }
+  },
+  {
+    "slug": "providence-ri-dash-bicycle-first-sunday-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "evidence": "Dash Bicycle's group rides page (fetched Dec 28, 2026) says 'Rides return in the spring — Be the first to know when the Wednesday no-drop and First Sunday rides start back up.'",
+    "sources": ["https://www.dashbicycle.com/pages/group-rides"],
+    "status_note": "Dash Bicycle says both the First Sunday and Wednesday rides return in the spring (fetched Dec 28, 2026)."
+  },
+  {
+    "slug": "providence-ri-dash-bicycle-wednesday-no-drop-ride",
+    "outcome": "seasonal-break",
+    "checked_on": "2026-12-28",
+    "evidence": "Dash Bicycle's group rides page (fetched Dec 28, 2026) says 'Rides return in the spring — Be the first to know when the Wednesday no-drop and First Sunday rides start back up.'",
+    "sources": ["https://www.dashbicycle.com/pages/group-rides"],
+    "status_note": "Dash Bicycle says both the Wednesday no-drop and First Sunday rides return in the spring (fetched Dec 28, 2026)."
+  },
+  {
+    "slug": "redlands-ca-rwbtc-women-only-friday-recovery-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "RWBTC's December 2026 ride calendar shows no Women Only Friday Recovery Ride listed through the end of December. All Friday slots are empty. The club is active with many Saturday and Sunday rides. No ride description page found that specifies the Friday women's ride season. Check the January 2027 calendar on rwbtc.clubexpress.com/content.aspx?page_id=4001&club_id=934329 to see if the Friday ride resumes, or call the club directly."
+  }
+]
