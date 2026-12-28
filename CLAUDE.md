@@ -1778,10 +1778,24 @@ this all lives with us but he can download anything he wants".
 
 ### The style pages list (`/style/`, Dec 27, 2026)
 Robert: "Make something so I can get the link to all the working style pages on the website". A hand page,
-`cfc-site/style/index.html`: one row per working style page (`/offbike/`, `/offbike/studio/`, `/kit-2027/`,
+`cfc-site/style/index.html`: one row per working style page (`/finals/`, `/offbike/`, `/offbike/studio/`, `/kit-2027/`,
 `/try/2027-look/`, `/try/components/`) with Open and Copy link. Unlisted like them: noindex by meta and header, in no
 sitemap, linked from nowhere. **Never a private link on it** (the designer's link, an invite, a tally key). A new working
 style page gets a row here the day it ships.
+
+### The finals page (`/finals/`, Dec 28, 2026)
+Robert, Dec 28, 2026: "I want to share with kale so he needs a bib and off bike only the finals link and its own page
+for finished project approved to make." One hand page for someone outside (Kale Keltz, Bicycle Haüs, first):
+`cfc-site/finals/index.html`, no site chrome, its own styles and one small script.
+- **Only the finished pieces**: the off-bike final picks (F01 to F05, §8) and the 2027 kit's two colors (§9, the
+  pictures are `/kit-2027/files/*.svg`). No vote, no archive, no studio, no downloads, no process, no other brand named.
+- **The off-bike pictures stay locked in the repo.** The page opens the vote page's own `f-picks.bin` and
+  `f-<key>-1254.bin` in the browser with the vote page's code, taken from the link's hash (`/finals/#<code>`) or typed
+  into the field; the code is never written in the page. The page carries its own copy of the vote page's public salt,
+  rounds and `v`: **after `pack.js` or `picks.js` changes the salt or `V`, copy `window.OFFBIKE` from
+  `cfc-site/offbike/index.html` into this page's `G`.** A new final pick shows here by itself.
+- Unlisted: noindex by meta and header, in no sitemap, linked from nowhere but `/style/`. Its closing line says every
+  picture is a mockup and the kit's HAÜS lettering is a stand-in; keep that true until the real artwork is in.
 
 ## 10. Photos, video, Strava
 
@@ -2187,3 +2201,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-27 — `/kit-2027/`: the 2027 kit's process page for Benson on the site (Robert: "so this all lives with us but he can download anything he wants"): where the two kits landed, the path there, what still needs real artwork, and the ten vector files plus a zip as downloads. Unlisted and noindex; staged as a draft PR.
 - 2026-12-27 (later) — `/kit-2027/` shows the kits and the files only (Robert: "Dont show my process"): the path, the reference pictures and the references note came off.
 - 2026-12-27 — `/style/`: one unlisted page listing the working style pages (off-bike, the studio, the 2027 kit, the 2027 look, components), each with Open and Copy link (Robert: "so I can get the link").
+- 2026-12-28 — `/finals/`: the finished 2027 pieces on one page to show Kale (Robert): the five off-bike final picks, opened from their locked files with the code in the link, and the kit in its two colors. Unlisted; a row for it on `/style/`. Staged as a PR.

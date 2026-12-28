@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>2027 finals — Cycle for Change</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /finals/ (Dec 28, 2026): the finished 2027 pieces on one page, to show someone outside. The off-bike pictures are
+   the vote page's locked final picks, opened here in the browser with the same code. Unlisted. */
+@font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/overpass-latin.woff2) format("woff2")}
+:root{--asphalt:#1C1A22;--tar:#141218;--paper:#EFEDEA;--lift:#E3ABC0;--mute:#B9B5B0;--line:#EFEDEA33}
+*{box-sizing:border-box;margin:0}
+body{background:var(--asphalt);color:var(--paper);font:400 17px/1.45 Overpass,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:36px 18px 80px}
+h1{font-size:clamp(44px,13vw,84px);font-weight:900;line-height:.98;letter-spacing:-.02em}
+.lede{margin-top:14px;color:var(--mute);max-width:34em}
+section{margin-top:56px}
+h2{font-size:clamp(28px,8vw,40px);font-weight:900;line-height:1.05;padding-top:18px;border-top:1px solid var(--line)}
+section>p{margin-top:8px;color:var(--mute)}
+article{margin-top:32px}
+h3{font-size:22px;font-weight:800;line-height:1.15}
+article p{margin-top:4px;color:var(--mute);font-size:16px}
+img{display:block;width:100%;height:auto}
+.pick img{margin-top:14px;background:var(--tar)}
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px;align-items:start}
+@media (min-width:640px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}}
+figure{margin:0}
+.trio img{background:#0E4F54}
+figcaption{margin-top:6px;font-size:13px;font-weight:700;color:var(--mute)}
+form{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
+input{min-height:48px;width:9em;padding:0 12px;font:700 18px/1 Overpass,system-ui,sans-serif;color:var(--paper);background:var(--tar);border:1px solid var(--paper);border-radius:0}
+button{min-height:48px;padding:0 18px;font:800 15px/1 Overpass,system-ui,sans-serif;background:var(--lift);color:var(--tar);border:0;border-radius:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+#msg{margin-top:12px;color:var(--lift);font-weight:700}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>2027.<br>The finals.</h1>
+<p class="lede">The finished designs for 2027: five pieces to wear off the bike, and the kit. These are the ones going ahead.</p>
+
+<section aria-labelledby="h-off">
+<h2 id="h-off">Off the bike</h2>
+<p>Three sweatshirts and two tees.</p>
+<form id="gate" hidden>
+<label for="code">Code to see these<input id="code" inputmode="numeric" autocomplete="off"></label>
+<button type="submit">Open</button>
+</form>
+<p id="msg" role="status">Opening the pictures…</p>
+<noscript><p>These five pictures need the page’s script to open.</p></noscript>
+<div id="picks"></div>
+</section>
+
+<section aria-labelledby="h-kit">
+<h2 id="h-kit">The kit</h2>
+<p>Jersey and bib shorts, in two colors. CFC and its blank sit three times on the chest and run up each leg, with HAÜS down the sleeve.</p>
+<article><h3>Kit one</h3><p>Light jersey, black letters, pink blank and cuff. Black bibs.</p><div class="trio"><figure><img src="/kit-2027/files/kit-one-bone-jersey-front.svg" alt="Kit one: the jersey from the front" loading="lazy"><figcaption>Jersey, front</figcaption></figure><figure><img src="/kit-2027/files/kit-one-bone-jersey-back.svg" alt="Kit one: the jersey from the back" loading="lazy"><figcaption>Jersey, back</figcaption></figure><figure><img src="/kit-2027/files/kit-one-bone-bibs.svg" alt="Kit one: the bib shorts laid flat" loading="lazy"><figcaption>Bibs</figcaption></figure></div></article>
+<article><h3>Kit two</h3><p>Indigo jersey, light letters, mint blank and cuff. Black bibs.</p><div class="trio"><figure><img src="/kit-2027/files/kit-two-indigo-jersey-front.svg" alt="Kit two: the jersey from the front" loading="lazy"><figcaption>Jersey, front</figcaption></figure><figure><img src="/kit-2027/files/kit-two-indigo-jersey-back.svg" alt="Kit two: the jersey from the back" loading="lazy"><figcaption>Jersey, back</figcaption></figure><figure><img src="/kit-2027/files/kit-two-indigo-bibs.svg" alt="Kit two: the bib shorts laid flat" loading="lazy"><figcaption>Bibs</figcaption></figure></div></article>
+</section>
+
+<p class="foot">Every picture here is a mockup: it shows the design and where it sits. The print artwork is drawn from these, and the HAÜS lettering on the kit is a stand-in until the shop’s own artwork goes in.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  /* the vote page's own lock (cfc-site/offbike/): same salt, same rounds, same files */
+  var G = { salt: "f724f9947240643d26dfe05d16af57ae", iter: 600000, v: 17 };
+  var gate = document.getElementById("gate"), msg = document.getElementById("msg"), box = document.getElementById("picks"), aes = null;
+  function unhex(h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(i * 2, 2), 16); return a; }
+  function derive(pass) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]).then(function (km) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: unhex(G.salt), iterations: G.iter, hash: "SHA-256" }, km, 512);
+    }).then(function (b) { return crypto.subtle.importKey("raw", new Uint8Array(b).slice(0, 32), "AES-GCM", false, ["decrypt"]); }).then(function (k) { aes = k; });
+  }
+  function unlock(name) {
+    return fetch("/offbike/art/" + name + "?v=" + G.v).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.arrayBuffer(); }).then(function (buf) {
+      var u = new Uint8Array(buf);
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: u.slice(0, 12) }, aes, u.slice(12));
+    });
+  }
+  function ask(text) { gate.hidden = false; msg.textContent = text || ""; }
+  function show(list) {
+    gate.hidden = true; msg.textContent = "";
+    list.forEach(function (p) {
+      var a = document.createElement("article"); a.className = "pick";
+      var h = document.createElement("h3"); h.textContent = p.name;
+      var c = document.createElement("p"); c.textContent = p.caption;
+      var im = document.createElement("img"); im.alt = p.alt; im.width = 1254; im.height = 1254;
+      a.appendChild(h); a.appendChild(c); a.appendChild(im); box.appendChild(a);
+      unlock("f-" + p.key + "-1254.bin").then(function (buf) { im.src = URL.createObjectURL(new Blob([buf], { type: "image/webp" })); })
+        .catch(function () { c.textContent = p.caption + " (The picture didn’t load. Reload the page to try again.)"; });
+    });
+  }
+  function open(pass) {
+    msg.textContent = "Opening the pictures…";
+    return derive(pass).then(function () { return unlock("f-picks.bin"); }).then(function (buf) {
+      show(JSON.parse(new TextDecoder().decode(buf)).picks);
+    });
+  }
+  if (!(window.crypto && crypto.subtle)) { msg.textContent = "This browser can’t open the pictures. Try Safari or Chrome."; return; }
+  gate.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = document.getElementById("code").value.trim(); if (!v) return;
+    open(v).catch(function () { ask("That code didn’t open them. Check it and try again."); });
+  });
+  var h = decodeURIComponent((location.hash || "").slice(1));
+  if (h) open(h).catch(function () { ask("The link’s code didn’t open them. Type it here."); });
+  else ask("");
+})();
+</script>
+</body>
+</html>
