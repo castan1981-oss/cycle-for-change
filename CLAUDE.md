@@ -1776,6 +1776,13 @@ this all lives with us but he can download anything he wants".
 - Its source is outside the repo (the claude.ai chat that made the kit: the kit canvas and the page builder). To change
   it, rebuild there and replace the folder; no generator here touches it.
 
+### The style pages list (`/style/`, Dec 27, 2026)
+Robert: "Make something so I can get the link to all the working style pages on the website". A hand page,
+`cfc-site/style/index.html`: one row per working style page (`/offbike/`, `/offbike/studio/`, `/kit-2027/`,
+`/try/2027-look/`, `/try/components/`) with Open and Copy link. Unlisted like them: noindex by meta and header, in no
+sitemap, linked from nowhere. **Never a private link on it** (the designer's link, an invite, a tally key). A new working
+style page gets a row here the day it ships.
+
 ## 10. Photos, video, Strava
 
 - **No cars** in photos — no car, truck or van in any photo, not even parked far away. **Video from a ride
@@ -2179,3 +2186,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-22 — Ranking tune-up (second versions of two Broken changes): an event page's description says what the event is first, from the first sentence of its summary, then the date (`answerFirst()` in build-events.js); the gravel calendar page's description names Unbound Gravel, SBT GRVL and Belgian Waffle Ride (`GRAVEL_NAMES`); every hub and area facet and day page's title carries its ride count, "No-drop group rides in Arizona (37 rides)" (the 225 list pages that drew no impressions in 60 days, group 2); the Seattle to Portland and Tour de Palm Springs calendar rows carry the dates and prices their organizers' pages give today.
 - 2026-12-27 — `/kit-2027/`: the 2027 kit's process page for Benson on the site (Robert: "so this all lives with us but he can download anything he wants"): where the two kits landed, the path there, what still needs real artwork, and the ten vector files plus a zip as downloads. Unlisted and noindex; staged as a draft PR.
 - 2026-12-27 (later) — `/kit-2027/` shows the kits and the files only (Robert: "Dont show my process"): the path, the reference pictures and the references note came off.
+- 2026-12-27 — `/style/`: one unlisted page listing the working style pages (off-bike, the studio, the 2027 kit, the 2027 look, components), each with Open and Copy link (Robert: "so I can get the link").
