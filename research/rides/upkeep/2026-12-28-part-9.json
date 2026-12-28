@@ -1,0 +1,57 @@
+[
+  {
+    "slug": "emporia-ks-babes-on-bikes-wednesday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "visitemporia.com (watch URL) has returned 403 for 13 consecutive watcher runs since Oct 5, 2026. The Facebook page https://www.facebook.com/BabesOnBikesEmporia/ is the only remaining source but requires a login."
+  },
+  {
+    "slug": "indianapolis-in-bikeparty-indianapolis",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Central Indiana Cycling's neighborhood rides page lists BikeParty as a partner ride on the 2nd Friday of the month at 7:00 pm, 8–12 miles (fetched Dec 28, 2026).",
+    "sources": ["https://centralincycling.org/rides/neighborhood-rides/"],
+    "changes": {
+      "schedule": "Second Friday of the month, 7:00 pm. Start location rotates.",
+      "time_local": "7:00 pm",
+      "start_hhmm": "19:00"
+    }
+  },
+  {
+    "slug": "indianapolis-in-riverside-riders",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Central Indiana Cycling (watch URL and original source) no longer mentions Riverside Riders. The site itself is currently returning UND_ERR_SOCKET. No other source for this neighborhood ride found."
+  },
+  {
+    "slug": "jackson-heights-ny-34th-ave-citi-bike-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Citi Bike's community programs page (watch URL) has completely changed and no longer shows the weekly rides program for Jackson Heights. The 2026 weekly ride program was not confirmed. The ride is currently off-season (Jun–Sep). Check citibikenyc.com/community-programs in spring 2027 or the coalition's Instagram @34AvOpenStreets."
+  },
+  {
+    "slug": "lawrence-ks-velas-thursday-womens-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Sunflower Outdoor & Bike Shop's events page (watch URL) no longer mentions the Velas Thursday Women's Ride — only a Sunday gravel ride and a running club. The Velas website (wearevelas.com) has no ride schedule. The shop's Google Calendar feed_candidate had 28 events but none matched. Check @wearevelas on Instagram."
+  },
+  {
+    "slug": "los-angeles-ca-different-spokes-sunday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "differentspokes.com has returned ECONNRESET for 3 runs since Dec 15, 2026. Last page load on Dec 7 showed Sunday rides and the word 'suspended' in the schedule text. No RideWithGPS club page found. Check differentspokes.com directly or the club's Strava page when accessible."
+  },
+  {
+    "slug": "nashville-tn-music-city-dope-pedalers-friday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Watch URL (Nashville Scene article) now returns 429. The group is confirmed active in 2026 (Tour de Nash training series) but the regular Friday evening ride cannot be confirmed from a primary source. Check @musiccitydopepedalers on Instagram."
+  },
+  {
+    "slug": "nashville-tn-shelby-ave-bicycle-tuesday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "MATO page (watch URL) shows no upcoming events and only one past Tuesday Night Ride from May 19, 2026. The shop website and search results show no group ride schedule for 2026. Check @shelbybicycle on Instagram or call the shop at (615) 924-3274."
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "katy-tx-motherland-cycling-katy-morning-rides",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Motherland Cycling Club's homepage states the club now runs from 18725 University Blvd, Sugar Land: Tuesday Zone 2 ride at 6:30 am (~27 miles at ~19 mph) and Thursday Habanero ride at 6:30 am (~27 miles at ~20 mph with A, B and C groups); both old Katy event pages return 404 (fetched Dec 28, 2026).",
+    "sources": [
+      "https://motherlandcycling.org/"
+    ],
+    "changes": {
+      "schedule": "Every Tuesday and Thursday, 6:30 am from 18725 University Blvd, Sugar Land. Tuesday Zone 2 ride, about 27 miles at around 19 mph. Thursday Habanero ride, about 27 miles at around 20 mph, with A, B and C groups.",
+      "start_location": {
+        "name": "Motherland Cycling Club, Sugar Land",
+        "address": "18725 University Blvd, Sugar Land, TX"
+      },
+      "distance_miles": 27,
+      "distance_km": 43,
+      "pace": "Tuesday Zone 2, about 19 mph; Thursday Habanero, about 20 mph with A, B and C groups",
+      "links": {
+        "website": "https://motherlandcycling.org/ride-schedule/"
+      },
+      "refresh": {
+        "watch_url": "https://motherlandcycling.org/ride-schedule/",
+        "notes": "Club ride schedule page. Former Katy-specific event pages are gone; homepage states times and new Sugar Land start location."
+      },
+      "lat": 29.619,
+      "lng": -95.635,
+      "geo_precision": "city"
+    }
+  },
+  {
+    "slug": "morristown-nj-morris-area-freewheelers-club-rides",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "MAF's ride-schedule page lists four active rides through Dec 31, 2026: two on Dec 29 (10:30 am C and D+, with tour 336's D+ variant rerouted to follow the C ride) and two on Dec 31 (10:30 am C and D+, both fully scheduled); the end-words flag is for a single cancelled D+ tour variant, not the club schedule (fetched Dec 28, 2026).",
+    "sources": [
+      "https://mafw.org/ride-schedule/"
+    ]
+  },
+  {
+    "slug": "easton-pa-launchpad-bikes-tgif-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "Launchpad Bikes' Meetup page shows 0 upcoming events and the ICS feed has no TGIF ride after Nov 27, 2026; the shop's website (launchpadbike.com) shows no ride schedule. Check the shop directly or @launchpadbike on Instagram to confirm whether the Friday morning ride is still running."
+  },
+  {
+    "slug": "farmingville-ny-climb-group-ride-and-bbq",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "CLIMB's Meetup page shows 0 upcoming events and the ICS feed has no Group Ride & BBQ posted after Nov 29, 2026. Check the CLIMB Meetup group page directly or search for a new CLIMB events listing for Long Island to confirm whether monthly rides resume."
+  },
+  {
+    "slug": "flower-mound-tx-trek-flower-mound-ride-club-monthly-sunday",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Eventbrite series ran through Dec 27, 2026 and now shows 'Event ended / Sales ended'; the Trek Bicycle Flower Mound organizer page on Eventbrite returns 404; no 2027 series found as of Dec 28, 2026. Check the Trek Bicycle Flower Mound shop or @trekflowermound on social media for a new 2027 series."
+  },
+  {
+    "slug": "fort-worth-tx-trek-fort-worth-south-saturday-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Eventbrite series ran through Dec 26, 2026 and now shows 'Event ended / Sales ended'; the Trek Bicycle Fort Worth South organizer page on Eventbrite says 'Nothing planned right now'; no 2027 series found as of Dec 28, 2026. Check the Trek Bicycle Fort Worth South shop or @trekbicyclefortworthsouth on social media for a new 2027 series."
+  },
+  {
+    "slug": "fresno-ca-fresno-cycling-club-lost-lake-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Fresno Cycling Club's Google Calendar has 43 current events but none are Lost Lake rides; the last Lost Lake entry in the feed was May 14, 2026, over seven months ago. Check fresnocycling.com/Ride-Calendar directly (content loads dynamically) or contact the club to confirm whether the biweekly Thursday ride resumes."
+  },
+  {
+    "slug": "horsham-pa-scu-thursday-evening-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "SCU's Meetup events page shows 0 upcoming events; the ICS feed lists 10 upcoming events (Tuesday 10 am and Friday 9:30 am daytime rides) but no Thursday 5:30 pm events; the last Thursday 5:30 pm match in the feed was Dec 3, 2026. Check the SCU Meetup group (@suburban-cyclists-unlimited) for whether the Thursday evening ride resumes in spring."
+  }
+]

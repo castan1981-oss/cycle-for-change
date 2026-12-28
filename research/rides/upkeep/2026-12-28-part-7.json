@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "el-paso-tx-thursday-morning-cruise",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "El Paso Bicycle Club's website confirms the Thursday Morning Cruise is year-round, but the Meetup feed's only upcoming event is Dec 31, 2026 at 9:00 am (not matching the listed 7:00 am), and no January 2027 dates are posted. Check meetup.com/ElPasoBicycleClub in January when new events appear."
+  },
+  {
+    "slug": "san-diego-ca-gravelstoke-monthly-gravel-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "Gravelstoke's event page lists the Rancho Rendezvous on Saturday, January 23, 2027 at 8:00 am from Regal Edwards Rancho San Diego (El Cajon, CA), and Pie in the Sky on February 20, 2027, confirming the monthly series continues in 2027 (fetched Dec 28, 2026).",
+    "sources": ["https://www.gravelstoke.com/calendar/rancho-rendezvous-2027", "https://www.gravelstoke.com/events"]
+  },
+  {
+    "slug": "surprise-az-west-valley-casual-bike-rides-dirty-gravel-mtb-rides",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-28",
+    "evidence": "West Valley Casual Bike Rides Meetup iCal feed lists the Dirty Gravel/MTB Rides on Saturday, January 2, 2027 at 8:00 am; a previous occurrence on December 19 also ran at 8:00 am, confirming the winter start time has shifted from 7:00 am (fetched Dec 28, 2026).",
+    "sources": ["https://www.meetup.com/west-valley-casual-bike-rides/events/ical/"],
+    "changes": {
+      "schedule": "Every other Saturday, 8:00 am. The start moves each ride and is posted on the Meetup event.",
+      "time_local": "8:00 am",
+      "start_hhmm": "08:00"
+    }
+  },
+  {
+    "slug": "sydney-au-bikeast-eastern-sydney-coastal-explorer",
+    "outcome": "changed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-20",
+    "evidence": "BIKEast's rides page lists 'Monthly Sunday mornings - Cruisy Coastal Ride - Bondi Junction to La Perouse and back (35 km) - cruisy pace - led by Mark Worthington' as a current regular ride; the fortnightly Meetup series ended Dec 20, 2026 and no 2027 events appear on the BIKEast Meetup page (fetched Dec 28, 2026).",
+    "sources": ["https://www.bikeast.org.au/rides/"],
+    "changes": {
+      "frequency": "monthly",
+      "schedule": "One Sunday a month, mornings, from Bondi Junction; Bondi Junction to La Perouse and back, 35 km, cruisy pace, led by Mark Worthington.",
+      "refresh": {
+        "watch_url": "https://www.bikeast.org.au/rides/",
+        "feed_url": null,
+        "notes": "BIKEast calls this the Cruisy Coastal Ride on its rides page; the fortnightly Meetup series ended Dec 20, 2026 and no 2027 events are listed on the BIKEast Meetup."
+      }
+    }
+  },
+  {
+    "slug": "scottsdale-az-triscottsdale-saturday-group-ride",
+    "outcome": "confirmed",
+    "checked_on": "2026-12-28",
+    "last_seen": "2026-12-26",
+    "evidence": "TriScottsdale's group workouts page lists the Saturday ride as an ongoing weekly event at Village Tavern, 8787 N. Scottsdale; the 2026 Saturday ride calendar shows Dec 26 at 7:30 am as the last posted entry, with no 2027 dates published yet (fetched Dec 28, 2026).",
+    "sources": ["https://triscottsdale.com/group-workouts", "https://docs.google.com/spreadsheets/d/1icHTpSwPk8BtJCVjNJe_UbuF_DrIowfoVp0UIjHI9qE/edit"]
+  },
+  {
+    "slug": "peoria-az-west-valley-casual-true-beginner-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The 2026 Meetup series ran through Dec 23, 2026 (as stated in prior evidence); the West Valley Casual Bike Rides iCal feed has no True Beginner Ride events for 2027. Check meetup.com/west-valley-casual-bike-rides in January 2027."
+  },
+  {
+    "slug": "corpus-christi-tx-cc-led-saturday-light-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "The Bend Mag source page returns 403 for 14 consecutive runs (bot wall). Instagram @getccled is the other source but requires login; no 2026 confirmation found in search results. Check Instagram @getccled for the current schedule."
+  },
+  {
+    "slug": "iowa-city-ia-gatos-en-ronda-friday-night-ride",
+    "outcome": "unreachable",
+    "checked_on": "2026-12-28",
+    "note": "bikeiowacity.com has returned socket errors for 4 consecutive runs since Dec 7, and the November 2026 calendar (last successful load) showed no Gatos en Ronda event. No 2026 confirmation found in search. Check bikeiowacity.com event calendar and Instagram @bikeiowacity."
+  }
+]
