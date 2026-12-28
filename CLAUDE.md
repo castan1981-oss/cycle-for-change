@@ -1564,6 +1564,22 @@ be made.
   Their originals are 2,508 px, so the list carries each original's own size (`srcSize`, read off the PNG by
   `picks.js`) and the studio lays the pick's sheet out by it; the page's pictures are still 640 and 1254. All four are
   on the studio shelf as "FINAL to order" with his note. Vote page `V` 10, studio `V` 15.
+- **F03 shows front and back** (Dec 27, 2026; Robert, on the helmet tee: "This needs the haus on the back and watch it
+  happen on the sleeve", then, shown that: "The helmit nees to be on tye front with cfc upand down and house on the back
+  warch it happen stays"). Front: the helmet, moved up, with cycle for turned to run up the left chest. Back: HAÜS
+  across the shoulders. The "Watch it happen." tag is on the left sleeve (it left the hem). The picture is one square
+  with both views, made from his own mockup (the prints and the tag are the mockup's own pixels, moved or turned; the
+  cloth under them filled from the shirt's own cloth; the back is the same shirt mirrored with the neck closed). It is
+  a mockup of where things go, not print art. Only F03's picture and words changed; the other three picks were
+  re-sealed as they were. **The chest logo is cfc** (the same evening; Robert picked a tonal cfc from a round of logo
+  studies, "3 is it now apply our font", then "apply this to helmit shirt"): the c and f lifted from the mark's own
+  traced letters (the c twice), a shade up from the cloth, with a small plate in the tee's own coral, running up the
+  left chest where cycle for ran. It is a study on a mockup: the mark on the site still only spells cycle for (§3).
+  Vote page `V` 14. **Layout 5, no tag** (later that evening; shown ten rearrangements of the same four pieces with the
+  salmon swapped for mint, Robert: "5 is good no watch it happen"): front, HAÜS over the helmet; back, the tonal cfc
+  just below the neck with a mint plate (#9CF09A, the 2027 look's mint, in place of the tee's coral; it ran up the
+  spine for a few minutes, then Robert: "the CFC is good just below the neck"); the "Watch it happen." tag is off the
+  tee. Same four-piece source, same method. Vote page `V` 17 (after main brought F05 in; all five picks re-sealed, F05 as it was).
 
 ### The off-bike studio (`/offbike/studio/`, Dec 21, 2026)
 Robert, Dec 21, 2026: "there's got to be some sort of program that helps you put together sizing of the iron-on stencils
