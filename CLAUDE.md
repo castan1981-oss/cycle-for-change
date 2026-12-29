@@ -1787,15 +1787,23 @@ style page gets a row here the day it ships.
 Robert, Dec 29, 2026: the off-bike and bibs links were "complecated and not user feindly"; "We need less and easy for me to
 show tge design and then move to whatbis needed to priduce." Two steps, two links:
 - **1 · Show the designs** is `/finals/` as it was (the link for someone outside; unchanged).
-- **2 · Make them** is `cfc-site/make/index.html` (a hand page, unlisted, noindex by meta and header, its own styles and
-  one script): every final pick on the studio's shelf (a code starting `F`, with a design) with **each graphic on it as
-  a file of its own** (the main design and each of `more`), on the piece's cloth color, with its print size and colors
-  read off the SVG, and SVG, PNG (see-through, 300 dots an inch, stepped down for a phone's canvas) and PDF (the
-  studio's own jsPDF and svg2pdf.js) made in the browser; then "Fit it on the garment" → `/offbike/studio/#piece=<id>`.
-  The kit's files are plain links to `/kit-2027/files/`. It reads `/api/studio` (`in`, `getart`) the way the studio
-  does: Benson's link (`/make/#designer=<key>`, kept under the studio's own `cfc-designer` and taken out of the address
-  bar) or Robert's sign-in. It writes nothing, and no artwork is in the page or the repo. A new final pick shows by
-  itself once its design is on the shelf.
+- **2 · Print them** is `cfc-site/make/index.html` (a hand page, unlisted, noindex by meta and header, its own styles and
+  one script). **Rebuilt simpler the same afternoon** (Robert: "I don't need this big, huge pick a size, pick a color
+  style thing"; he designs, then sends "those files with a visual presentation of how it should be put on the shirt, and
+  then Benson orders the exact sizes that he needs"; the samples on the studio page throw people off). One card per
+  final pick on the studio's shelf (a code starting `F`, with a design): the approved picture and its caption (the
+  finals page's own files and lock, matched by code through `f-picks.bin`) as the placement guide; one row per graphic
+  (the main design and each of `more`) with its designed print size and color count read off the SVG; and **one button,
+  "Download every file"**: a zip made in the browser with the lossless picture, an SVG, a PDF (the studio's jsPDF and
+  svg2pdf.js) and a see-through PNG (300 dots an inch, stepped down for a phone's canvas) of each graphic, and a read-me
+  with the sizes. **No studio button, no garment, size or color to pick**: Benson decides sizes with the printer. The kit's
+  files are a fold at the foot (`/kit-2027/files/`). It reads `/api/studio` (`in`, `getart`) the way the studio does:
+  Benson's link (`/make/#designer=<key>`, kept under the studio's own `cfc-designer` and taken out of the address bar) or
+  Robert's sign-in. It writes nothing, and no artwork is in the page or the repo. A new final shows by itself once its
+  design is on the shelf (and its picture once it is in Final picks). **The process from here:** Robert designs with
+  Claude in chat; when he says a piece is final, Claude makes its clean vector graphics at print size, puts them on the
+  shelf under the next `F` code and adds the approved picture to Final picks. Nobody is sent to the studio or the vote
+  to get a piece made; both stay up for anyone who wants them.
 - `/style/` is those two rows; the vote, the studio, the kit page, the 2027 look and components sit under "Older working
   pages". Nothing was removed and every old link still opens. Still never a private link on it.
 
