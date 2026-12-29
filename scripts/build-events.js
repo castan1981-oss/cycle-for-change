@@ -1106,7 +1106,16 @@ const shopPrep = TOWNS.shopPrep; // "in" or "near": scripts/towns.js
 const num = (n) => ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"][n] || String(n);
 function hotelDesc(t, items) {
   const n = items.filter((h) => LENDS.test([h.note, h.description, h.line, h.bike_policy].filter(Boolean).join(" "))).length;
-  return n ? `Hotels in ${t.name} for cyclists. ${num(n)} ${n === 1 ? "says it lends" : "say they lend"} bikes to guests, in ${n === 1 ? "its" : "their"} own words. ${items.length} listed.` : null;
+  if (n) return `Hotels in ${t.name} for cyclists. ${num(n)} ${n === 1 ? "says it lends" : "say they lend"} bikes to guests, in ${n === 1 ? "its" : "their"} own words. ${items.length} listed.`;
+  // Dec 29, 2026 (tune-up): a page with no lender used the intro line, which names no hotel. Name the first three, like coffee and
+  // restaurants; the bike policy is only ever the hotel's own (a null policy shows nothing), so the line says "where it posts one".
+  const named = items.filter((x) => !x.home_shop);
+  const tail = ` ${items.length} listed, with each one's bike policy where it posts one.`;
+  for (let k = Math.min(3, named.length); k >= 1; k--) {
+    const d = `Hotels in ${t.name} for cyclists: ${listNames(named, k)}.${tail}`;
+    if (d.length <= 158) return d;
+  }
+  return null;
 }
 // A listing the site carries but never leads with (Robert, Oct 16, 2026) stays out of the description's three names.
 const QUIET = /regroup/i;
@@ -1121,7 +1130,16 @@ function eatDesc(t, items) {
 }
 function shopDesc(t, items) {
   const r = rentCount(items), fix = items.filter((x) => (x.services || []).includes("repair")).length;
-  return items.length ? `Bike shops ${shopPrep(t)} ${t.name}: ${fix} do repairs${r ? `, ${r} rent bikes` : ""}. Hours, phone and what each one does. Call ahead on event weekends.` : null;
+  if (!items.length) return null;
+  // Dec 29, 2026 (tune-up): "bike shop tucson" and "best bike shops tucson" sat at 9–15 with no clicks on a description that named
+  // no shop. Name the first three (Bicycle Haüs, the home shop, never leads a description: it is a credit, not a co-brand).
+  const named = items.filter((x) => !x.home_shop);
+  const tail = ` ${fix} do repairs${r ? `, ${r} rent bikes` : ""}. Hours and phone for each.`;
+  for (let k = Math.min(3, named.length); k >= 0; k--) {
+    const d = `Bike shops ${shopPrep(t)} ${t.name}${k ? `: ${listNames(named, k)}.` : "."}${tail}`;
+    if (d.length <= 158) return d;
+  }
+  return `Bike shops ${shopPrep(t)} ${t.name}: ${fix} do repairs${r ? `, ${r} rent bikes` : ""}. Hours, phone and what each one does.`;
 }
 const CULTURE_WORDS = { "record-store": "record stores", bookstore: "bookshops", gallery: "galleries", museum: "museums", bar: "bars", venue: "venues", market: "markets" };
 function cultureTail(items) {
@@ -1133,7 +1151,7 @@ function cultureTail(items) {
 const RESOURCE = {
   hotels: { key: "hotels", seg: "hotels", always: true, h: (t) => `Hotels in ${t.name} for cyclists`, desc: hotelDesc, title: (t) => `Hotels in ${t.name}, ${t.state_code} for cyclists`, type: "LodgingBusiness", verb: "stay", intro: (t) => `Where to sleep in ${t.name} when you're here to ride. Book early for event weekends.` },
   restaurants: { key: "restaurants", seg: "restaurants", always: true, h: (t) => `Restaurants in ${t.name} for cyclists`, desc: eatDesc, title: (t) => `Restaurants in ${t.name}, ${t.state_code} for cyclists`, type: "Restaurant", verb: "eat", intro: (t) => `Where to eat in ${t.name} the night before and the afternoon after. Real food, open when you need it.` },
-  "bike-shops": { key: "bike_shops", seg: "bike-shops", always: true, h: (t) => `Bike shops ${shopPrep(t)} ${t.name}: repairs, parts, rentals`, title: (t) => rentCount(t.bike_shops || []) ? `Bike rental and bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}` : `Bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}: repair, rentals`, desc: shopDesc, type: "BikeStore", verb: "fix", intro: (t) => `Repairs, rentals and fits ${shopPrep(t)} ${t.name}. Call ahead on event weekends.` },
+  "bike-shops": { key: "bike_shops", seg: "bike-shops", always: true, h: (t) => `Bike shops ${shopPrep(t)} ${t.name}: repairs, parts, rentals`, title: (t) => { const n = (t.bike_shops || []).length; return rentCount(t.bike_shops || []) ? `Bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}: ${n} shops, repairs and rentals` : `Bike shops ${shopPrep(t)} ${t.name}, ${t.state_code}: ${n} shops for repairs`; }, desc: shopDesc, type: "BikeStore", verb: "fix", intro: (t) => `Repairs, rentals and fits ${shopPrep(t)} ${t.name}. Call ahead on event weekends.` },
   coffee: { key: "coffee", seg: "coffee", h: (t) => `Coffee in ${t.name} for cyclists`, desc: coffeeDesc, title: (t) => `Coffee in ${t.name}, ${t.state_code} for cyclists`, type: "CafeOrCoffeeShop", verb: "coffee", intro: (t) => `Where riders in ${t.name} start the day and finish the ride.` },
   culture: { key: "culture", seg: "culture", h: (t) => `${t.name} off the bike${cultureTail(t.culture || [])}`, title: (t) => `${t.name}, ${t.state_code} off the bike`, type: "LocalBusiness", verb: "off the bike", intro: (t) => `What to do in ${t.name} with the afternoon after the ride.` },
   routes: { key: "routes", seg: "routes", h: (t) => `Bike routes in ${t.name}`, title: (t) => `Bike routes in ${t.name}, ${t.state_code}`, verb: "ride", intro: (t) => `The rides locals in ${t.name} actually do, each with a route you can load.` },

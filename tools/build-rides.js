@@ -1946,11 +1946,11 @@ function statePage(st, rides, hubs, pages) {
   const cities = citiesByCount(rides);
   return areaPage({
     rides, hubsIn: hubs.filter((h) => h.state === st), base: `/rides/${st.toLowerCase()}/`, pages, areaWord: name, st,
-    title: `Group rides in ${name} (${plural(rides.length)}, ${plural(cities.length, "city", "cities")})`,
+    title: `Group bike rides in ${name}: ${plural(rides.length)} in ${plural(cities.length, "city", "cities")}`,
     h1: `Group rides in ${name}`,
     crumbs: [["Cycle for Change", `${SITE}/`], ["Group rides", `${SITE}/rides/`], [name, canonical]],
     canonical,
-    description: trunc(`${rides.length} recurring bicycle group rides in ${name} — ${cities.slice(0, 8).join(", ")}${cities.length > 8 ? " and more" : ""}. Day, time, start point and when each was last checked.`, 158),
+    description: trunc(`${rides.length} group bike rides in ${name}: ${cities.slice(0, 4).join(", ")} and more. Day, time, start point and when each was last checked.`, 158),
   });
 }
 
@@ -1976,11 +1976,11 @@ function countryPage(cc, rides, worldHubs, notes, pages) {
   const cities = citiesByCount(rides);
   return areaPage({
     rides, hubsIn: worldHubs.filter((h) => h.country === cc), base: `/rides/${countrySlug(cc)}/`, pages, world: true, areaWord: theCountry(cc), cc,
-    title: `Group rides in ${theCountry(cc)} (${plural(rides.length)}, ${plural(cities.length, "city", "cities")})`,
+    title: `Group bike rides in ${theCountry(cc)}: ${plural(rides.length)} in ${plural(cities.length, "city", "cities")}`,
     h1: `Group rides in ${theCountry(cc)}`,
     crumbs: [["Cycle for Change", `${SITE}/`], ["Group rides", `${SITE}/rides/`], ["Outside the US", `${SITE}/rides/world/`], [name, canonical]],
     canonical,
-    description: trunc(`${plural(rides.length, "recurring bicycle group ride")} in ${theCountry(cc)} — ${cities.slice(0, 6).join(", ")}${cities.length > 6 ? " and more" : ""}. Day, time, start point, pace, and when each was last checked.`, 158),
+    description: trunc(`${plural(rides.length, "group bike ride")} in ${theCountry(cc)}: ${cities.slice(0, 4).join(", ")}${cities.length > 4 ? " and more" : ""}. Day, time, start point and when each was last checked.`, 158),
     notes: countryNotesBlock(cc, notes),
   });
 }
