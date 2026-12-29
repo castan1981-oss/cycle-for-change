@@ -1797,9 +1797,14 @@ show tge design and then move to whatbis needed to priduce." Two steps, two link
   "Download every file"**: a zip made in the browser with the lossless picture, an SVG, a PDF (the studio's jsPDF and
   svg2pdf.js) and a see-through PNG (300 dots an inch, stepped down for a phone's canvas) of each graphic, and a read-me
   with the sizes. **No studio button, no garment, size or color to pick**: Benson decides sizes with the printer. The kit's
-  files are a fold at the foot (`/kit-2027/files/`). It reads `/api/studio` (`in`, `getart`) the way the studio does:
-  Benson's link (`/make/#designer=<key>`, kept under the studio's own `cfc-designer` and taken out of the address bar) or
-  Robert's sign-in. It writes nothing, and no artwork is in the page or the repo. A new final shows by itself once its
+  files are a fold at the foot (`/kit-2027/files/`). **Open to anyone with the link, no code and no sign-in** (Robert, an
+  hour after it went live, on the locked screen: "Anyone can open no code"): it reads two open ops on `/api/studio`,
+  `finals` and `finalart`, which give only a final pick's code, name and design files (`isFinal()`, `finalHead()` in
+  `lib/studio.js`; never a note, a layout, a status or any other piece), and opens the approved pictures with the vote
+  page's code written in the page (he has said early leaks don't matter). It sends no key or cookie; an old
+  `#designer=` link still lands and the key is taken out of the address bar. Everything else on `/api/studio` still
+  needs Benson's link or Robert's sign-in. It writes nothing, and no artwork is in the page or the repo.
+  `/privacy/#studio` says so; keep the two in step. A new final shows by itself once its
   design is on the shelf (and its picture once it is in Final picks). **The process from here:** Robert designs with
   Claude in chat; when he says a piece is final, Claude makes its clean vector graphics at print size, puts them on the
   shelf under the next `F` code and adds the approved picture to Final picks. Nobody is sent to the studio or the vote

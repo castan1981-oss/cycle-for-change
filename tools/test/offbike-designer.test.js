@@ -378,3 +378,16 @@ test("the second tester's findings stay fixed", () => {
   assert.match(st, /el\._sig === sig/, "buttons are not swapped out under a finger");
   assert.match(js, /savedSpec\[p\.id\] && p\.spec \? "Saved"/, "Saved only when the site has a layout");
 });
+
+test("the open print page reads final picks only, and only their code, name and design names", () => {
+  const L = require("../../netlify/functions/lib/studio.js");
+  const fin = { id: "0123456789", code: "F03", name: "FINAL to order · Tee", status: "draft", art: { name: "F03 front", kind: "svg", made: "redraw" }, more: [{ n: 1, name: "F03 back", kind: "svg", at: 5 }], msgs: [{ by: "robert", t: "private" }], spec: { g: "tee" }, ask: { t: "x" } };
+  assert.ok(L.isFinal(fin));
+  for (const no of [null, { id: "a", code: "P05", art: {} }, { id: "a", code: "F03" }, { id: "a", code: "F03x", art: {} }, { id: "a", code: "07", art: {} }]) assert.ok(!L.isFinal(no));
+  assert.deepStrictEqual(L.finalHead(fin), { id: "0123456789", code: "F03", name: "FINAL to order · Tee", art: { name: "F03 front" }, more: [{ n: 1, name: "F03 back" }] });
+  const fn = fs.readFileSync(path.join(__dirname, "../../netlify/functions/studio.js"), "utf8");
+  const open = fn.slice(0, fn.indexOf('if (!role) return json(401'));
+  assert.deepStrictEqual((open.match(/op === "(\w+)"/g) || []).sort(), ['op === "finalart"', 'op === "finals"'], "only the two final reads sit ahead of the sign-in check");
+  const page = fs.readFileSync(path.join(__dirname, "../../cfc-site/make/index.html"), "utf8");
+  assert.ok(!/localStorage|cfc-designer|body\.key|op: "in"|op: "getart"/.test(page), "the print page holds and sends no key");
+});
