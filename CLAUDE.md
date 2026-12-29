@@ -2202,3 +2202,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-27 (later) — `/kit-2027/` shows the kits and the files only (Robert: "Dont show my process"): the path, the reference pictures and the references note came off.
 - 2026-12-27 — `/style/`: one unlisted page listing the working style pages (off-bike, the studio, the 2027 kit, the 2027 look, components), each with Open and Copy link (Robert: "so I can get the link").
 - 2026-12-28 — `/finals/`: the finished 2027 pieces on one page to show Kale (Robert): the five off-bike final picks, opened from their locked files with the code in the link, and the kit in its two colors. Unlisted; a row for it on `/style/`. Staged as a PR.
+- 2026-12-29 — Ranking tune-up: bike-shop and hotel list pages name their first three places and carry a count in the title; state and country ride pages say "Group bike rides in …" and no longer cut their description off mid-list (words only).
