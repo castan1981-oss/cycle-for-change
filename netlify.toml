@@ -109,6 +109,14 @@
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "same-origin"
 
+# Dec 29, 2026: /make/, step two after /finals/: each final piece's graphics as files, and the way into the studio.
+# The off-bike files come from the studio's shelf (Benson's link or Robert's sign-in). Unlisted.
+[[headers]]
+  for = "/make/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "same-origin"
+
 # Dec 27, 2026: /style/, Robert's list of the working style pages with their links. Unlisted.
 [[headers]]
   for = "/style/*"

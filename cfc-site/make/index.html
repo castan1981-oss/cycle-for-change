@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Make them — Cycle for Change</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preload" href="/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* /make/ (Dec 29, 2026): step two of two. Each finished piece with its graphics pulled off as files of their own,
+   and one button to fit them on the garment. Reads the studio's shelf (/api/studio); keeps nothing itself. Unlisted. */
+@font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/overpass-latin.woff2) format("woff2")}
+:root{--asphalt:#1C1A22;--tar:#141218;--paper:#EFEDEA;--lift:#E3ABC0;--mute:#B9B5B0;--line:#EFEDEA33}
+*{box-sizing:border-box;margin:0}
+body{background:var(--asphalt);color:var(--paper);font:400 17px/1.45 Overpass,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+.steps{display:flex;gap:18px;font-size:15px;font-weight:700}
+.steps a{color:var(--mute);text-decoration:none;padding:12px 0;border-bottom:3px solid transparent}
+.steps a[aria-current]{color:var(--paper);border-bottom-color:var(--lift)}
+h1{margin-top:18px;font-size:clamp(44px,13vw,80px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.lede{margin-top:14px;color:var(--mute)}
+#msg{margin-top:28px;font-weight:700}
+h2{font-size:15px;font-weight:700;color:var(--mute);margin-top:48px}
+.piece{padding:26px 0 30px;border-top:1px solid var(--line);margin-top:14px}
+.piece h3{font-size:28px;font-weight:800;line-height:1.1}
+.piece .code{color:var(--mute);font-size:15px;font-weight:700;margin-top:4px}
+.gfx{margin-top:18px;display:grid;gap:18px}
+@media (min-width:640px){.gfx{grid-template-columns:1fr 1fr}}
+.g{border:1px solid var(--line)}
+.g .cloth{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:22px}
+.g .cloth img{max-width:100%;max-height:100%;display:block}
+.g .in{padding:14px}
+.g h4{font-size:19px;font-weight:800}
+.g .fact{color:var(--mute);font-size:15px;margin-top:2px}
+.sw{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.sw i{width:22px;height:22px;border:1px solid var(--line);display:block}
+.files{display:flex;gap:8px;margin-top:14px}
+.files button{flex:1}
+a.go,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;font:800 15px/1 Overpass,system-ui,sans-serif;border-radius:0;cursor:pointer;text-decoration:none}
+button{background:none;color:var(--paper);border:1px solid var(--paper)}
+button[disabled]{opacity:.5;cursor:default}
+a.go{background:var(--lift);color:var(--tar);border:0;margin-top:18px;width:100%}
+.say{min-height:1.45em;margin-top:8px;font-size:15px;color:var(--mute)}
+.kit ul{list-style:none;padding:0;margin-top:12px}
+.kit li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.kit li a{color:var(--paper);font-weight:800;min-height:44px;display:inline-flex;align-items:center}
+.foot{margin-top:48px;color:var(--mute);font-size:15px}
+:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<nav class="steps" aria-label="Steps"><a href="/finals/#2027">1 · The designs</a><a href="/make/" aria-current="step">2 · Make them</a></nav>
+<h1>Make them.</h1>
+<p class="lede">Every finished piece, with each graphic on it as a file of its own at print size. Take the file, or fit it on the garment.</p>
+<p id="msg" role="status">Opening the pieces…</p>
+<noscript><p>This page needs its script to open the pieces.</p></noscript>
+
+<section id="off" hidden aria-labelledby="h-off">
+<h2 id="h-off">Off the bike</h2>
+<div id="pieces"></div>
+</section>
+
+<section class="kit" aria-labelledby="h-kit">
+<h2 id="h-kit">The kit</h2>
+<div class="piece">
+<h3>Kit one and kit two</h3>
+<p class="code">Jersey and bibs, two colors. These are editable mockups; the maker’s template sets the final panels.</p>
+<ul>
+<li><span>Everything in one zip</span><a href="/kit-2027/files/cfc-kit-finals.zip" download>Download</a></li>
+<li><span>Kit one, jersey front</span><a href="/kit-2027/files/kit-one-bone-jersey-front.svg" download>SVG</a></li>
+<li><span>Kit one, jersey back</span><a href="/kit-2027/files/kit-one-bone-jersey-back.svg" download>SVG</a></li>
+<li><span>Kit one, bibs</span><a href="/kit-2027/files/kit-one-bone-bibs.svg" download>SVG</a></li>
+<li><span>Kit two, jersey front</span><a href="/kit-2027/files/kit-two-indigo-jersey-front.svg" download>SVG</a></li>
+<li><span>Kit two, jersey back</span><a href="/kit-2027/files/kit-two-indigo-jersey-back.svg" download>SVG</a></li>
+<li><span>Kit two, bibs</span><a href="/kit-2027/files/kit-two-indigo-bibs.svg" download>SVG</a></li>
+<li><span>The CFC mark, outline</span><a href="/kit-2027/files/mark-outline.svg" download>SVG</a></li>
+<li><span>The CFC mark, half full</span><a href="/kit-2027/files/mark-half-full.svg" download>SVG</a></li>
+<li><span>The CFC mark, solid</span><a href="/kit-2027/files/mark-solid.svg" download>SVG</a></li>
+</ul>
+</div>
+</section>
+
+<p class="foot">Sizes are the design’s own print size, laid flat. Check them against the blank before ordering.</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  var KEYNAME = "cfc-designer"; /* the studio's own name for the designer's link (cfc-site/offbike/studio/designer.js) */
+  var msg = document.getElementById("msg"), box = document.getElementById("pieces"), key = null;
+  try {
+    var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash);
+    if (m) { localStorage.setItem(KEYNAME, m[1]); history.replaceState(null, "", location.pathname); }
+    key = localStorage.getItem(KEYNAME);
+  } catch (e) {}
+
+  function api(body) {
+    if (key) body.key = key;
+    return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
+  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function hand(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  }
+  /* the cloth behind a graphic, from the piece's own name, so light ink shows */
+  function cloth(name) {
+    var n = (name || "").toLowerCase();
+    return /grape/.test(n) ? "#75607F" : /navy/.test(n) ? "#1F2A44" : /black/.test(n) ? "#2B2B2D" : /cobalt/.test(n) ? "#2447A8" : /orange/.test(n) ? "#D9632B" : "#3A3840";
+  }
+  function inches(svg) {
+    var w = /<svg[^>]*\swidth="([\d.]+)in"/.exec(svg), h = /<svg[^>]*\sheight="([\d.]+)in"/.exec(svg);
+    return w && h ? { w: parseFloat(w[1]), h: parseFloat(h[1]) } : null;
+  }
+  function colors(svg) {
+    var seen = {}, out = [], re = /(?:fill|stroke)="(#[0-9A-Fa-f]{3,8})"/g, x;
+    while ((x = re.exec(svg))) { var c = x[1].toUpperCase(); if (!seen[c]) { seen[c] = 1; out.push(c); } }
+    return out.slice(0, 8);
+  }
+  function fileName(code, label, ext) { return (code + "-" + label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "." + ext; }
+
+  function png(svg, size) {
+    /* 300 dots an inch at print size, stepped down to what a phone's canvas can hold */
+    var dpi = 300, cap = 16e6;
+    while (size.w * dpi * size.h * dpi > cap && dpi > 72) dpi -= 25;
+    var W = Math.round(size.w * dpi), H = Math.round(size.h * dpi);
+    return new Promise(function (ok, no) {
+      var im = new Image(), u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      im.onload = function () {
+        var c = document.createElement("canvas"); c.width = W; c.height = H; c.getContext("2d").drawImage(im, 0, 0, W, H);
+        URL.revokeObjectURL(u); c.toBlob(function (b) { b ? ok({ blob: b, dpi: dpi }) : no(new Error("png")); }, "image/png");
+      };
+      im.onerror = function () { URL.revokeObjectURL(u); no(new Error("png")); };
+      im.src = u;
+    });
+  }
+  var libs = null;
+  function pdfLibs() {
+    return libs || (libs = ["jspdf.umd.min.js", "svg2pdf.umd.min.js"].reduce(function (chain, f) {
+      return chain.then(function () { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "/offbike/studio/vendor/" + f; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); });
+    }, Promise.resolve()));
+  }
+  function pdf(svg, size) {
+    return pdfLibs().then(function () {
+      var holder = document.createElement("div"); holder.style.cssText = "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden";
+      holder.appendChild(new DOMParser().parseFromString(svg, "image/svg+xml").documentElement); document.body.appendChild(holder);
+      var doc = new window.jspdf.jsPDF({ unit: "in", format: [size.w, size.h], orientation: size.w > size.h ? "landscape" : "portrait", compress: true });
+      return doc.svg(holder.firstChild, { x: 0, y: 0, width: size.w, height: size.h }).then(function () { holder.remove(); return doc.output("blob"); });
+    });
+  }
+
+  function graphic(p, label, slot, ground) {
+    var card = el("div", "g"), cl = el("div", "cloth"), im = el("img"), inn = el("div", "in");
+    cl.style.background = ground; im.alt = p.code + ", " + label.toLowerCase() + " graphic"; cl.appendChild(im);
+    var h = el("h4", "", label), fact = el("p", "fact", "Opening…"), sw = el("div", "sw"), files = el("div", "files"), say = el("p", "say");
+    say.setAttribute("role", "status");
+    var bS = el("button", "", "SVG"), bP = el("button", "", "PNG"), bD = el("button", "", "PDF");
+    [bS, bP, bD].forEach(function (b) { b.type = "button"; b.disabled = true; files.appendChild(b); });
+    inn.appendChild(h); inn.appendChild(fact); inn.appendChild(sw); inn.appendChild(files); inn.appendChild(say);
+    card.appendChild(cl); card.appendChild(inn);
+    var body = { op: "getart", id: p.id }; if (slot) body.slot = slot;
+    api(body).then(function (r) {
+      if (r.pic) { im.src = r.pic; fact.textContent = "A picture, not shapes yet. Open it in the studio to trace or replace it."; return; }
+      if (!r.svg) { fact.textContent = "This file didn’t open. Reload to try again."; return; }
+      var svg = r.svg, size = inches(svg);
+      im.src = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+      var cols = colors(svg);
+      fact.textContent = (size ? size.w.toFixed(1) + " × " + size.h.toFixed(1) + " in" : "Vector") + " · " + cols.length + (cols.length === 1 ? " color" : " colors");
+      cols.forEach(function (c) { var i = el("i"); i.style.background = c; i.title = c; sw.appendChild(i); });
+      bS.disabled = false;
+      bS.addEventListener("click", function () { hand(new Blob([svg], { type: "image/svg+xml" }), fileName(p.code, label, "svg")); say.textContent = "Saved the SVG."; });
+      if (!size) return;
+      bP.disabled = bD.disabled = false;
+      bP.addEventListener("click", function () {
+        say.textContent = "Making the PNG…";
+        png(svg, size).then(function (o) { hand(o.blob, fileName(p.code, label, "png")); say.textContent = "Saved the PNG, see-through, " + o.dpi + " dots an inch."; }, function () { say.textContent = "The PNG didn’t work here. Take the SVG or PDF."; });
+      });
+      bD.addEventListener("click", function () {
+        say.textContent = "Making the PDF…";
+        pdf(svg, size).then(function (b) { hand(b, fileName(p.code, label, "pdf")); say.textContent = "Saved the PDF at print size."; }, function () { say.textContent = "The PDF didn’t work here. Take the SVG."; });
+      });
+    }, function () { fact.textContent = "This file didn’t open. Reload to try again."; });
+    return card;
+  }
+  /* "F03 back, clean vector" → "Back" */
+  function labelOf(name, i) {
+    var n = (name || "").toLowerCase();
+    return /back/.test(n) ? "Back" : /sleeve/.test(n) ? "Sleeve" : /front/.test(n) ? "Front" : i ? "Graphic " + (i + 1) : "Front";
+  }
+  function show(pieces) {
+    var list = pieces.filter(function (p) { return /^F\d+/.test(p.code || "") && p.art; });
+    if (!list.length) { msg.textContent = "No finished pieces are on the shelf yet."; return; }
+    msg.textContent = ""; document.getElementById("off").hidden = false;
+    list.forEach(function (p) {
+      var name = (p.name || "").replace(/^FINAL to order\s*·\s*/i, ""), ground = cloth(name);
+      var a = el("article", "piece"); a.appendChild(el("h3", "", name));
+      var n = 1 + (p.more || []).length;
+      a.appendChild(el("p", "code", p.code + " · " + n + (n === 1 ? " graphic" : " graphics")));
+      var g = el("div", "gfx"); g.appendChild(graphic(p, labelOf(p.art.name, 0), 0, ground));
+      (p.more || []).forEach(function (mo, i) { g.appendChild(graphic(p, labelOf(mo.name, i + 1), mo.n, ground)); });
+      a.appendChild(g);
+      var go = el("a", "go", "Fit it on the garment"); go.href = "/offbike/studio/#piece=" + p.id; a.appendChild(go);
+      box.appendChild(a);
+    });
+  }
+  api({ op: "in" }).then(function (r) {
+    if (r.ok) return show(r.pieces || []);
+    msg.textContent = r.status === 401 ? "The off-bike files open with Benson’s link, or for Robert once he’s signed in on the dashboard. The kit files are below." : "The pieces didn’t open. Reload to try again.";
+  }, function () { msg.textContent = "The pieces didn’t open. Check the connection and reload."; });
+})();
+</script>
+</body>
+</html>
