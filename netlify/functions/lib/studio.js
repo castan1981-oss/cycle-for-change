@@ -136,4 +136,10 @@ function head(rec) {
 }
 const order = (a, b) => (a.code < b.code ? -1 : a.code > b.code ? 1 : a.at - b.at);
 
-module.exports = { MAX_MORE, slotOf, laid, MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };
+// A final pick, for the open print page: a code F01, F02, … with a design on it. What anyone may read of one is its
+// code, its name and the names of its designs; nothing else on the record (notes, layout, status, asks) leaves here.
+const isFinal = (rec) => !!(rec && rec.id && /^F\d{1,3}$/.test(String(rec.code || "")) && rec.art);
+const finalHead = (rec) => ({ id: rec.id, code: rec.code, name: strip(rec.name, 80), art: { name: strip(rec.art && rec.art.name, 60) },
+  more: (Array.isArray(rec.more) ? rec.more : []).filter((m) => m && slotOf(m.n)).slice(0, MAX_MORE).map((m) => ({ n: m.n, name: strip(m.name, 60) })) });
+
+module.exports = { isFinal, finalHead, MAX_MORE, slotOf, laid, MAX_PRINTERS, cleanPrinters, DESIGNER, DRAWER, MADE, WHYS, drawerOk, MAX_PIECES, MAX_ART, MAX_PIC, MAX_MSGS, STATUS, cleanPic, note, addNote, sha, strip, storeName, designerOk, newId, idOk, cleanHead, cleanSpec, cleanArt, head, order };

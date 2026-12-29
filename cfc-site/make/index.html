@@ -11,7 +11,8 @@
 <style>
 /* /make/ (Dec 29, 2026, the simple pass): one page for whoever orders the prints. Each finished piece is one card:
    the approved picture (where everything goes), the graphics with their print size, and one button that downloads
-   every file. No sizing tool, nothing to pick. Reads the studio's shelf (/api/studio); keeps nothing itself. Unlisted. */
+   every file. No sizing tool, nothing to pick. Open to anyone with the link, no code (Robert, Dec 29, 2026). Reads only the final picks (/api/studio: finals, finalart);
+   sends no key or cookie and keeps nothing. Unlisted. */
 @font-face{font-family:"Overpass";font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/overpass-latin.woff2) format("woff2")}
 :root{--asphalt:#1C1A22;--tar:#141218;--paper:#EFEDEA;--lift:#E3ABC0;--mute:#B9B5B0;--line:#EFEDEA33}
 *{box-sizing:border-box;margin:0}
@@ -81,17 +82,12 @@ details.kit summary{min-height:56px;display:flex;align-items:center;font-weight:
 <script>
 (function () {
   "use strict";
-  var KEYNAME = "cfc-designer"; /* the studio's own name for the designer's link (cfc-site/offbike/studio/designer.js) */
-  var msg = document.getElementById("msg"), box = document.getElementById("pieces"), key = null;
-  try {
-    var m = /[#&]designer=([0-9A-Za-z_-]{24,200})/.exec(location.hash);
-    if (m) { localStorage.setItem(KEYNAME, m[1]); history.replaceState(null, "", location.pathname); }
-    key = localStorage.getItem(KEYNAME);
-  } catch (e) {}
+  var msg = document.getElementById("msg"), box = document.getElementById("pieces");
+  /* an old private link still lands here: the page needs no key now, so the key comes out of the address bar */
+  try { if (/[#&]designer=/.test(location.hash)) history.replaceState(null, "", location.pathname); } catch (e) {}
 
   function api(body) {
-    if (key) body.key = key;
-    return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify(body) })
+    return fetch("/api/studio", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -202,7 +198,7 @@ details.kit summary{min-height:56px;display:flex;align-items:center;font-weight:
     cl.style.background = ground; im.alt = ""; cl.appendChild(im);
     var fact = el("p", "fact", "Opening…");
     inn.appendChild(el("h4", "", label)); inn.appendChild(fact); row.appendChild(cl); row.appendChild(inn);
-    var body = { op: "getart", id: p.id }; if (slot) body.slot = slot;
+    var body = { op: "finalart", id: p.id }; if (slot) body.slot = slot;
     var got = api(body).then(function (r) {
       if (r.pic) { im.src = r.pic; fact.textContent = "A picture for now. The clean vector file isn’t made yet."; return { label: label, pic: r.pic }; }
       if (!r.svg) { fact.textContent = "This file didn’t open. Reload to try again."; return null; }
@@ -280,8 +276,8 @@ details.kit summary{min-height:56px;display:flex;align-items:center;font-weight:
       });
     });
   }
-  api({ op: "in" }).then(function (r) {
-    if (!r.ok) { msg.textContent = r.status === 401 ? "This page opens with Benson’s link, or for Robert once he’s signed in on the dashboard." : "The pieces didn’t open. Reload to try again."; return; }
+  api({ op: "finals" }).then(function (r) {
+    if (!r.ok) { msg.textContent = "The pieces didn’t open. Reload to try again."; return; }
     return picks().then(function (by) { show(r.pieces || [], by); });
   }, function () { msg.textContent = "The pieces didn’t open. Check the connection and reload."; });
 })();

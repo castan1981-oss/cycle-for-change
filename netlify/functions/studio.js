@@ -1,6 +1,7 @@
 // /api/studio → /.netlify/functions/studio (netlify.toml). The door for the off-bike studio's designer side (Dec 21,
 // 2026); the rules and what is stored are in lib/studio.js. POSTs carry JSON { op, key?, … } from the page itself.
 // Who: "owner" is Robert (the /training/ cookie); "designer" is whoever holds the private link's key.
+//   finals / finalart { id }   open to anyone, for the print page: the final picks and their design files, nothing else
 //   in                         who you are and every piece on the shelf (no art)
 //   add     { code, name }     a piece on the shelf; a code already there answers with that piece, never a second one
 //   save    { id, spec }       the layout: garment, size, color and each placement in inches
@@ -54,8 +55,23 @@ exports.handler = async (event) => {
     let owner = false;
     try { const who = await T.whoIs(sessions, h, Date.now()); owner = !!(who && who.id === "robert"); } catch (_) { /* not signed in */ }
     const role = owner ? "owner" : L.designerOk(body.key) ? "designer" : L.drawerOk(body.key) ? "drawer" : null;
-    if (!role) return json(401, { ok: false, error: "sign-in" });
     const op = body.op, now = Date.now();
+
+    // The print page (/make/) is open to anyone (Robert, Dec 29, 2026: "Anyone can open no code"). Two reads, no key:
+    // the final picks on the shelf, and the design files on one of them. Only a final pick (a code F01, F02, …, with a
+    // design), only its code, name and design names: never a note, a layout, where it stands, or any other piece.
+    if (op === "finals") return json(200, { ok: true, pieces: (await shelf(store)).filter(L.isFinal).map(L.finalHead) });
+    if (op === "finalart") {
+      if (!L.idOk(body.id)) return json(404, { ok: false, error: "no-art" });
+      const frec = await store.get(`p/${body.id}`, { type: "json" });
+      if (!L.isFinal(frec)) return json(404, { ok: false, error: "no-art" });
+      const fslot = L.slotOf(body.slot);
+      if (fslot && !(frec.more || []).some((m) => m.n === fslot)) return json(404, { ok: false, error: "no-art" });
+      const ftext = await store.get(fslot ? `a/${frec.id}.${fslot}` : `a/${frec.id}`, { type: "text" });
+      if (!ftext) return json(404, { ok: false, error: "no-art" });
+      return json(200, ftext.startsWith("data:image/") ? { ok: true, pic: ftext } : { ok: true, svg: ftext });
+    }
+    if (!role) return json(401, { ok: false, error: "sign-in" });
 
     if (role === "drawer") {
       if (op === "wanted") return json(200, { ok: true, pieces: (await shelf(store)).filter((p) => (p.redraw || p.ask) && p.status !== "approved") });
