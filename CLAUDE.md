@@ -166,6 +166,10 @@ hand pages with no site chrome, so a change to the mark or the pink is made in t
 - Branch + PR, never push to main. List open PRs first (`gh api repos/castan1981-oss/cycle-for-change/pulls`);
   from the container GraphQL is blocked, so create/merge with `gh api …/pulls` and
   `gh api -X PUT …/pulls/N/merge`. Public-page PRs carry a Search Lab line (§7).
+- **Verify before "done"** (Dec 31, 2026): run the `verify` skill (`.claude/skills/verify/SKILL.md`) before a PR is
+  opened or updated and again on its deploy preview, and put its report in the PR. It runs the checks this file already
+  names, in one order, plus `python3 scripts/page-weight.py` (first-screen bytes per page against
+  `loops/weight-baseline.json`, which may only go down). Not wired into CI: it never blocks a Build loop batch.
 
 ## 3. Brand and design — the mark, After Hours, Overpass
 
@@ -2232,3 +2236,4 @@ two exits; the shapes are on the plan canvas.
 - 2026-12-27 — `/style/`: one unlisted page listing the working style pages (off-bike, the studio, the 2027 kit, the 2027 look, components), each with Open and Copy link (Robert: "so I can get the link").
 - 2026-12-28 — `/finals/`: the finished 2027 pieces on one page to show Kale (Robert): the five off-bike final picks, opened from their locked files with the code in the link, and the kit in its two colors. Unlisted; a row for it on `/style/`. Staged as a PR.
 - 2026-12-29 — Ranking tune-up: bike-shop and hotel list pages name their first three places and carry a count in the title; state and country ride pages say "Group bike rides in …" and no longer cut their description off mid-list (words only).
+- 2026-12-31 — The `verify` skill and `scripts/page-weight.py`: one ordered check before any change is called done, with first-screen page weights on a baseline (Robert: "Yes" to a verify step and numbers to hit).
