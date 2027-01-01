@@ -5,7 +5,7 @@ argument-hint: pass | <screen or task> | check | teardown [product]
 
 Run the training team for Cycle for Change. Argument: `$ARGUMENTS`.
 
-Rules for the whole run: `CLAUDE.md` (§3 brand, §4 voice and health safety, §8 rider pages and Training, §10
+Rules for the whole run: `CLAUDE.md` and its section files in `docs/rules/` (§3 brand, §4 voice and health safety, §8 rider pages and Training, §10
 Strava), `research/training/TRAINING.md` (the bar, the promises, the core tasks, the score, the build order) and
 `.claude/agents/README.md` ("The training team"). Each step names the agent that does it; run them as subagents
 and don't do their work here. Name the pass `<YYYY-MM-DD>-<short-name>`; every note goes in

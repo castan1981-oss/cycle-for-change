@@ -5,7 +5,7 @@ argument-hint: refresh [N] | discover <area> | add <name or URL> | check <slug> 
 
 The group-ride directory, kept honest. Argument: `$ARGUMENTS`.
 
-Rules for every run: `CLAUDE.md` (the group-rides section and the voice rules), `data/SCHEMA.md`
+Rules for every run: `CLAUDE.md` (the voice rules) and `docs/rules/06-rides.md` (the group-rides section, §6), `data/SCHEMA.md`
 ("Group rides"), `tools/RIDES-UPKEEP.md`. The research is done by subagents —
 **@ride-verifier** (`.claude/agents/ride-verifier.md`) re-checks rides that are listed,
 **@ride-scout** (`.claude/agents/ride-scout.md`) finds new ones — not in this session. Data moves

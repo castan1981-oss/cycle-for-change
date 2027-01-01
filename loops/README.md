@@ -42,7 +42,7 @@ themselves, merge themselves when they're safe, and wait for him when they aren'
 
 The run's own prompt is Robert's scheduled task. In short:
 
-1. **Setup.** Fetch main. Read `CLAUDE.md`, this file, `APPROVAL.md`, `content/QUEUE.md`, `content/hubs.json`.
+1. **Setup.** Fetch main. Read `CLAUDE.md` and the section files it points to for this batch (`docs/rules/06-rides.md` for rides, `docs/rules/05-content.md` for events and town guides, `docs/rules/07-search.md` always), this file, `APPROVAL.md`, `content/QUEUE.md`, `content/hubs.json`.
 2. **Wait if work is waiting.** Four or more open `batch/` pull requests: build nothing. Never build a page
    an open pull request touches. A rides batch waits while a `rides-upkeep` pull request is open (both
    rewrite the same generated files).
@@ -174,7 +174,7 @@ These hold on every page the loop builds. Where CLAUDE.md is stricter, CLAUDE.md
 
 ## What a run never does
 
-Edit `CLAUDE.md`, `loops/` (beyond its `LOG.md` lines), `scripts/`, `tools/`, `.claude/`, `netlify.toml`
+Edit `CLAUDE.md`, `docs/rules/`, `loops/` (beyond its `LOG.md` lines), `scripts/`, `tools/`, `.claude/`, `netlify.toml`
 or its own schedule, outside the few files a loop fix may touch (`APPROVAL.md`, "Loop fixes"). Push to main.
 Merge a pull request it didn't open, more than one batch and one loop fix a run, or any Tier B batch. If one
 of those files looks wrong and a loop fix can't mend it, the run says so in its pull request and its summary.
