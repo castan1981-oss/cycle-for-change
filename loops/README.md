@@ -15,6 +15,7 @@ themselves, merge themselves when they're safe, and wait for him when they aren'
 | `content/hubs.json` | Every subject as a hub: its hub page, the pages built and the pages planned (slug, title, queue item, tier). |
 | `content/HUBS.md` | The hub scores, written by `python3 scripts/score-hubs.py`. Never edit by hand. |
 | `scripts/check-pages.py` | The page check (the Checked box, retired phrases, internal links, sitemaps, analytics) and `--paths` (the Tier A path list). |
+| `scripts/page-weight.py` | First-screen bytes per page against `loops/weight-baseline.json`. Run by the `verify` skill; not a merge gate. |
 | `scripts/score-hubs.py` | Scores each hub in `content/hubs.json` and writes `content/HUBS.md`. |
 | `research/verify/` | One research note per page per run, `YYYY-MM-DD-<topic>.md` (format in its README). |
 | `trust/<reviewer>/` | The reviewers' dated PASS or FAIL records (format in `trust/README.md`). |
