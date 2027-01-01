@@ -5,7 +5,7 @@ argument-hint: site | <path or page type> | check <path>
 
 Run the design studio for Cycle for Change. Argument: `$ARGUMENTS`.
 
-Rules for the whole run: `CLAUDE.md` (§3 brand — frozen until Dec 1, 2027 — §4 voice, §10 photos),
+Rules for the whole run: `CLAUDE.md` (§4 voice, §10), `docs/rules/03-brand.md` (§3 brand — frozen until Dec 1, 2027), `docs/rules/10-photos-film.md`,
 `research/design/STUDIO.md` (the bar, the eleven moves, the score, the core tasks) and
 `.claude/agents/README.md` ("The design studio"). Each step names the agent that does it; run them
 as subagents and don't do their work here. Name the pass `<YYYY-MM-DD>-<short-name>`; every note

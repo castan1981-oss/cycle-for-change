@@ -5,7 +5,7 @@ argument-hint: <City, ST> | refresh <town-id> | next
 
 Build or refresh a Cycle for Change town guide. Argument: `$ARGUMENTS`.
 
-Rules for the whole run: `CLAUDE.md`, `data/SCHEMA.md`,
+Rules for the whole run: `CLAUDE.md`, `docs/rules/05-content.md` (§5, town guides), `data/SCHEMA.md`,
 `research/towns/SCOUT-RULES.md`. Each step names the agent that does it;
 run them as subagents with the instructions below and don't do their
 research in this session. Report to Robert in five lines at the end, not a

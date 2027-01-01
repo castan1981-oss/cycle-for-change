@@ -5,7 +5,7 @@ argument-hint: <ride-slug> | climb <name> | check <ride-slug>
 
 Brief a route for Cycle for Change. Argument: `$ARGUMENTS`.
 
-Rules for the whole run: `CLAUDE.md`, `.claude/agents/README.md` ("The briefing team and the
+Rules for the whole run: `CLAUDE.md`, `docs/rules/12-briefing.md` (§12), `.claude/agents/README.md` ("The briefing team and the
 trust desk"). Each step names the agent that does it; run them as subagents and don't do their
 research here. Report to Robert in five lines at the end.
 
